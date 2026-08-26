@@ -1,0 +1,8 @@
+# propuestas
+
+Propuestas comerciales, una carpeta por cliente. Sitio estático, sin build.
+
+- `fan-wheels/` — Fan Wheels, agosto 2026.
+
+La raíz no lista nada a propósito: cada propuesta se comparte por su URL y
+lleva `noindex`, así que un cliente no llega a la de otro.
