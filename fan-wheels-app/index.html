@@ -349,6 +349,124 @@
   .f-gt40{background-image:url(fotos/gt40.webp)}
   .f-ford34{background-image:url(fotos/ford34.webp)}
   .f-hor54{background-image:url(fotos/hor54.webp)}
+
+  /* ============================================================ movimiento */
+  :root { --resorte: cubic-bezier(.34, 1.56, .64, 1); --suave-ease: cubic-bezier(.2, .7, .2, 1); }
+
+  /* trío: flotan un poco, cada uno a su ritmo, y siguen al puntero */
+  .trio { transform: perspective(1800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .6s var(--suave-ease); transform-style: preserve-3d; }
+  .trio .iphone { animation: flotar 7s ease-in-out infinite alternate; }
+  .trio .iphone:nth-child(1) { animation-delay: -2s; }
+  .trio .iphone:nth-child(3) { animation-delay: -4.5s; animation-duration: 8s; }
+  @keyframes flotar { from { translate: 0 0; } to { translate: 0 -14px; } }
+
+  /* bloqueo: el aviso de arriba entra cada tanto */
+  .trio .avisos .aviso:first-child { animation: aviso-llega 7s var(--resorte) infinite; transform-origin: top center; }
+  @keyframes aviso-llega {
+    0% { transform: translateY(-34px) scale(.92); }
+    9% { transform: translateY(0) scale(1); }
+    100% { transform: none; }
+  }
+
+  /* ficha: el "queda 1" late y el corazón también */
+  .queda i { animation: latido-rojo 2s ease-out infinite; }
+  @keyframes latido-rojo { 0% { box-shadow: 0 0 0 0 rgba(227, 33, 33, .45); } 70% { box-shadow: 0 0 0 9px rgba(227, 33, 33, 0); } 100% { box-shadow: 0 0 0 0 rgba(227, 33, 33, 0); } }
+  .barra-compra .fav svg { animation: corazon 3.2s ease-in-out infinite; }
+  @keyframes corazon { 0%, 70%, 100% { transform: scale(1); } 76% { transform: scale(1.22); } 82% { transform: scale(.94); } 88% { transform: scale(1.1); } }
+
+  /* catálogo: tocar "+" y el contador salta */
+  .agregar-mini { transition: transform .25s var(--resorte); }
+  .agregar-mini.toca { transform: scale(.78); background: #254795; }
+  .mi-pedido i.salta { animation: salta .55s var(--resorte); }
+  @keyframes salta { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 100% { transform: scale(1); } }
+
+  /* cuenta: el paso actual respira, la credencial brilla, la barra se llena */
+  .pasos .p.ahora { animation: respira 2.2s ease-in-out infinite; }
+  @keyframes respira { 0%, 100% { box-shadow: 0 0 0 4px rgba(37, 71, 149, .22); } 50% { box-shadow: 0 0 0 9px rgba(37, 71, 149, .06); } }
+  .credencial::after { content: ""; position: absolute; inset: -40%; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .13) 50%, transparent 60%); transform: translateX(-60%); animation: brillo 6s ease-in-out infinite; pointer-events: none; }
+  @keyframes brillo { 0%, 60% { transform: translateX(-60%); } 85%, 100% { transform: translateX(60%); } }
+  .barra-nivel i.llena { animation: llenar 1.6s var(--suave-ease); }
+  @keyframes llenar { from { width: 0; } }
+  .boton-wa { overflow: hidden; }
+  .boton-wa::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .28) 50%, transparent 65%); transform: translateX(-100%); animation: brillo-boton 4.5s ease-in-out infinite; }
+  @keyframes brillo-boton { 0%, 55% { transform: translateX(-100%); } 85%, 100% { transform: translateX(100%); } }
+  .boton-wa { position: absolute; }
+
+  /* plan: las barras crecen cuando llegás */
+  .plan.visto .barra { animation: crecer .9s var(--suave-ease) both; transform-origin: left center; }
+  .plan.visto .plan-tabla > div:nth-child(n+21) .barra { animation-delay: .12s; }
+  .plan.visto .plan-tabla > div:nth-child(n+31) .barra { animation-delay: .24s; }
+  .plan.visto .plan-tabla > div:nth-child(n+41) .barra { animation-delay: .36s; }
+  .plan.visto .plan-tabla > div:nth-child(n+51) .barra { animation-delay: .48s; }
+  .plan.visto .plan-tabla > div:nth-child(n+61) .barra { animation-delay: .6s; }
+  @keyframes crecer { from { transform: scaleX(0); } }
+
+  .tienda-chip { transition: background .2s, border-color .2s, transform .2s var(--resorte); }
+  .tienda-chip:hover { background: rgba(255, 255, 255, .06); border-color: #5a5d66; transform: translateY(-2px); }
+
+  /* ------------------------------------------------ escena: pantalla de inicio */
+  .escena-inicio { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; }
+  .escena-inicio .iphone { --s: .72; }
+  .pasos-escena { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 10px; }
+  .pasos-escena li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; padding: 16px 18px; border-radius: 20px; border: 1px solid transparent; transition: background .45s, border-color .45s; }
+  .pasos-escena li .n { width: 40px; height: 40px; border-radius: 20px; display: grid; place-items: center; font: 600 13px var(--mono); border: 1px solid var(--linea); color: var(--suave); transition: background .45s, color .45s, border-color .45s; }
+  .pasos-escena li b { display: block; font-size: 16px; margin-bottom: 2px; }
+  .pasos-escena li p { font-size: 14px; color: var(--suave); }
+  .pasos-escena li.activo { background: var(--superficie); border-color: var(--linea); }
+  .pasos-escena li.activo .n { background: var(--tinta); color: var(--fondo); border-color: var(--tinta); }
+
+  .fondo-inicio { position: absolute; inset: 0; background: radial-gradient(90% 60% at 80% 0%, #3b5bb0 0%, transparent 60%), radial-gradient(80% 55% at 0% 100%, #7a1a2a 0%, transparent 62%), linear-gradient(170deg, #1a2140, #0a0b10); }
+  .grilla-inicio { position: absolute; top: 76px; left: 26px; right: 26px; display: grid; grid-template-columns: repeat(4, 62px); justify-content: space-between; row-gap: 24px; }
+  .app { display: grid; justify-items: center; gap: 6px; position: relative; }
+  .app .ic { width: 62px; height: 62px; border-radius: 15px; display: grid; place-items: center; position: relative; box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .18); }
+  .app .ic svg { width: 32px; height: 32px; }
+  .app small { font-size: 12px; color: #fff; letter-spacing: -.01em; text-shadow: 0 1px 2px rgba(0, 0, 0, .35); white-space: nowrap; }
+  .fw-app .ic { background: #14161c; transition: filter .6s; }
+  .fw-app .ic img { width: 30px; }
+  .fw-app .insignia { position: absolute; top: -7px; right: -7px; min-width: 24px; height: 24px; border-radius: 12px; background: #ff3b30; color: #fff; font: 600 14px/24px -apple-system, "Inter", sans-serif; text-align: center; padding: 0 6px; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); transition: transform .45s var(--resorte); }
+  .fw-app .anillo { position: absolute; inset: 0; border-radius: 15px; background: rgba(10, 11, 16, .55); display: grid; place-items: center; opacity: 0; transition: opacity .3s; }
+  .fw-app .anillo i { width: 34px; height: 34px; border-radius: 50%; background: conic-gradient(#fff var(--p, 100%), rgba(255, 255, 255, .25) 0); -webkit-mask: radial-gradient(circle, transparent 12px, #000 12.5px); mask: radial-gradient(circle, transparent 12px, #000 12.5px); }
+  .fw-app .cargando { display: none; }
+  .buscar-inicio { position: absolute; left: 50%; bottom: 128px; transform: translateX(-50%); height: 30px; padding: 0 14px; border-radius: 15px; display: flex; align-items: center; gap: 6px; color: #fff; font-size: 13px; background: rgba(255, 255, 255, .16); backdrop-filter: blur(20px); }
+  .dock { position: absolute; left: 12px; right: 12px; bottom: 14px; height: 96px; border-radius: 38px; background: rgba(255, 255, 255, .16); backdrop-filter: blur(26px) saturate(1.5); -webkit-backdrop-filter: blur(26px) saturate(1.5); display: grid; grid-template-columns: repeat(4, 62px); justify-content: space-between; align-content: center; padding: 0 17px; }
+  .banner { position: absolute; top: 10px; left: 8px; right: 8px; z-index: 45; border-radius: 26px; padding: 12px 14px; display: grid; grid-template-columns: 38px 1fr 40px; gap: 11px; align-items: center; color: #fff; background: rgba(36, 38, 46, .72); backdrop-filter: blur(30px) saturate(1.6); -webkit-backdrop-filter: blur(30px) saturate(1.6); box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .6); transition: transform .6s var(--resorte); transform-origin: top center; }
+  .banner .arriba { display: flex; justify-content: space-between; font-size: 13px; }
+  .banner .arriba span { opacity: .6; }
+  .banner p { font-size: 14px; line-height: 1.28; }
+  .banner .foto { width: 40px; height: 40px; border-radius: 9px; }
+  .dedo { position: absolute; top: 44px; left: 50%; width: 46px; height: 46px; margin-left: -23px; border-radius: 50%; background: rgba(255, 255, 255, .45); box-shadow: 0 0 0 10px rgba(255, 255, 255, .15); z-index: 46; opacity: 0; transform: scale(1.4); transition: opacity .2s, transform .3s var(--suave-ease); pointer-events: none; }
+  .app-abierta { position: absolute; inset: 0; z-index: 44; background: #efeeea; visibility: hidden; }
+  .app-abierta .ficha-foto { height: 470px; }
+  .app-abierta .hoja-ficha { top: 440px; }
+
+  /* fases (el atributo lo pone el JS; sin él, la escena queda en "aviso") */
+  [data-fase="instalando"] .fw-app .ic { filter: grayscale(1) brightness(.75); }
+  [data-fase="instalando"] .fw-app .anillo { opacity: 1; }
+  [data-fase="instalando"] .fw-app .anillo i { animation: cargar 2.3s linear forwards; }
+  [data-fase="instalando"] .fw-app .nombre-app { display: none; }
+  [data-fase="instalando"] .fw-app .cargando { display: inline; }
+  @property --p { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+  @keyframes cargar { from { --p: 0%; } to { --p: 100%; } }
+  [data-fase="instalada"] .fw-app .ic { animation: aparece .6s var(--resorte); }
+  @keyframes aparece { 0% { transform: scale(.7); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+  [data-fase="instalando"] .insignia, [data-fase="instalada"] .insignia, [data-fase="vuelta"] .insignia { transform: scale(0); }
+  [data-fase="instalando"] .banner, [data-fase="instalada"] .banner, [data-fase="abierta"] .banner, [data-fase="vuelta"] .banner { transform: translateY(-180%); }
+  [data-fase="toque"] .banner { transform: scale(.96); transition-duration: .2s; }
+  [data-fase="toque"] .dedo { opacity: 1; transform: scale(1); }
+  [data-fase="abierta"] .app-abierta { visibility: visible; animation: abrir .5s var(--suave-ease); transform-origin: 50% 8%; }
+  @keyframes abrir { from { transform: scale(.14); border-radius: 60px; } to { transform: scale(1); border-radius: 0; } }
+  [data-fase="abierta"] .app-abierta .barra-estado { color: #14161c; }
+
+  @media (max-width: 860px) {
+    .escena-inicio { grid-template-columns: 1fr; justify-items: center; }
+    .escena-inicio > div:first-child { justify-self: stretch; }
+  }
+  @media (max-width: 380px) { .escena-inicio .iphone { --s: .6; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .trio { transform: none !important; }
+  }
 </style>
 
 </head>
@@ -484,6 +602,62 @@
 </div>
 
 <div class="envoltura">
+  <!-- ============================================================ escena de inicio -->
+  <section class="bloque escena-inicio" aria-label="Cómo llega la app al teléfono">
+    <div>
+      <div class="encabezado-seccion" style="margin-bottom:0">
+        <span class="etiqueta">En el teléfono</span>
+        <h2>Al lado de sus otras apps</h2>
+        <p>La app se baja una vez y queda en la pantalla de inicio. Desde ahí, la tienda le puede hablar al cliente en el momento justo.</p>
+      </div>
+      <ol class="pasos-escena">
+        <li data-paso="1"><span class="n">1</span><div><b>Se instala</b><p>Desde el App Store o Google Play, con el logo de Fan Wheels.</p></div></li>
+        <li data-paso="2" class="activo"><span class="n">2</span><div><b>Llega un aviso</b><p>Entró un Super Treasure Hunt: el aviso sale con la foto del auto.</p></div></li>
+        <li data-paso="3"><span class="n">3</span><div><b>Un toque y está en la ficha</b><p>Sin buscarlo en el catálogo, listo para agregarlo al pedido.</p></div></li>
+      </ol>
+    </div>
+
+    <div class="iphone" id="escena"><div class="cuerpo">
+      <i class="boton accion"></i><i class="boton vol1"></i><i class="boton vol2"></i><i class="boton encendido"></i><i class="boton camara"></i>
+      <div class="pantalla clara">
+        <div class="fondo-inicio"></div>
+        <div class="isla"></div>
+        <div class="barra-estado"><span class="num">18:30</span><span class="iconos"><svg width="18" height="12"><use href="#senal"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bateria"/></svg></span></div>
+
+        <div class="grilla-inicio">
+          <span class="app"><span class="ic" style="background:linear-gradient(160deg,#ff9f43,#ee5a24)"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="6" fill="#fff"/><path d="M16 4v3M16 25v3M4 16h3M25 16h3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span><small>Clima</small></span><span class="app"><span class="ic" style="background:linear-gradient(160deg,#7f8c9a,#4b5560)"><svg viewBox="0 0 32 32"><rect x="5" y="10" width="22" height="15" rx="3" fill="#fff"/><circle cx="16" cy="17.5" r="4" fill="#5a5d66"/><rect x="11" y="7" width="10" height="4" rx="1.5" fill="#fff"/></svg></span><small>Cámara</small></span><span class="app"><span class="ic" style="background:linear-gradient(160deg,#fdcb6e,#e17055)"><svg viewBox="0 0 32 32"><rect x="6" y="6" width="8" height="8" rx="2" fill="#fff"/><rect x="18" y="6" width="8" height="8" rx="2" fill="#fff" opacity=".7"/><rect x="6" y="18" width="8" height="8" rx="2" fill="#fff" opacity=".7"/><rect x="18" y="18" width="8" height="8" rx="2" fill="#fff"/></svg></span><small>Fotos</small></span><span class="app"><span class="ic" style="background:linear-gradient(160deg,#3a3d46,#17181d)"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" fill="none" stroke="#fff" stroke-width="3"/><path d="M16 10v6l4 3" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><small>Reloj</small></span><span class="app"><span class="ic" style="background:linear-gradient(160deg,#55efc4,#2f8f5b)"><svg viewBox="0 0 32 32"><path d="M16 27s-8-8-8-14a8 8 0 0 1 16 0c0 6-8 14-8 14z" fill="#fff"/><circle cx="16" cy="13" r="3" fill="#2f8f5b"/></svg></span><small>Mapas</small></span><span class="app"><span class="ic" style="background:linear-gradient(160deg,#fab1a0,#d63031)"><svg viewBox="0 0 32 32"><path d="M5 18c3-6 6-6 9 0s6 6 9 0 4-4 4-4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><small>Música</small></span><span class="app"><span class="ic" style="background:linear-gradient(160deg,#ffeaa7,#f0b400)"><svg viewBox="0 0 32 32"><path d="M8 10h16M8 16h16M8 22h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><small>Notas</small></span><span class="app"><span class="ic" style="background:linear-gradient(160deg,#74b9ff,#2d62c8)"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="9" fill="none" stroke="#fff" stroke-width="3"/></svg></span><small>Tareas</small></span><span class="app"><span class="ic" style="background:linear-gradient(160deg,#81ecec,#1d6b6b)"><svg viewBox="0 0 32 32"><rect x="5" y="9" width="22" height="15" rx="3" fill="#fff"/><rect x="5" y="13" width="22" height="3" fill="#1d6b6b"/></svg></span><small>Banco</small></span><span class="app"><span class="ic" style="background:linear-gradient(160deg,#a29bfe,#5f3dc4)"><svg viewBox="0 0 32 32"><path d="M11 8v16l13-8z" fill="#fff"/></svg></span><small>Series</small></span><span class="app"><span class="ic" style="background:linear-gradient(160deg,#dfe6e9,#8395a7)"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="5" fill="none" stroke="#fff" stroke-width="3"/><path d="M16 5v4M16 23v4M5 16h4M23 16h4M8.2 8.2l2.8 2.8M21 21l2.8 2.8M8.2 23.8 11 21M21 11l2.8-2.8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span><small>Ajustes</small></span><span class="app"><span class="ic" style="background:linear-gradient(160deg,#fd79a8,#b3306b)"><svg viewBox="0 0 32 32"><rect x="6" y="6" width="8" height="8" rx="2" fill="#fff"/><rect x="18" y="6" width="8" height="8" rx="2" fill="#fff" opacity=".7"/><rect x="6" y="18" width="8" height="8" rx="2" fill="#fff" opacity=".7"/><rect x="18" y="18" width="8" height="8" rx="2" fill="#fff"/></svg></span><small>Redes</small></span>
+          <span class="app fw-app"><span class="ic"><img src="fotos/logo.png" alt=""><span class="anillo"><i></i></span><span class="insignia">1</span></span><small><span class="nombre-app">Fan Wheels</span><span class="cargando">Cargando…</span></small></span>
+        </div>
+        <div class="buscar-inicio"><svg width="13" height="13"><use href="#i-lupa"/></svg>Buscar</div>
+        <div class="dock"><span class="app"><span class="ic" style="background:linear-gradient(160deg,#6ee07a,#1fa855)"><svg viewBox="0 0 32 32"><path d="M7 9h18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H14l-6 5v-5H7a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z" fill="#fff"/></svg></span></span><span class="app"><span class="ic" style="background:linear-gradient(160deg,#74b9ff,#2d62c8)"><svg viewBox="0 0 32 32"><path d="M8 10h16M8 16h16M8 22h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span></span><span class="app"><span class="ic" style="background:linear-gradient(160deg,#fdcb6e,#e17055)"><svg viewBox="0 0 32 32"><rect x="6" y="6" width="8" height="8" rx="2" fill="#fff"/><rect x="18" y="6" width="8" height="8" rx="2" fill="#fff" opacity=".7"/><rect x="6" y="18" width="8" height="8" rx="2" fill="#fff" opacity=".7"/><rect x="18" y="18" width="8" height="8" rx="2" fill="#fff"/></svg></span></span><span class="app"><span class="ic" style="background:linear-gradient(160deg,#fd79a8,#b3306b)"><svg viewBox="0 0 32 32"><path d="M5 18c3-6 6-6 9 0s6 6 9 0 4-4 4-4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span></span></div>
+
+        <div class="banner">
+          <span class="app-icono"><img src="fotos/logo.png" alt=""></span>
+          <div><div class="arriba"><b>Fan Wheels</b><span>ahora</span></div><p><b>Entró un Super Treasure Hunt</b><br>Custom Chevy dorado, US$ 40.</p></div>
+          <span class="foto f-chevy"></span>
+        </div>
+        <span class="dedo"></span>
+
+        <div class="app-abierta">
+          <div class="ficha-foto foto f-chevy"></div>
+          <div class="barra-estado"><span class="num">18:30</span><span class="iconos"><svg width="18" height="12"><use href="#senal"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bateria"/></svg></span></div>
+          <span class="circulo vidrio" style="top:60px;left:16px"><svg width="20" height="20"><use href="#i-atras"/></svg></span>
+          <div class="hoja-ficha">
+            <div class="arriba"><span class="sello">SUPER TREASURE HUNT</span><span class="queda"><i></i>Queda 1</span></div>
+            <span class="ceja">Hot Wheels · 1:64</span>
+            <h3 class="titular">Custom Chevy dorado</h3>
+            <span class="precio num">US$ 40</span>
+          </div>
+          <div class="barra-compra">
+            <span class="fav vidrio"><svg width="26" height="26"><use href="#i-fav-lleno"/></svg></span>
+            <span class="principal"><svg width="22" height="22"><use href="#i-bolsa"/></svg>Agregar al pedido</span>
+          </div>
+        </div>
+        <div class="indicador"></div>
+      </div>
+    </div></div>
+  </section>
+
   <!-- ============================================================ recorrido -->
   <section class="bloque">
     <div class="encabezado-seccion">
@@ -716,5 +890,107 @@
   </footer>
 </div>
 
+<script>
+(() => {
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (quieto) return;
+
+  /* El trío sigue al puntero, apenas. */
+  const escenario = document.querySelector(".escenario");
+  const trio = document.querySelector(".trio");
+  if (escenario && trio && matchMedia("(pointer: fine)").matches) {
+    escenario.addEventListener("pointermove", (e) => {
+      const r = escenario.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      trio.style.setProperty("--ry", (x * 8).toFixed(2) + "deg");
+      trio.style.setProperty("--rx", (-y * 5).toFixed(2) + "deg");
+    });
+    escenario.addEventListener("pointerleave", () => {
+      trio.style.setProperty("--ry", "0deg");
+      trio.style.setProperty("--rx", "0deg");
+    });
+  }
+
+  /* Solo se mueve lo que está a la vista. */
+  const visibles = new Set();
+  const mirar = new IntersectionObserver((entradas) => {
+    for (const e of entradas) {
+      if (e.isIntersecting) {
+        visibles.add(e.target);
+        e.target.dispatchEvent(new Event("aparece"));
+      } else visibles.delete(e.target);
+    }
+  }, { threshold: 0.35 });
+  const aLaVista = (el) => visibles.has(el) && !document.hidden;
+
+  /* Catálogo: se toca un "+" y el contador salta. */
+  const telCatalogo = document.querySelector(".trio .iphone:nth-child(3)");
+  if (telCatalogo) {
+    mirar.observe(telCatalogo);
+    const botones = telCatalogo.querySelectorAll(".agregar-mini");
+    const contador = telCatalogo.querySelector(".mi-pedido i");
+    let n = 2, cual = 0;
+    setInterval(() => {
+      if (!aLaVista(telCatalogo)) return;
+      const b = botones[cual++ % botones.length];
+      b.classList.add("toca");
+      setTimeout(() => {
+        b.classList.remove("toca");
+        n = n >= 5 ? 2 : n + 1;
+        contador.textContent = n;
+        contador.classList.remove("salta");
+        void contador.offsetWidth;
+        contador.classList.add("salta");
+      }, 260);
+    }, 2600);
+  }
+
+  /* Cuenta: la barra del nivel se llena al llegar. */
+  document.querySelectorAll(".barra-nivel i").forEach((barra) => {
+    mirar.observe(barra);
+    barra.addEventListener("aparece", () => {
+      barra.classList.remove("llena");
+      void barra.offsetWidth;
+      barra.classList.add("llena");
+    });
+  });
+
+  /* Plan: las barras crecen una vez. */
+  const plan = document.querySelector(".plan");
+  if (plan) {
+    mirar.observe(plan);
+    plan.addEventListener("aparece", () => plan.classList.add("visto"), { once: true });
+  }
+
+  /* Escena: se instala, llega el aviso, se toca y abre la ficha. */
+  const escena = document.getElementById("escena");
+  const pasos = document.querySelectorAll(".pasos-escena li");
+  if (escena) {
+    mirar.observe(escena);
+    const guion = [
+      ["instalando", 2700, 1],
+      ["instalada", 1300, 1],
+      ["aviso", 2800, 2],
+      ["toque", 650, 2],
+      ["abierta", 3400, 3],
+      ["vuelta", 1100, 1],
+    ];
+    let i = 0, corriendo = false;
+    const paso = () => {
+      if (!aLaVista(escena)) { corriendo = false; return; }
+      const [fase, dura, activo] = guion[i];
+      escena.dataset.fase = fase;
+      pasos.forEach((li) => li.classList.toggle("activo", li.dataset.paso == activo));
+      i = (i + 1) % guion.length;
+      setTimeout(paso, dura);
+    };
+    escena.addEventListener("aparece", () => { if (!corriendo) { corriendo = true; paso(); } });
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && visibles.has(escena) && !corriendo) { corriendo = true; paso(); }
+    });
+  }
+})();
+</script>
 </body>
 </html>
