@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>App Fan Wheels</title>
+<meta name="description" content="La app de Fan Wheels para iOS y Android: cómo se ve, qué hace y cómo se construye.">
+<!-- Propuesta comercial: que no la indexe nadie. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0c10">
+<meta property="og:type" content="website">
+<meta property="og:title" content="App Fan Wheels">
+<meta property="og:description" content="La app de Fan Wheels para iOS y Android: cómo se ve, qué hace y cómo se construye.">
+<meta property="og:image" content="https://propuestas.frontbeard.xyz/fan-wheels-app/fotos/og.jpg">
+<meta property="og:locale" content="es_AR">
+<link rel="icon" href="fotos/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+  /* ============================================================ página */
+  :root {
+    --fondo: #efeeea;
+    --superficie: #f7f6f3;
+    --tinta: #14161c;
+    --media: #3e4149;
+    --suave: #6b6d74;
+    --linea: #dcdad3;
+    --azul: #254795;
+    --azul-suave: rgba(37, 71, 149, .12);
+    --amarillo: #fdea14;
+    --titulo: "Anton", "Impact", "Arial Narrow", sans-serif;
+    --sans: -apple-system, "SF Pro Text", "Inter", "Segoe UI", Arial, sans-serif;
+    --mono: "SF Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --fondo: #111217; --superficie: #1a1c22; --tinta: #ecebe6; --media: #c4c3bd;
+      --suave: #8f9097; --linea: #2c2f37; --azul: #8aa4e6; --azul-suave: rgba(138, 164, 230, .14);
+    }
+  }
+  :root[data-theme="dark"] {
+    --fondo: #111217; --superficie: #1a1c22; --tinta: #ecebe6; --media: #c4c3bd;
+    --suave: #8f9097; --linea: #2c2f37; --azul: #8aa4e6; --azul-suave: rgba(138, 164, 230, .14);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta); font: 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { margin: 0; text-wrap: balance; }
+  p { margin: 0; }
+  .envoltura { max-width: 1120px; margin: 0 auto; padding-inline: 20px; }
+  .etiqueta { font: 600 11px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--suave); }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* ------------------------------------------------------------ escenario */
+  .escenario {
+    background:
+      radial-gradient(60% 50% at 50% 38%, rgba(37, 71, 149, .55), transparent 70%),
+      radial-gradient(40% 35% at 80% 80%, rgba(253, 234, 20, .10), transparent 70%),
+      #0b0c10;
+    color: #f4f3f0;
+    overflow: hidden;
+  }
+  .escenario .envoltura { padding-block: 28px 0; }
+  .cabecera { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .cabecera img { width: 32px; }
+  .cabecera .etiqueta { color: #9a9ca3; }
+  .cabecera .de { margin-left: auto; text-align: right; }
+  .tesis { text-align: center; margin: 56px auto 0; max-width: 900px; display: grid; gap: 16px; justify-items: center; }
+  .tesis h1 { font: 400 clamp(42px, 7.4vw, 88px)/.92 var(--titulo); text-transform: uppercase; }
+  .tesis h1 span { color: var(--amarillo); }
+  .tesis p { font-size: 17px; color: #b9b7b0; max-width: 58ch; }
+  .tiendas { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .tienda-chip { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 20px; border: 1px solid #3a3d46; font-size: 13px; font-weight: 600; color: #e9e8e3; }
+
+  .trio { display: flex; justify-content: center; align-items: flex-end; margin-top: 56px; gap: 0; }
+  .trio .iphone:nth-child(1) { --s: .6; margin-right: -46px; transform: rotate(-6deg) translateY(40px); z-index: 1; }
+  .trio .iphone:nth-child(2) { --s: .74; z-index: 2; }
+  .trio .iphone:nth-child(3) { --s: .6; margin-left: -46px; transform: rotate(6deg) translateY(40px); z-index: 1; }
+  .trio-pie { height: 90px; background: linear-gradient(transparent, var(--fondo)); margin-top: -90px; position: relative; z-index: 3; }
+
+  /* ============================================================ iPhone 16 Pro
+     Pantalla a tamaño real de iOS (393 × 852 pt) y todo el cuerpo escalado
+     con --s: así las medidas de adentro son las de un iPhone de verdad. */
+  .iphone { --s: .62; width: calc(419px * var(--s)); height: calc(878px * var(--s)); position: relative; flex: 0 0 auto; }
+  .cuerpo {
+    position: absolute; top: 0; left: 0; width: 419px; height: 878px;
+    transform: scale(var(--s)); transform-origin: 0 0;
+    border-radius: 72px; padding: 13px;
+    background: linear-gradient(150deg, #8f8a82 0%, #57544f 18%, #2c2b29 45%, #4d4a45 72%, #8a857d 100%);
+    box-shadow:
+      inset 0 0 0 1.5px rgba(255, 255, 255, .35),
+      inset 0 0 0 4px #1b1a19,
+      inset 0 0 0 6px #050505,
+      0 60px 100px -40px rgba(0, 0, 0, .75),
+      0 20px 40px -20px rgba(0, 0, 0, .5);
+  }
+  .boton { position: absolute; width: 5px; border-radius: 3px; background: linear-gradient(90deg, #3b3936, #8d887f 60%, #4a4743); }
+  .boton.accion { left: -4px; top: 170px; height: 34px; }
+  .boton.vol1 { left: -4px; top: 238px; height: 62px; }
+  .boton.vol2 { left: -4px; top: 312px; height: 62px; }
+  .boton.encendido { right: -4px; left: auto; top: 262px; height: 98px; }
+  .boton.camara { right: -4px; left: auto; top: 520px; height: 58px; width: 4px; }
+  .pantalla {
+    width: 393px; height: 852px; border-radius: 59px; overflow: hidden; position: relative;
+    background: #efeeea; color: #14161c;
+    font-family: -apple-system, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
+    font-size: 15px; line-height: 1.35; letter-spacing: -.01em;
+  }
+  .isla { position: absolute; top: 11px; left: 50%; margin-left: -62px; width: 124px; height: 37px; border-radius: 20px; background: #000; z-index: 50; }
+  .isla::after { content: ""; position: absolute; right: 22px; top: 12px; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #2c3550, #0b0d14 60%); }
+  .barra-estado { position: absolute; top: 0; left: 0; right: 0; height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 6px 34px 0 46px; z-index: 40; font: 600 17px/1 -apple-system, "SF Pro Text", "Inter", sans-serif; letter-spacing: -.02em; }
+  .barra-estado .iconos { display: flex; gap: 6px; align-items: center; }
+  .barra-estado svg { display: block; }
+  .clara .barra-estado { color: #fff; }
+  .indicador { position: absolute; bottom: 8px; left: 50%; margin-left: -70px; width: 140px; height: 5px; border-radius: 3px; background: #111; z-index: 60; }
+  .clara .indicador { background: #fff; }
+
+  /* fotos reales: se declaran una sola vez abajo, con .f-<nombre> */
+  .foto { background-size: cover; background-position: center; background-color: #6c6a66; }
+
+  /* ------------------------------------------------ piezas de la app */
+  .fondo-app { position: absolute; inset: 0; background: radial-gradient(80% 40% at 0% 0%, #dfe4ee, transparent 70%), radial-gradient(70% 40% at 100% 10%, #f3eecb, transparent 70%), radial-gradient(90% 50% at 50% 100%, #f1e3e3, transparent 70%), #efeeea; }
+  .contenido { position: absolute; inset: 0; overflow: hidden; }
+  .vidrio { background: rgba(247, 246, 243, .72); backdrop-filter: blur(24px) saturate(1.4); -webkit-backdrop-filter: blur(24px) saturate(1.4); border: 1px solid rgba(255, 255, 255, .7); box-shadow: 0 10px 30px -18px rgba(20, 22, 28, .35); }
+  .encabezado-app { position: absolute; top: 58px; left: 16px; right: 16px; height: 58px; border-radius: 29px; display: flex; align-items: center; justify-content: space-between; padding: 0 7px 0 18px; z-index: 30; }
+  .encabezado-app img { width: 26px; }
+  .mi-pedido { height: 44px; border-radius: 22px; background: #14161c; color: #f4f3f0; display: flex; align-items: center; gap: 10px; padding: 0 7px 0 18px; font-weight: 700; font-size: 15px; }
+  .mi-pedido i { font-style: normal; width: 30px; height: 30px; border-radius: 15px; background: #fdea14; color: #14161c; display: grid; place-items: center; font: 700 13px var(--mono); }
+
+  .ceja { font: 600 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #254795; }
+  .titular { font: 400 44px/.95 var(--titulo); text-transform: uppercase; letter-spacing: -.005em; }
+
+  .barra-pestanas { position: absolute; left: 18px; right: 18px; bottom: 26px; height: 66px; border-radius: 33px; display: flex; justify-content: space-around; align-items: center; z-index: 30; padding: 0 6px; }
+  .barra-pestanas span { display: grid; justify-items: center; gap: 2px; font-size: 10.5px; font-weight: 600; color: #6b6d74; width: 76px; height: 54px; align-content: center; border-radius: 27px; position: relative; }
+  .barra-pestanas span.activa { color: #254795; background: rgba(37, 71, 149, .1); }
+  .barra-pestanas svg { width: 25px; height: 25px; }
+  .barra-pestanas b { position: absolute; top: 5px; right: 16px; min-width: 18px; height: 18px; border-radius: 9px; background: #fdea14; color: #14161c; font: 700 10px/18px var(--mono); text-align: center; }
+
+  /* inicio */
+  .hero-app { position: absolute; top: 126px; left: 16px; right: 16px; height: 468px; border-radius: 34px; overflow: hidden; background: #14161c; color: #f4f3f0; }
+  .hero-app .foto { position: absolute; inset: 0 0 auto 0; height: 300px; background-position: center 30%; }
+  .hero-app .foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 22, 28, .1) 30%, #14161c 100%); }
+  .hero-app .texto { position: absolute; left: 22px; right: 22px; top: 222px; display: grid; gap: 12px; }
+  .hero-app .ceja { color: #fdea14; }
+  .hero-app .titular { font-size: 50px; }
+  .hero-app .raya { width: 46px; height: 4px; background: linear-gradient(90deg, #fdea14 60%, transparent 60%, transparent 72%, #fdea14 72%); }
+  .hero-app .bajada { font-size: 14px; color: #b9b7b0; line-height: 1.5; }
+  .cinta { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; border-top: 1px solid #2a2d36; display: flex; align-items: center; gap: 14px; white-space: nowrap; padding-left: 18px; font: 800 15px var(--sans); letter-spacing: .06em; text-transform: uppercase; }
+  .cinta i { width: 7px; height: 7px; background: #e32121; transform: rotate(45deg); flex: 0 0 auto; }
+  .fila-seccion { position: absolute; top: 614px; left: 22px; right: 22px; display: flex; justify-content: space-between; align-items: flex-end; }
+  .fila-seccion .titular { font-size: 30px; }
+  .fila-seccion a { font-size: 14px; font-weight: 600; color: #254795; text-decoration: none; }
+  .carrusel { position: absolute; top: 672px; left: 16px; display: flex; gap: 10px; }
+  .mini { width: 150px; height: 190px; border-radius: 22px; position: relative; overflow: hidden; }
+  .mini .pastilla-sth { position: absolute; top: 10px; left: 10px; }
+
+  /* catálogo */
+  .cabeza-catalogo { position: absolute; top: 132px; left: 20px; right: 20px; display: grid; gap: 8px; }
+  .buscar { height: 46px; border-radius: 23px; display: flex; align-items: center; gap: 10px; padding: 0 16px; color: #8a8c92; font-size: 15px; }
+  .chips { display: flex; gap: 7px; margin-top: 4px; }
+  .chip { flex: 0 0 auto; height: 34px; padding: 0 14px; border-radius: 17px; display: grid; place-items: center; font-size: 13.5px; font-weight: 600; background: rgba(247, 246, 243, .8); border: 1px solid #e2e0da; }
+  .chip.si { background: #14161c; color: #f4f3f0; border-color: #14161c; }
+  .resultados { font: 600 10.5px var(--mono); letter-spacing: .14em; color: #6b6d74; text-transform: uppercase; margin-top: 6px; }
+  .grilla { position: absolute; top: 322px; left: 16px; right: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tarjeta { background: rgba(247, 246, 243, .92); border-radius: 24px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .8); box-shadow: 0 16px 30px -24px rgba(20, 22, 28, .4); }
+  .tarjeta .foto { aspect-ratio: 1 / .95; position: relative; }
+  .tarjeta .datos { padding: 10px 12px 12px; display: grid; gap: 2px; }
+  .tarjeta .marca { font: 600 9.5px var(--mono); letter-spacing: .14em; color: #254795; text-transform: uppercase; }
+  .tarjeta .nombre { font-weight: 700; font-size: 14.5px; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tarjeta .pie { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+  .tarjeta .precio { font-weight: 800; font-size: 19px; letter-spacing: -.03em; }
+  .agregar-mini { width: 34px; height: 34px; border-radius: 17px; background: #14161c; color: #f4f3f0; display: grid; place-items: center; }
+  .pastilla-sth { position: absolute; top: 9px; left: 9px; font: 700 10px/1 var(--mono); letter-spacing: .08em; padding: 6px 8px; border-radius: 9px; background: #fdea14; color: #14161c; }
+  .pastilla-sth.th { background: #14161c; color: #fdea14; }
+
+  /* ficha */
+  .ficha-foto { position: absolute; top: 0; left: 0; right: 0; height: 500px; background-position: center 38%; }
+  .circulo { position: absolute; width: 44px; height: 44px; border-radius: 22px; display: grid; place-items: center; z-index: 30; }
+  .puntos { position: absolute; top: 440px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 5; padding: 7px 10px; border-radius: 12px; background: rgba(20, 22, 28, .35); }
+  .puntos i { width: 7px; height: 7px; border-radius: 4px; background: rgba(255, 255, 255, .5); }
+  .puntos i:first-child { width: 20px; background: #fff; }
+  .hoja-ficha { position: absolute; top: 470px; left: 0; right: 0; bottom: 0; background: #f7f6f3; border-radius: 32px 32px 0 0; padding: 22px 22px 0; display: grid; gap: 10px; align-content: start; }
+  .hoja-ficha .arriba { display: flex; justify-content: space-between; align-items: center; }
+  .sello { font: 700 10.5px/1 var(--mono); letter-spacing: .1em; padding: 7px 10px; border-radius: 10px; background: #fdea14; color: #14161c; }
+  .queda { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: #c8181f; }
+  .queda i { width: 8px; height: 8px; border-radius: 4px; background: #e32121; box-shadow: 0 0 0 4px rgba(227, 33, 33, .15); }
+  .hoja-ficha .titular { font-size: 38px; }
+  .hoja-ficha .precio { font-weight: 800; font-size: 30px; letter-spacing: -.03em; }
+  .rasgos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+  .rasgos div { background: #efeeea; border-radius: 16px; padding: 10px 13px; }
+  .rasgos small { display: block; font: 600 9.5px var(--mono); letter-spacing: .12em; color: #8a8c92; text-transform: uppercase; }
+  .rasgos b { font-size: 14px; }
+  .barra-compra { position: absolute; left: 16px; right: 16px; bottom: 30px; display: grid; grid-template-columns: 58px 1fr; gap: 10px; z-index: 30; }
+  .barra-compra .fav { height: 58px; border-radius: 22px; display: grid; place-items: center; color: #e32121; }
+  .barra-compra .principal { height: 58px; border-radius: 22px; background: #14161c; color: #f4f3f0; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 700; font-size: 16.5px; }
+
+  /* pedido */
+  .velo-oscuro { position: absolute; inset: 0; background: rgba(8, 9, 12, .55); z-index: 20; }
+  .hoja-pedido { position: absolute; left: 0; right: 0; bottom: 0; top: 70px; background: #f7f6f3; border-radius: 34px 34px 0 0; z-index: 25; padding: 10px 20px 0; }
+  .agarre { width: 38px; height: 5px; border-radius: 3px; background: #cfcdc6; margin: 0 auto 14px; }
+  .hoja-pedido .cabeza { display: flex; justify-content: space-between; align-items: baseline; }
+  .hoja-pedido .titular { font-size: 34px; }
+  .item { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #e2e0da; }
+  .item .foto { width: 64px; height: 64px; border-radius: 16px; }
+  .item b { display: block; font-size: 15px; letter-spacing: -.02em; }
+  .item small { font-size: 12.5px; color: #6b6d74; }
+  .item .precio { font-weight: 800; font-size: 16px; }
+  .sub { font: 600 10.5px var(--mono); letter-spacing: .14em; color: #6b6d74; text-transform: uppercase; margin: 18px 0 8px; }
+  .opcion { display: grid; grid-template-columns: 22px 1fr auto; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 16px; border: 1px solid #e2e0da; margin-bottom: 7px; background: #fbfaf8; }
+  .opcion .radio { width: 22px; height: 22px; border-radius: 11px; border: 2px solid #cfcdc6; }
+  .opcion.si { border-color: #254795; background: rgba(37, 71, 149, .06); }
+  .opcion.si .radio { border: 7px solid #254795; }
+  .opcion b { font-size: 14px; display: block; letter-spacing: -.02em; }
+  .opcion small { font-size: 12px; color: #6b6d74; }
+  .opcion .costo { font-weight: 700; font-size: 14px; }
+  .resumen { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 12px; }
+  .resumen small { font-size: 12px; color: #6b6d74; display: block; max-width: 170px; line-height: 1.35; }
+  .resumen .total { font-weight: 800; font-size: 28px; letter-spacing: -.03em; }
+  .boton-wa { position: absolute; left: 20px; right: 20px; bottom: 34px; height: 58px; border-radius: 22px; background: #1fa855; color: #fff; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 700; font-size: 16.5px; }
+
+  /* cuenta */
+  .credencial { position: absolute; top: 132px; left: 16px; right: 16px; height: 222px; border-radius: 30px; padding: 20px 22px; background: linear-gradient(165deg, #1b1f2b, #14161c); color: #f4f3f0; overflow: hidden; box-shadow: 0 30px 50px -34px #d0a02a; display: flex; flex-direction: column; }
+  .credencial::before { content: ""; position: absolute; right: -60px; top: -70px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(208, 160, 42, .42), transparent 68%); }
+  .credencial .arriba { display: flex; justify-content: space-between; align-items: center; position: relative; }
+  .credencial .arriba img { width: 24px; }
+  .chip-nivel { font: 700 10.5px var(--mono); letter-spacing: .14em; border: 1px solid #d0a02a; color: #f0c85a; border-radius: 11px; padding: 5px 10px; }
+  .credencial .quien { display: flex; gap: 14px; align-items: center; margin: auto 0; position: relative; }
+  .avatar { width: 58px; height: 58px; border-radius: 29px; border: 2px solid #d0a02a; display: grid; place-items: center; font: 400 22px var(--titulo); background: #23262e; }
+  .credencial small { font: 600 9.5px var(--mono); letter-spacing: .16em; color: #8a8c92; }
+  .credencial .quien b { display: block; font: 400 28px/1 var(--titulo); text-transform: uppercase; }
+  .credencial .pie { position: relative; border-top: 1px solid rgba(208, 160, 42, .35); padding-top: 10px; display: flex; justify-content: space-between; font: 600 10px var(--mono); letter-spacing: .14em; color: #8a8c92; }
+  .tarjeta-nivel { position: absolute; top: 366px; left: 16px; right: 16px; border-radius: 26px; padding: 16px 18px; background: rgba(247, 246, 243, .92); border: 1px solid #fff; }
+  .tarjeta-nivel .fila { display: flex; justify-content: space-between; align-items: baseline; }
+  .tarjeta-nivel b { font: 400 26px/1 var(--titulo); text-transform: uppercase; color: #a07a16; }
+  .tarjeta-nivel p { font-size: 13px; color: #3e4149; margin-top: 4px; }
+  .barra-nivel { height: 8px; border-radius: 4px; background: #e2e0da; margin-top: 12px; overflow: hidden; }
+  .barra-nivel i { display: block; width: 58%; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #d0a02a, #f0c85a); }
+  .tarjeta-nivel .falta { font-size: 12.5px; color: #6b6d74; margin-top: 7px; }
+  .tarjeta-compra { position: absolute; top: 536px; left: 16px; right: 16px; border-radius: 26px; padding: 16px 18px; background: rgba(247, 246, 243, .92); border: 1px solid #fff; }
+  .tarjeta-compra .fila { display: flex; justify-content: space-between; align-items: center; }
+  .chip-estado { font: 700 10.5px var(--sans); letter-spacing: .05em; text-transform: uppercase; background: #14161c; color: #f4f3f0; padding: 6px 10px; border-radius: 10px; }
+  .fechita { font: 11px var(--mono); color: #8a8c92; margin-left: 8px; }
+  .tarjeta-compra .monto-compra { font-weight: 800; font-size: 20px; letter-spacing: -.03em; }
+  .miniaturas { display: flex; gap: 6px; margin-top: 10px; }
+  .miniaturas .foto { width: 40px; height: 40px; border-radius: 11px; }
+  .pasos { display: grid; grid-template-columns: repeat(5, 1fr); margin: 14px 0 0; padding: 0; list-style: none; }
+  .pasos li { display: grid; gap: 6px; }
+  .pasos .l { display: flex; align-items: center; }
+  .pasos .p { width: 13px; height: 13px; border-radius: 7px; background: #254795; flex: 0 0 auto; }
+  .pasos .p.no { background: #f7f6f3; border: 2px solid #cfcdc6; }
+  .pasos .p.ahora { box-shadow: 0 0 0 5px rgba(37, 71, 149, .22); }
+  .pasos .t { flex: 1; height: 2px; margin: 0 3px; background: #254795; border-radius: 1px; }
+  .pasos .t.no { background: #e2e0da; }
+  .pasos small { font-size: 10.5px; color: #6b6d74; }
+  .pasos small.ahora { color: #14161c; font-weight: 700; }
+
+  /* bloqueo */
+  .fondo-bloqueo { position: absolute; inset: 0; background: radial-gradient(90% 55% at 70% 20%, #2e4a9a 0%, transparent 60%), radial-gradient(70% 50% at 10% 90%, #5a1420 0%, transparent 60%), linear-gradient(180deg, #0f1424, #07080c); }
+  .fecha-bloqueo { position: absolute; top: 96px; left: 0; right: 0; text-align: center; color: #fff; }
+  .fecha-bloqueo small { font-size: 21px; font-weight: 600; opacity: .9; letter-spacing: -.01em; }
+  .fecha-bloqueo strong { display: block; font: 700 104px/1 -apple-system, "SF Pro Display", "Inter", sans-serif; letter-spacing: -.045em; margin-top: 2px; }
+  .avisos { position: absolute; left: 12px; right: 12px; bottom: 120px; display: grid; gap: 8px; }
+  .aviso { background: rgba(38, 40, 48, .55); backdrop-filter: blur(30px) saturate(1.6); -webkit-backdrop-filter: blur(30px) saturate(1.6); border-radius: 24px; padding: 13px 14px; display: grid; grid-template-columns: 38px 1fr 40px; gap: 11px; color: #fff; align-items: center; }
+  .aviso.sin-foto { grid-template-columns: 38px 1fr; }
+  .app-icono { width: 38px; height: 38px; border-radius: 10px; background: #14161c; display: grid; place-items: center; box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .25); }
+  .app-icono img { width: 20px; }
+  .aviso .arriba { display: flex; justify-content: space-between; font-size: 13px; }
+  .aviso .arriba span:last-child { opacity: .6; }
+  .aviso b { font-size: 15px; letter-spacing: -.02em; }
+  .aviso p { font-size: 14px; opacity: .92; line-height: 1.28; }
+  .aviso .foto { width: 40px; height: 40px; border-radius: 9px; }
+  .accesos { position: absolute; bottom: 44px; left: 46px; right: 46px; display: flex; justify-content: space-between; }
+  .accesos span { width: 50px; height: 50px; border-radius: 25px; background: rgba(38, 40, 48, .5); backdrop-filter: blur(20px); display: grid; place-items: center; }
+
+  /* ============================================================ secciones */
+  section.bloque { margin-top: 90px; }
+  .encabezado-seccion { display: grid; gap: 10px; margin-bottom: 30px; max-width: 70ch; }
+  .encabezado-seccion h2 { font: 400 clamp(34px, 5vw, 50px)/.98 var(--titulo); text-transform: uppercase; }
+  .encabezado-seccion p { color: var(--media); }
+
+  .recorrido { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 40px 24px; justify-items: center; }
+  .recorrido figure { margin: 0; display: grid; gap: 18px; justify-items: center; }
+  .recorrido .iphone { --s: .62; }
+  .recorrido figcaption { max-width: 280px; font-size: 14px; color: var(--media); text-align: center; }
+  .recorrido figcaption b { display: block; color: var(--tinta); font-size: 16px; margin-bottom: 2px; }
+
+  .alcance { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--linea); border: 1px solid var(--linea); border-radius: 22px; overflow: hidden; }
+  .alcance > div { background: var(--superficie); padding: 22px; display: grid; align-content: start; gap: 12px; }
+  .alcance h3 { font: 700 17px/1.2 var(--sans); }
+  .alcance ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .alcance li { padding-left: 16px; position: relative; color: var(--media); font-size: 14px; line-height: 1.5; }
+  .alcance li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 2px; background: var(--azul); }
+  .nuevo { font: 700 9.5px var(--mono); letter-spacing: .1em; background: var(--amarillo); color: #14161c; padding: 2px 6px; border-radius: 5px; margin-left: 4px; vertical-align: 1px; }
+  .fuera { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 28px; }
+  .fuera p { font-size: 14px; color: var(--media); padding-top: 12px; border-top: 1px solid var(--linea); }
+  .fuera b { color: var(--tinta); display: block; }
+
+  .porque { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  .porque > div { border-radius: 22px; padding: 24px; display: grid; gap: 14px; align-content: start; }
+  .porque .web { border: 1px dashed var(--linea); }
+  .porque .nativa { background: var(--tinta); color: var(--fondo); }
+  .porque .nativa .etiqueta { color: var(--fondo); opacity: .6; }
+  .porque ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 14.5px; }
+  .porque li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; }
+  .porque .web li { color: var(--suave); }
+
+  .plan { border: 1px solid var(--linea); border-radius: 22px; background: var(--superficie); overflow-x: auto; }
+  .plan-tabla { min-width: 760px; display: grid; grid-template-columns: 220px repeat(9, 1fr); }
+  .plan-tabla > div { border-bottom: 1px solid var(--linea); padding: 14px 10px; }
+  .plan-tabla .cab { font: 600 10px/1.3 var(--mono); letter-spacing: .08em; color: var(--suave); text-transform: uppercase; padding-block: 12px; }
+  .plan-tabla .tarea { padding-left: 20px; display: grid; gap: 2px; }
+  .plan-tabla .tarea b { font-size: 14px; }
+  .plan-tabla .tarea small { color: var(--suave); font-size: 12.5px; line-height: 1.4; }
+  .plan-tabla .celda { display: flex; align-items: center; padding-inline: 2px; }
+  .plan-tabla .ultima { border-bottom: 0; }
+  .barra { height: 22px; border-radius: 7px; background: var(--azul); width: 100%; }
+  .barra.prueba { background: repeating-linear-gradient(135deg, var(--azul) 0 6px, var(--azul-suave) 6px 12px); }
+  .barra.tienda { background: var(--amarillo); }
+  .barra.ini { border-radius: 7px 0 0 7px; }
+  .barra.fin { border-radius: 0 7px 7px 0; }
+  .plan-nota { margin-top: 14px; font-size: 13.5px; color: var(--suave); max-width: 80ch; }
+
+  .necesita { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .necesita > div { border-top: 2px solid var(--tinta); padding-top: 14px; display: grid; gap: 6px; align-content: start; }
+  .necesita b { font-size: 15px; }
+  .necesita p { font-size: 14px; color: var(--media); }
+
+  footer { margin-top: 72px; padding-block: 22px 48px; border-top: 1px solid var(--linea); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 13px; color: var(--suave); }
+  footer a { color: var(--tinta); font-weight: 600; text-decoration: none; }
+  a:focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
+
+  @media (max-width: 900px) {
+    .trio .iphone:nth-child(1), .trio .iphone:nth-child(3) { display: none; }
+    .trio .iphone:nth-child(2) { --s: .7; }
+  }
+  @media (max-width: 760px) {
+    .porque { grid-template-columns: 1fr; }
+    .cabecera .de { margin-left: 0; text-align: left; width: 100%; }
+    section.bloque { margin-top: 64px; }
+  }
+  @media (max-width: 380px) {
+    .trio .iphone:nth-child(2), .recorrido .iphone { --s: .56; }
+  }
+
+  .f-chevy{background-image:url(fotos/chevy.webp)}
+  .f-corvette{background-image:url(fotos/corvette.webp)}
+  .f-bagger{background-image:url(fotos/bagger.webp)}
+  .f-altered{background-image:url(fotos/altered.webp)}
+  .f-gt40{background-image:url(fotos/gt40.webp)}
+  .f-ford34{background-image:url(fotos/ford34.webp)}
+  .f-hor54{background-image:url(fotos/hor54.webp)}
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="senal" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".8" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx=".8" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx=".8" fill="currentColor"/></symbol>
+  <symbol id="wifi" viewBox="0 0 16 12"><path d="M8 11.6 5.6 9.2a3.4 3.4 0 0 1 4.8 0zM3.4 7A6.5 6.5 0 0 1 12.6 7l1.5-1.5a8.6 8.6 0 0 0-12.2 0zM.4 4A10.7 10.7 0 0 1 15.6 4L17 2.6A12.7 12.7 0 0 0-1 2.6z" fill="currentColor"/></symbol>
+  <symbol id="bateria" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.6" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="9" rx="2.2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" opacity=".45"/></symbol>
+  <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.8l8.5 6.7V20a1 1 0 0 1-1 1H15v-6.2H9V21H4.5a1 1 0 0 1-1-1z" fill="currentColor"/></symbol>
+  <symbol id="i-catalogo" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-fav" viewBox="0 0 24 24"><path d="M12 20.3s-7.8-4.6-7.8-10.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 7.8 2.7c0 6-7.8 10.6-7.8 10.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fav-lleno" viewBox="0 0 24 24"><path d="M12 20.3s-7.8-4.6-7.8-10.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 7.8 2.7c0 6-7.8 10.6-7.8 10.6z" fill="currentColor"/></symbol>
+  <symbol id="i-cuenta" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-cuenta-llena" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="4.4" fill="currentColor"/><path d="M4 21a8 8 0 0 1 16 0z" fill="currentColor"/></symbol>
+  <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-4.6-4.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-atras" viewBox="0 0 24 24"><path d="M15 4.5 7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-compartir" viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bolsa" viewBox="0 0 24 24"><path d="M4.5 8h15l-1.3 12.1a1 1 0 0 1-1 .9H6.8a1 1 0 0 1-1-.9z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8.5 8V7a3.5 3.5 0 0 1 7 0v1" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 8.5c.2-.4.5-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.3.6 1.4 1.8 2.6 2.3.2.1.4.1.5-.1l.7-.8c.1-.2.3-.2.5-.1l1.6.8c.2.1.3.2.3.4 0 .5-.2 1.2-.9 1.5-.6.3-1.6.4-3.3-.4-2-1-3.3-3-3.5-3.4-.3-.4-.8-1.3-.8-2.3 0-.9.4-1.3.5-1.2z" fill="currentColor"/></symbol>
+  <symbol id="i-linterna" viewBox="0 0 24 24"><path d="M8 3h8v4l-2 3v10a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V10L8 7z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-camara" viewBox="0 0 24 24"><path d="M4 8h3.5L9 5.5h6L16.5 8H20a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.5" fill="none" stroke="#fff" stroke-width="1.8"/></symbol>
+</svg>
+
+<!-- ============================================================ ESCENARIO -->
+<div class="escenario">
+  <div class="envoltura">
+    <header class="cabecera">
+      <img src="fotos/logo.png" alt="Fan Wheels">
+      <div>
+        <div class="etiqueta">Propuesta · App para iOS y Android</div>
+        <div style="font-weight:700">Fan Wheels</div>
+      </div>
+      <div class="de">
+        <div class="etiqueta">Hako Studio</div>
+        <div class="num" style="color:#9a9ca3;font-size:13px">18 de septiembre de 2026</div>
+      </div>
+    </header>
+
+    <div class="tesis">
+      <h1>Fan Wheels,<br><span>en el bolsillo.</span></h1>
+      <p>Una app propia en el App Store y en Google Play. Usa el mismo catálogo, el mismo panel y las mismas cuentas que la web, así que nada se carga dos veces. Y hace lo que la web no puede: avisarle al cliente cuando entra lo que busca.</p>
+      <div class="tiendas">
+        <span class="tienda-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8A4.5 4.5 0 0 0 4.7 9.7c-1.6 2.8-.4 6.9 1.1 9.2.8 1.1 1.7 2.3 2.9 2.3 1.1-.1 1.6-.8 3-.8s1.8.8 3 .7c1.2 0 2-1.1 2.8-2.2.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.4-.9-2.4-3.7zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.6-1.3z"/></svg>App Store</span>
+        <span class="tienda-chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.8v18.4c0 .4.4.6.7.4L20.3 12.8c.4-.2.4-.8 0-1L4.7 2.4c-.3-.2-.7 0-.7.4z"/></svg>Google Play</span>
+      </div>
+    </div>
+
+    <div class="trio" aria-label="Tres pantallas de la app">
+      <!-- bloqueo -->
+      <div class="iphone"><div class="cuerpo">
+        <i class="boton accion"></i><i class="boton vol1"></i><i class="boton vol2"></i><i class="boton encendido"></i><i class="boton camara"></i>
+        <div class="pantalla clara">
+          <div class="fondo-bloqueo"></div>
+          <div class="isla"></div>
+          <div class="barra-estado"><span></span><span class="iconos"><svg width="18" height="12"><use href="#senal"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bateria"/></svg></span></div>
+          <div class="fecha-bloqueo"><small>viernes, 18 de septiembre</small><strong class="num">18:30</strong></div>
+          <div class="avisos">
+            <div class="aviso"><span class="app-icono"><img src="fotos/logo.png" alt=""></span>
+              <div><div class="arriba"><b>Fan Wheels</b><span>ahora</span></div><p><b style="font-size:14px">Entró un Super Treasure Hunt</b><br>Custom Chevy dorado, US$ 40. Hay uno solo.</p></div>
+              <span class="foto f-chevy"></span></div>
+            <div class="aviso"><span class="app-icono"><img src="fotos/logo.png" alt=""></span>
+              <div><div class="arriba"><b>Fan Wheels</b><span>hace 1 h</span></div><p><b style="font-size:14px">Volvió a entrar la Hor54 IMÁN</b><br>La tenías en favoritos.</p></div>
+              <span class="foto f-hor54"></span></div>
+            <div class="aviso sin-foto"><span class="app-icono"><img src="fotos/logo.png" alt=""></span>
+              <div><div class="arriba"><b>Fan Wheels</b><span>hace 3 h</span></div><p><b style="font-size:14px">Tu pedido va en camino</b><br>Correo Argentino · CP 482 913 551 AR</p></div></div>
+          </div>
+          <div class="accesos"><span><svg width="24" height="24"><use href="#i-linterna"/></svg></span><span><svg width="24" height="24"><use href="#i-camara"/></svg></span></div>
+          <div class="indicador"></div>
+        </div>
+      </div></div>
+
+      <!-- ficha -->
+      <div class="iphone"><div class="cuerpo">
+        <i class="boton accion"></i><i class="boton vol1"></i><i class="boton vol2"></i><i class="boton encendido"></i><i class="boton camara"></i>
+        <div class="pantalla">
+          <div class="ficha-foto foto f-chevy"></div>
+          <div class="isla"></div>
+          <div class="barra-estado"><span class="num">18:31</span><span class="iconos"><svg width="18" height="12"><use href="#senal"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bateria"/></svg></span></div>
+          <span class="circulo vidrio" style="top:60px;left:16px"><svg width="20" height="20"><use href="#i-atras"/></svg></span>
+          <span class="circulo vidrio" style="top:60px;right:16px"><svg width="20" height="20"><use href="#i-compartir"/></svg></span>
+          <span class="puntos"><i></i><i></i><i></i></span>
+          <div class="hoja-ficha">
+            <div class="arriba"><span class="sello">SUPER TREASURE HUNT</span><span class="queda"><i></i>Queda 1</span></div>
+            <span class="ceja">Hot Wheels · 1:64</span>
+            <h3 class="titular">Custom Chevy dorado</h3>
+            <span class="precio num">US$ 40</span>
+            <div class="rasgos">
+              <div><small>Estado</small><b>Nuevo en blister</b></div>
+              <div><small>Blister</small><b>Impecable</b></div>
+            </div>
+          </div>
+          <div class="barra-compra">
+            <span class="fav vidrio"><svg width="26" height="26"><use href="#i-fav-lleno"/></svg></span>
+            <span class="principal"><svg width="22" height="22"><use href="#i-bolsa"/></svg>Agregar al pedido</span>
+          </div>
+          <div class="indicador"></div>
+        </div>
+      </div></div>
+
+      <!-- catálogo -->
+      <div class="iphone"><div class="cuerpo">
+        <i class="boton accion"></i><i class="boton vol1"></i><i class="boton vol2"></i><i class="boton encendido"></i><i class="boton camara"></i>
+        <div class="pantalla">
+          <div class="fondo-app"></div>
+          <div class="isla"></div>
+          <div class="barra-estado"><span class="num">18:29</span><span class="iconos"><svg width="18" height="12"><use href="#senal"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bateria"/></svg></span></div>
+          <div class="encabezado-app vidrio"><img src="fotos/logo.png" alt=""><span class="mi-pedido">Mi pedido <i>2</i></span></div>
+          <div class="cabeza-catalogo">
+            <span class="ceja">Catálogo</span>
+            <h3 class="titular" style="font-size:40px">427 autos a escala</h3>
+            <div class="buscar vidrio"><svg width="18" height="18"><use href="#i-lupa"/></svg>Buscar por nombre, serie o marca</div>
+            <div class="chips"><span class="chip si">Todo</span><span class="chip">TH · STH</span><span class="chip">Majorette</span><span class="chip">Kaido House</span></div>
+          </div>
+          <div class="grilla" style="top:344px">
+            <div class="tarjeta"><div class="foto f-corvette"><span class="pastilla-sth">STH</span></div><div class="datos"><span class="marca">Hot Wheels</span><span class="nombre">Corvette C6R gris</span><div class="pie"><span class="precio num">US$ 30</span><span class="agregar-mini"><svg width="18" height="18"><use href="#i-mas"/></svg></span></div></div></div>
+            <div class="tarjeta"><div class="foto f-bagger"><span class="pastilla-sth">STH</span></div><div class="datos"><span class="marca">Hot Wheels</span><span class="nombre">Bad Bagger azul</span><div class="pie"><span class="precio num">US$ 30</span><span class="agregar-mini"><svg width="18" height="18"><use href="#i-mas"/></svg></span></div></div></div>
+            <div class="tarjeta"><div class="foto f-gt40"></div><div class="datos"><span class="marca">Hot Wheels</span><span class="nombre">Ford GT-40 rojo</span><div class="pie"><span class="precio num">US$ 13</span><span class="agregar-mini"><svg width="18" height="18"><use href="#i-mas"/></svg></span></div></div></div>
+            <div class="tarjeta"><div class="foto f-altered"><span class="pastilla-sth">STH</span></div><div class="datos"><span class="marca">Hot Wheels</span><span class="nombre">Altered State amarillo</span><div class="pie"><span class="precio num">US$ 26</span><span class="agregar-mini"><svg width="18" height="18"><use href="#i-mas"/></svg></span></div></div></div>
+          </div>
+          <div class="barra-pestanas vidrio">
+            <span><svg><use href="#i-inicio"/></svg>Inicio</span>
+            <span class="activa"><svg><use href="#i-catalogo"/></svg>Catálogo</span>
+            <span><svg><use href="#i-fav"/></svg>Favoritos</span>
+            <span><svg><use href="#i-cuenta"/></svg>Cuenta</span>
+          </div>
+          <div class="indicador"></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+  <div class="trio-pie"></div>
+</div>
+
+<div class="envoltura">
+  <!-- ============================================================ recorrido -->
+  <section class="bloque">
+    <div class="encabezado-seccion">
+      <span class="etiqueta">Cómo se ve</span>
+      <h2>Del Instagram al pedido, sin salir de la app</h2>
+      <p>Las fotos son las del showroom y los autos, precios y formas de envío son los que están cargados hoy en el catálogo. Lo único de ejemplo es el cliente.</p>
+    </div>
+
+    <div class="recorrido">
+      <!-- inicio -->
+      <figure>
+        <div class="iphone"><div class="cuerpo">
+          <i class="boton accion"></i><i class="boton vol1"></i><i class="boton vol2"></i><i class="boton encendido"></i><i class="boton camara"></i>
+          <div class="pantalla">
+            <div class="fondo-app"></div>
+            <div class="isla"></div>
+            <div class="barra-estado"><span class="num">18:28</span><span class="iconos"><svg width="18" height="12"><use href="#senal"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bateria"/></svg></span></div>
+            <div class="encabezado-app vidrio"><img src="fotos/logo.png" alt=""><span class="mi-pedido">Mi pedido <i>0</i></span></div>
+            <div class="hero-app">
+              <div class="foto f-chevy"></div>
+              <div class="texto">
+                <span class="ceja">Catálogo 2026 · 308 piezas en vidriera</span>
+                <h3 class="titular">Autos a escala de verdad</h3>
+                <span class="raya"></span>
+              </div>
+              <div class="cinta">Hot Wheels <i></i> Majorette <i></i> Kaido House <i></i> M2 <i></i> Greenlight</div>
+            </div>
+            <div class="fila-seccion"><div><span class="ceja">En vidriera</span><h3 class="titular">Super Treasure Hunt</h3></div><a>Ver todos</a></div>
+            <div class="carrusel">
+              <div class="mini foto f-ford34"><span class="pastilla-sth">STH</span></div>
+              <div class="mini foto f-corvette"><span class="pastilla-sth">STH</span></div>
+              <div class="mini foto f-bagger"><span class="pastilla-sth">STH</span></div>
+            </div>
+            <div class="barra-pestanas vidrio">
+              <span class="activa"><svg><use href="#i-inicio"/></svg>Inicio</span>
+              <span><svg><use href="#i-catalogo"/></svg>Catálogo</span>
+              <span><svg><use href="#i-fav"/></svg>Favoritos</span>
+              <span><svg><use href="#i-cuenta"/></svg>Cuenta</span>
+            </div>
+            <div class="indicador"></div>
+          </div>
+        </div></div>
+        <figcaption><b>Inicio</b>Los banners y las secciones que se cargan en el panel, con las novedades arriba.</figcaption>
+      </figure>
+
+      <!-- pedido -->
+      <figure>
+        <div class="iphone"><div class="cuerpo">
+          <i class="boton accion"></i><i class="boton vol1"></i><i class="boton vol2"></i><i class="boton encendido"></i><i class="boton camara"></i>
+          <div class="pantalla clara">
+            <div class="ficha-foto foto f-chevy"></div>
+            <div class="velo-oscuro"></div>
+            <div class="isla"></div>
+            <div class="barra-estado"><span class="num">18:32</span><span class="iconos"><svg width="18" height="12"><use href="#senal"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bateria"/></svg></span></div>
+            <div class="hoja-pedido">
+              <div class="agarre"></div>
+              <div class="cabeza"><h3 class="titular">Tu pedido</h3><span class="etiqueta" style="color:#6b6d74">2 piezas</span></div>
+              <div class="item"><span class="foto f-chevy"></span><div><b>Custom Chevy dorado</b><small>Hot Wheels · STH</small></div><span class="precio num">US$ 40</span></div>
+              <div class="item"><span class="foto f-corvette"></span><div><b>Corvette C6R gris</b><small>Hot Wheels · STH</small></div><span class="precio num">US$ 30</span></div>
+              <div class="sub">Cómo lo recibís</div>
+              <div class="opcion"><span class="radio"></span><div><b>Correo Argentino a sucursal</b><small>La retirás en la que elijas</small></div><span class="costo num">$ 7.000</span></div>
+              <div class="opcion si"><span class="radio"></span><div><b>Correo Argentino a domicilio</b><small>Llega a tu casa</small></div><span class="costo num">$ 10.000</span></div>
+              <div class="opcion"><span class="radio"></span><div><b>Moto en CABA</b><small>En el día</small></div><span class="costo num">$ 6.000</span></div>
+              <div class="opcion"><span class="radio"></span><div><b>Retiro en Parque Rivadavia</b><small>Los domingos, en la feria</small></div><span class="costo">Sin costo</span></div>
+              <div class="resumen"><small>El envío se paga aparte, en pesos.</small><span class="total num">US$ 70</span></div>
+            </div>
+            <span class="boton-wa" style="z-index:30"><svg width="24" height="24"><use href="#i-chat"/></svg>Enviar pedido por WhatsApp</span>
+            <div class="indicador" style="background:#111"></div>
+          </div>
+        </div></div>
+        <figcaption><b>Pedido</b>Las formas de envío del panel y el cierre por WhatsApp de siempre, con el enlace a las fotos.</figcaption>
+      </figure>
+
+      <!-- cuenta -->
+      <figure>
+        <div class="iphone"><div class="cuerpo">
+          <i class="boton accion"></i><i class="boton vol1"></i><i class="boton vol2"></i><i class="boton encendido"></i><i class="boton camara"></i>
+          <div class="pantalla">
+            <div class="fondo-app"></div>
+            <div class="isla"></div>
+            <div class="barra-estado"><span class="num">18:33</span><span class="iconos"><svg width="18" height="12"><use href="#senal"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bateria"/></svg></span></div>
+            <div class="encabezado-app vidrio"><img src="fotos/logo.png" alt=""><span class="mi-pedido">Mi pedido <i>0</i></span></div>
+            <div class="credencial">
+              <div class="arriba"><img src="fotos/logo.png" alt=""><span class="chip-nivel">ORO</span></div>
+              <div class="quien"><span class="avatar">JG</span><div><small>SOCIO</small><b>Juan Gómez</b></div></div>
+              <div class="pie"><span class="num">CLIENTE DESDE 12/03/2026</span><span>FAN WHEELS</span></div>
+            </div>
+            <div class="tarjeta-nivel">
+              <div class="fila"><b>Oro</b><span class="etiqueta" style="color:#6b6d74">Tu nivel</span></div>
+              <p>Envío bonificado en compras grandes.</p>
+              <div class="barra-nivel"><i></i></div>
+              <p class="falta num">Te faltan $ 212.000 para Platino</p>
+            </div>
+            <div class="tarjeta-compra">
+              <div class="fila"><span><span class="chip-estado">En camino</span><span class="fechita num">15/09/2026</span></span><span class="monto-compra num">US$ 70</span></div>
+              <div class="miniaturas"><span class="foto f-chevy"></span><span class="foto f-corvette"></span></div>
+              <ol class="pasos">
+                <li><span class="l"><i class="p"></i><i class="t"></i></span><small>Pedido</small></li>
+                <li><span class="l"><i class="p"></i><i class="t"></i></span><small>Pagado</small></li>
+                <li><span class="l"><i class="p"></i><i class="t"></i></span><small>Preparando</small></li>
+                <li><span class="l"><i class="p ahora"></i><i class="t no"></i></span><small class="ahora">En camino</small></li>
+                <li><span class="l"><i class="p no"></i></span><small>Entregado</small></li>
+              </ol>
+            </div>
+            <div class="barra-pestanas vidrio">
+              <span><svg><use href="#i-inicio"/></svg>Inicio</span>
+              <span><svg><use href="#i-catalogo"/></svg>Catálogo</span>
+              <span><svg><use href="#i-fav"/></svg>Favoritos</span>
+              <span class="activa"><svg><use href="#i-cuenta-llena"/></svg>Cuenta</span>
+            </div>
+            <div class="indicador"></div>
+          </div>
+        </div></div>
+        <figcaption><b>Cuenta</b>Credencial, nivel y cada compra con su seguimiento, a un toque desde cualquier pantalla.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================================================ alcance -->
+  <section class="bloque">
+    <div class="encabezado-seccion">
+      <span class="etiqueta">Alcance</span>
+      <h2>Qué hace la app</h2>
+      <p>Todo lo que el cliente hace hoy en la web, más tres cosas que solo puede hacer una app instalada. Lo marcado como nuevo no existe en la web.</p>
+    </div>
+    <div class="alcance">
+      <div><h3>Catálogo</h3><ul>
+        <li>Inicio con banners, novedades y las secciones propias (AcrilleX, Chachi Garage, Extras)</li>
+        <li>Grilla con filtros por marca, escala y TH · STH, búsqueda y orden</li>
+        <li>Ficha con fotos a pantalla completa y zoom con los dedos</li>
+        <li>Compartir un auto por WhatsApp o Instagram con su vista previa</li>
+      </ul></div>
+      <div><h3>Pedido</h3><ul>
+        <li>Carrito que queda guardado aunque se cierre la app</li>
+        <li>Formas de envío con los costos del panel</li>
+        <li>Cierre por WhatsApp, con el enlace al pedido con fotos, igual que hoy</li>
+      </ul></div>
+      <div><h3>Cuenta</h3><ul>
+        <li>Ingreso con la misma cuenta de la web</li>
+        <li>Credencial, nivel y beneficios</li>
+        <li>Compras con la línea de tiempo y el código del correo</li>
+        <li>Opinar una compra y volver a pedir</li>
+        <li>Borrar la cuenta desde la app (lo exige Apple)</li>
+      </ul></div>
+      <div><h3>Solo en la app</h3><ul>
+        <li>Avisos del pedido: despachado y entregado <span class="nuevo">NUEVO</span></li>
+        <li>Avisos de novedades que manda la tienda desde el panel, a todos o por nivel <span class="nuevo">NUEVO</span></li>
+        <li>Favoritos, con aviso cuando un auto sin stock vuelve a entrar <span class="nuevo">NUEVO</span></li>
+      </ul></div>
+    </div>
+    <div class="fuera">
+      <p><b>El panel sigue en la web</b>Cargar productos, cobrar y despachar se hace desde la computadora, como hoy. El panel suma una pantalla para mandar avisos.</p>
+      <p><b>Sin pago dentro de la app</b>El pedido se sigue cerrando por WhatsApp. Por vender productos físicos, ni Apple ni Google cobran comisión.</p>
+      <p><b>Una sola base de datos</b>Lo que se carga en el panel aparece en la web y en la app al mismo tiempo.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ por qué -->
+  <section class="bloque">
+    <div class="encabezado-seccion">
+      <span class="etiqueta">Por qué nativa</span>
+      <h2>No es la web adentro de un ícono</h2>
+      <p>Apple rechaza las apps que solo muestran un sitio web. Esta se construye aparte, con React Native, y habla directo con los mismos datos.</p>
+    </div>
+    <div class="porque">
+      <div class="web"><span class="etiqueta">La web en el teléfono</span><ul>
+        <li><span>–</span>El cliente tiene que acordarse de entrar</li>
+        <li><span>–</span>Instagram la abre en su navegador interno y la sesión se pierde</li>
+        <li><span>–</span>No puede avisar nada: la novedad llega por una historia</li>
+      </ul></div>
+      <div class="nativa"><span class="etiqueta">La app</span><ul>
+        <li><span>✓</span>Queda en la pantalla de inicio, con el logo, al lado de Instagram</li>
+        <li><span>✓</span>La sesión y el carrito quedan guardados</li>
+        <li><span>✓</span>Un Super Treasure Hunt se avisa en el momento en que se publica</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ plan -->
+  <section class="bloque">
+    <div class="encabezado-seccion">
+      <span class="etiqueta">Plan de trabajo</span>
+      <h2>Nueve semanas, de septiembre a noviembre</h2>
+      <p>Arranca el lunes 21 de septiembre si la propuesta se aprueba esta semana. Cada viernes se muestra el avance en un teléfono de prueba.</p>
+    </div>
+    <div class="plan">
+      <div class="plan-tabla num" role="table" aria-label="Plan por semana">
+        <div class="cab">Etapa</div>
+        <div class="cab">21 sep</div><div class="cab">28 sep</div><div class="cab">5 oct</div><div class="cab">12 oct</div><div class="cab">19 oct</div><div class="cab">26 oct</div><div class="cab">2 nov</div><div class="cab">9 nov</div><div class="cab">16 nov</div>
+
+        <div class="tarea"><b>Base</b><small>Proyecto, marca, ingreso y conexión con los datos</small></div>
+        <div class="celda"><i class="barra"></i></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div>
+
+        <div class="tarea"><b>Catálogo y pedido</b><small>Inicio, grilla, ficha, carrito y WhatsApp</small></div>
+        <div class="celda"></div><div class="celda"><i class="barra ini"></i></div><div class="celda"><i class="barra fin"></i></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div>
+
+        <div class="tarea"><b>Cuenta</b><small>Credencial, compras, seguimiento, opiniones</small></div>
+        <div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"><i class="barra"></i></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div>
+
+        <div class="tarea"><b>Avisos y favoritos</b><small>Avisos automáticos y pantalla de avisos en el panel</small></div>
+        <div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"><i class="barra"></i></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div>
+
+        <div class="tarea"><b>Prueba con clientes</b><small>12 clientes durante 14 días (lo exige Google)</small></div>
+        <div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"><i class="barra prueba ini"></i></div><div class="celda"><i class="barra prueba fin"></i></div><div class="celda"></div><div class="celda"></div>
+
+        <div class="tarea ultima"><b>Tiendas</b><small>Ajustes de la prueba, fichas, revisión y publicación</small></div>
+        <div class="celda ultima"></div><div class="celda ultima"></div><div class="celda ultima"></div><div class="celda ultima"></div><div class="celda ultima"></div><div class="celda ultima"></div><div class="celda ultima"></div><div class="celda ultima"><i class="barra tienda ini"></i></div><div class="celda ultima"><i class="barra tienda fin"></i></div>
+      </div>
+    </div>
+    <p class="plan-nota">La publicación queda en la semana del 16 de noviembre. La fecha exacta depende de la revisión de Apple y de Google, que suele tardar entre uno y tres días y no se puede apurar.</p>
+  </section>
+
+  <!-- ============================================================ necesita -->
+  <section class="bloque">
+    <div class="encabezado-seccion">
+      <span class="etiqueta">De parte de Fan Wheels</span>
+      <h2>Lo que hace falta para arrancar</h2>
+    </div>
+    <div class="necesita">
+      <div><b>Cuenta de Apple</b><p>Apple Developer, USD 99 por año, a nombre de Fan Wheels: Apple muestra ese nombre como vendedor. Hako Studio se suma como administrador.</p></div>
+      <div><b>Cuenta de Google</b><p>Google Play Console, USD 25 una sola vez, también a nombre de Fan Wheels y con Hako Studio como administrador.</p></div>
+      <div><b>12 clientes de prueba</b><p>Seguidores de confianza con Android o iPhone, que usen la app dos semanas antes de publicarla.</p></div>
+      <div><b>Textos y capturas</b><p>Hako Studio los arma. Fan Wheels los aprueba antes de mandarlos a revisión.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Fan Wheels · septiembre de 2026</span>
+    <span>Desarrollado por <a href="https://instagram.com/hako.std">箱.</a></span>
+  </footer>
+</div>
+
+</body>
+</html>
