@@ -4,19 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>App Fan Wheels</title>
-<meta name="description" content="La app de Fan Wheels para iOS y Android: cómo se ve, qué hace y cómo se construye.">
+<meta name="description" content="La app de Fan Wheels para iOS y Android: cómo se ve, qué hace, cuánto cuesta y cuándo sale.">
 <!-- Propuesta comercial: que no la indexe nadie. -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b0c10">
 <meta property="og:type" content="website">
-<meta property="og:title" content="App Fan Wheels">
-<meta property="og:description" content="La app de Fan Wheels para iOS y Android: cómo se ve, qué hace y cómo se construye.">
-<meta property="og:image" content="https://propuestas.frontbeard.xyz/fan-wheels-app/fotos/og.jpg">
+<meta property="og:title" content="App Fan Wheels · Propuesta y presupuesto">
+<meta property="og:description" content="La app de Fan Wheels para iOS y Android: cómo se ve, qué hace, cuánto cuesta y cuándo sale.">
+<meta property="og:site_name" content="Hako Studio">
+<meta property="og:url" content="https://propuestas.frontbeard.xyz/fan-wheels-app/">
+<meta property="og:image" content="https://propuestas.frontbeard.xyz/fan-wheels-app/fotos/og-v2.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Propuesta de Hako Studio: app de Fan Wheels para iOS y Android">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://propuestas.frontbeard.xyz/fan-wheels-app/fotos/og-v2.jpg">
 <meta property="og:locale" content="es_AR">
 <link rel="icon" href="fotos/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Pinyon+Script&family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
   /* ============================================================ página */
   :root {
@@ -463,6 +471,206 @@
   }
   @media (max-width: 380px) { .escena-inicio .iphone { --s: .6; } }
 
+
+  /* ============================================================ presupuesto */
+  :root { --ok: #1d7f47; --ok-suave: rgba(29, 127, 71, .12); --mal: #c42f2b; --pausa: #9a6a00; --pausa-suave: rgba(190, 140, 0, .14); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ok: #5fcf8f; --ok-suave: rgba(95, 207, 143, .14); --mal: #ff7a70; --pausa: #f0c85a; --pausa-suave: rgba(240, 200, 90, .14); } }
+  :root[data-theme="dark"] { --ok: #5fcf8f; --ok-suave: rgba(95, 207, 143, .14); --mal: #ff7a70; --pausa: #f0c85a; --pausa-suave: rgba(240, 200, 90, .14); }
+
+  #presupuesto [hidden], #aceptacion [hidden] { display: none !important; }
+  .caja { background: var(--superficie); border: 1px solid var(--linea); border-radius: 22px; }
+  .pildora { justify-self: start; display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: 13px; font: 700 12px/1 var(--sans); letter-spacing: -.005em; white-space: nowrap; }
+  .pildora.ok { color: var(--ok); background: var(--ok-suave); }
+  .pildora.pausa { color: var(--pausa); background: var(--pausa-suave); }
+  .pildora.azul { color: var(--azul); background: var(--azul-suave); }
+
+  /* precio + mensual */
+  .trato { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+  .precio-card { border-radius: 22px; padding: 28px; display: grid; gap: 22px; align-content: start; color: #f4f3f0; background: radial-gradient(70% 60% at 85% 0%, rgba(37, 71, 149, .6), transparent 70%), radial-gradient(50% 40% at 0% 100%, rgba(253, 234, 20, .08), transparent 70%), #0b0c10; }
+  .precio-card .fila-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .precio-card .fila-top b { font-size: 17px; }
+  .precio-card .etiqueta { color: #9a9ca3; }
+  .sello-precio { font: 700 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; background: var(--amarillo); color: #14161c; padding: 7px 10px; border-radius: 9px; }
+  .monto { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .monto b { font: 400 clamp(52px, 8vw, 76px)/.9 var(--titulo); color: var(--amarillo); letter-spacing: .005em; }
+  .monto s { font-size: 20px; color: #8f9097; font-weight: 600; }
+  .monto-nota { display: grid; gap: 8px; }
+  .ahorro { justify-self: start; min-height: 28px; padding: 5px 12px; border-radius: 14px; display: inline-flex; align-items: center; line-height: 1.35; font-size: 13px; font-weight: 700; color: #0b0c10; background: #b9e8cb; }
+  .monto-nota small { font-size: 13.5px; color: #b9b7b0; }
+  .incluye { list-style: none; margin: 0; padding: 20px 0 0; border-top: 1px solid #2a2d36; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 22px; }
+  .incluye li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; font-size: 14px; line-height: 1.45; color: #d9d8d3; }
+  .incluye li::before { content: ""; width: 10px; height: 6px; margin-top: 5px; border-left: 2px solid var(--amarillo); border-bottom: 2px solid var(--amarillo); transform: rotate(-45deg); }
+  .cuotas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #2a2d36; border: 1px solid #2a2d36; border-radius: 16px; overflow: hidden; }
+  .cuotas div { background: #121319; padding: 14px 16px; display: grid; gap: 4px; align-content: start; }
+  .cuotas b { font: 400 30px/1 var(--titulo); }
+  .cuotas span { font-size: 12.5px; color: #9a9ca3; line-height: 1.4; }
+  .cuotas span strong { display: block; color: #f4f3f0; font-size: 14px; font-weight: 700; }
+
+  .columna-lado { display: grid; grid-template-rows: auto 1fr; gap: 16px; }
+  .mensual, .tiendas-costo { padding: 24px; display: grid; gap: 14px; align-content: start; }
+  .mensual .monto b { font-size: 48px; color: var(--tinta); }
+  .mensual .monto span { font-size: 15px; color: var(--suave); font-weight: 600; }
+  .mensual ul, .extra-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .mensual li, .extra-lista li { padding-left: 16px; position: relative; color: var(--media); font-size: 14px; line-height: 1.45; }
+  .mensual li::before, .extra-lista li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 2px; background: var(--azul); }
+  .mensual p, .tiendas-costo p { font-size: 13px; color: var(--suave); line-height: 1.5; }
+  .renglones { display: grid; border: 1px solid var(--linea); border-radius: 16px; overflow: hidden; }
+  .renglones div { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; background: var(--fondo); }
+  .renglones div + div { border-top: 1px solid var(--linea); }
+  .renglones span { font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .renglones span small { display: block; font-size: 12px; color: var(--suave); font-weight: 400; margin-top: 2px; }
+  .renglones b { font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* medios de pago */
+  .medios { margin-top: 16px; padding: 24px; display: grid; gap: 18px; }
+  .medios-cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px 24px; flex-wrap: wrap; }
+  .medios-cab div { display: grid; gap: 6px; }
+  .medios-cab b { font-size: 19px; letter-spacing: -.02em; }
+  .medios-cab p { font-size: 13.5px; color: var(--suave); max-width: 46ch; }
+  .medios-grilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .medio { display: grid; grid-template-rows: auto auto 1fr auto; gap: 8px; padding: 18px; border-radius: 18px; background: var(--fondo); border: 1px solid var(--linea); }
+  .medio-ic { width: 44px; height: 44px; border-radius: 13px; background: var(--azul-suave); color: var(--azul); display: grid; place-items: center; margin-bottom: 4px; }
+  .medio-ic svg { width: 24px; height: 24px; }
+  .medio b { font-size: 16px; }
+  .medio p { font-size: 13.5px; color: var(--media); line-height: 1.55; }
+
+  /* para sumar después */
+  .extras-cab { margin: 36px 0 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 6px 20px; flex-wrap: wrap; }
+  .extras-cab h3 { font: 400 26px/1 var(--titulo); text-transform: uppercase; }
+  .extras-cab p { font-size: 13.5px; color: var(--suave); }
+  .extras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .extra { padding: 20px; display: grid; grid-template-rows: auto 1fr auto auto; gap: 8px; }
+  .extra b { font-size: 15.5px; }
+  .extra p { font-size: 13.5px; color: var(--media); line-height: 1.5; }
+  .extra .cuanto { font: 400 26px/1 var(--titulo); margin-top: 6px; }
+  .extra small { font-size: 12px; color: var(--suave); }
+
+  /* detalle de horas */
+  .detalle { margin-top: 16px; padding: 0; overflow: hidden; }
+  .detalle summary { cursor: pointer; list-style: none; padding: 18px 22px; font-weight: 700; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+  .detalle summary::-webkit-details-marker { display: none; }
+  .detalle summary::after { content: "+"; font: 400 22px/1 var(--sans); color: var(--suave); }
+  .detalle[open] summary::after { content: "–"; }
+  .detalle summary:focus-visible { outline: 2px solid var(--azul); outline-offset: -2px; border-radius: 22px; }
+  .horas { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .horas th, .horas td { padding: 12px 22px; text-align: right; border-top: 1px solid var(--linea); font-variant-numeric: tabular-nums; }
+  .horas th { font: 600 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--suave); }
+  .horas th:first-child, .horas td:first-child { text-align: left; }
+  .horas td:first-child b { display: block; }
+  .horas td:first-child small { color: var(--suave); font-size: 12.5px; }
+  .horas td:not(:first-child) { width: 90px; white-space: nowrap; }
+  .horas tr.total td { font-weight: 800; border-top: 2px solid var(--tinta); }
+  .horas tr.desc td { color: var(--ok); font-weight: 700; }
+
+  /* hitos */
+  .hitos { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .hito { display: grid; grid-template-columns: 180px minmax(0, 1fr) 160px; gap: 24px; align-items: center; padding: 20px 24px; }
+  .hito.pago { border-color: var(--azul); }
+  .hito-cuando { display: grid; gap: 3px; }
+  .hito-cuando .etiqueta { color: var(--azul); }
+  .hito-cuando b { font-size: 16px; font-variant-numeric: tabular-nums; }
+  .hito-cuando small { font-size: 12.5px; color: var(--suave); }
+  .hito-que { display: grid; gap: 5px; }
+  .hito-que h3 { font: 700 17px/1.25 var(--sans); }
+  .hito-que p { font-size: 14px; color: var(--media); line-height: 1.5; }
+  .hito-que .aprueba { font-size: 13px; color: var(--suave); }
+  .hito-que .aprueba b { color: var(--tinta); font-weight: 600; }
+  .hito-pago { text-align: right; display: grid; gap: 3px; }
+  .hito-pago b { font: 400 30px/1 var(--titulo); }
+  .hito-pago small { font-size: 12.5px; color: var(--suave); }
+  .hito-pago.sin b { color: var(--suave); }
+  .total-proyecto { margin-top: 10px; padding: 20px 24px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; align-items: center; background: var(--tinta); color: var(--fondo); border-color: var(--tinta); }
+  .total-proyecto span { font-weight: 700; font-size: 16px; }
+  .total-proyecto b { font: 400 36px/1 var(--titulo); grid-row: span 2; }
+  .total-proyecto small { font-size: 13px; opacity: .65; }
+
+  /* pautas y cancelación */
+  .tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .tres > div { padding: 20px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 6px; align-content: start; }
+  .tres .etiqueta { color: var(--azul); }
+  .tres b { font-size: 16px; }
+  .tres p { font-size: 13.5px; color: var(--media); line-height: 1.55; }
+  .articulo { justify-self: start; margin-top: 8px; font-size: 11.5px; font-weight: 700; color: var(--azul); background: var(--azul-suave); border-radius: 12px; padding: 5px 10px; line-height: 1.3; }
+  .nota-legal { margin-top: 18px; font-size: 13px; color: var(--suave); line-height: 1.65; max-width: 90ch; }
+  .nota-legal span { display: block; margin-top: 6px; font-weight: 600; color: var(--media); }
+
+  /* hablemos */
+  .hablemos { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 20px; align-items: center; padding: 24px 26px; }
+  .hablemos-ic { width: 56px; height: 56px; border-radius: 16px; background: var(--azul-suave); color: var(--azul); display: grid; place-items: center; }
+  .hablemos-ic svg { width: 28px; height: 28px; }
+  .hablemos-txt { display: grid; gap: 4px; }
+  .hablemos-txt b { font-size: 19px; letter-spacing: -.02em; line-height: 1.25; }
+  .hablemos-txt p { font-size: 14px; color: var(--media); max-width: 60ch; }
+  .boton-lleno { display: inline-flex; align-items: center; justify-content: center; height: 50px; padding: 0 24px; border-radius: 25px; background: var(--tinta); color: var(--fondo); font: 700 15px var(--sans); text-decoration: none; white-space: nowrap; border: 0; cursor: pointer; }
+  .boton-lleno:focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
+
+  /* firma */
+  .firmas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+  .firma { padding: 26px; display: grid; gap: 16px; align-content: start; }
+  .firma-hako { grid-template-rows: auto auto auto 1fr; }
+  .firma-cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; min-height: 26px; }
+  .firma-cab b { font-size: 17px; }
+  .dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .campo { display: grid; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--suave); }
+  .campo input { font: 500 15px var(--sans); color: var(--tinta); background: var(--fondo); border: 1px solid var(--linea); border-radius: 14px; height: 46px; padding: 0 14px; width: 100%; min-width: 0; }
+  .campo input::placeholder { color: var(--suave); opacity: .7; }
+  .campo input:focus { outline: 2px solid var(--azul); outline-offset: 1px; }
+  .lienzo { position: relative; display: grid; gap: 6px; }
+  .lienzo-cab { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 600; color: var(--suave); height: 26px; }
+  .borrar { all: unset; cursor: pointer; color: var(--azul); font-weight: 700; font-size: 13px; padding: 4px 6px; border-radius: 8px; }
+  .borrar:focus-visible { outline: 2px solid var(--azul); }
+  #s-pad { display: block; width: 100%; height: 170px; border-radius: 18px; background: var(--fondo); border: 1.5px dashed var(--linea); touch-action: none; cursor: crosshair; }
+  .lienzo-guia { position: absolute; left: 0; right: 0; top: calc(50% + 16px); text-align: center; font-size: 13.5px; color: var(--suave); pointer-events: none; }
+  .acepto { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 14px; color: var(--media); line-height: 1.5; cursor: pointer; }
+  .acepto input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--azul); }
+  .falta { font-size: 13.5px; color: var(--mal); font-weight: 600; }
+  .firma .boton-lleno { width: 100%; height: 54px; font-size: 16px; }
+  .listo { display: grid; gap: 8px; justify-items: start; padding: 18px; border-radius: 18px; background: var(--ok-suave); }
+  .listo .estampa { font: 700 12px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ok); border: 2px solid var(--ok); border-radius: 8px; padding: 4px 10px; transform: rotate(-2deg); }
+  .listo p { font-size: 14px; line-height: 1.5; }
+  .listo p.chico { font-size: 13px; color: var(--media); }
+  .boton-whatsapp { display: flex; justify-content: center; align-items: center; gap: 8px; width: 100%; height: 50px; border-radius: 25px; background: #1fa855; color: #fff; font: 700 15px var(--sans); text-decoration: none; margin-top: 4px; }
+  .firma-lucas { font-family: "Pinyon Script", "Snell Roundhand", "Apple Chancery", cursive; font-size: 52px; line-height: 1.1; height: 170px; display: grid; place-items: center; border-radius: 18px; background: var(--fondo); border: 1.5px solid var(--linea); color: var(--tinta); }
+  .datos-firma { margin: 0; display: grid; gap: 10px; }
+  .datos-firma div { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+  .datos-firma dt { color: var(--suave); }
+  .datos-firma dd { margin: 0; font-weight: 600; text-align: right; }
+  .resumen-firma { align-self: end; display: grid; border-top: 1px solid var(--linea); padding-top: 6px; }
+  .resumen-firma div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; font-size: 14px; border-bottom: 1px solid var(--linea); }
+  .resumen-firma div:last-child { border-bottom: 0; }
+  .resumen-firma span { color: var(--suave); }
+  .resumen-firma b { font-variant-numeric: tabular-nums; text-align: right; }
+
+  footer .agenda { color: var(--azul); }
+
+  @media (max-width: 1000px) {
+    .extras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 900px) {
+    .trato, .firmas { grid-template-columns: 1fr; }
+    .columna-lado { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
+    .tres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hito { grid-template-columns: 150px minmax(0, 1fr) 130px; gap: 18px; }
+  }
+  @media (max-width: 760px) {
+    .columna-lado, .medios-grilla, .tres, .extras { grid-template-columns: 1fr; }
+    .incluye { grid-template-columns: 1fr; }
+    .hito { grid-template-columns: minmax(0, 1fr) auto; gap: 12px 16px; padding: 18px 20px; }
+    .hito-cuando { grid-column: 1; grid-row: 1; }
+    .hito-pago { grid-column: 2; grid-row: 1; }
+    .hito-que { grid-column: 1 / -1; }
+    .hablemos { grid-template-columns: 56px minmax(0, 1fr); }
+    .hablemos .boton-lleno { grid-column: 1 / -1; }
+    .precio-card, .mensual, .tiendas-costo, .medios, .firma { padding: 22px 20px; }
+    .horas th, .horas td { padding: 11px 14px; }
+    .horas td:not(:first-child) { width: 64px; }
+  }
+  @media (max-width: 440px) {
+    .cuotas { grid-template-columns: 1fr; }
+    .dos { grid-template-columns: 1fr; }
+    .firma-lucas { font-size: 44px; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .trio { transform: none !important; }
@@ -502,7 +710,7 @@
       </div>
       <div class="de">
         <div class="etiqueta">Hako Studio</div>
-        <div class="num" style="color:#9a9ca3;font-size:13px">18 de septiembre de 2026</div>
+        <div class="num" style="color:#9a9ca3;font-size:13px">30 de septiembre de 2026</div>
       </div>
     </header>
 
@@ -840,13 +1048,13 @@
   <section class="bloque">
     <div class="encabezado-seccion">
       <span class="etiqueta">Plan de trabajo</span>
-      <h2>Nueve semanas, de septiembre a noviembre</h2>
-      <p>Arranca el lunes 21 de septiembre si la propuesta se aprueba esta semana. Cada viernes se muestra el avance en un teléfono de prueba.</p>
+      <h2>Nueve semanas, de octubre a diciembre</h2>
+      <p>Arranca el lunes 19 de octubre si la propuesta se firma hasta el viernes 16. Cada viernes se muestra el avance en un teléfono de prueba.</p>
     </div>
     <div class="plan">
       <div class="plan-tabla num" role="table" aria-label="Plan por semana">
         <div class="cab">Etapa</div>
-        <div class="cab">21 sep</div><div class="cab">28 sep</div><div class="cab">5 oct</div><div class="cab">12 oct</div><div class="cab">19 oct</div><div class="cab">26 oct</div><div class="cab">2 nov</div><div class="cab">9 nov</div><div class="cab">16 nov</div>
+        <div class="cab">19 oct</div><div class="cab">26 oct</div><div class="cab">2 nov</div><div class="cab">9 nov</div><div class="cab">16 nov</div><div class="cab">23 nov</div><div class="cab">30 nov</div><div class="cab">7 dic</div><div class="cab">14 dic</div>
 
         <div class="tarea"><b>Base</b><small>Proyecto, marca, ingreso y conexión con los datos</small></div>
         <div class="celda"><i class="barra"></i></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div>
@@ -867,7 +1075,183 @@
         <div class="celda ultima"></div><div class="celda ultima"></div><div class="celda ultima"></div><div class="celda ultima"></div><div class="celda ultima"></div><div class="celda ultima"></div><div class="celda ultima"></div><div class="celda ultima"><i class="barra tienda ini"></i></div><div class="celda ultima"><i class="barra tienda fin"></i></div>
       </div>
     </div>
-    <p class="plan-nota">La publicación queda en la semana del 16 de noviembre. La fecha exacta depende de la revisión de Apple y de Google, que suele tardar entre uno y tres días y no se puede apurar.</p>
+    <p class="plan-nota">La publicación queda en la semana del 14 de diciembre. La fecha exacta depende de la revisión de Apple y de Google, que suele tardar entre uno y tres días y no se puede apurar.</p>
+  </section>
+
+  <!-- ============================================================ presupuesto -->
+  <section class="bloque" id="presupuesto">
+    <div class="encabezado-seccion">
+      <span class="etiqueta">Presupuesto</span>
+      <h2>Un precio cerrado, todo incluido</h2>
+      <p>Todo lo que se ve en esta propuesta por un precio fijo. Si alguna etapa lleva más horas de las estimadas, no se cobran.</p>
+    </div>
+    <div class="trato">
+      <div class="precio-card">
+        <div class="fila-top"><b>App Fan Wheels · iOS y Android</b><span class="sello-precio">Precio por el catálogo</span></div>
+        <div class="monto-nota">
+          <div class="monto"><b class="num">US$ 2.600</b><s class="num">US$ 3.100</s></div>
+          <span class="ahorro">Descuento de US$ 500 por haber hecho el catálogo con Hako Studio</span>
+          <small>9 semanas · 150 horas estimadas · del 19/10 al 18/12</small>
+        </div>
+        <ul class="incluye">
+          <li>App nativa para iPhone y Android, con React Native</li>
+          <li>Mismo catálogo, panel y cuentas que la web</li>
+          <li>Inicio, grilla con filtros, ficha y zoom</li>
+          <li>Carrito guardado y cierre por WhatsApp</li>
+          <li>Cuenta con credencial, nivel y compras</li>
+          <li>Avisos del pedido y de novedades</li>
+          <li>Favoritos con aviso de vuelta al stock</li>
+          <li>Pantalla en el panel para mandar avisos</li>
+          <li>Dos semanas de prueba con clientes</li>
+          <li>Fichas, capturas y publicación en las tiendas</li>
+        </ul>
+        <div class="cuotas">
+          <div><b class="num">40 %</b><span><strong class="num">US$ 1.040</strong>al firmar, hasta el 16/10</span></div>
+          <div><b class="num">30 %</b><span><strong class="num">US$ 780</strong>app completa, vie 20/11</span></div>
+          <div><b class="num">30 %</b><span><strong class="num">US$ 780</strong>publicación, vie 18/12</span></div>
+        </div>
+      </div>
+      <div class="columna-lado">
+        <div class="mensual caja">
+          <span class="etiqueta">Soporte y mantenimiento de la app</span>
+          <div class="monto"><b class="num">US$ 50</b><span>/ mes</span></div>
+          <ul>
+            <li>Actualizaciones para cada versión nueva de iOS y Android</li>
+            <li>Envío de avisos y control de errores</li>
+            <li>Ajustes menores y soporte por WhatsApp</li>
+            <li>Revisión anual del 3 % en dólares</li>
+          </ul>
+          <span class="pildora ok">Se cobra desde enero de 2027</span>
+          <p>Se paga del 1 al 10 de cada mes. La app usa el mismo servidor y la misma base de datos que la web, así que no suma costos de servidor.</p>
+        </div>
+        <div class="tiendas-costo caja">
+          <span class="etiqueta">Cuentas de las tiendas · aparte</span>
+          <div class="renglones">
+            <div><span>Apple Developer<small>App Store · se renueva cada año</small></span><b class="num">US$ 99 / año</b></div>
+            <div><span>Google Play Console<small>Google Play · un solo pago</small></span><b class="num">US$ 25</b></div>
+          </div>
+          <p>Son lo que cobran Apple y Google para tener la app publicada, sin recargo. Se pagan con la publicación y la de Apple se renueva cada diciembre.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="medios caja">
+      <div class="medios-cab"><div><span class="etiqueta">Medios de pago</span><b>Para el proyecto, el mantenimiento y las tiendas</b></div><p>Los precios están en dólares. Si se paga en pesos, se toma el dólar blue venta de DolarHoy del día del pago. Los datos para pagar se envían por privado con cada cobro.</p></div>
+      <div class="medios-grilla">
+        <div class="medio"><span class="medio-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 9.5v5M18 9.5v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><b>Efectivo</b><p>En mano, en dólares o en pesos al dólar blue venta de DolarHoy del día. Se entrega recibo firmado en el momento.</p><span class="pildora ok">Dólares o pesos</span></div>
+        <div class="medio"><span class="medio-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5L12 4.5l8.5 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 10v7M10 10v7M14 10v7M18 10v7M3.5 19.5h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><b>Transferencia bancaria</b><p>En pesos, al dólar blue venta de DolarHoy del día del pago. El CBU y el alias se mandan por WhatsApp con cada cobro.</p><span class="pildora ok">Pesos al blue del día</span></div>
+        <div class="medio"><span class="medio-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8.2h8M12 8.2v8.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="12" cy="11.6" rx="4.4" ry="1.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><b>USDT por Lemon</b><p>USDT es un dólar digital: 1 USDT vale 1 dólar, sin conversión. Se envía desde Lemon, o desde otra billetera con la red que se indique en cada cobro.</p><span class="pildora ok">1 USDT = US$ 1</span></div>
+      </div>
+    </div>
+
+    <div class="extras-cab"><h3>Para sumar después</h3><p>Precios estimados. Se confirman al momento de pedirlos.</p></div>
+    <div class="extras">
+      <div class="extra caja"><b>Pago con Mercado Pago</b><p>Pagar el pedido dentro de la app, sin pasar por WhatsApp.</p><span class="cuanto num">US$ 450</span><small>Más la comisión de Mercado Pago</small></div>
+      <div class="extra caja"><b>App en inglés</b><p>Textos, fichas de las tiendas y avisos en inglés para los seguidores de afuera.</p><span class="cuanto num">US$ 250</span><small>Los productos se cargan una vez</small></div>
+      <div class="extra caja"><b>Lanzamientos con cuenta regresiva</b><p>Una pieza especial anunciada con fecha y hora, y aviso a todos cuando sale.</p><span class="cuanto num">US$ 300</span><small>Se arma desde el panel</small></div>
+      <div class="extra caja"><b>Widget en la pantalla de inicio</b><p>Las últimas novedades del catálogo sin abrir la app, en iPhone y Android.</p><span class="cuanto num">US$ 350</span><small>iOS 17 y Android 12 en adelante</small></div>
+    </div>
+
+    <details class="detalle caja">
+      <summary>Detalle de horas por etapa</summary>
+      <table class="horas">
+        <thead><tr><th>Etapa</th><th>Horas</th><th>US$</th></tr></thead>
+        <tbody>
+          <tr><td><b>Base</b><small>Proyecto, marca, ingreso y conexión con los datos</small></td><td>18</td><td>370</td></tr>
+          <tr><td><b>Catálogo y pedido</b><small>Inicio, grilla, ficha, carrito y WhatsApp</small></td><td>40</td><td>830</td></tr>
+          <tr><td><b>Cuenta</b><small>Credencial, compras, seguimiento y opiniones</small></td><td>22</td><td>450</td></tr>
+          <tr><td><b>Avisos y favoritos</b><small>Avisos automáticos y pantalla de avisos en el panel</small></td><td>26</td><td>540</td></tr>
+          <tr><td><b>Prueba con clientes</b><small>Versiones de prueba y correcciones</small></td><td>20</td><td>410</td></tr>
+          <tr><td><b>Tiendas</b><small>Fichas, capturas, privacidad, revisión y publicación</small></td><td>24</td><td>500</td></tr>
+          <tr class="total"><td>Total</td><td>150</td><td>3.100</td></tr>
+          <tr class="desc"><td>Descuento por el catálogo</td><td></td><td>−500</td></tr>
+          <tr class="total"><td>Total con descuento</td><td></td><td>2.600</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </section>
+
+  <!-- ============================================================ hitos -->
+  <section class="bloque" id="hitos">
+    <div class="encabezado-seccion">
+      <span class="etiqueta">Hitos, tiempos y costos</span>
+      <h2>Qué se entrega, cuándo y cuánto</h2>
+      <p>Cada hito cierra con la app andando en un teléfono de prueba. Los pagos están atados a entregas concretas, no al paso del tiempo.</p>
+    </div>
+    <ol class="hitos">
+      <li class="hito caja pago">
+        <div class="hito-cuando"><span class="etiqueta">Hito 0</span><b>Hasta el 16/10</b><small>Antes de arrancar</small></div>
+        <div class="hito-que"><h3>Aprobación y datos</h3><p>Firma de esta propuesta, anticipo no reembolsable y envío del nombre, el logo, el mail y el WhatsApp de contacto para las tiendas.</p><p class="aprueba"><b>Aprueba Fan Wheels:</b> la propuesta.</p></div>
+        <div class="hito-pago"><b class="num">US$ 1.040</b><small>40 % · anticipo</small></div>
+      </li>
+      <li class="hito caja">
+        <div class="hito-cuando"><span class="etiqueta">Hito 1</span><b>19/10 al 6/11</b><small>3 semanas · 58 h</small></div>
+        <div class="hito-que"><h3>Base, catálogo y pedido</h3><p>Ingreso con la cuenta de la web, inicio con banners y secciones, grilla con filtros, ficha con zoom, carrito guardado y cierre por WhatsApp.</p><p class="aprueba"><b>Aprueba Fan Wheels:</b> un pedido de prueba completo, del catálogo al WhatsApp.</p></div>
+        <div class="hito-pago sin"><b>—</b><small>Sin pago</small></div>
+      </li>
+      <li class="hito caja pago">
+        <div class="hito-cuando"><span class="etiqueta">Hito 2</span><b>9/11 al 20/11</b><small>2 semanas · 48 h</small></div>
+        <div class="hito-que"><h3>Cuenta, avisos y favoritos</h3><p>Credencial, nivel y compras con seguimiento; avisos del pedido y de novedades; favoritos con aviso de stock y la pantalla de avisos en el panel.</p><p class="aprueba"><b>Aprueba Fan Wheels:</b> un aviso mandado desde el panel que llega al teléfono.</p></div>
+        <div class="hito-pago"><b class="num">US$ 780</b><small>30 % · app completa</small></div>
+      </li>
+      <li class="hito caja">
+        <div class="hito-cuando"><span class="etiqueta">Hito 3</span><b>23/11 al 4/12</b><small>2 semanas · 20 h</small></div>
+        <div class="hito-que"><h3>Prueba con clientes</h3><p>Una docena de seguidores de confianza, con iPhone y con Android, usan la app en compras reales. Lo que surja se corrige antes de publicar.</p><p class="aprueba"><b>Aprueba Fan Wheels:</b> la versión que se manda a las tiendas.</p></div>
+        <div class="hito-pago sin"><b>—</b><small>Sin pago</small></div>
+      </li>
+      <li class="hito caja pago">
+        <div class="hito-cuando"><span class="etiqueta">Hito 4</span><b>7/12 al 18/12</b><small>2 semanas · 24 h</small></div>
+        <div class="hito-que"><h3>Tiendas y publicación</h3><p>Fichas, capturas, textos y política de privacidad, revisión de Apple y de Google, y publicación. Desde acá corren 30 días de correcciones sin cargo.</p><p class="aprueba"><b>Aprueba Fan Wheels:</b> las fichas antes de mandarlas a revisión.</p></div>
+        <div class="hito-pago"><b class="num">US$ 780</b><small>30 % · saldo</small></div>
+      </li>
+      <li class="hito caja">
+        <div class="hito-cuando"><span class="etiqueta">Después</span><b>Desde enero 2027</b><small>Del 1 al 10 de cada mes</small></div>
+        <div class="hito-que"><h3>Mantenimiento</h3><p>Actualizaciones de iOS y Android, avisos, control de errores y ajustes menores. Revisión anual del 3 % en dólares. Las cuentas de Apple y Google se pagan aparte.</p></div>
+        <div class="hito-pago"><b class="num">US$ 50</b><small>por mes</small></div>
+      </li>
+    </ol>
+    <p class="plan-nota">El saldo se paga con la app publicada. Si la revisión de Apple o de Google se demora por su lado, se paga igual el viernes 18/12 con la app aprobada por Fan Wheels y enviada a revisión.</p>
+    <div class="total-proyecto caja"><span>Total del proyecto</span><b class="num">US$ 2.600</b><small>150 horas estimadas · 9 semanas · precio cerrado</small></div>
+  </section>
+
+  <!-- ============================================================ pautas -->
+  <section class="bloque" id="pautas">
+    <div class="encabezado-seccion">
+      <span class="etiqueta">Pautas de trabajo</span>
+      <h2>Cómo trabajamos</h2>
+    </div>
+    <div class="tres">
+      <div class="caja"><span class="etiqueta">Comunicación</span><b>Un grupo de WhatsApp</b><p>El mismo canal que usamos con el catálogo. Respondemos dentro de las 24 h hábiles.</p></div>
+      <div class="caja"><span class="etiqueta">Avance</span><b>Demo todos los viernes</b><p>Una versión de prueba para instalar en el teléfono y ver lo hecho en la semana.</p></div>
+      <div class="caja"><span class="etiqueta">Revisiones</span><b>Dos rondas por hito</b><p>Incluidas en el precio. Se juntan los pedidos en una lista y se resuelven juntos.</p></div>
+      <div class="caja"><span class="etiqueta">Aprobaciones</span><b>3 días hábiles</b><p>Para aprobar cada hito. Si no hay comentarios en ese plazo, el hito se da por aprobado.</p></div>
+      <div class="caja"><span class="etiqueta">Cambios</span><b>Se cotizan antes</b><p>Lo que no está en esta propuesta se presupuesta aparte y se hace solo con el visto bueno de Fan Wheels.</p></div>
+      <div class="caja"><span class="etiqueta">Fechas</span><b>Dependen de las respuestas</b><p>Si los datos, las aprobaciones o los clientes de prueba llegan tarde, las fechas se corren lo mismo.</p></div>
+      <div class="caja"><span class="etiqueta">Tiendas</span><b>La revisión no se apura</b><p>Apple y Google suelen tardar entre uno y tres días. Si rechazan algo, se corrige sin cargo y se vuelve a mandar.</p></div>
+      <div class="caja"><span class="etiqueta">No incluye</span><b>Cambios en la web</b><p>Salvo la pantalla de avisos del panel. Tampoco el pago dentro de la app ni las cuentas de las tiendas, que van aparte.</p></div>
+      <div class="caja"><span class="etiqueta">Validez</span><b>Hasta el 16/10/2026</b><p>El precio con descuento se mantiene arrancando el lunes 19 de octubre.</p></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ cancelación -->
+  <section class="bloque" id="cancelacion">
+    <div class="encabezado-seccion">
+      <span class="etiqueta">Cancelación</span>
+      <h2>Si hay que frenar, reglas claras</h2>
+      <p>El proyecto arranca el lunes 19 de octubre. Cualquiera de las dos partes puede cancelarlo avisando por escrito, por mail o por el grupo de WhatsApp. Esto es lo que pasa en cada caso.</p>
+    </div>
+    <div class="tres">
+      <div class="caja"><span class="etiqueta">Anticipo</span><b>No se devuelve</b><p>El 40 % (US$ 1.040) confirma el proyecto y cubre esta propuesta, las reuniones y la reserva de la agenda desde el 19/10.</p><span class="articulo">Arts. 1059 y 1060 CCyC · seña confirmatoria</span></div>
+      <div class="caja"><span class="etiqueta">Antes del 19/10</span><b>Se cancela sin otro costo</b><p>Si Fan Wheels cancela después de firmar y antes de arrancar, no debe nada más, pero el anticipo queda para Hako Studio.</p><span class="articulo">Arts. 958 y 959 CCyC · lo firmado obliga</span></div>
+      <div class="caja"><span class="etiqueta">Desde el 19/10</span><b>Se paga lo hecho</b><p>Se cobran los hitos terminados y las horas del hito en curso, a US$ 17 la hora, descontando lo ya pagado. El anticipo nunca se devuelve.</p><span class="articulo">Art. 1261 CCyC · desistimiento del comitente</span></div>
+      <div class="caja"><span class="etiqueta">Si cancela Hako Studio</span><b>Se devuelve lo no entregado</b><p>Se reintegra lo cobrado por trabajo no entregado, anticipo incluido, y se entrega todo lo avanzado con su código.</p><span class="articulo">Art. 1080 CCyC · restitución</span></div>
+      <div class="caja"><span class="etiqueta">Pagos atrasados</span><b>Se frena el trabajo</b><p>Si un pago del proyecto se atrasa más de 7 días, o la cuota no se paga del 1 al 10 del mes, el trabajo se pausa hasta regularizarlo.</p><span class="articulo">Arts. 886 y 1031 CCyC · mora y suspensión</span></div>
+      <div class="caja"><span class="etiqueta">Pausas</span><b>Hasta 30 días</b><p>El proyecto se puede pausar sin costo. Después de 30 días sin respuesta de Fan Wheels, las fechas se reprograman según la agenda.</p><span class="articulo">Arts. 961 y 1031 CCyC · buena fe</span></div>
+      <div class="caja"><span class="etiqueta">Mantenimiento</span><b>Se deja con 30 días de aviso</b><p>No tiene plazo mínimo. Si lo dejan, la app se transfiere a cuentas propias de Fan Wheels en Apple y Google, que pasan a pagar ellos.</p><span class="articulo">Arts. 1011 y 1077 CCyC · preaviso</span></div>
+      <div class="caja"><span class="etiqueta">Propiedad</span><b>Al pagar el total</b><p>Con el saldo pagado, la app es de Fan Wheels. Mientras tanto, el código queda en manos de Hako Studio.</p><span class="articulo">Leyes 11.723 y 25.036 · software</span></div>
+      <div class="caja"><span class="etiqueta">Datos y terceros</span><b>Los datos siempre se entregan</b><p>Los datos de los clientes son de Fan Wheels y nunca quedan retenidos. Lo pagado a Apple o a Google no se devuelve.</p><span class="articulo">Ley 25.326 · datos personales</span></div>
+    </div>
+    <p class="nota-legal">Esta propuesta firmada es un contrato de obra regido por el Código Civil y Comercial de la Nación (arts. 1251 a 1261). Ante un incumplimiento, se intima por escrito con 15 días para cumplir (arts. 1087 a 1089). La firma de esta página es una firma electrónica (Ley 25.506). Jurisdicción: tribunales ordinarios de la Ciudad Autónoma de Buenos Aires.<span>Asesoramiento legal: Estudio Renó.</span></p>
   </section>
 
   <!-- ============================================================ necesita -->
@@ -877,15 +1261,77 @@
       <h2>Lo que hace falta para arrancar</h2>
     </div>
     <div class="necesita">
-      <div><b>Nada de cuentas</b><p>La app se publica desde las cuentas de desarrollador de Hako Studio en Apple y Google. Fan Wheels no tiene que abrir ni pagar ninguna.</p></div>
+      <div><b>Nada de cuentas que abrir</b><p>La app se publica desde las cuentas de desarrollador de Hako Studio en Apple y Google. Fan Wheels solo cubre su costo, que va aparte del presupuesto.</p></div>
       <div><b>Datos para la ficha</b><p>Nombre, logo, un mail y un WhatsApp de contacto, y quién responde por los datos de los clientes en la política de privacidad.</p></div>
       <div><b>Clientes de prueba</b><p>Una docena de seguidores de confianza, con iPhone y con Android, que usen la app dos semanas antes de publicarla.</p></div>
       <div><b>Textos y capturas</b><p>Hako Studio los arma. Fan Wheels los aprueba antes de mandarlos a revisión.</p></div>
     </div>
   </section>
 
+  <!-- ============================================================ hablemos -->
+  <section class="bloque" id="hablemos">
+    <div class="hablemos caja">
+      <span class="hablemos-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <div class="hablemos-txt"><span class="etiqueta">¿Dudas antes de firmar?</span><b>Hablemos 30 minutos por Google Meet</b><p>Elegí el día y la hora que te queden cómodos. Revisamos la propuesta juntos y respondemos todo antes de arrancar.</p></div>
+      <a class="boton-lleno" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener">Elegir horario</a>
+    </div>
+  </section>
+
+  <!-- ============================================================ aceptación -->
+  <section class="bloque" id="aceptacion">
+    <div class="encabezado-seccion">
+      <span class="etiqueta">Aceptación</span>
+      <h2>Firmá y arrancamos</h2>
+      <p>Al firmar, Fan Wheels acepta el alcance, el precio de US$ 2.600, los hitos de pago, el mantenimiento, el costo de las tiendas, las pautas de trabajo y las condiciones de cancelación de esta propuesta, incluido que el anticipo no se devuelve.</p>
+    </div>
+    <div class="firmas">
+      <form class="firma caja" id="sign-form" novalidate>
+        <div class="firma-cab"><b>Por Fan Wheels</b><span class="pildora pausa" id="sign-state">Pendiente de firma</span></div>
+        <div class="dos">
+          <label class="campo" for="s-name">Nombre y apellido<input id="s-name" type="text" autocomplete="name" placeholder="Como figura en el DNI"></label>
+          <label class="campo" for="s-role">Cargo<input id="s-role" type="text" placeholder="Titular"></label>
+        </div>
+        <div class="dos">
+          <label class="campo" for="s-doc">DNI o CUIT<input id="s-doc" type="text" inputmode="numeric" placeholder="Sin puntos ni guiones"></label>
+          <label class="campo" for="s-date">Fecha<input id="s-date" type="text" inputmode="numeric" placeholder="dd/mm/aaaa"></label>
+        </div>
+        <div class="lienzo">
+          <div class="lienzo-cab"><span>Firma</span><button type="button" class="borrar" id="s-clear">Borrar</button></div>
+          <canvas id="s-pad" aria-label="Espacio para firmar con el dedo o el mouse"></canvas>
+          <span class="lienzo-guia" id="s-hint">Firmá acá con el dedo o el mouse</span>
+        </div>
+        <label class="acepto" for="s-ok"><input id="s-ok" type="checkbox"><span>Leí y acepto la propuesta: alcance, precio, hitos de pago, mantenimiento, costo de las tiendas, pautas de trabajo y condiciones de cancelación.</span></label>
+        <p class="falta" id="s-err" hidden></p>
+        <button type="submit" class="boton-lleno" id="s-submit">Aceptar presupuesto</button>
+        <div class="listo" id="s-done" hidden>
+          <span class="estampa">Aceptado</span>
+          <p id="s-summary"></p>
+          <p class="chico">Último paso: tocá el botón para mandarle la aceptación a Lucas por WhatsApp. El mensaje ya está escrito.</p>
+          <a class="boton-whatsapp" id="s-wa" href="https://wa.me/5491152400334" target="_blank" rel="noopener"><svg width="20" height="20"><use href="#i-chat"/></svg>Avisar a Lucas por WhatsApp</a>
+        </div>
+      </form>
+      <div class="firma firma-hako caja">
+        <div class="firma-cab"><b>Por Hako Studio</b><span class="pildora ok">Firmado</span></div>
+        <div class="firma-lucas">Lucas Benítez</div>
+        <dl class="datos-firma">
+          <div><dt>Aclaración</dt><dd>Lucas Benítez</dd></div>
+          <div><dt>Cargo</dt><dd>Fundador, Hako Studio</dd></div>
+          <div><dt>Fecha</dt><dd class="num">30/09/2026</dd></div>
+        </dl>
+        <div class="resumen-firma">
+          <div><span>Proyecto</span><b>US$ 2.600</b></div>
+          <div><span>Anticipo al firmar</span><b>US$ 1.040</b></div>
+          <div><span>Mantenimiento</span><b>US$ 50 / mes</b></div>
+          <div><span>Tiendas</span><b>US$ 99 / año + US$ 25</b></div>
+          <div><span>Publicación</span><b>18/12/2026</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer>
-    <span>Fan Wheels · septiembre de 2026 · Una app de Hako Studio</span>
+    <span>Fan Wheels · octubre de 2026 · Una propuesta de Hako Studio</span>
+    <a class="agenda" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener">Agendar una llamada · 30 min por Meet</a>
     <span>Desarrollado por <a href="https://instagram.com/hako.std">箱.</a></span>
   </footer>
 </div>
@@ -990,6 +1436,65 @@
       if (!document.hidden && visibles.has(escena) && !corriendo) { corriendo = true; paso(); }
     });
   }
+})();
+</script>
+<script>
+/* Firma: funciona aunque el dispositivo pida menos movimiento. */
+(() => {
+  const form = document.getElementById("sign-form"); if (!form) return;
+  const pad = document.getElementById("s-pad"), ctx = pad.getContext("2d"), hint = document.getElementById("s-hint");
+  const dateIn = document.getElementById("s-date");
+  let drawing = false, drawn = false, strokes = [], cur = null;
+  const dd = (n) => String(n).padStart(2, "0");
+  const hoy = new Date();
+  dateIn.value = dd(hoy.getDate()) + "/" + dd(hoy.getMonth() + 1) + "/" + hoy.getFullYear();
+  const ink = () => getComputedStyle(document.documentElement).getPropertyValue("--tinta").trim() || "#14161c";
+  const redraw = () => {
+    ctx.clearRect(0, 0, pad.width, pad.height);
+    ctx.strokeStyle = ink(); ctx.lineWidth = 2.4; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    strokes.forEach((s) => { ctx.beginPath(); s.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); });
+  };
+  const size = () => {
+    const r = pad.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    pad.width = Math.max(1, Math.round(r.width * dpr)); pad.height = Math.max(1, Math.round(r.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); redraw();
+  };
+  const pos = (e) => { const r = pad.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  pad.addEventListener("pointerdown", (e) => { if (form.dataset.locked) return; drawing = true; cur = [pos(e)]; strokes.push(cur); pad.setPointerCapture(e.pointerId); hint.hidden = true; });
+  pad.addEventListener("pointermove", (e) => { if (!drawing) return; cur.push(pos(e)); drawn = true; redraw(); });
+  ["pointerup", "pointercancel", "pointerleave"].forEach((ev) => pad.addEventListener(ev, () => { drawing = false; }));
+  document.getElementById("s-clear").addEventListener("click", () => { if (form.dataset.locked) return; strokes = []; drawn = false; hint.hidden = false; redraw(); });
+  addEventListener("resize", size);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
+  size();
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("s-name").value.trim();
+    const ok = document.getElementById("s-ok").checked;
+    const err = document.getElementById("s-err");
+    const miss = [];
+    if (!name) miss.push("tu nombre y apellido");
+    if (!drawn) miss.push("la firma");
+    if (!ok) miss.push("marcar la aceptación");
+    if (miss.length) { err.textContent = "Falta completar " + miss.join(", ") + "."; err.hidden = false; return; }
+    err.hidden = true;
+    const role = document.getElementById("s-role").value.trim();
+    const doc = document.getElementById("s-doc").value.trim();
+    const fecha = dateIn.value;
+    const now = new Date(), hora = dd(now.getHours()) + ":" + dd(now.getMinutes());
+    document.getElementById("s-summary").textContent = name + (role ? " (" + role + ")" : "") + (doc ? " · DNI/CUIT " + doc : "") + " aceptó la propuesta de US$ 2.600 el " + fecha + " a las " + hora + ".";
+    form.dataset.locked = "1";
+    form.querySelectorAll("input").forEach((i) => { i.disabled = true; });
+    document.getElementById("s-submit").hidden = true;
+    const st = document.getElementById("sign-state"); st.textContent = "Firmado"; st.className = "pildora ok";
+    document.getElementById("s-done").hidden = false;
+    const txt = "Hola Lucas, acepto la propuesta de la app de Fan Wheels (US$ 2.600).\n"
+      + "Nombre: " + name + (role ? " · " + role : "") + "\n"
+      + (doc ? "DNI/CUIT: " + doc + "\n" : "")
+      + "Firmado el " + fecha + " a las " + hora + ".";
+    document.getElementById("s-wa").href = "https://wa.me/5491152400334?text=" + encodeURIComponent(txt);
+  });
 })();
 </script>
 </body>
