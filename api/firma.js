@@ -16,8 +16,12 @@ async function send(to, fields, png) {
     },
     body: fd,
   });
-  const j = await r.json().catch(() => ({}));
-  return { ok: r.ok && String(j.success) !== 'false', message: j.message || '' };
+  const raw = await r.text();
+  let j = {};
+  try { j = JSON.parse(raw); } catch {}
+  const ok = r.ok && String(j.success) !== 'false';
+  if (!ok) console.error('formsubmit', r.status, raw.slice(0, 300));
+  return { ok, status: r.status, message: j.message || raw.slice(0, 160) };
 }
 
 module.exports = async (req, res) => {
