@@ -7,7 +7,7 @@
 <meta name="description" content="La app de Fan Wheels para iOS y Android: cómo se ve, qué hace, cuánto cuesta y cuándo sale.">
 <!-- Propuesta comercial: que no la indexe nadie. -->
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#14161c">
+<meta name="theme-color" content="#efeeea">
 <meta property="og:type" content="website">
 <meta property="og:title" content="App Fan Wheels · Propuesta y presupuesto">
 <meta property="og:description" content="La app de Fan Wheels para iOS y Android: cómo se ve, qué hace, cuánto cuesta y cuándo sale.">
@@ -956,44 +956,29 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
 .talk-txt b{font-size:1.6rem;line-height:1.05}
 .sign-head b{font-size:1.35rem}
 /* ------------------------------------------------ portada en tarjeta oscura */
-.hero-card{position:relative;margin:-66px 12px 0;padding-top:66px;border-radius:36px;overflow:hidden;color:var(--fg);
-  --fg:#f7f6f3; --muted:rgba(247,246,243,.68); --faint:rgba(247,246,243,.46); --line:rgba(255,255,255,.10);
-  --glass-1:rgba(255,255,255,.1); --glass-2:rgba(255,255,255,.03); --edge:rgba(255,255,255,.16); --hi:rgba(255,255,255,.28); --hi-soft:rgba(255,255,255,.07);
-  --shadow:0 24px 60px -24px rgba(0,0,0,.7); --accent-text:#fada0a;
-  background:
-    radial-gradient(55% 60% at 88% 18%,rgba(43,74,155,.55),transparent 70%),
-    radial-gradient(40% 45% at 6% 100%,rgba(227,33,33,.22),transparent 70%),
-    radial-gradient(30% 30% at 55% 55%,rgba(250,218,10,.06),transparent 70%),
-    #14161c;
-  box-shadow:0 40px 80px -40px rgba(20,22,28,.7)}
-.hero-card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-  background:repeating-radial-gradient(ellipse 140% 90% at 70% 120%,transparent 0 38px,rgba(255,255,255,.035) 39px 40px)}
-.hero-card .wrap{position:relative}
-.hero{padding-block:70px 56px}
+.hero{padding-block:84px 40px}
 .hero h1{font-size:clamp(3.2rem,7.4vw,6.4rem);letter-spacing:.005em;line-height:.92}
-.hero h1 em{font-family:inherit;font-style:normal;color:var(--yellow);letter-spacing:inherit;padding-right:0}
-.hero-eyebrow{font:600 .72rem/1.3 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--yellow)}
-.hero-eyebrow span{color:rgba(247,246,243,.6)}
+.hero h1 em{font-family:inherit;font-style:normal;color:var(--accent-text);letter-spacing:inherit;padding-right:0}
+.hero-eyebrow{font:600 .72rem/1.3 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--fg)}
+.hero-eyebrow span{color:var(--accent-text)}
 .hero-cta span{color:var(--muted)}
 
 /* cuenta regresiva a la publicación, como la del Fan Fest */
 .cuenta{display:grid;gap:10px}
 .cuenta small{font:600 .68rem/1.3 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .cd{display:grid;grid-template-columns:repeat(4,76px);gap:12px}
-.cd div{display:grid;justify-items:center;gap:4px;padding:12px 0 10px;border-radius:18px;background:linear-gradient(145deg,var(--glass-1),var(--glass-2));border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi)}
-.cd b{font:400 2.5rem/1 var(--titulo);font-variant-numeric:tabular-nums;color:#f7f6f3}
+.cd div{display:grid;justify-items:center;gap:4px;padding:12px 0 10px;border-radius:18px;background:linear-gradient(145deg,var(--glass-1),var(--glass-2));border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),var(--shadow);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
+.cd b{font:400 2.5rem/1 var(--titulo);font-variant-numeric:tabular-nums;color:var(--fg)}
 .cd span{font:600 .6rem/1 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 
 
 @media (max-width: 920px){
-  .hero-card{margin-inline:8px;border-radius:30px}
-  .hero{padding-block:48px 40px}
+  .hero{padding-block:56px 32px}
 }
 @media (max-width: 560px){
   .cd{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
   .cd b{font-size:2rem}
   .price b{font-size:3.4rem}
-  .hero-card{border-radius:26px}
 }
 
 @media (prefers-reduced-motion: reduce){
@@ -1038,7 +1023,6 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
     <a href="#aceptacion" class="cta">Aceptar</a>
   </nav>
 
-  <div class="hero-card">
   <div class="wrap">
     <header class="hero">
       <div class="hero-copy">
@@ -1061,10 +1045,7 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
         <div class="notif glass soft n-in"><span class="appicon fw"><img src="fotos/logo.png" alt=""></span><div><div class="top"><b>Fan Wheels</b><span>hace 3 h</span></div><p><b>Tu pedido va en camino.</b> Correo Argentino · CP 482 913 551 AR</p></div></div>
       </div>
     </header>
-  </div>
-  </div>
 
-  <div class="wrap">
     <section id="preview">
       <div class="sec-head rv">
         <p class="eyebrow">Cómo se ve <span>· Pantallas</span></p>
