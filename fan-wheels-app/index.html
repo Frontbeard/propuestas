@@ -7,19 +7,19 @@
 <meta name="description" content="La app de Fan Wheels para iOS y Android: cómo se ve, qué hace, cuánto cuesta y cuándo sale.">
 <!-- Propuesta comercial: que no la indexe nadie. -->
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#04060b">
+<meta name="theme-color" content="#14161c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="App Fan Wheels · Propuesta y presupuesto">
 <meta property="og:description" content="La app de Fan Wheels para iOS y Android: cómo se ve, qué hace, cuánto cuesta y cuándo sale.">
 <meta property="og:site_name" content="Hako Studio">
 <meta property="og:url" content="https://propuestas.frontbeard.xyz/fan-wheels-app/">
-<meta property="og:image" content="https://propuestas.frontbeard.xyz/fan-wheels-app/fotos/og-v2.jpg">
+<meta property="og:image" content="https://propuestas.frontbeard.xyz/fan-wheels-app/fotos/og-v3.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Propuesta de Hako Studio: app de Fan Wheels para iOS y Android">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://propuestas.frontbeard.xyz/fan-wheels-app/fotos/og-v2.jpg">
+<meta name="twitter:image" content="https://propuestas.frontbeard.xyz/fan-wheels-app/fotos/og-v3.jpg">
 <meta property="og:locale" content="es_AR">
 <link rel="icon" href="fotos/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,49 +32,50 @@
 <style>
 /* Layout: el sistema de vidrio líquido de las propuestas de Hako, con el azul y el amarillo de Fan Wheels; las pantallas de la app conservan su propio diseño */
 :root{
-  --bg:#04060b;
-  --blob-1:#2a5fe0; --blob-2:#12306f; --blob-3:#6c7fae; --blob-4:#fdea14;
-  --fg:#f5f7fb; --muted:rgba(232,238,250,.66); --faint:rgba(232,238,250,.44); --line:rgba(255,255,255,.10);
-  --glass-1:rgba(255,255,255,.11); --glass-2:rgba(255,255,255,.035); --glass-solid:rgba(16,22,34,.62);
-  --edge:rgba(255,255,255,.16); --hi:rgba(255,255,255,.30); --hi-soft:rgba(255,255,255,.07);
-  --shadow:0 24px 60px rgba(0,0,0,.45);
-  --accent:#2f5fd8; --accent-text:#8fb0ff; --on-accent:#ffffff; --accent-soft:rgba(59,114,240,.2); --accent-2:#9ab4ff;
-  --yellow:#fdea14; --on-yellow:#14161c; --yellow-soft:rgba(253,234,20,.14); --yellow-text:#fdea14;
-  --ok:#30d158; --w60:#ffd60a; --w30:#ff9f0a; --bad:#ff453a;
-  --ok-bg:rgba(48,209,88,.16); --w60-bg:rgba(255,214,10,.14); --w30-bg:rgba(255,159,10,.16); --bad-bg:rgba(255,69,58,.16);
-  --road:rgba(158,195,255,.30); --grid:rgba(255,255,255,.045); --land:rgba(120,160,230,.08); --land-edge:rgba(158,195,255,.38); --map-bg:rgba(6,12,24,.5);
-  --plate-bg:#ffffff; --plate-ink:#111111; --plate-band:#1f4e9c; --plate-edge:#9aa0a6;
-  --f-sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+  --bg:#efeeea;
+  --blob-1:#c8d3ee; --blob-2:#f5e7a2; --blob-3:#f2cfcf; --blob-4:#fada0a;
+  --fg:#14161c; --muted:rgba(20,22,28,.68); --faint:rgba(20,22,28,.46); --line:rgba(20,22,28,.10);
+  --glass-1:rgba(255,255,255,.74); --glass-2:rgba(255,255,255,.46); --glass-solid:rgba(255,255,255,.7);
+  --edge:rgba(255,255,255,.9); --hi:rgba(255,255,255,.95); --hi-soft:rgba(255,255,255,.55);
+  --shadow:0 22px 50px -28px rgba(20,22,28,.45);
+  --accent:#14161c; --on-accent:#f7f6f3; --accent-text:#2b4a9b; --accent-soft:rgba(43,74,155,.10); --accent-2:#8fa9e8;
+  --bar:#2b4a9b;
+  --yellow:#fada0a; --on-yellow:#14161c; --yellow-soft:rgba(250,218,10,.28); --yellow-text:#7a6500; --red:#e32121;
+  --ok:#1e7a4b; --w60:#8a6c00; --w30:#b85a00; --bad:#c8181f;
+  --ok-bg:rgba(30,122,75,.12); --w60-bg:rgba(250,218,10,.26); --w30-bg:rgba(255,149,0,.16); --bad-bg:rgba(227,33,33,.12);
+  --f-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue","Inter",Arial,sans-serif;
   --f-serif:"DM Serif Display",Georgia,serif;
   --f-mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
   --f-plate:"Barlow Condensed","Arial Narrow",sans-serif;
   --titulo:"Anton","Impact","Arial Narrow",sans-serif; --sans:-apple-system,"SF Pro Text","Inter","Segoe UI",Arial,sans-serif; --mono:"SF Mono",ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;
-  color-scheme:dark;
-}
-@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
-  --bg:#eceef3;
-  --blob-1:#6f93ff; --blob-2:#b7c8ff; --blob-3:#c2c8d6; --blob-4:#ffe94d;
-  --fg:#0a0f18; --muted:rgba(18,28,48,.66); --faint:rgba(18,28,48,.46); --line:rgba(15,30,60,.10);
-  --glass-1:rgba(255,255,255,.72); --glass-2:rgba(255,255,255,.42); --glass-solid:rgba(255,255,255,.66);
-  --edge:rgba(255,255,255,.85); --hi:rgba(255,255,255,.95); --hi-soft:rgba(255,255,255,.5);
-  --shadow:0 24px 60px rgba(30,50,90,.16);
-  --accent:#254795; --accent-text:#254795; --on-accent:#ffffff; --accent-soft:rgba(37,71,149,.12); --accent-2:#7d97d6; --yellow-soft:rgba(190,160,0,.16); --yellow-text:#7a6500;
-  --ok:#1f9d48; --w60:#9a7b00; --w30:#c46a00; --bad:#d62d23;
-  --ok-bg:rgba(52,199,89,.16); --w60-bg:rgba(255,204,0,.2); --w30-bg:rgba(255,149,0,.16); --bad-bg:rgba(255,59,48,.13);
-  --road:rgba(0,96,214,.32); --grid:rgba(15,30,60,.06); --land:rgba(255,255,255,.75); --land-edge:rgba(0,96,214,.35); --map-bg:rgba(220,230,245,.45);
-  color-scheme:light; } }
-:root[data-theme="light"]{
-  --bg:#eceef3;
-  --blob-1:#6f93ff; --blob-2:#b7c8ff; --blob-3:#c2c8d6; --blob-4:#ffe94d;
-  --fg:#0a0f18; --muted:rgba(18,28,48,.66); --faint:rgba(18,28,48,.46); --line:rgba(15,30,60,.10);
-  --glass-1:rgba(255,255,255,.72); --glass-2:rgba(255,255,255,.42); --glass-solid:rgba(255,255,255,.66);
-  --edge:rgba(255,255,255,.85); --hi:rgba(255,255,255,.95); --hi-soft:rgba(255,255,255,.5);
-  --shadow:0 24px 60px rgba(30,50,90,.16);
-  --accent:#254795; --accent-text:#254795; --on-accent:#ffffff; --accent-soft:rgba(37,71,149,.12); --accent-2:#7d97d6; --yellow-soft:rgba(190,160,0,.16); --yellow-text:#7a6500;
-  --ok:#1f9d48; --w60:#9a7b00; --w30:#c46a00; --bad:#d62d23;
-  --ok-bg:rgba(52,199,89,.16); --w60-bg:rgba(255,204,0,.2); --w30-bg:rgba(255,149,0,.16); --bad-bg:rgba(255,59,48,.13);
-  --road:rgba(0,96,214,.32); --grid:rgba(15,30,60,.06); --land:rgba(255,255,255,.75); --land-edge:rgba(0,96,214,.35); --map-bg:rgba(220,230,245,.45);
   color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#101218;
+  --blob-1:#1f3470; --blob-2:#4a3d0c; --blob-3:#4a1a20; --blob-4:#fada0a;
+  --fg:#f0eee9; --muted:rgba(240,238,233,.66); --faint:rgba(240,238,233,.44); --line:rgba(255,255,255,.10);
+  --glass-1:rgba(255,255,255,.09); --glass-2:rgba(255,255,255,.03); --glass-solid:rgba(23,26,33,.7);
+  --edge:rgba(255,255,255,.14); --hi:rgba(255,255,255,.24); --hi-soft:rgba(255,255,255,.06);
+  --shadow:0 24px 60px -24px rgba(0,0,0,.6);
+  --accent:#fada0a; --on-accent:#14161c; --accent-text:#8fa9e8; --accent-soft:rgba(143,169,232,.16);
+  --bar:#8fa9e8;
+  --yellow-soft:rgba(250,218,10,.18); --yellow-text:#fada0a;
+  --ok:#55c98a; --w60:#fada0a; --w30:#ffa94d; --bad:#ff6b63;
+  --ok-bg:rgba(85,201,138,.16); --w60-bg:rgba(250,218,10,.14); --w30-bg:rgba(255,169,77,.16); --bad-bg:rgba(255,107,99,.16);
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#101218;
+  --blob-1:#1f3470; --blob-2:#4a3d0c; --blob-3:#4a1a20; --blob-4:#fada0a;
+  --fg:#f0eee9; --muted:rgba(240,238,233,.66); --faint:rgba(240,238,233,.44); --line:rgba(255,255,255,.10);
+  --glass-1:rgba(255,255,255,.09); --glass-2:rgba(255,255,255,.03); --glass-solid:rgba(23,26,33,.7);
+  --edge:rgba(255,255,255,.14); --hi:rgba(255,255,255,.24); --hi-soft:rgba(255,255,255,.06);
+  --shadow:0 24px 60px -24px rgba(0,0,0,.6);
+  --accent:#fada0a; --on-accent:#14161c; --accent-text:#8fa9e8; --accent-soft:rgba(143,169,232,.16);
+  --bar:#8fa9e8;
+  --yellow-soft:rgba(250,218,10,.18); --yellow-text:#fada0a;
+  --ok:#55c98a; --w60:#fada0a; --w30:#ffa94d; --bad:#ff6b63;
+  --ok-bg:rgba(85,201,138,.16); --w60-bg:rgba(250,218,10,.14); --w30-bg:rgba(255,169,77,.16); --bad-bg:rgba(255,107,99,.16);
+  color-scheme:dark;
 }
 
 *{box-sizing:border-box}
@@ -872,6 +873,137 @@ footer .hako a{color:var(--fg);font-weight:800}
 .save{line-height:1.4;width:auto;justify-self:start;display:inline-block}
 @media (max-width: 920px){ .deal,.sign-grid,.roles{grid-template-columns:minmax(0,1fr)} }
 
+
+/* ============================================================ identidad Fan Wheels
+   Como el catálogo: crema con manchas pastel, portada en tarjeta oscura redondeada,
+   títulos en Anton y en mayúsculas, etiquetas en monoespaciada, amarillo para lo que se toca. */
+.blob{opacity:.8}
+.b4{opacity:.16}
+.grain{display:none}
+
+h1,h2{font-family:var(--titulo);font-weight:400;text-transform:uppercase;letter-spacing:.005em}
+h2{font-size:clamp(2.4rem,5.6vw,4.2rem);line-height:.94}
+h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;color:var(--accent-text);padding-right:0}
+.eyebrow{font:600 .72rem/1.3 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--fg)}
+.eyebrow span{color:var(--accent-text)}
+.sec-head{gap:14px}
+.sec-head h2::after{content:"";display:block;width:54px;height:5px;margin-top:18px;background:linear-gradient(90deg,var(--yellow) 0 60%,transparent 60% 72%,var(--yellow) 72%)}
+
+/* etiquetas chicas en monoespaciada */
+.scope .tag,.pautas > div > small,.cancel > div > small,.support > small,.pb-head small,.h-n,.talk-txt small,.gantt .wk,.plan-top > small{font-family:var(--f-mono);letter-spacing:.08em}
+.scope .tag,.pautas > div > small,.cancel > div > small,.support > small,.pb-head small,.h-n,.talk-txt small{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em}
+
+/* números en Anton */
+.price b,.pays b,.h-pay b,.ap,.h-total b{font-family:var(--titulo);font-weight:400;letter-spacing:.01em}
+.price b{font-size:4.2rem;line-height:.9}
+.price.sm b{font-size:3rem}
+.pays b{font-size:1.9rem}
+.h-pay b{font-size:2rem}
+.h-total b{font-size:2.6rem}
+.ap{font-size:1.9rem;color:var(--fg)}
+.split b s{color:var(--faint);font-weight:500;margin-right:6px}
+
+/* botones: oscuros como "Agregar al pedido", amarillo para lo principal */
+.btn{box-shadow:0 10px 24px -14px rgba(20,22,28,.6),inset 0 1px 0 rgba(255,255,255,.18);border-radius:999px}
+.btn.big{border-radius:999px}
+.cal-btn,.talk-btn{background:var(--yellow);color:var(--on-yellow)}
+.cal-btn svg{color:var(--on-yellow)}
+.nav a.cta{background:var(--accent);color:var(--on-accent)}
+.wa-btn{border-radius:999px}
+.rec,.rec.y{background:var(--yellow);color:var(--on-yellow);font-family:var(--f-mono);letter-spacing:.1em;text-transform:uppercase;font-size:.66rem;padding:5px 10px}
+.new{background:var(--yellow);color:var(--on-yellow);font-family:var(--f-mono)}
+.kicker b{background:var(--yellow);color:var(--on-yellow)}
+
+/* tarjetas destacadas */
+.plan-rec{border:1.5px solid var(--fg);box-shadow:inset 0 1px 0 var(--hi),0 0 0 6px var(--yellow-soft),var(--shadow)}
+.hito.hl{border-color:var(--fg);box-shadow:inset 0 1px 0 var(--hi),0 0 0 4px var(--yellow-soft),var(--shadow)}
+.role.app-c{border-color:var(--fg);box-shadow:inset 0 1px 0 var(--hi),0 0 0 6px var(--yellow-soft),var(--shadow)}
+.pasos-escena li.activo .n{background:var(--yellow);color:var(--on-yellow);border-color:var(--yellow)}
+.seg button[aria-selected="true"]{color:var(--fg)}
+
+/* plan */
+.gantt .gb,.lg-s{background:var(--bar)}
+.gantt .gb.store,.lg-y{background:var(--yellow)}
+
+
+/* ficha de la tienda: quién publica */
+.publica{margin-top:20px;padding:28px;border-radius:28px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.publica-txt{display:grid;gap:12px}
+.publica-txt small{font:600 .68rem/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text)}
+.publica-txt h3{font:400 clamp(1.7rem,3vw,2.3rem)/1 var(--titulo);text-transform:uppercase;letter-spacing:.01em}
+.publica-txt p{font-size:.94rem;color:var(--muted);line-height:1.6}
+.ficha-tienda{display:grid;gap:16px;padding:22px;border-radius:24px;background:#ffffff;color:#14161c;box-shadow:0 20px 44px -26px rgba(20,22,28,.5);border:1px solid rgba(20,22,28,.06)}
+.ft-top{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center}
+.ft-icon{width:96px;height:96px;border-radius:22px;background:#14161c;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 8px 18px -8px rgba(0,0,0,.5)}
+.ft-icon img{width:46px}
+.ft-name{display:grid;gap:2px;min-width:0}
+.ft-name b{font-size:1.35rem;letter-spacing:-.02em;line-height:1.15}
+.ft-name span{font-size:.86rem;color:#6b6d74}
+.ft-name small{font-size:.86rem;color:#2b4a9b;font-weight:600;margin-top:2px}
+.ft-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ft-get{background:#0a84ff;color:#fff;font-weight:700;font-size:.9rem;border-radius:999px;padding:7px 20px}
+.ft-meta{font-size:.78rem;color:#6b6d74}
+.ft-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #ecebe6;padding-top:14px}
+.ft-stats div{display:grid;justify-items:center;gap:3px;text-align:center}
+.ft-stats div + div{border-left:1px solid #ecebe6}
+.ft-stats small{font-size:.68rem;color:#8a8c92;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.ft-stats b{font-size:.95rem;letter-spacing:-.01em}
+.ft-note{font-size:.8rem;color:#6b6d74;line-height:1.5}
+@media (max-width: 920px){ .publica{grid-template-columns:minmax(0,1fr)} }
+@media (max-width: 560px){ .publica{padding:20px;gap:22px} .ft-top{grid-template-columns:72px minmax(0,1fr)} .ft-icon{width:72px;height:72px;border-radius:17px} .ft-icon img{width:34px} }
+.addons-head h3,.sign-head b,.talk-txt b{font-family:var(--titulo);font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+.addons-head h3{font-size:2rem}
+.talk-txt b{font-size:1.6rem;line-height:1.05}
+.sign-head b{font-size:1.35rem}
+/* ------------------------------------------------ portada en tarjeta oscura */
+.hero-card{position:relative;margin:-66px 12px 0;padding-top:66px;border-radius:36px;overflow:hidden;color:var(--fg);
+  --fg:#f7f6f3; --muted:rgba(247,246,243,.68); --faint:rgba(247,246,243,.46); --line:rgba(255,255,255,.10);
+  --glass-1:rgba(255,255,255,.1); --glass-2:rgba(255,255,255,.03); --edge:rgba(255,255,255,.16); --hi:rgba(255,255,255,.28); --hi-soft:rgba(255,255,255,.07);
+  --shadow:0 24px 60px -24px rgba(0,0,0,.7); --accent-text:#fada0a;
+  background:
+    radial-gradient(55% 60% at 88% 18%,rgba(43,74,155,.55),transparent 70%),
+    radial-gradient(40% 45% at 6% 100%,rgba(227,33,33,.22),transparent 70%),
+    radial-gradient(30% 30% at 55% 55%,rgba(250,218,10,.06),transparent 70%),
+    #14161c;
+  box-shadow:0 40px 80px -40px rgba(20,22,28,.7)}
+.hero-card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:repeating-radial-gradient(ellipse 140% 90% at 70% 120%,transparent 0 38px,rgba(255,255,255,.035) 39px 40px)}
+.hero-card .wrap{position:relative}
+.hero{padding-block:70px 56px}
+.hero h1{font-size:clamp(3.2rem,7.4vw,6.4rem);letter-spacing:.005em;line-height:.92}
+.hero h1 em{font-family:inherit;font-style:normal;color:var(--yellow);letter-spacing:inherit;padding-right:0}
+.hero-eyebrow{font:600 .72rem/1.3 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--yellow)}
+.hero-eyebrow span{color:rgba(247,246,243,.6)}
+.hero-cta span{color:var(--muted)}
+
+/* cuenta regresiva a la publicación, como la del Fan Fest */
+.cuenta{display:grid;gap:10px}
+.cuenta small{font:600 .68rem/1.3 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.cd{display:grid;grid-template-columns:repeat(4,76px);gap:12px}
+.cd div{display:grid;justify-items:center;gap:4px;padding:12px 0 10px;border-radius:18px;background:linear-gradient(145deg,var(--glass-1),var(--glass-2));border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi)}
+.cd b{font:400 2.5rem/1 var(--titulo);font-variant-numeric:tabular-nums;color:#f7f6f3}
+.cd span{font:600 .6rem/1 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+/* cinta de marcas */
+.marcas{position:relative;border-top:1px solid rgba(255,255,255,.1);overflow:hidden;padding:20px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marcas-track{display:flex;align-items:center;gap:36px;width:max-content;animation:marcas 42s linear infinite}
+.marcas-track span{font:400 1.35rem/1 var(--titulo);text-transform:uppercase;letter-spacing:.04em;color:rgba(247,246,243,.5);white-space:nowrap}
+.marcas-track i{width:8px;height:8px;background:var(--red);transform:rotate(45deg);flex:none}
+@keyframes marcas{to{transform:translateX(-50%)}}
+
+@media (max-width: 920px){
+  .hero-card{margin-inline:8px;border-radius:30px}
+  .hero{padding-block:48px 40px}
+}
+@media (max-width: 560px){
+  .cd{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .cd b{font-size:2rem}
+  .price b{font-size:3.4rem}
+  .hero-card{border-radius:26px}
+}
+@media (prefers-reduced-motion: reduce){ .marcas-track{animation:none} }
+
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   .iphone *,.iphone *::before,.iphone *::after{animation:none!important;transition:none!important}
@@ -914,20 +1046,19 @@ footer .hako a{color:var(--fg);font-weight:800}
     <a href="#aceptacion" class="cta">Aceptar</a>
   </nav>
 
+  <div class="hero-card">
   <div class="wrap">
     <header class="hero">
       <div class="hero-copy">
-        <span class="kicker glass soft h-in"><b>Propuesta</b>App para iOS y Android · 30/09/2026</span>
+        <p class="hero-eyebrow h-in">Propuesta · <span>App para iOS y Android · 30/09/2026</span></p>
         <h1>
           <span class="line"><span>Fan Wheels,</span></span>
-          <span class="line"><span><em>en el</em></span></span>
-          <span class="line"><span>bolsillo.</span></span>
+          <span class="line"><span><em>en el</em> bolsillo.</span></span>
         </h1>
         <p class="lead h-in">Una app propia en el App Store y en Google Play. Usa el mismo catálogo, el mismo panel y las mismas cuentas que la web, así que nada se carga dos veces. Y hace lo que la web no puede: avisarle al cliente cuando entra lo que busca.</p>
-        <div class="hero-meta h-in">
-          <span class="pill glass soft"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8A4.5 4.5 0 0 0 4.7 9.7c-1.6 2.8-.4 6.9 1.1 9.2.8 1.1 1.7 2.3 2.9 2.3 1.1-.1 1.6-.8 3-.8s1.8.8 3 .7c1.2 0 2-1.1 2.8-2.2.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.4-.9-2.4-3.7zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.6-1.3z"/></svg>App Store <small>y Google Play</small></span>
-          <span class="pill glass soft">1 catálogo <small>web y app</small></span>
-          <span class="pill glass soft">19/10 al 18/12 <small>9 semanas</small></span>
+        <div class="cuenta h-in" aria-label="Tiempo que falta para la publicación en las tiendas">
+          <small>Faltan para la publicación · viernes 18/12</small>
+          <div class="cd"><div><b id="cd-d">79</b><span>Días</span></div><div><b id="cd-h">00</b><span>Horas</span></div><div><b id="cd-m">00</b><span>Min</span></div><div><b id="cd-s">00</b><span>Seg</span></div></div>
         </div>
         <div class="hero-cta h-in"><a class="btn cal-btn" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Agendar una llamada</a><span>30 minutos por Google Meet para revisar la propuesta</span></div>
       </div>
@@ -938,10 +1069,14 @@ footer .hako a{color:var(--fg);font-weight:800}
         <div class="notif glass soft n-in"><span class="appicon fw"><img src="fotos/logo.png" alt=""></span><div><div class="top"><b>Fan Wheels</b><span>hace 3 h</span></div><p><b>Tu pedido va en camino.</b> Correo Argentino · CP 482 913 551 AR</p></div></div>
       </div>
     </header>
+  </div>
+  <div class="marcas" aria-hidden="true"><div class="marcas-track"><span>Hot Wheels</span><i></i><span>Matchbox</span><i></i><span>Majorette</span><i></i><span>Tomica</span><i></i><span>Mini GT</span><i></i><span>Greenlight</span><i></i><span>Kaido House</span><i></i><span>M2 Machines</span><i></i><span>Auto World</span><i></i><span>Hot Wheels</span><i></i><span>Matchbox</span><i></i><span>Majorette</span><i></i><span>Tomica</span><i></i><span>Mini GT</span><i></i><span>Greenlight</span><i></i><span>Kaido House</span><i></i><span>M2 Machines</span><i></i><span>Auto World</span><i></i></div></div>
+  </div>
 
+  <div class="wrap">
     <section id="preview">
       <div class="sec-head rv">
-        <p class="eyebrow">Cómo se ve</p>
+        <p class="eyebrow">Cómo se ve <span>· Pantallas</span></p>
         <h2>Del Instagram al pedido, <em>sin salir</em> de la app</h2>
         <p class="lead">Las fotos son las del showroom y los autos, precios y formas de envío son los que están cargados hoy en el catálogo. Lo único de ejemplo es el cliente.</p>
       </div>
@@ -1129,7 +1264,7 @@ footer .hako a{color:var(--fg);font-weight:800}
     <section class="escena-inicio" aria-label="Cómo llega la app al teléfono">
       <div>
         <div class="sec-head rv">
-          <p class="eyebrow">En el teléfono</p>
+          <p class="eyebrow">En el teléfono <span>· Avisos</span></p>
           <h2>Al lado de <em>sus otras</em> apps</h2>
           <p class="lead">La app se baja una vez y queda en la pantalla de inicio. Desde ahí, la tienda le puede hablar al cliente en el momento justo.</p>
         </div>
@@ -1182,7 +1317,7 @@ footer .hako a{color:var(--fg);font-weight:800}
 
     <section id="alcance">
       <div class="sec-head rv">
-        <p class="eyebrow">Alcance</p>
+        <p class="eyebrow">Alcance <span>· Qué incluye</span></p>
         <h2>Qué hace <em>la app</em></h2>
         <p class="lead">Todo lo que el cliente hace hoy en la web, más tres cosas que solo puede hacer una app instalada. Lo marcado como nuevo no existe en la web.</p>
       </div>
@@ -1224,7 +1359,7 @@ footer .hako a{color:var(--fg);font-weight:800}
 
     <section id="nativa">
       <div class="sec-head rv">
-        <p class="eyebrow">Por qué nativa</p>
+        <p class="eyebrow">Por qué nativa <span>· App Store y Google Play</span></p>
         <h2>No es la web <em>adentro de</em> un ícono</h2>
         <p class="lead">Apple rechaza las apps que solo muestran un sitio web. Esta se construye aparte, con React Native, y habla directo con los mismos datos.</p>
       </div>
@@ -1252,7 +1387,7 @@ footer .hako a{color:var(--fg);font-weight:800}
 
     <section id="plan">
       <div class="sec-head rv">
-        <p class="eyebrow">Plan de trabajo</p>
+        <p class="eyebrow">Plan de trabajo <span>· 9 semanas</span></p>
         <h2>Del 19 de octubre <em>al 18 de diciembre</em></h2>
         <p class="lead">Nueve semanas. A las cinco, la app está completa; a las siete, clientes de confianza ya la usan; a las nueve, está en las tiendas. Cada viernes se muestra el avance en un teléfono de prueba.</p>
       </div>
@@ -1274,7 +1409,7 @@ footer .hako a{color:var(--fg);font-weight:800}
 
     <section id="presupuesto">
       <div class="sec-head rv">
-        <p class="eyebrow">Presupuesto</p>
+        <p class="eyebrow">Presupuesto <span>· Precio cerrado</span></p>
         <h2>Un precio, <em>todo incluido</em></h2>
         <p class="lead">Todo lo que se ve en esta propuesta por un precio cerrado. Si alguna etapa lleva más horas de las estimadas, no se cobran.</p>
       </div>
@@ -1297,36 +1432,58 @@ footer .hako a{color:var(--fg);font-weight:800}
             <li><span>Pantalla en el panel para mandar avisos</span></li>
             <li><span>Dos semanas de prueba con clientes</span></li>
             <li><span>Fichas, capturas y publicación en las tiendas</span></li>
+            <li><span>Cuentas de Apple y Google para publicar, incluidas</span></li>
+            <li><span>30 días de correcciones después de publicar</span></li>
           </ul>
-          <div class="pays"><div><b>40 %</b><span>US$ 1.040<br>al firmar, hasta el 16/10</span></div><div><b>30 %</b><span>US$ 780<br>app completa, vie 20/11</span></div><div><b>30 %</b><span>US$ 780<br>publicación, vie 18/12</span></div></div>
+          <div class="pays"><div><b>40 %</b><span>US$ 1.040<br>al firmar la propuesta</span></div><div><b>30 %</b><span>US$ 780<br>app completa, vie 20/11</span></div><div><b>30 %</b><span>US$ 780<br>publicación, vie 18/12</span></div></div>
           <p class="pay-note">Se paga en efectivo, por transferencia o en USDT. Detalle abajo.</p>
         </div>
         <div class="side-col">
           <div class="support glass rv">
-            <small>Soporte y mantenimiento de la app</small>
-            <div class="price sm"><b>US$ 50</b><span>/ mes</span></div>
-            <ul>
-              <li><span>Actualizaciones para cada versión nueva de iOS y Android</span></li>
-              <li><span>Envío de avisos y control de errores</span></li>
-              <li><span>Ajustes menores y soporte por WhatsApp</span></li>
-              <li><span>Revisión anual del 3 % en dólares</span></li>
-            </ul>
-            <span class="save">Se cobra desde enero de 2027</span>
-            <p>Se paga del 1 al 10 de cada mes. La app usa el mismo servidor y la misma base de datos que la web, así que no suma costos de servidor.</p>
+            <small>Mantenimiento · catálogo y app</small>
+            <div class="price sm"><b>US$ 100</b><span>/ mes</span></div>
+            <div class="split">
+              <div><span>Base de datos<small>Supabase · la usan la web y la app</small></span><b>US$ 25</b></div>
+              <div><span>Catálogo web y app<small>Revisiones en iOS y Android, avisos y ajustes</small></span><b>US$ 75</b></div>
+            </div>
+            <span class="save">Bonificado hasta junio de 2027, salvo la base de datos</span>
+            <p>Hasta junio de 2027 se pagan solo los US$ 25 de la base de datos. Desde julio de 2027, los US$ 100 completos, del 1 al 10 de cada mes, con revisión anual del 3 % en dólares.</p>
           </div>
           <div class="support glass rv">
-            <small>Cuentas de las tiendas · aparte</small>
+            <small>Cuentas de las tiendas · incluidas</small>
             <div class="split">
-              <div><span>Apple Developer<small>App Store · se renueva cada año</small></span><b>US$ 99 / año</b></div>
-              <div><span>Google Play Console<small>Google Play · un solo pago</small></span><b>US$ 25</b></div>
+              <div><span>Apple Developer<small>App Store · se renueva cada año</small></span><b><s>US$ 99 / año</s> Incluido</b></div>
+              <div><span>Google Play Console<small>Google Play · un solo pago</small></span><b><s>US$ 25</s> Incluido</b></div>
             </div>
-            <p>Son lo que cobran Apple y Google para tener la app publicada, sin recargo. Se pagan con la publicación y la de Apple se renueva cada diciembre.</p>
+            <p>Van dentro de los US$ 2.600 porque la app se publica a nombre de Hako Studio.</p>
           </div>
         </div>
       </div>
 
+      <div class="publica glass rv">
+        <div class="publica-txt">
+          <small>Publicación · a nombre de Hako Studio</small>
+          <h3>La app se llama Fan Wheels, pero la publica Hako Studio</h3>
+          <p>En el App Store y en Google Play aparece con el nombre, el logo y las fotos de Fan Wheels. Debajo del nombre, como desarrollador, figura Hako Studio, porque se sube desde sus propias cuentas.</p>
+          <p>Por eso Fan Wheels no abre ni paga ninguna cuenta: lo que cobran Apple y Google ya está dentro de los US$ 2.600, y la renovación anual de Apple la cubre Hako Studio mientras la app esté publicada desde su cuenta.</p>
+        </div>
+        <div class="ficha-tienda" aria-label="Así se ve la app en la tienda">
+          <div class="ft-top">
+            <span class="ft-icon"><img src="fotos/logo.png" alt=""></span>
+            <div class="ft-name"><b>Fan Wheels</b><span>Autos a escala de colección</span><small>Hako Studio</small></div>
+          </div>
+          <div class="ft-row"><span class="ft-get">Obtener</span><span class="ft-meta">Gratis · Sin compras en la app</span></div>
+          <div class="ft-stats">
+            <div><small>Edad</small><b>4+</b></div>
+            <div><small>Categoría</small><b>Compras</b></div>
+            <div><small>Desarrollador</small><b>Hako Studio</b></div>
+          </div>
+          <p class="ft-note">Así se ve en el App Store. En Google Play, igual: Fan Wheels arriba y Hako Studio como desarrollador.</p>
+        </div>
+      </div>
+
       <div class="paybox glass rv">
-        <div class="pb-head"><div><small>Medios de pago</small><b>Para el proyecto, el mantenimiento y las tiendas</b></div><p>Los precios están en dólares. Si se paga en pesos, se toma el dólar blue venta de DolarHoy del día del pago. Los datos para pagar se envían por privado con cada cobro.</p></div>
+        <div class="pb-head"><div><small>Medios de pago</small><b>Para el proyecto y el mantenimiento</b></div><p>Los precios están en dólares. Si se paga en pesos, se toma el dólar blue venta de DolarHoy del día del pago. Los datos para pagar se envían por privado con cada cobro.</p></div>
         <div class="pb-grid">
           <div class="pm"><span class="pm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 9.5v5M18 9.5v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><b>Efectivo</b><p>En mano, en dólares o en pesos al dólar blue venta de DolarHoy del día. Se entrega recibo firmado en el momento.</p><span class="pm-tag">Dólares o pesos</span></div>
           <div class="pm"><span class="pm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5L12 4.5l8.5 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 10v7M10 10v7M14 10v7M18 10v7M3.5 19.5h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><b>Transferencia bancaria</b><p>En pesos, al dólar blue venta de DolarHoy del día del pago. El CBU y el alias se mandan por WhatsApp con cada cobro.</p><span class="pm-tag">Pesos al blue del día</span></div>
@@ -1368,13 +1525,13 @@ footer .hako a{color:var(--fg);font-weight:800}
 
     <section id="hitos">
       <div class="sec-head rv">
-        <p class="eyebrow">Hitos, tiempos y costos</p>
+        <p class="eyebrow">Hitos, tiempos y costos <span>· Pagos por entrega</span></p>
         <h2>Qué se entrega, <em>cuándo y cuánto</em></h2>
         <p class="lead">Cada hito cierra con la app andando en un teléfono de prueba. Los pagos están atados a entregas concretas, no al paso del tiempo.</p>
       </div>
       <ol class="hitos">
         <li class="hito glass rv">
-          <div class="h-when"><span class="h-n">Hito 0</span><b>Hasta el 16/10</b><small>Antes de arrancar</small></div>
+          <div class="h-when"><span class="h-n">Hito 0</span><b>Al firmar</b><small>Válido hasta el 20/10</small></div>
           <div class="h-what"><h3>Aprobación y datos</h3><p>Firma de esta propuesta, anticipo no reembolsable y envío del nombre, el logo, el mail y el WhatsApp de contacto para las tiendas.</p><p class="h-ok"><b>Aprueba Fan Wheels:</b> la propuesta.</p></div>
           <div class="h-pay"><b>US$ 1.040</b><small>40 % · anticipo</small></div>
         </li>
@@ -1400,8 +1557,8 @@ footer .hako a{color:var(--fg);font-weight:800}
         </li>
         <li class="hito glass rv">
           <div class="h-when"><span class="h-n">Después</span><b>Desde enero 2027</b><small>Del 1 al 10 de cada mes</small></div>
-          <div class="h-what"><h3>Mantenimiento</h3><p>Actualizaciones de iOS y Android, avisos, control de errores y ajustes menores. Revisión anual del 3 % en dólares. Las cuentas de Apple y Google se pagan aparte.</p></div>
-          <div class="h-pay"><b>US$ 50</b><small>por mes, desde enero</small></div>
+          <div class="h-what"><h3>Mantenimiento</h3><p>Catálogo web y app en un solo pago: revisiones en iOS y Android, avisos, control de errores y ajustes menores. Bonificado hasta junio de 2027, salvo los US$ 25 de la base de datos. Desde julio de 2027, US$ 100 por mes.</p></div>
+          <div class="h-pay"><b>US$ 25</b><small>por mes hasta junio · luego US$ 100</small></div>
         </li>
       </ol>
       <p class="demo-note rv">El saldo se paga con la app publicada. Si la revisión de Apple o de Google se demora por su lado, se paga igual el viernes 18/12 con la app aprobada por Fan Wheels y enviada a revisión.</p>
@@ -1410,7 +1567,7 @@ footer .hako a{color:var(--fg);font-weight:800}
 
     <section id="pautas">
       <div class="sec-head rv">
-        <p class="eyebrow">Pautas de trabajo</p>
+        <p class="eyebrow">Pautas de trabajo <span>· Día a día</span></p>
         <h2>Cómo <em>trabajamos</em></h2>
       </div>
       <div class="pautas">
@@ -1421,14 +1578,14 @@ footer .hako a{color:var(--fg);font-weight:800}
         <div class="glass rv"><small>Cambios</small><b>Se cotizan antes</b><p>Lo que no está en esta propuesta se presupuesta aparte y se hace solo con el visto bueno de Fan Wheels.</p></div>
         <div class="glass rv"><small>Fechas</small><b>Dependen de las respuestas</b><p>Si los datos, las aprobaciones o los clientes de prueba llegan tarde, las fechas se corren lo mismo.</p></div>
         <div class="glass rv"><small>Tiendas</small><b>La revisión no se apura</b><p>Apple y Google suelen tardar entre uno y tres días. Si rechazan algo, se corrige sin cargo y se vuelve a mandar.</p></div>
-        <div class="glass rv"><small>No incluye</small><b>Cambios en la web</b><p>Salvo la pantalla de avisos del panel. Tampoco el pago dentro de la app ni las cuentas de las tiendas, que van aparte.</p></div>
-        <div class="glass rv"><small>Validez</small><b>Hasta el 16/10/2026</b><p>El precio con descuento se mantiene arrancando el lunes 19 de octubre.</p></div>
+        <div class="glass rv"><small>No incluye</small><b>Cambios en la web</b><p>Salvo la pantalla de avisos del panel. Tampoco incluye el pago dentro de la app, que se puede sumar después.</p></div>
+        <div class="glass rv"><small>Validez</small><b>Hasta el 20/10/2026</b><p>Firmando hasta el 16/10 se arranca el lunes 19. Si se firma después, el plan arranca el lunes siguiente y las fechas se corren lo mismo.</p></div>
       </div>
     </section>
 
     <section id="cancelacion">
       <div class="sec-head rv">
-        <p class="eyebrow">Cancelación</p>
+        <p class="eyebrow">Cancelación <span>· Condiciones</span></p>
         <h2>Si hay que frenar, <em>reglas claras</em></h2>
         <p class="lead">El proyecto arranca el lunes 19 de octubre. Cualquiera de las dos partes puede cancelarlo avisando por escrito, por mail o por el grupo de WhatsApp. Esto es lo que pasa en cada caso.</p>
       </div>
@@ -1439,20 +1596,20 @@ footer .hako a{color:var(--fg);font-weight:800}
         <div class="glass rv"><small>Si cancela Hako Studio</small><b>Se devuelve lo no entregado</b><p>Se reintegra lo cobrado por trabajo no entregado, anticipo incluido, y se entrega todo lo avanzado con su código.</p><span class="art">Art. 1080 CCyC · restitución</span></div>
         <div class="glass rv"><small>Pagos atrasados</small><b>Se frena el trabajo</b><p>Si un pago del proyecto se atrasa más de 7 días, o la cuota no se paga del 1 al 10 del mes, el trabajo se pausa hasta regularizarlo.</p><span class="art">Arts. 886 y 1031 CCyC · mora y suspensión</span></div>
         <div class="glass rv"><small>Pausas</small><b>Hasta 30 días</b><p>El proyecto se puede pausar sin costo. Después de 30 días sin respuesta de Fan Wheels, las fechas se reprograman según la agenda.</p><span class="art">Arts. 961 y 1031 CCyC · buena fe</span></div>
-        <div class="glass rv"><small>Mantenimiento</small><b>Se deja con 30 días de aviso</b><p>No tiene plazo mínimo. Si lo dejan, la app se transfiere a cuentas propias de Fan Wheels en Apple y Google, que pasan a pagar ellos.</p><span class="art">Arts. 1011 y 1077 CCyC · preaviso</span></div>
+        <div class="glass rv"><small>Mantenimiento</small><b>Se deja con 30 días de aviso</b><p>No tiene plazo mínimo. Si lo dejan, la app pasa de las cuentas de Hako Studio a cuentas propias de Fan Wheels en Apple y Google, que desde ahí paga Fan Wheels.</p><span class="art">Arts. 1011 y 1077 CCyC · preaviso</span></div>
         <div class="glass rv"><small>Propiedad</small><b>Al pagar el total</b><p>Con el saldo pagado, la app es de Fan Wheels. Mientras tanto, el código queda en manos de Hako Studio.</p><span class="art">Leyes 11.723 y 25.036 · software</span></div>
-        <div class="glass rv"><small>Datos y terceros</small><b>Los datos siempre se entregan</b><p>Los datos de los clientes son de Fan Wheels y nunca quedan retenidos. Lo pagado a Apple o a Google no se devuelve.</p><span class="art">Ley 25.326 · datos personales</span></div>
+        <div class="glass rv"><small>Datos y terceros</small><b>Los datos siempre se entregan</b><p>Los datos de los clientes son de Fan Wheels y nunca quedan retenidos. Se entregan completos si la app cambia de manos.</p><span class="art">Ley 25.326 · datos personales</span></div>
       </div>
       <p class="law-note rv">Esta propuesta firmada es un contrato de obra regido por el Código Civil y Comercial de la Nación (arts. 1251 a 1261). Ante un incumplimiento, se intima por escrito con 15 días para cumplir (arts. 1087 a 1089). La firma de esta página es una firma electrónica (Ley 25.506). Jurisdicción: tribunales ordinarios de la Ciudad Autónoma de Buenos Aires.<br><span class="law-by">Asesoramiento legal: Estudio Renó.</span></p>
     </section>
 
     <section>
       <div class="sec-head rv">
-        <p class="eyebrow">De parte de Fan Wheels</p>
+        <p class="eyebrow">De parte de Fan Wheels <span>· Para arrancar</span></p>
         <h2>Lo que hace falta <em>para arrancar</em></h2>
       </div>
       <div class="needs">
-        <div class="glass rv"><span class="ico">0</span><b>Nada de cuentas que abrir</b><p>La app se publica desde las cuentas de desarrollador de Hako Studio en Apple y Google. Fan Wheels solo cubre su costo, que va aparte del presupuesto.</p></div>
+        <div class="glass rv"><span class="ico">0</span><b>Nada de cuentas que abrir</b><p>La app se publica a nombre de Hako Studio, desde sus cuentas de desarrollador en Apple y Google. Su costo ya está incluido en el precio.</p></div>
         <div class="glass rv"><span class="ico">PNG</span><b>Datos para la ficha</b><p>Nombre, logo, un mail y un WhatsApp de contacto, y quién responde por los datos de los clientes en la política de privacidad.</p></div>
         <div class="glass rv"><span class="ico">12</span><b>Clientes de prueba</b><p>Una docena de seguidores de confianza, con iPhone y con Android, que usen la app dos semanas antes de publicarla.</p></div>
         <div class="glass rv"><span class="ico">Aa</span><b>Textos y capturas</b><p>Hako Studio los arma. Fan Wheels los aprueba antes de mandarlos a revisión.</p></div>
@@ -1469,9 +1626,9 @@ footer .hako a{color:var(--fg);font-weight:800}
 
     <section id="aceptacion">
       <div class="sec-head rv">
-        <p class="eyebrow">Aceptación</p>
+        <p class="eyebrow">Aceptación <span>· Firma</span></p>
         <h2>Firmá y <em>arrancamos</em></h2>
-        <p class="lead">Al firmar, Fan Wheels acepta el alcance, el precio de US$ 2.600, los hitos de pago, el mantenimiento, el costo de las tiendas, las pautas de trabajo y las condiciones de cancelación de esta propuesta, incluido que el anticipo no se devuelve.</p>
+        <p class="lead">Al firmar, Fan Wheels acepta el alcance, el precio de US$ 2.600, los hitos de pago, el mantenimiento, las pautas de trabajo y las condiciones de cancelación de esta propuesta, incluido que el anticipo no se devuelve.</p>
       </div>
       <div class="sign-grid">
         <form class="sign glass rv" id="sign-form" novalidate>
@@ -1489,7 +1646,7 @@ footer .hako a{color:var(--fg);font-weight:800}
             <canvas id="s-pad" aria-label="Espacio para firmar con el dedo o el mouse"></canvas>
             <span class="pad-hint" id="s-hint">Firmá acá con el dedo o el mouse</span>
           </div>
-          <label class="check" for="s-ok"><input id="s-ok" type="checkbox"><span>Leí y acepto la propuesta: alcance, precio, hitos de pago, mantenimiento, costo de las tiendas, pautas de trabajo y condiciones de cancelación.</span></label>
+          <label class="check" for="s-ok"><input id="s-ok" type="checkbox"><span>Leí y acepto la propuesta: alcance, precio, hitos de pago, mantenimiento, pautas de trabajo y condiciones de cancelación.</span></label>
           <p class="err" id="s-err" hidden></p>
           <button type="submit" class="btn big" id="s-submit">Aceptar presupuesto</button>
           <div class="done" id="s-done" hidden>
@@ -1510,8 +1667,9 @@ footer .hako a{color:var(--fg);font-weight:800}
           <div class="sum-list">
             <div><span>Proyecto</span><b>US$ 2.600</b></div>
             <div><span>Anticipo al firmar</span><b>US$ 1.040</b></div>
-            <div><span>Mantenimiento</span><b>US$ 50 / mes</b></div>
-            <div><span>Tiendas</span><b>US$ 99 / año + US$ 25</b></div>
+            <div><span>Mantenimiento</span><b>US$ 25 / mes hasta jun 2027</b></div>
+            <div><span>Desde julio 2027</span><b>US$ 100 / mes</b></div>
+            <div><span>Cuentas de las tiendas</span><b>Incluidas</b></div>
             <div><span>Publicación</span><b>18/12/2026</b></div>
           </div>
         </div>
@@ -1719,6 +1877,21 @@ footer .hako a{color:var(--fg);font-weight:800}
     escena.addEventListener("aparece", () => { if (!corriendo) { corriendo = true; paso(); } });
     document.addEventListener("visibilitychange", () => { if (!document.hidden && visibles.has(escena) && !corriendo) { corriendo = true; paso(); } });
   }
+})();
+</script>
+<script>
+/* Cuenta regresiva a la publicación: viernes 18/12/2026, 18:30 de Buenos Aires */
+(function(){
+  var fin = Date.parse('2026-12-18T18:30:00-03:00');
+  var el = {d:document.getElementById('cd-d'),h:document.getElementById('cd-h'),m:document.getElementById('cd-m'),s:document.getElementById('cd-s')};
+  if(!el.d) return;
+  function dd(n){ return String(n).padStart(2,'0'); }
+  function tick(){
+    var r = Math.max(0, fin - Date.now()), s = Math.floor(r/1000);
+    el.d.textContent = dd(Math.floor(s/86400)); el.h.textContent = dd(Math.floor(s%86400/3600));
+    el.m.textContent = dd(Math.floor(s%3600/60)); el.s.textContent = dd(s%60);
+  }
+  tick(); setInterval(tick,1000);
 })();
 </script>
 </body>
