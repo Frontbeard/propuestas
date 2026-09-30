@@ -984,13 +984,6 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
 .cd b{font:400 2.5rem/1 var(--titulo);font-variant-numeric:tabular-nums;color:#f7f6f3}
 .cd span{font:600 .6rem/1 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 
-/* cinta de marcas */
-.marcas{position:relative;border-top:1px solid rgba(255,255,255,.1);overflow:hidden;padding:20px 0;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.marcas-track{display:flex;align-items:center;gap:36px;width:max-content;animation:marcas 42s linear infinite}
-.marcas-track span{font:400 1.35rem/1 var(--titulo);text-transform:uppercase;letter-spacing:.04em;color:rgba(247,246,243,.5);white-space:nowrap}
-.marcas-track i{width:8px;height:8px;background:var(--red);transform:rotate(45deg);flex:none}
-@keyframes marcas{to{transform:translateX(-50%)}}
 
 @media (max-width: 920px){
   .hero-card{margin-inline:8px;border-radius:30px}
@@ -1002,7 +995,6 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
   .price b{font-size:3.4rem}
   .hero-card{border-radius:26px}
 }
-@media (prefers-reduced-motion: reduce){ .marcas-track{animation:none} }
 
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
@@ -1070,7 +1062,6 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
       </div>
     </header>
   </div>
-  <div class="marcas" aria-hidden="true"><div class="marcas-track"><span>Hot Wheels</span><i></i><span>Matchbox</span><i></i><span>Majorette</span><i></i><span>Tomica</span><i></i><span>Mini GT</span><i></i><span>Greenlight</span><i></i><span>Kaido House</span><i></i><span>M2 Machines</span><i></i><span>Auto World</span><i></i><span>Hot Wheels</span><i></i><span>Matchbox</span><i></i><span>Majorette</span><i></i><span>Tomica</span><i></i><span>Mini GT</span><i></i><span>Greenlight</span><i></i><span>Kaido House</span><i></i><span>M2 Machines</span><i></i><span>Auto World</span><i></i></div></div>
   </div>
 
   <div class="wrap">
