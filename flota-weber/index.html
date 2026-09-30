@@ -14,12 +14,13 @@
 <meta property="og:locale" content="es_AR">
 <meta property="og:site_name" content="Hako Studio">
 <meta property="og:url" content="https://propuestas.frontbeard.xyz/flota-weber/">
-<meta property="og:image" content="https://propuestas.frontbeard.xyz/flota-weber/fotos/og.jpg">
+<meta property="og:image" content="https://propuestas.frontbeard.xyz/flota-weber/fotos/og-v2.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Propuesta de Hako Studio: panel de flota para Weber Transportes">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://propuestas.frontbeard.xyz/flota-weber/fotos/og.jpg">
+<meta name="twitter:image" content="https://propuestas.frontbeard.xyz/flota-weber/fotos/og-v2.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231f6bff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23071a4d%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M15.2%209.5l4.6%2013%204.6-13%22%20fill%3D%22none%22%20stroke%3D%22%239ec3ff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M7.6%209.5l4.6%2013%204.6-13%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1728,10 +1729,21 @@ footer .hako a{color:var(--fg);font-weight:800}
       var ok = function(){ mailMsg.textContent = 'Listo: a Hako Studio le llegó un mail con tu firma. Si querés, avisale también por WhatsApp.'; };
       var fail = function(){ mailMsg.textContent = 'No se pudo enviar el aviso automático. Tocá el botón para avisarle a Lucas por WhatsApp.'; };
       try{
-        fetch('/api/firma', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({
-          propuesta:'Panel de flota · Weber Transportes', monto:'US$ 1.700', nombre:name, cargo:role, doc:doc, fecha:fecha, hora:hora,
-          pagina: location.href, firma: firma, hp: document.getElementById('s-hp').value
-        })}).then(function(res){ return res.ok ? res.json() : {ok:false}; }).then(function(j){ (j && j.ok) ? ok() : fail(); }).catch(fail);
+        if(document.getElementById('s-hp').value){ ok(); return; }
+        var fd = new FormData();
+        fd.append('_subject','Firmada: Panel de flota · Weber Transportes — ' + name);
+        fd.append('_template','table'); fd.append('_captcha','false');
+        fd.append('Propuesta','Panel de flota · Weber Transportes'); fd.append('Monto','US$ 1.700');
+        fd.append('Nombre',name); fd.append('Cargo',role); fd.append('DNI o CUIT',doc);
+        fd.append('Fecha',fecha); fd.append('Hora',hora); fd.append('Pagina',location.href);
+        if(firma){
+          var bin = atob(firma.split(',')[1]), arr = new Uint8Array(bin.length);
+          for(var k=0;k<bin.length;k++) arr[k] = bin.charCodeAt(k);
+          fd.append('attachment', new Blob([arr],{type:'image/png'}), 'firma.png');
+        }
+        fetch('https://formsubmit.co/ajax/lufbenitez@gmail.com', {method:'POST', headers:{'Accept':'application/json'}, body:fd})
+          .then(function(res){ return res.json().catch(function(){ return {}; }).then(function(j){ return res.ok && String(j.success) !== 'false'; }); })
+          .then(function(sent){ sent ? ok() : fail(); }).catch(fail);
       }catch(err){ fail(); }
     });
   })();
