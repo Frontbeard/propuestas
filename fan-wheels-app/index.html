@@ -553,13 +553,16 @@ footer .hako a{color:var(--fg);font-weight:800}
 
   /* inicio */
   .hero-app { position: absolute; top: 126px; left: 16px; right: 16px; height: 468px; border-radius: 34px; overflow: hidden; background: #14161c; color: #f4f3f0; }
-  .hero-app .foto { position: absolute; inset: 0 0 auto 0; height: 300px; background-position: center 30%; }
+  .hero-app .foto { position: absolute; inset: 0 0 auto 0; height: 300px; background-position: center 40%; }
   .hero-app .foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 22, 28, .1) 30%, #14161c 100%); }
-  .hero-app .texto { position: absolute; left: 22px; right: 22px; top: 222px; display: grid; gap: 12px; }
+  .hero-app .texto { position: absolute; left: 22px; right: 22px; top: 170px; display: grid; gap: 10px; }
   .hero-app .ceja { color: #fdea14; }
   .hero-app .titular { font-size: 50px; }
   .hero-app .raya { width: 46px; height: 4px; background: linear-gradient(90deg, #fdea14 60%, transparent 60%, transparent 72%, #fdea14 72%); }
   .hero-app .bajada { font-size: 14px; color: #b9b7b0; line-height: 1.5; }
+  .ff-cuenta { display: grid; grid-template-columns: repeat(4, 60px); gap: 8px; margin-top: 2px; }
+  .ff-cuenta span { display: grid; justify-items: center; gap: 2px; padding: 8px 0 6px; border-radius: 14px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); font: 600 9px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #9a9ca3; }
+  .ff-cuenta b { font: 400 26px/1 var(--titulo); color: #f4f3f0; letter-spacing: 0; }
   .cinta { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; border-top: 1px solid #2a2d36; display: flex; align-items: center; gap: 14px; white-space: nowrap; padding-left: 18px; font: 800 15px var(--sans); letter-spacing: .06em; text-transform: uppercase; }
   .cinta i { width: 7px; height: 7px; background: #e32121; transform: rotate(45deg); flex: 0 0 auto; }
   .fila-seccion { position: absolute; top: 614px; left: 22px; right: 22px; display: flex; justify-content: space-between; align-items: flex-end; }
@@ -694,6 +697,14 @@ footer .hako a{color:var(--fg);font-weight:800}
   .f-gt40{background-image:url(fotos/gt40.webp)}
   .f-ford34{background-image:url(fotos/ford34.webp)}
   .f-hor54{background-image:url(fotos/hor54.webp)}
+  .f-shoebox{background-image:url(https://ibihiegeqnvtiggyqkvk.supabase.co/storage/v1/object/public/product-photos/8f13eabf-7e20-44c1-8364-994d758f5799/0-1790798482633.jpg)}
+  .f-neet{background-image:url(https://ibihiegeqnvtiggyqkvk.supabase.co/storage/v1/object/public/product-photos/096d1d58-090d-44f4-bb13-edac28b8edb6/0-1790798429887.jpg)}
+  .f-ford40{background-image:url(https://ibihiegeqnvtiggyqkvk.supabase.co/storage/v1/object/public/product-photos/b98109dc-f944-4319-91ea-d76a7c009ca9/0-1790798200303.jpg)}
+  .f-fatfender{background-image:url(https://ibihiegeqnvtiggyqkvk.supabase.co/storage/v1/object/public/product-photos/00650b4a-3057-4898-8d68-e1539d5a147d/0-1790797976241.jpg)}
+  .f-db5{background-image:url(https://ibihiegeqnvtiggyqkvk.supabase.co/storage/v1/object/public/product-photos/580368b0-79fc-4569-b6f0-7a203b67f30a/0-1790795375041.jpeg)}
+  .f-r34{background-image:url(https://ibihiegeqnvtiggyqkvk.supabase.co/storage/v1/object/public/product-photos/49d7d2e2-7b61-4d85-87d6-3a858d81612d/0-1790795293134.jpeg)}
+  .f-rx7{background-image:url(https://ibihiegeqnvtiggyqkvk.supabase.co/storage/v1/object/public/product-photos/3a826c20-6f30-4329-8e23-6322a7bb4425/0-1790793790282.jpeg)}
+  .f-fanfest{background-image:url(https://ibihiegeqnvtiggyqkvk.supabase.co/storage/v1/object/public/product-photos/festival/1790114639470-ni527h.jpg)}
 
   /* ============================================================ movimiento */
   :root { --resorte: cubic-bezier(.34, 1.56, .64, 1); --suave-ease: cubic-bezier(.2, .7, .2, 1); }
@@ -789,6 +800,192 @@ footer .hako a{color:var(--fg);font-weight:800}
   }
   @media (max-width: 380px) { .escena-inicio .iphone { --s: .6; } }
 
+
+
+  /* ============================================================ Wheelgram dentro de la app */
+  .wg { background: #0b0c10; color: #f0eee9; }
+  .wg .barra-estado { color: #fff; }
+  .wg .indicador { background: #fff; }
+  .wg-top { position: absolute; top: 56px; left: 0; right: 0; height: 50px; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; z-index: 5; }
+  .wg-marca { display: flex; align-items: center; gap: 8px; }
+  .wg-marca img { width: 22px; }
+  .wg-marca b { font: 400 26px/1 var(--titulo); letter-spacing: .01em; color: #8fa9e8; text-transform: uppercase; }
+  .wg-ic { display: flex; gap: 18px; color: #f0eee9; }
+  .wg-ic svg { width: 24px; height: 24px; display: block; }
+  .historias { position: absolute; top: 110px; left: 0; right: 0; display: flex; gap: 14px; padding: 0 16px; overflow: hidden; }
+  .historia { display: grid; justify-items: center; gap: 5px; flex: 0 0 auto; width: 66px; }
+  .historia i { width: 66px; height: 66px; border-radius: 50%; padding: 3px; background: conic-gradient(from 200deg, #fada0a, #e32121, #8fa9e8, #fada0a); display: block; }
+  .historia i span { display: block; width: 100%; height: 100%; border-radius: 50%; border: 3px solid #0b0c10; background-size: cover; background-position: center; background-color: #23262e; }
+  .historia.vista i { background: #3a3d46; }
+  .historia small { font-size: 11.5px; color: #c9c7c1; max-width: 66px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .historia.yo i { background: none; position: relative; }
+  .historia.yo i::after { content: "+"; position: absolute; right: 0; bottom: 0; width: 22px; height: 22px; border-radius: 50%; background: #3d63dd; color: #fff; font: 700 16px/20px var(--sans); text-align: center; border: 2px solid #0b0c10; }
+  .post { position: absolute; top: 210px; left: 0; right: 0; }
+  .post-cab { display: flex; align-items: center; gap: 10px; padding: 0 14px 10px; }
+  .av { width: 34px; height: 34px; border-radius: 50%; background-size: cover; background-position: center; background-color: #2a2d35; flex: 0 0 auto; display: grid; place-items: center; font: 700 13px var(--sans); color: #f0eee9; }
+  .post-cab b { font-size: 14px; }
+  .post-cab small { font-size: 12px; color: #8a8c92; }
+  .nivel { font: 700 9.5px/1 var(--mono); letter-spacing: .1em; padding: 4px 7px; border-radius: 7px; border: 1px solid #d0a02a; color: #f0c85a; }
+  .nivel.plata { border-color: #b9bbc1; color: #d9dade; }
+  .post-foto { width: 393px; height: 393px; background-size: cover; background-position: center; position: relative; }
+  .post-foto .sello { position: absolute; top: 12px; left: 12px; }
+  .post-acc { display: flex; align-items: center; gap: 18px; padding: 12px 14px 6px; }
+  .post-acc span { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; }
+  .post-acc svg { width: 25px; height: 25px; }
+  .post-acc .guardar { margin-left: auto; }
+  .fuego { color: #ff7a2f; }
+  .post-txt { padding: 0 14px; font-size: 14px; line-height: 1.4; }
+  .post-txt b { color: #8fa9e8; font-weight: 600; }
+  .post-txt small { display: block; color: #8a8c92; font-size: 12.5px; margin-top: 4px; }
+  .wg-tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 86px; background: rgba(11, 12, 16, .92); border-top: 1px solid #1f2229; display: flex; justify-content: space-around; padding-top: 12px; z-index: 30; }
+  .wg-tabs span { width: 44px; height: 32px; display: grid; place-items: center; color: #8a8c92; }
+  .wg-tabs span.on { color: #f0eee9; }
+  .wg-tabs svg { width: 26px; height: 26px; }
+  .wg-tabs .crear { background: #3d63dd; color: #fff; border-radius: 12px; }
+  /* perfil */
+  .perfil-cab { position: absolute; top: 112px; left: 18px; right: 18px; display: grid; grid-template-columns: 86px 1fr; gap: 18px; align-items: center; }
+  .perfil-cab .av { width: 86px; height: 86px; border: 3px solid #d0a02a; }
+  .cifras { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+  .cifras b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+  .cifras small { font-size: 12px; color: #8a8c92; }
+  .perfil-bio { position: absolute; top: 214px; left: 18px; right: 18px; display: grid; gap: 4px; font-size: 14px; }
+  .perfil-bio .nombre { display: flex; align-items: center; gap: 8px; }
+  .perfil-bio b { font-size: 15px; }
+  .perfil-bio p { color: #c9c7c1; line-height: 1.4; }
+  .perfil-bot { position: absolute; top: 312px; left: 18px; right: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .perfil-bot span { height: 36px; border-radius: 10px; background: #1f2229; display: grid; place-items: center; font-size: 13.5px; font-weight: 600; }
+  .perfil-bot span.pri { background: #3d63dd; color: #fff; }
+  .perfil-pest { position: absolute; top: 364px; left: 0; right: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid #1f2229; }
+  .perfil-pest span { height: 40px; display: grid; place-items: center; font: 600 10.5px var(--mono); letter-spacing: .12em; color: #8a8c92; text-transform: uppercase; }
+  .perfil-pest span.on { color: #f0eee9; box-shadow: inset 0 -2px 0 #f0eee9; }
+  .perfil-grilla { position: absolute; top: 406px; left: 0; right: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .perfil-grilla i { aspect-ratio: 1; background-size: cover; background-position: center; background-color: #1f2229; }
+  /* actividad */
+  .act { position: absolute; top: 112px; left: 0; right: 0; display: grid; }
+  .act-t { padding: 0 18px 8px; font: 600 10.5px var(--mono); letter-spacing: .14em; color: #8a8c92; text-transform: uppercase; }
+  .act-row { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; padding: 10px 18px; font-size: 13.5px; line-height: 1.35; }
+  .act-row .av { width: 44px; height: 44px; }
+  .act-row b { font-weight: 600; }
+  .act-row small { color: #8a8c92; }
+  .act-row .mini-foto { width: 44px; height: 44px; border-radius: 8px; background-size: cover; background-position: center; }
+  .act-row .seguir { background: #3d63dd; color: #fff; font-weight: 700; font-size: 13px; border-radius: 10px; padding: 8px 14px; }
+  .act-row .seguir.ya { background: #1f2229; color: #f0eee9; }
+  .act-row.nueva { background: rgba(61, 99, 221, .1); }
+
+  /* ============================================================ iPhone 17 Pro Max
+     Pantalla de 440 × 956 pt, marco de aluminio y los tres colores Pro. */
+  .iphone.max { width: calc(466px * var(--s)); height: calc(982px * var(--s)); }
+  .iphone.max .cuerpo { width: 466px; height: 982px; border-radius: 80px; padding: 13px; }
+  .iphone.max .pantalla { width: 440px; height: 956px; border-radius: 67px; }
+  .iphone.max .boton.accion { top: 190px; } .iphone.max .boton.vol1 { top: 262px; } .iphone.max .boton.vol2 { top: 340px; }
+  .iphone.max .boton.encendido { top: 290px; } .iphone.max .boton.camara { top: 590px; height: 64px; }
+  .iphone.naranja .cuerpo { background: linear-gradient(150deg, #f4a06b 0%, #d9662b 22%, #a8461a 48%, #cf5f26 74%, #f0995f 100%); }
+  .iphone.naranja .boton { background: linear-gradient(90deg, #a8461a, #f0995f 60%, #b9531f); }
+  .iphone.azul .cuerpo { background: linear-gradient(150deg, #7d8db0 0%, #3e4d70 22%, #1f2940 48%, #36456a 74%, #7686aa 100%); }
+  .iphone.azul .boton { background: linear-gradient(90deg, #1f2940, #7686aa 60%, #2b3754); }
+  .iphone.plata .cuerpo { background: linear-gradient(150deg, #f4f4f2 0%, #cfd0cd 22%, #a3a5a2 48%, #c8c9c6 74%, #eeeeec 100%); }
+  .iphone.plata .boton { background: linear-gradient(90deg, #9c9e9b, #ecedea 60%, #a8aaa7); }
+
+  .movimiento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; justify-items: center; padding-top: 10px; }
+  .movimiento figure { margin: 0; display: grid; gap: 16px; justify-items: center; align-content: start; min-width: 0; }
+  .movimiento .iphone { --s: .66; }
+  .movimiento figcaption { max-width: 300px; text-align: center; font-size: .9rem; color: var(--muted); line-height: 1.5; }
+  .movimiento figcaption b { display: block; color: var(--fg); font-size: 1.02rem; letter-spacing: -.02em; margin-bottom: 2px; }
+  .modelo { display: inline-flex; align-items: center; gap: 8px; font: 600 .66rem/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .modelo i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+  .modelo .c-na { background: #d9662b; } .modelo .c-az { background: #3e4d70; } .modelo .c-pl { background: #cfd0cd; }
+  .rec-dot { display: inline-flex; align-items: center; gap: 6px; font: 600 .66rem/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--bad); }
+  .rec-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: grabando 1.4s ease-in-out infinite; }
+  @keyframes grabando { 50% { opacity: .25; } }
+
+  /* animaciones de los videos: corren solo a la vista */
+  .demo .an { animation-play-state: paused !important; }
+  .demo.vivo .an { animation-play-state: running !important; }
+
+  /* video 1: catálogo que se recorre y se agrega al pedido */
+  .v-cat .grilla { top: 344px; left: 18px; right: 18px; }
+  .v-cat .scroller { position: absolute; top: 344px; left: 18px; right: 18px; bottom: 0; overflow: hidden; }
+  .v-cat .scroller .grilla { position: relative; top: 0; left: 0; right: 0; }
+  .v-cat .grilla.an { animation: v-scroll 12s cubic-bezier(.45, 0, .2, 1) infinite; }
+  @keyframes v-scroll { 0%, 12% { transform: translateY(0); } 38%, 55% { transform: translateY(-560px); } 80%, 100% { transform: translateY(0); } }
+  .v-cat .agregar-mini.an { animation: v-toca 12s ease infinite; }
+  @keyframes v-toca { 0%, 60% { transform: scale(1); background: #14161c; } 62% { transform: scale(.75); background: #254795; } 66%, 100% { transform: scale(1); background: #14161c; } }
+  .v-cat .tostada { position: absolute; left: 50%; bottom: 112px; transform: translate(-50%, 30px); opacity: 0; z-index: 35; display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 10px; border-radius: 22px; background: #14161c; color: #f4f3f0; font-size: 14px; font-weight: 600; white-space: nowrap; box-shadow: 0 16px 30px -12px rgba(0, 0, 0, .5); }
+  .v-cat .tostada .foto { width: 34px; height: 34px; border-radius: 10px; }
+  .v-cat .tostada.an { animation: v-tostada 12s var(--resorte) infinite; }
+  @keyframes v-tostada { 0%, 63% { opacity: 0; transform: translate(-50%, 30px); } 67%, 82% { opacity: 1; transform: translate(-50%, 0); } 86%, 100% { opacity: 0; transform: translate(-50%, 30px); } }
+  .v-cat .mi-pedido i.an { animation: v-cuenta 12s ease infinite; }
+  .v-cat .mi-pedido i .n1, .v-cat .mi-pedido i .n2 { grid-area: 1 / 1; }
+  .v-cat .mi-pedido i .n2.an { animation: v-n2 12s ease infinite; opacity: 0; }
+  .v-cat .mi-pedido i .n1.an { animation: v-n1 12s ease infinite; }
+  @keyframes v-n1 { 0%, 64% { opacity: 1; } 65%, 96% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes v-n2 { 0%, 64% { opacity: 0; } 65%, 96% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes v-cuenta { 0%, 64% { transform: scale(1); } 67% { transform: scale(1.45); } 71%, 100% { transform: scale(1); } }
+
+  /* video 2: Wheelgram, doble toque y fueguito */
+  .v-wg .feed { position: absolute; top: 110px; left: 0; right: 0; bottom: 86px; overflow: hidden; }
+  .v-wg .feed-in.an { animation: v-feed 14s cubic-bezier(.45, 0, .2, 1) infinite; }
+  @keyframes v-feed { 0%, 8% { transform: translateY(0); } 22%, 60% { transform: translateY(-100px); } 78%, 100% { transform: translateY(-620px); } }
+  .v-wg .feed-in { position: relative; }
+  .v-wg .historias, .v-wg .post { position: relative; top: auto; }
+  .v-wg .post { margin-top: 16px; }
+  .v-wg .post + .post { margin-top: 22px; }
+  .v-wg .post-foto { width: 440px; height: 440px; }
+  .v-wg .estallido { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; color: #ff7a2f; opacity: 0; filter: drop-shadow(0 6px 18px rgba(255, 122, 47, .6)); }
+  .v-wg .estallido svg { width: 100%; height: 100%; }
+  .v-wg .estallido.an { animation: v-fuego 14s var(--resorte) infinite; }
+  @keyframes v-fuego { 0%, 30% { opacity: 0; transform: scale(.2); } 33% { opacity: 1; transform: scale(1.15); } 38% { opacity: 1; transform: scale(1); } 44%, 100% { opacity: 0; transform: scale(1.3) translateY(-30px); } }
+  .v-wg .cuenta-fuego { display: inline-grid; }
+  .v-wg .cuenta-fuego em { grid-area: 1 / 1; font-style: normal; }
+  .v-wg .cuenta-fuego .a.an { animation: v-n1b 14s ease infinite; }
+  .v-wg .cuenta-fuego .b.an { animation: v-n2b 14s ease infinite; opacity: 0; }
+  @keyframes v-n1b { 0%, 32% { opacity: 1; } 33%, 97% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes v-n2b { 0%, 32% { opacity: 0; } 33%, 97% { opacity: 1; } 100% { opacity: 0; } }
+  .v-wg .fuego-ic.an { animation: v-late 14s var(--resorte) infinite; }
+  @keyframes v-late { 0%, 32% { transform: scale(1); color: #f0eee9; } 34% { transform: scale(1.35); color: #ff7a2f; } 38%, 97% { transform: scale(1); color: #ff7a2f; } 100% { color: #f0eee9; } }
+  .v-wg .dedo2 { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: rgba(255, 255, 255, .5); box-shadow: 0 0 0 12px rgba(255, 255, 255, .16); opacity: 0; }
+  .v-wg .dedo2.an { animation: v-dedo 14s ease infinite; }
+  @keyframes v-dedo { 0%, 27% { opacity: 0; transform: scale(1.3); } 28%, 29% { opacity: 1; transform: scale(1); } 30% { opacity: 0; } 31% { opacity: 1; transform: scale(1); } 32%, 100% { opacity: 0; transform: scale(1.3); } }
+
+  /* video 3: pedido que se arma y sale por WhatsApp */
+  .v-ped .hoja-pedido.an { animation: v-hoja 12s var(--suave-ease) infinite; }
+  @keyframes v-hoja { 0%, 10% { transform: translateY(100%); } 20%, 88% { transform: translateY(0); } 96%, 100% { transform: translateY(100%); } }
+  .v-ped .velo-oscuro.an { animation: v-velo 12s ease infinite; }
+  @keyframes v-velo { 0%, 10% { opacity: 0; } 20%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  .v-ped .opcion .radio { transition: none; }
+  .v-ped .op-a.an { animation: v-opa 12s ease infinite; }
+  .v-ped .op-b.an { animation: v-opb 12s ease infinite; }
+  @keyframes v-opa { 0%, 40% { border-color: #254795; background: rgba(37, 71, 149, .06); } 42%, 100% { border-color: #e2e0da; background: #fbfaf8; } }
+  @keyframes v-opb { 0%, 40% { border-color: #e2e0da; background: #fbfaf8; } 42%, 100% { border-color: #254795; background: rgba(37, 71, 149, .06); } }
+  .v-ped .op-a .radio.an { animation: v-ra 12s ease infinite; }
+  .v-ped .op-b .radio.an { animation: v-rb 12s ease infinite; }
+  @keyframes v-ra { 0%, 40% { border: 7px solid #254795; } 42%, 100% { border: 2px solid #cfcdc6; } }
+  @keyframes v-rb { 0%, 40% { border: 2px solid #cfcdc6; } 42%, 100% { border: 7px solid #254795; } }
+  .v-ped .tot-a.an { animation: v-n1c 12s ease infinite; }
+  .v-ped .tot-b.an { animation: v-n2c 12s ease infinite; opacity: 0; }
+  .v-ped .tots { display: inline-grid; } .v-ped .tots span { grid-area: 1 / 1; text-align: right; }
+  @keyframes v-n1c { 0%, 41% { opacity: 1; } 42%, 100% { opacity: 0; } }
+  @keyframes v-n2c { 0%, 41% { opacity: 0; } 42%, 100% { opacity: 1; } }
+  .v-ped .boton-wa.an { animation: v-wa 12s ease infinite; }
+  @keyframes v-wa { 0%, 62% { transform: scale(1); } 64% { transform: scale(.95); } 67%, 100% { transform: scale(1); } }
+  .v-ped .wa-chat { position: absolute; inset: 0; z-index: 45; background: #efe7de; opacity: 0; display: grid; align-content: start; }
+  .v-ped .wa-chat.an { animation: v-chat 12s ease infinite; }
+  @keyframes v-chat { 0%, 66% { opacity: 0; transform: translateX(40px); } 70%, 88% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; } }
+  .wa-cab { height: 116px; padding: 64px 18px 0; background: #f6f5f3; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #ddd8d0; }
+  .wa-cab .av { width: 38px; height: 38px; background: #14161c; }
+  .wa-cab .av img { width: 20px; }
+  .wa-cab b { font-size: 16px; color: #111; display: block; } .wa-cab small { font-size: 12px; color: #667; }
+  .wa-msg { margin: 18px 14px 0 64px; background: #d9fdd3; color: #111; border-radius: 16px 4px 16px 16px; padding: 10px 12px; font-size: 14px; line-height: 1.4; box-shadow: 0 1px 1px rgba(0, 0, 0, .08); }
+  .wa-msg small { display: block; text-align: right; color: #667; font-size: 11px; margin-top: 4px; }
+  .wa-msg .linkp { display: block; margin-top: 8px; padding: 8px 10px; background: rgba(0, 0, 0, .05); border-radius: 10px; color: #0a6b3d; font-weight: 600; }
+
+  @media (max-width: 920px) {
+    .movimiento { grid-template-columns: 1fr; gap: 48px; }
+    .movimiento .iphone { --s: .62; }
+  }
+  @media (max-width: 380px) { .movimiento .iphone { --s: .56; } }
+  @media (max-width: 560px) { #seg-main { width: 100%; } #seg-main button { flex: 1 1 0; padding: 10px 6px; font-size: .84rem; } }
+  @media (prefers-reduced-motion: reduce) { .demo .an { animation: none !important; } .rec-dot::before { animation: none; } }
 
 /* ------------------------------------------------ Fan Wheels sobre el sistema de Hako */
 .rec.y{background:var(--yellow);color:var(--on-yellow)}
@@ -1009,12 +1206,20 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 8.5c.2-.4.5-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.3.6 1.4 1.8 2.6 2.3.2.1.4.1.5-.1l.7-.8c.1-.2.3-.2.5-.1l1.6.8c.2.1.3.2.3.4 0 .5-.2 1.2-.9 1.5-.6.3-1.6.4-3.3-.4-2-1-3.3-3-3.5-3.4-.3-.4-.8-1.3-.8-2.3 0-.9.4-1.3.5-1.2z" fill="currentColor"/></symbol>
   <symbol id="i-linterna" viewBox="0 0 24 24"><path d="M8 3h8v4l-2 3v10a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V10L8 7z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   <symbol id="i-camara" viewBox="0 0 24 24"><path d="M4 8h3.5L9 5.5h6L16.5 8H20a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.5" fill="none" stroke="#fff" stroke-width="1.8"/></symbol>
+
+  <symbol id="i-fuego" viewBox="0 0 24 24"><path d="M12 21.5c-4 0-7-2.8-7-6.6 0-3.1 2-5.1 3.6-6.8.5 1.6 1.5 2.6 2.6 3-.3-3.3 1-6.2 3.6-8.6-.2 2.7.9 4.6 2.5 6.4 1.5 1.7 2.7 3.5 2.7 6 0 3.8-3.2 6.6-8 6.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fuego-lleno" viewBox="0 0 24 24"><path d="M12 21.5c-4 0-7-2.8-7-6.6 0-3.1 2-5.1 3.6-6.8.5 1.6 1.5 2.6 2.6 3-.3-3.3 1-6.2 3.6-8.6-.2 2.7.9 4.6 2.5 6.4 1.5 1.7 2.7 3.5 2.7 6 0 3.8-3.2 6.6-8 6.6z" fill="currentColor"/></symbol>
+  <symbol id="i-comentar" viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.2 7.5L3.5 20.5l1.4-4.6A8.4 8.4 0 1 1 20.5 11.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-enviar" viewBox="0 0 24 24"><path d="M21 3.5 10.2 13.8M21 3.5l-6.6 17-4.2-6.7-6.7-4.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-guardar" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-crear" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
 </svg>
 
 <div class="page">
   <nav class="nav glass" aria-label="Secciones">
     <span class="brand" aria-label="Hako Studio">箱</span>
     <a href="#preview">Vista previa</a>
+    <a href="#videos">Videos</a>
     <a href="#alcance">Alcance</a>
     <a href="#plan">Plan</a>
     <a href="#presupuesto">Presupuesto</a>
@@ -1057,8 +1262,9 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
           <span class="thumb" aria-hidden="true"></span>
           <button role="tab" id="t-tienda" aria-selected="true" aria-controls="p-tienda">Tienda</button>
           <button role="tab" id="t-pedido" aria-selected="false" aria-controls="p-pedido">Pedido y avisos</button>
+          <button role="tab" id="t-wheelgram" aria-selected="false" aria-controls="p-wheelgram">Wheelgram</button>
         </div>
-        <p class="demo-note">Seis pantallas reales de la app, de a tres.</p>
+        <p class="demo-note">Nueve pantallas de la app, de a tres.</p>
       </div>
       <div id="p-tienda" role="tabpanel" aria-labelledby="t-tienda" class="shots">
         <figure><div class="iphone"><div class="cuerpo">
@@ -1069,19 +1275,20 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
             <div class="barra-estado"><span class="num">18:28</span><span class="iconos"><svg width="18" height="12"><use href="#senal"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bateria"/></svg></span></div>
             <div class="encabezado-app vidrio"><img src="fotos/logo.png" alt=""><span class="mi-pedido">Mi pedido <i>0</i></span></div>
             <div class="hero-app">
-              <div class="foto f-chevy"></div>
+              <div class="foto f-fanfest"></div>
               <div class="texto">
-                <span class="ceja">Catálogo 2026 · 308 piezas en vidriera</span>
-                <h3 class="titular">Autos a escala de verdad</h3>
-                <span class="raya"></span>
+                <span class="ceja">Bienvenidos a</span>
+                <h3 class="titular">Fan Fest 2026</h3>
+                <p class="bajada">El encuentro de los que viven la pasión a escala.</p>
+                <div class="ff-cuenta"><span><b>52</b>días</span><span><b>03</b>horas</span><span><b>02</b>min</span><span><b>13</b>seg</span></div>
               </div>
-              <div class="cinta">Hot Wheels <i></i> Majorette <i></i> Kaido House <i></i> M2 <i></i> Greenlight</div>
+              <div class="cinta">Hot Wheels <i></i> Matchbox <i></i> Majorette <i></i> Tomica <i></i> Mini GT</div>
             </div>
-            <div class="fila-seccion"><div><span class="ceja">En vidriera</span><h3 class="titular">Super Treasure Hunt</h3></div><a>Ver todos</a></div>
+            <div class="fila-seccion"><div><span class="ceja">Encontrá · En vidriera</span><h3 class="titular">Autos a escala</h3></div><a>Ver 708</a></div>
             <div class="carrusel">
-              <div class="mini foto f-ford34"><span class="pastilla-sth">STH</span></div>
-              <div class="mini foto f-corvette"><span class="pastilla-sth">STH</span></div>
-              <div class="mini foto f-bagger"><span class="pastilla-sth">STH</span></div>
+              <div class="mini foto f-shoebox"></div>
+              <div class="mini foto f-neet"></div>
+              <div class="mini foto f-ford40"></div>
             </div>
             <div class="barra-pestanas vidrio">
               <span class="activa"><svg><use href="#i-inicio"/></svg>Inicio</span>
@@ -1101,16 +1308,11 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
           <div class="encabezado-app vidrio"><img src="fotos/logo.png" alt=""><span class="mi-pedido">Mi pedido <i>2</i></span></div>
           <div class="cabeza-catalogo">
             <span class="ceja">Catálogo</span>
-            <h3 class="titular" style="font-size:40px">427 autos a escala</h3>
+            <h3 class="titular" style="font-size:40px">708 autos a escala</h3>
             <div class="buscar vidrio"><svg width="18" height="18"><use href="#i-lupa"/></svg>Buscar por nombre, serie o marca</div>
-            <div class="chips"><span class="chip si">Todo</span><span class="chip">TH · STH</span><span class="chip">Majorette</span><span class="chip">Kaido House</span></div>
+            <div class="chips"><span class="chip si">Todo</span><span class="chip">TH · STH</span><span class="chip">Mini GT</span><span class="chip">Majorette</span></div>
           </div>
-          <div class="grilla" style="top:344px">
-            <div class="tarjeta"><div class="foto f-corvette"><span class="pastilla-sth">STH</span></div><div class="datos"><span class="marca">Hot Wheels</span><span class="nombre">Corvette C6R gris</span><div class="pie"><span class="precio num">US$ 30</span><span class="agregar-mini"><svg width="18" height="18"><use href="#i-mas"/></svg></span></div></div></div>
-            <div class="tarjeta"><div class="foto f-bagger"><span class="pastilla-sth">STH</span></div><div class="datos"><span class="marca">Hot Wheels</span><span class="nombre">Bad Bagger azul</span><div class="pie"><span class="precio num">US$ 30</span><span class="agregar-mini"><svg width="18" height="18"><use href="#i-mas"/></svg></span></div></div></div>
-            <div class="tarjeta"><div class="foto f-gt40"></div><div class="datos"><span class="marca">Hot Wheels</span><span class="nombre">Ford GT-40 rojo</span><div class="pie"><span class="precio num">US$ 13</span><span class="agregar-mini"><svg width="18" height="18"><use href="#i-mas"/></svg></span></div></div></div>
-            <div class="tarjeta"><div class="foto f-altered"><span class="pastilla-sth">STH</span></div><div class="datos"><span class="marca">Hot Wheels</span><span class="nombre">Altered State amarillo</span><div class="pie"><span class="precio num">US$ 26</span><span class="agregar-mini"><svg width="18" height="18"><use href="#i-mas"/></svg></span></div></div></div>
-          </div>
+          <div class="grilla" style="top:344px"><div class="tarjeta"><div class="foto f-shoebox"></div><div class="datos"><span class="marca">Hot Wheels</span><span class="nombre">Shoe Box beige</span><div class="pie"><span class="precio num">US$ 20</span><span class="agregar-mini"><svg width="18" height="18"><use href="#i-mas"/></svg></span></div></div></div><div class="tarjeta"><div class="foto f-ford40"></div><div class="datos"><span class="marca">Hot Wheels</span><span class="nombre">'40 Ford Coupe azul</span><div class="pie"><span class="precio num">US$ 20</span><span class="agregar-mini"><svg width="18" height="18"><use href="#i-mas"/></svg></span></div></div></div><div class="tarjeta"><div class="foto f-db5"></div><div class="datos"><span class="marca">Mini GT</span><span class="nombre">Aston Martin DB5</span><div class="pie"><span class="precio num">US$ 50</span><span class="agregar-mini"><svg width="18" height="18"><use href="#i-mas"/></svg></span></div></div></div><div class="tarjeta"><div class="foto f-fatfender"></div><div class="datos"><span class="marca">Hot Wheels</span><span class="nombre">Fat Fendered '40</span><div class="pie"><span class="precio num">US$ 20</span><span class="agregar-mini"><svg width="18" height="18"><use href="#i-mas"/></svg></span></div></div></div></div>
           <div class="barra-pestanas vidrio">
             <span><svg><use href="#i-inicio"/></svg>Inicio</span>
             <span class="activa"><svg><use href="#i-catalogo"/></svg>Catálogo</span>
@@ -1231,6 +1433,67 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
         </div>
       </div></div><figcaption><b>Avisos</b>Un Super Treasure Hunt, un favorito que vuelve a entrar o el pedido en camino, en la pantalla bloqueada.</figcaption></figure>
       </div>
+      <div id="p-wheelgram" role="tabpanel" aria-labelledby="t-wheelgram" class="shots" hidden>
+        <figure><div class="iphone"><div class="cuerpo">
+        <i class="boton accion"></i><i class="boton vol1"></i><i class="boton vol2"></i><i class="boton encendido"></i><i class="boton camara"></i>
+        <div class="pantalla wg">
+          <div class="isla"></div>
+          <div class="barra-estado"><span class="num">21:04</span><span class="iconos"><svg width="18" height="12"><use href="#senal"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bateria"/></svg></span></div>
+          <div class="wg-top"><span class="wg-marca"><img src="fotos/logo.png" alt=""><b>Wheelgram</b></span><span class="wg-ic"><svg><use href="#i-fav"/></svg><svg><use href="#i-enviar"/></svg></span></div>
+          <div class="historias">
+            <span class="historia yo"><i><span class="f-chevy"></span></i><small>Tu historia</small></span>
+            <span class="historia"><i><span class="f-hor54"></span></i><small>fanwheels</small></span>
+            <span class="historia"><i><span class="f-gt40"></span></i><small>garage.lu</small></span>
+            <span class="historia"><i><span class="f-bagger"></span></i><small>sth.hunter</small></span>
+            <span class="historia vista"><i><span class="f-ford34"></span></i><small>diecast.caro</small></span>
+          </div>
+          <div class="post">
+            <div class="post-cab"><span class="av f-chevy"></span><div><b>coleccion.mati</b> <span class="nivel">ORO</span><br><small>hace 12 min</small></div></div>
+            <div class="post-foto f-chevy"><span class="sello">SUPER TREASURE HUNT</span></div>
+            <div class="post-acc"><span class="fuego"><svg><use href="#i-fuego-lleno"/></svg>128</span><span><svg><use href="#i-comentar"/></svg>14</span><span><svg><use href="#i-enviar"/></svg></span><span class="guardar"><svg><use href="#i-guardar"/></svg></span></div>
+            <p class="post-txt"><b>coleccion.mati</b> Llegó el Custom Chevy dorado de Fan Wheels. Uno solo en el país 🔥</p>
+          </div>
+          <div class="wg-tabs"><span class="on"><svg><use href="#i-inicio"/></svg></span><span class=""><svg><use href="#i-lupa"/></svg></span><span class="crear"><svg><use href="#i-crear"/></svg></span><span class=""><svg><use href="#i-fuego"/></svg></span><span class=""><svg><use href="#i-cuenta"/></svg></span></div>
+          <div class="indicador"></div>
+        </div>
+      </div></div><figcaption><b>Wheelgram · Inicio</b>El feed de la comunidad adentro de la app: historias, publicaciones y fueguitos, con la misma cuenta de la tienda.</figcaption></figure>
+        <figure><div class="iphone"><div class="cuerpo">
+        <i class="boton accion"></i><i class="boton vol1"></i><i class="boton vol2"></i><i class="boton encendido"></i><i class="boton camara"></i>
+        <div class="pantalla wg">
+          <div class="isla"></div>
+          <div class="barra-estado"><span class="num">21:06</span><span class="iconos"><svg width="18" height="12"><use href="#senal"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bateria"/></svg></span></div>
+          <div class="wg-top"><span class="wg-marca"><b style="font:700 17px var(--sans);text-transform:none;color:#f0eee9;letter-spacing:-.02em">coleccion.mati</b></span><span class="wg-ic"><svg><use href="#i-crear"/></svg><svg><use href="#i-cuenta"/></svg></span></div>
+          <div class="perfil-cab"><span class="av f-chevy"></span><div class="cifras"><div><b>48</b><small>Publicaciones</small></div><div><b>1.284</b><small>Seguidores</small></div><div><b>312</b><small>Siguiendo</small></div></div></div>
+          <div class="perfil-bio"><div class="nombre"><b>Matías · Colección STH</b><span class="nivel">ORO</span></div><p>Hot Wheels desde 2004. Busco Treasure Hunts de los 90. Cliente de Fan Wheels desde 2026.</p></div>
+          <div class="perfil-bot"><span class="pri">Mi vitrina</span><span>Editar perfil</span></div>
+          <div class="perfil-pest"><span class="on">Publicaciones</span><span>Vitrina</span><span>Guardadas</span></div>
+          <div class="perfil-grilla"><i class="f-chevy"></i><i class="f-corvette"></i><i class="f-bagger"></i><i class="f-gt40"></i><i class="f-altered"></i><i class="f-hor54"></i><i class="f-ford34"></i><i class="f-corvette" style="background-position:30% 70%"></i><i class="f-gt40" style="background-position:70% 20%"></i><i class="f-bagger" style="background-position:20% 80%"></i><i class="f-altered" style="background-position:60% 30%"></i><i class="f-chevy" style="background-position:40% 80%"></i></div>
+          <div class="wg-tabs"><span class=""><svg><use href="#i-inicio"/></svg></span><span class=""><svg><use href="#i-lupa"/></svg></span><span class="crear"><svg><use href="#i-crear"/></svg></span><span class=""><svg><use href="#i-fuego"/></svg></span><span class="on"><svg><use href="#i-cuenta"/></svg></span></div>
+          <div class="indicador"></div>
+        </div>
+      </div></div><figcaption><b>Wheelgram · Perfil</b>La colección de cada cliente, su nivel y su vitrina, a un toque desde la cuenta.</figcaption></figure>
+        <figure><div class="iphone"><div class="cuerpo">
+        <i class="boton accion"></i><i class="boton vol1"></i><i class="boton vol2"></i><i class="boton encendido"></i><i class="boton camara"></i>
+        <div class="pantalla wg">
+          <div class="isla"></div>
+          <div class="barra-estado"><span class="num">21:09</span><span class="iconos"><svg width="18" height="12"><use href="#senal"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bateria"/></svg></span></div>
+          <div class="wg-top"><span class="wg-marca"><b style="font:700 22px var(--sans);text-transform:none;color:#f0eee9;letter-spacing:-.03em">Actividad</b></span><span class="wg-ic"><svg><use href="#i-enviar"/></svg></span></div>
+          <div class="act">
+            <span class="act-t">Hoy</span>
+            <div class="act-row nueva"><span class="av" style="background:#14161c"><img src="fotos/logo.png" alt="" style="width:22px"></span><div><b>fanwheels</b> publicó un Super Treasure Hunt. <small>2 min</small></div><span class="mini-foto f-chevy"></span></div>
+            <div class="act-row nueva"><span class="av f-gt40"></span><div><b>garage.lu</b> y 26 más le dieron 🔥 a tu Custom Chevy. <small>12 min</small></div><span class="mini-foto f-chevy"></span></div>
+            <div class="act-row"><span class="av f-bagger"></span><div><b>sth.hunter</b> comentó: “¿Dónde lo conseguiste?” <small>40 min</small></div><span class="mini-foto f-chevy"></span></div>
+            <div class="act-row"><span class="av f-altered"></span><div><b>diecast.caro</b> empezó a seguirte. <small>1 h</small></div><span class="seguir">Seguir</span></div>
+            <span class="act-t" style="margin-top:12px">Esta semana</span>
+            <div class="act-row"><span class="av f-ford34"></span><div><b>rueda.libre</b> guardó tu vitrina. <small>2 d</small></div><span class="mini-foto f-hor54"></span></div>
+            <div class="act-row"><span class="av f-corvette"></span><div><b>tomica.ba</b> empezó a seguirte. <small>3 d</small></div><span class="seguir ya">Siguiendo</span></div>
+            <div class="act-row"><span class="av f-hor54"></span><div><b>coleccion.mati</b>, subiste a nivel <b>Oro</b>. <small>4 d</small></div><span class="nivel">ORO</span></div>
+          </div>
+          <div class="wg-tabs"><span class=""><svg><use href="#i-inicio"/></svg></span><span class=""><svg><use href="#i-lupa"/></svg></span><span class="crear"><svg><use href="#i-crear"/></svg></span><span class="on"><svg><use href="#i-fuego"/></svg></span><span class=""><svg><use href="#i-cuenta"/></svg></span></div>
+          <div class="indicador"></div>
+        </div>
+      </div></div><figcaption><b>Wheelgram · Actividad</b>Fueguitos, comentarios y seguidores nuevos, con aviso en el celular aunque la app esté cerrada.</figcaption></figure>
+      </div>
     </section>
 
     <section class="escena-inicio" aria-label="Cómo llega la app al teléfono">
@@ -1287,6 +1550,104 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
     </div></div>
     </section>
 
+    <section id="videos">
+      <div class="sec-head rv">
+        <p class="eyebrow">En movimiento <span>· iPhone 17 Pro Max</span></p>
+        <h2>Así se usa, <em>en la mano</em></h2>
+        <p class="lead">Tres recorridos que se reproducen solos, a tamaño real de un iPhone 17 Pro Max: agregar un auto desde el catálogo, darle fueguito a una publicación de Wheelgram y cerrar el pedido por WhatsApp. En Android se ve igual.</p>
+      </div>
+      <div class="movimiento">
+        <figure class="demo rv"><div class="iphone max naranja"><div class="cuerpo">
+        <i class="boton accion"></i><i class="boton vol1"></i><i class="boton vol2"></i><i class="boton encendido"></i><i class="boton camara"></i>
+        <div class="pantalla v-cat">
+          <div class="isla"></div>
+          <div class="fondo-app"></div>
+          <div class="barra-estado"><span class="num">18:29</span><span class="iconos"><svg width="18" height="12"><use href="#senal"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bateria"/></svg></span></div>
+          <div class="encabezado-app vidrio"><img src="fotos/logo.png" alt=""><span class="mi-pedido">Mi pedido <i class="an" style="display:inline-grid"><span class="n1 an">2</span><span class="n2 an">3</span></i></span></div>
+          <div class="cabeza-catalogo">
+            <span class="ceja">Catálogo</span>
+            <h3 class="titular" style="font-size:44px">708 autos a escala</h3>
+            <div class="buscar vidrio"><svg width="18" height="18"><use href="#i-lupa"/></svg>Buscar por nombre, serie o marca</div>
+            <div class="chips"><span class="chip si">Todo</span><span class="chip">TH · STH</span><span class="chip">Mini GT</span><span class="chip">Majorette</span></div>
+          </div>
+          <div class="scroller"><div class="grilla an"><div class="tarjeta"><div class="foto f-corvette"><span class="pastilla-sth">STH</span></div><div class="datos"><span class="marca">Hot Wheels</span><span class="nombre">Corvette C6R gris</span><div class="pie"><span class="precio num">US$ 30</span><span class="agregar-mini"><svg width="18" height="18"><use href="#i-mas"/></svg></span></div></div></div><div class="tarjeta"><div class="foto f-bagger"><span class="pastilla-sth">STH</span></div><div class="datos"><span class="marca">Hot Wheels</span><span class="nombre">Bad Bagger azul</span><div class="pie"><span class="precio num">US$ 30</span><span class="agregar-mini"><svg width="18" height="18"><use href="#i-mas"/></svg></span></div></div></div><div class="tarjeta"><div class="foto f-gt40"></div><div class="datos"><span class="marca">Hot Wheels</span><span class="nombre">Ford GT-40 rojo</span><div class="pie"><span class="precio num">US$ 13</span><span class="agregar-mini"><svg width="18" height="18"><use href="#i-mas"/></svg></span></div></div></div><div class="tarjeta"><div class="foto f-altered"><span class="pastilla-sth">STH</span></div><div class="datos"><span class="marca">Hot Wheels</span><span class="nombre">Altered State amarillo</span><div class="pie"><span class="precio num">US$ 26</span><span class="agregar-mini"><svg width="18" height="18"><use href="#i-mas"/></svg></span></div></div></div><div class="tarjeta"><div class="foto f-ford34"></div><div class="datos"><span class="marca">Hot Wheels</span><span class="nombre">'34 Ford Delivery</span><div class="pie"><span class="precio num">US$ 15</span><span class="agregar-mini"><svg width="18" height="18"><use href="#i-mas"/></svg></span></div></div></div><div class="tarjeta"><div class="foto f-hor54"></div><div class="datos"><span class="marca">Hot Wheels</span><span class="nombre">Hor54 IMÁN</span><div class="pie"><span class="precio num">US$ 110</span><span class="agregar-mini an"><svg width="18" height="18"><use href="#i-mas"/></svg></span></div></div></div><div class="tarjeta"><div class="foto f-chevy"><span class="pastilla-sth">STH</span></div><div class="datos"><span class="marca">Hot Wheels</span><span class="nombre">Custom Chevy dorado</span><div class="pie"><span class="precio num">US$ 40</span><span class="agregar-mini"><svg width="18" height="18"><use href="#i-mas"/></svg></span></div></div></div><div class="tarjeta"><div class="foto f-r34"></div><div class="datos"><span class="marca">Mini GT</span><span class="nombre">Skyline GT-R R34</span><div class="pie"><span class="precio num">US$ 30</span><span class="agregar-mini"><svg width="18" height="18"><use href="#i-mas"/></svg></span></div></div></div></div></div>
+          <div class="tostada an"><span class="foto f-hor54"></span>Hor54 IMÁN agregada al pedido</div>
+          <div class="barra-pestanas vidrio">
+            <span><svg><use href="#i-inicio"/></svg>Inicio</span>
+            <span class="activa"><svg><use href="#i-catalogo"/></svg>Catálogo</span>
+            <span><svg><use href="#i-fav"/></svg>Favoritos</span>
+            <span><svg><use href="#i-cuenta"/></svg>Cuenta</span>
+          </div>
+          <div class="indicador"></div>
+        </div>
+      </div></div><figcaption><span class="modelo"><i class="c-na"></i>Naranja cósmico</span><b>Catálogo</b>Se recorre la grilla, se toca “+” y el pedido suma una pieza.</figcaption></figure>
+        <figure class="demo rv"><div class="iphone max azul"><div class="cuerpo">
+        <i class="boton accion"></i><i class="boton vol1"></i><i class="boton vol2"></i><i class="boton encendido"></i><i class="boton camara"></i>
+        <div class="pantalla wg v-wg">
+          <div class="isla"></div>
+          <div class="barra-estado"><span class="num">21:04</span><span class="iconos"><svg width="18" height="12"><use href="#senal"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bateria"/></svg></span></div>
+          <div class="wg-top"><span class="wg-marca"><img src="fotos/logo.png" alt=""><b>Wheelgram</b></span><span class="wg-ic"><svg><use href="#i-fav"/></svg><svg><use href="#i-enviar"/></svg></span></div>
+          <div class="feed"><div class="feed-in an">
+          <div class="historias">
+            <span class="historia yo"><i><span class="f-chevy"></span></i><small>Tu historia</small></span>
+            <span class="historia"><i><span class="f-hor54"></span></i><small>fanwheels</small></span>
+            <span class="historia"><i><span class="f-gt40"></span></i><small>garage.lu</small></span>
+            <span class="historia"><i><span class="f-bagger"></span></i><small>sth.hunter</small></span>
+            <span class="historia vista"><i><span class="f-ford34"></span></i><small>diecast.caro</small></span>
+          </div>
+          <div class="post">
+            <div class="post-cab"><span class="av f-chevy"></span><div><b>coleccion.mati</b> <span class="nivel">ORO</span><br><small>hace 12 min</small></div></div>
+            <div class="post-foto f-chevy"><span class="sello">SUPER TREASURE HUNT</span><span class="dedo2 an"></span><span class="estallido an"><svg><use href="#i-fuego-lleno"/></svg></span></div>
+            <div class="post-acc"><span class="fuego"><svg class="fuego-ic an"><use href="#i-fuego-lleno"/></svg><span class="cuenta-fuego"><em class="a an">128</em><em class="b an">129</em></span></span><span><svg><use href="#i-comentar"/></svg>14</span><span><svg><use href="#i-enviar"/></svg></span><span class="guardar"><svg><use href="#i-guardar"/></svg></span></div>
+            <p class="post-txt"><b>coleccion.mati</b> Llegó el Custom Chevy dorado de Fan Wheels. Uno solo en el país 🔥</p>
+          </div>
+          <div class="post">
+            <div class="post-cab"><span class="av f-gt40"></span><div><b>garage.lu</b> <span class="nivel plata">PLATA</span><br><small>hace 1 h</small></div></div>
+            <div class="post-foto f-gt40"></div>
+            <div class="post-acc"><span class="fuego"><svg><use href="#i-fuego-lleno"/></svg>86</span><span><svg><use href="#i-comentar"/></svg>9</span><span><svg><use href="#i-enviar"/></svg></span><span class="guardar"><svg><use href="#i-guardar"/></svg></span></div>
+            <p class="post-txt"><b>garage.lu</b> La vitrina nueva con el GT-40 adelante. ¿Qué le falta?</p>
+          </div>
+          </div></div>
+          <div class="wg-tabs"><span class="on"><svg><use href="#i-inicio"/></svg></span><span class=""><svg><use href="#i-lupa"/></svg></span><span class="crear"><svg><use href="#i-crear"/></svg></span><span class=""><svg><use href="#i-fuego"/></svg></span><span class=""><svg><use href="#i-cuenta"/></svg></span></div>
+          <div class="indicador"></div>
+        </div>
+      </div></div><figcaption><span class="modelo"><i class="c-az"></i>Azul profundo</span><b>Wheelgram</b>Doble toque sobre la foto y el fueguito suma una reacción.</figcaption></figure>
+        <figure class="demo rv"><div class="iphone max plata"><div class="cuerpo">
+        <i class="boton accion"></i><i class="boton vol1"></i><i class="boton vol2"></i><i class="boton encendido"></i><i class="boton camara"></i>
+        <div class="pantalla v-ped">
+          <div class="isla"></div>
+          <div class="ficha-foto foto f-chevy" style="height:540px"></div>
+          <div class="barra-estado"><span class="num">18:32</span><span class="iconos"><svg width="18" height="12"><use href="#senal"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bateria"/></svg></span></div>
+          <div class="hoja-ficha" style="top:510px">
+            <div class="arriba"><span class="sello">SUPER TREASURE HUNT</span><span class="queda"><i></i>Queda 1</span></div>
+            <span class="ceja">Hot Wheels · 1:64</span>
+            <h3 class="titular">Custom Chevy dorado</h3>
+            <span class="precio num">US$ 40</span>
+          </div>
+          <div class="velo-oscuro an"></div>
+          <div class="hoja-pedido an" style="top:120px">
+            <div class="agarre"></div>
+            <div class="cabeza"><h3 class="titular">Tu pedido</h3><small class="num">2 piezas</small></div>
+            <div class="item"><span class="foto f-chevy"></span><div><b>Custom Chevy dorado</b><small>Hot Wheels · STH</small></div><span class="precio num">US$ 40</span></div>
+            <div class="item"><span class="foto f-corvette"></span><div><b>Corvette C6R gris</b><small>Hot Wheels · STH</small></div><span class="precio num">US$ 30</span></div>
+            <p class="sub">Cómo lo recibís</p>
+            <div class="opcion op-a an"><span class="radio an"></span><div><b>Correo Argentino a sucursal</b><small>La retirás en la que elijas</small></div><span class="costo num">$ 7.000</span></div>
+            <div class="opcion op-b an"><span class="radio an"></span><div><b>Moto en CABA</b><small>En el día</small></div><span class="costo num">$ 6.000</span></div>
+            <div class="opcion"><span class="radio"></span><div><b>Retiro en Parque Rivadavia</b><small>Los domingos, en la feria</small></div><span class="costo">Sin costo</span></div>
+            <div class="resumen"><small>El envío se paga aparte, en pesos.</small><span class="total num">US$ 70</span></div>
+            <span class="boton-wa an"><svg width="22" height="22"><use href="#i-chat"/></svg>Enviar pedido por WhatsApp</span>
+          </div>
+          <div class="wa-chat an">
+            <div class="wa-cab"><span class="av"><img src="fotos/logo.png" alt=""></span><div><b>Fan Wheels</b><small>en línea</small></div></div>
+            <div class="wa-msg">Hola! Quiero este pedido:<br>· Custom Chevy dorado · US$ 40<br>· Corvette C6R gris · US$ 30<br>Envío: moto en CABA<span class="linkp">fanwheels.com.ar/p/4821 · con fotos</span><small>18:33 ✓✓</small></div>
+          </div>
+          <div class="indicador"></div>
+        </div>
+      </div></div><figcaption><span class="modelo"><i class="c-pl"></i>Plata</span><b>Pedido</b>Se elige el envío y el pedido sale armado por WhatsApp.</figcaption></figure>
+      </div>
+      <p class="demo-note rv"><span class="rec-dot">En vivo</span>&nbsp; Las animaciones se reproducen solas cuando entran en pantalla. Fotos reales del catálogo; los usuarios de Wheelgram son de ejemplo.</p>
+    </section>
+
     <section id="alcance">
       <div class="sec-head rv">
         <p class="eyebrow">Alcance <span>· Qué incluye</span></p>
@@ -1320,6 +1681,7 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
             <li>Avisos del pedido: despachado y entregado <span class="new">NUEVO</span></li>
             <li>Avisos de novedades que manda la tienda desde el panel, a todos o por nivel <span class="new">NUEVO</span></li>
             <li>Favoritos, con aviso cuando un auto sin stock vuelve a entrar <span class="new">NUEVO</span></li>
+            <li>Wheelgram adentro de la app: feed, historias, perfil y actividad, con avisos de fueguitos y seguidores <span class="new">NUEVO</span></li>
           </ul></div>
       </div>
       <div class="notes three">
@@ -1467,11 +1829,10 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
         <h3>Para sumar después</h3>
         <p>Precios estimados. Se confirman al momento de pedirlos.</p>
       </div>
-      <div class="addons four">
-        <div class="addon glass rv"><div><b>Pago con Mercado Pago</b><p>Pagar el pedido dentro de la app, sin pasar por WhatsApp.</p></div><span class="ap">US$ 450</span><small>Más la comisión de Mercado Pago</small></div>
+      <div class="addons">
         <div class="addon glass rv"><div><b>App en inglés</b><p>Textos, fichas de las tiendas y avisos en inglés para los seguidores de afuera.</p></div><span class="ap">US$ 250</span><small>Los productos se cargan una vez</small></div>
-        <div class="addon glass rv"><div><b>Lanzamientos con cuenta regresiva</b><p>Una pieza especial anunciada con fecha y hora, y aviso a todos cuando sale.</p></div><span class="ap">US$ 300</span><small>Se arma desde el panel</small></div>
-        <div class="addon glass rv"><div><b>Widget en la pantalla de inicio</b><p>Las últimas novedades del catálogo sin abrir la app, en iPhone y Android.</p></div><span class="ap">US$ 350</span><small>iOS 17 y Android 12 en adelante</small></div>
+        <div class="addon glass rv"><div><b>Subastas en tiempo real</b><p>Una pieza sale a subasta con hora de cierre. Las ofertas se ven al instante y cada cliente recibe un aviso cuando lo superan.</p></div><span class="ap">US$ 200</span><small>Se arma desde el panel</small></div>
+        <div class="addon glass rv"><div><b>Widget en la pantalla de inicio</b><p>Un recuadro fijo en la pantalla del celular, al lado de las apps, con las últimas piezas que entraron. Se ven sin abrir la app y un toque lleva a la ficha.</p></div><span class="ap">US$ 350</span><small>iOS 17 y Android 12 en adelante</small></div>
       </div>
 
       <details class="detail glass rv">
@@ -1503,7 +1864,7 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
       </div>
       <ol class="hitos">
         <li class="hito glass rv">
-          <div class="h-when"><span class="h-n">Hito 0</span><b>Al firmar</b><small>Válido hasta el 20/10</small></div>
+          <div class="h-when"><span class="h-n">Hito 0</span><b>Hasta el 20/10</b><small>Firmando hasta el 20/10</small></div>
           <div class="h-what"><h3>Aprobación y datos</h3><p>Firma de esta propuesta, anticipo no reembolsable y envío del nombre, el logo, el mail y el WhatsApp de contacto para las tiendas.</p><p class="h-ok"><b>Aprueba Fan Wheels:</b> la propuesta.</p></div>
           <div class="h-pay"><b>US$ 1.040</b><small>40 % · anticipo</small></div>
         </li>
@@ -1550,8 +1911,8 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
         <div class="glass rv"><small>Cambios</small><b>Se cotizan antes</b><p>Lo que no está en esta propuesta se presupuesta aparte y se hace solo con el visto bueno de Fan Wheels.</p></div>
         <div class="glass rv"><small>Fechas</small><b>Dependen de las respuestas</b><p>Si los datos, las aprobaciones o los clientes de prueba llegan tarde, las fechas se corren lo mismo.</p></div>
         <div class="glass rv"><small>Tiendas</small><b>La revisión no se apura</b><p>Apple y Google suelen tardar entre uno y tres días. Si rechazan algo, se corrige sin cargo y se vuelve a mandar.</p></div>
-        <div class="glass rv"><small>No incluye</small><b>Cambios en la web</b><p>Salvo la pantalla de avisos del panel. Tampoco incluye el pago dentro de la app, que se puede sumar después.</p></div>
-        <div class="glass rv"><small>Validez</small><b>Hasta el 20/10/2026</b><p>Firmando hasta el 16/10 se arranca el lunes 19. Si se firma después, el plan arranca el lunes siguiente y las fechas se corren lo mismo.</p></div>
+        <div class="glass rv"><small>No incluye</small><b>Cambios en la web</b><p>Salvo la pantalla de avisos del panel. El pedido se sigue cerrando por WhatsApp, sin pagos dentro de la app.</p></div>
+        <div class="glass rv"><small>Validez</small><b>Hasta el 20/10/2026</b><p>Firmando hasta el 20/10 se mantienen el precio con descuento, el arranque del lunes 19 de octubre y la publicación en la semana del 14 de diciembre.</p></div>
       </div>
     </section>
 
@@ -1688,7 +2049,7 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ place(current()); });
   }
   segment(document.getElementById('seg-main'), function(b){
-    ['t-tienda','t-pedido'].forEach(function(id){
+    ['t-tienda','t-pedido','t-wheelgram'].forEach(function(id){
       var t = document.getElementById(id);
       document.getElementById(t.getAttribute('aria-controls')).hidden = (t !== b);
     });
@@ -1849,6 +2210,14 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
     escena.addEventListener("aparece", () => { if (!corriendo) { corriendo = true; paso(); } });
     document.addEventListener("visibilitychange", () => { if (!document.hidden && visibles.has(escena) && !corriendo) { corriendo = true; paso(); } });
   }
+})();
+</script>
+<script>
+/* Videos: corren solo a la vista */
+(function(){
+  var demos = document.querySelectorAll('.demo'); if(!('IntersectionObserver' in window)){ demos.forEach(function(d){ d.classList.add('vivo'); }); return; }
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('vivo', e.isIntersecting); }); }, {threshold:.25});
+  demos.forEach(function(d){ io.observe(d); });
 })();
 </script>
 <script>
