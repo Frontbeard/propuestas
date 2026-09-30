@@ -617,6 +617,7 @@ td.flag{color:var(--bad);font-weight:700}
 .pm b{font-size:1.05rem;letter-spacing:-.02em}
 .pm p{font-size:.88rem;color:var(--muted);line-height:1.55}
 .pm-tag{justify-self:start;font-size:.74rem;font-weight:700;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:4px 10px;margin-top:4px}
+.wa-btn{display:flex;justify-content:center;align-items:center;width:100%;margin-top:4px;background:#25d366;color:#06240f;box-shadow:none;text-decoration:none}
 .pay-note{font-size:.86rem;color:var(--muted);text-align:center}
 
 /* Needs */
@@ -1493,13 +1494,15 @@ footer .hako a{color:var(--fg);font-weight:800}
             <canvas id="s-pad" aria-label="Espacio para firmar con el dedo o el mouse"></canvas>
             <span class="pad-hint" id="s-hint">Firmá acá con el dedo o el mouse</span>
           </div>
+          <input type="text" id="s-hp" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <label class="check" for="s-ok"><input id="s-ok" type="checkbox"><span>Leí y acepto la propuesta: alcance, precio, hitos de pago, mantenimiento, pautas de trabajo y condiciones de cancelación.</span></label>
           <p class="err" id="s-err" hidden></p>
           <button type="submit" class="btn big" id="s-submit">Aceptar presupuesto</button>
           <div class="done" id="s-done" hidden>
             <span class="stamp">Aceptado</span>
             <p id="s-summary"></p>
-            <p class="small">Mandale una captura de esta pantalla a Hako Studio por WhatsApp para confirmar el arranque.</p>
+            <p class="small" id="s-mail">Enviando la firma a Hako Studio…</p>
+            <a class="btn wa-btn" id="s-wa" href="https://wa.me/" target="_blank" rel="noopener">Avisar a Lucas por WhatsApp</a>
           </div>
         </form>
         <div class="sign glass rv hako-sign">
@@ -1702,6 +1705,34 @@ footer .hako a{color:var(--fg);font-weight:800}
       var st = document.getElementById('sign-state'); st.textContent = 'Firmado'; st.className = 'chip c-ok';
       var done = document.getElementById('s-done'); done.hidden = false;
       if(window.gsap && !reduce) gsap.fromTo(done,{y:12,opacity:0,scale:.98},{y:0,opacity:1,scale:1,duration:.6,ease:'back.out(1.6)'});
+
+      /* Aviso por WhatsApp: mensaje ya escrito */
+      var txt = 'Hola Lucas, acepto la propuesta del panel de flota de Weber Transportes (US$ 1.700).\n'
+        + 'Nombre: ' + name + (role ? ' · ' + role : '') + '\n'
+        + (doc ? 'DNI/CUIT: ' + doc + '\n' : '')
+        + 'Firmado el ' + fecha + ' a las ' + hora + '.';
+      document.getElementById('s-wa').href = 'https://wa.me/?text=' + encodeURIComponent(txt);
+
+      /* Firma en PNG con fondo blanco y trazo oscuro, para el mail */
+      var firma = '';
+      try{
+        var ex = document.createElement('canvas'), r = pad.getBoundingClientRect();
+        ex.width = Math.round(r.width*2); ex.height = Math.round(r.height*2);
+        var c2 = ex.getContext('2d'); c2.fillStyle = '#ffffff'; c2.fillRect(0,0,ex.width,ex.height);
+        c2.scale(2,2); c2.strokeStyle = '#0a0f18'; c2.lineWidth = 2.4; c2.lineCap = 'round'; c2.lineJoin = 'round';
+        strokes.forEach(function(s){ c2.beginPath(); s.forEach(function(q,i){ i ? c2.lineTo(q[0],q[1]) : c2.moveTo(q[0],q[1]); }); c2.stroke(); });
+        firma = ex.toDataURL('image/png');
+      }catch(err){}
+
+      var mailMsg = document.getElementById('s-mail');
+      var ok = function(){ mailMsg.textContent = 'Listo: a Hako Studio le llegó un mail con tu firma. Si querés, avisale también por WhatsApp.'; };
+      var fail = function(){ mailMsg.textContent = 'No se pudo enviar el aviso automático. Tocá el botón para avisarle a Lucas por WhatsApp.'; };
+      try{
+        fetch('/api/firma', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({
+          propuesta:'Panel de flota · Weber Transportes', monto:'US$ 1.700', nombre:name, cargo:role, doc:doc, fecha:fecha, hora:hora,
+          pagina: location.href, firma: firma, hp: document.getElementById('s-hp').value
+        })}).then(function(res){ return res.ok ? res.json() : {ok:false}; }).then(function(j){ (j && j.ok) ? ok() : fail(); }).catch(fail);
+      }catch(err){ fail(); }
     });
   })();
   if(!anim) return;
