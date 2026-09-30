@@ -1,0 +1,1736 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panel de Flota Weber</title>
+<meta name="description" content="Propuesta de Hako Studio: panel web para controlar la flota, los choferes, los viajes a Ushuaia y el combustible.">
+<!-- Propuesta comercial: que no la indexe nadie. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#04060b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Panel de Flota Weber">
+<meta property="og:description" content="Propuesta de Hako Studio: panel web para controlar la flota, los choferes, los viajes a Ushuaia y el combustible.">
+<meta property="og:locale" content="es_AR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=DM+Serif+Display:ital@1&family=Barlow+Condensed:wght@700&display=swap">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<style>
+/* Layout: una columna de vidrio líquido sobre luz azul; títulos grandes estilo iOS (SF Pro, Inter de respaldo) y el serif itálico de Hako para los acentos */
+:root{
+  --bg:#04060b;
+  --blob-1:#1f5fff; --blob-2:#0b2d7a; --blob-3:#6b88b4; --blob-4:#9ec3ff;
+  --fg:#f5f7fb; --muted:rgba(232,238,250,.66); --faint:rgba(232,238,250,.44); --line:rgba(255,255,255,.10);
+  --glass-1:rgba(255,255,255,.11); --glass-2:rgba(255,255,255,.035); --glass-solid:rgba(16,22,34,.62);
+  --edge:rgba(255,255,255,.16); --hi:rgba(255,255,255,.30); --hi-soft:rgba(255,255,255,.07);
+  --shadow:0 24px 60px rgba(0,0,0,.45);
+  --accent:#0a84ff; --accent-text:#64a8ff; --on-accent:#ffffff; --accent-soft:rgba(10,132,255,.18); --accent-2:#9ec3ff;
+  --ok:#30d158; --w60:#ffd60a; --w30:#ff9f0a; --bad:#ff453a;
+  --ok-bg:rgba(48,209,88,.16); --w60-bg:rgba(255,214,10,.14); --w30-bg:rgba(255,159,10,.16); --bad-bg:rgba(255,69,58,.16);
+  --road:rgba(158,195,255,.30); --grid:rgba(255,255,255,.045); --land:rgba(120,160,230,.08); --land-edge:rgba(158,195,255,.38); --map-bg:rgba(6,12,24,.5);
+  --plate-bg:#ffffff; --plate-ink:#111111; --plate-band:#1f4e9c; --plate-edge:#9aa0a6;
+  --f-sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+  --f-serif:"DM Serif Display",Georgia,serif;
+  --f-mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  --f-plate:"Barlow Condensed","Arial Narrow",sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
+  --bg:#e9eef6;
+  --blob-1:#5b8dff; --blob-2:#a9c4ff; --blob-3:#b9c6da; --blob-4:#d8e6ff;
+  --fg:#0a0f18; --muted:rgba(18,28,48,.66); --faint:rgba(18,28,48,.46); --line:rgba(15,30,60,.10);
+  --glass-1:rgba(255,255,255,.72); --glass-2:rgba(255,255,255,.42); --glass-solid:rgba(255,255,255,.66);
+  --edge:rgba(255,255,255,.85); --hi:rgba(255,255,255,.95); --hi-soft:rgba(255,255,255,.5);
+  --shadow:0 24px 60px rgba(30,50,90,.16);
+  --accent:#007aff; --accent-text:#0060d6; --on-accent:#ffffff; --accent-soft:rgba(0,122,255,.12); --accent-2:#7aa6ec;
+  --ok:#1f9d48; --w60:#9a7b00; --w30:#c46a00; --bad:#d62d23;
+  --ok-bg:rgba(52,199,89,.16); --w60-bg:rgba(255,204,0,.2); --w30-bg:rgba(255,149,0,.16); --bad-bg:rgba(255,59,48,.13);
+  --road:rgba(0,96,214,.32); --grid:rgba(15,30,60,.06); --land:rgba(255,255,255,.75); --land-edge:rgba(0,96,214,.35); --map-bg:rgba(220,230,245,.45);
+  color-scheme:light; } }
+:root[data-theme="light"]{
+  --bg:#e9eef6;
+  --blob-1:#5b8dff; --blob-2:#a9c4ff; --blob-3:#b9c6da; --blob-4:#d8e6ff;
+  --fg:#0a0f18; --muted:rgba(18,28,48,.66); --faint:rgba(18,28,48,.46); --line:rgba(15,30,60,.10);
+  --glass-1:rgba(255,255,255,.72); --glass-2:rgba(255,255,255,.42); --glass-solid:rgba(255,255,255,.66);
+  --edge:rgba(255,255,255,.85); --hi:rgba(255,255,255,.95); --hi-soft:rgba(255,255,255,.5);
+  --shadow:0 24px 60px rgba(30,50,90,.16);
+  --accent:#007aff; --accent-text:#0060d6; --on-accent:#ffffff; --accent-soft:rgba(0,122,255,.12); --accent-2:#7aa6ec;
+  --ok:#1f9d48; --w60:#9a7b00; --w30:#c46a00; --bad:#d62d23;
+  --ok-bg:rgba(52,199,89,.16); --w60-bg:rgba(255,204,0,.2); --w30-bg:rgba(255,149,0,.16); --bad-bg:rgba(255,59,48,.13);
+  --road:rgba(0,96,214,.32); --grid:rgba(15,30,60,.06); --land:rgba(255,255,255,.75); --land-edge:rgba(0,96,214,.35); --map-bg:rgba(220,230,245,.45);
+  color-scheme:light;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;overflow-x:hidden}
+.num{font-variant-numeric:tabular-nums}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+ul,ol{margin:0}
+a{color:var(--accent-text);text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+
+/* Light field */
+.field{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.72}
+.b1{width:60vw;height:60vw;max-width:720px;max-height:720px;background:var(--blob-1);top:-14%;left:-12%}
+.b2{width:54vw;height:54vw;max-width:640px;max-height:640px;background:var(--blob-2);top:32%;right:-16%}
+.b3{width:44vw;height:44vw;max-width:520px;max-height:520px;background:var(--blob-3);bottom:-14%;left:16%;opacity:.42}
+.b4{width:26vw;height:26vw;max-width:300px;max-height:300px;background:var(--blob-4);top:12%;right:20%;opacity:.32}
+.grain{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:3px 3px;opacity:.5}
+
+.page{position:relative;z-index:1}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:20px}
+
+/* Liquid glass */
+.glass{position:relative;background:linear-gradient(145deg,var(--glass-1),var(--glass-2));-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);border:1px solid var(--edge);border-radius:28px;box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--hi-soft),var(--shadow);isolation:isolate}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 60% at 12% 0%,var(--hi-soft),transparent 55%);pointer-events:none;z-index:-1}
+.glass.soft{box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--hi-soft)}
+
+/* Nav */
+.nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:20;margin:14px auto 0;width:max-content;max-width:calc(100% - 32px);border-radius:999px;display:flex;align-items:center;gap:2px;padding:6px 6px 6px 16px}
+.nav .brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.06em;font-size:.84rem;margin-right:10px}
+.sq{width:10px;height:10px;background:var(--fg);display:inline-block;border-radius:2px;flex:none}
+.nav a{color:var(--muted);font-size:.86rem;font-weight:500;padding:8px 12px;border-radius:999px;transition:background .25s,color .25s;white-space:nowrap}
+.nav a:hover{color:var(--fg);background:var(--hi-soft)}
+.nav a.cta{background:var(--accent);color:var(--on-accent);font-weight:600;margin-left:4px}
+@media (max-width:1080px){.nav a:not(.cta){display:none}}
+
+/* Hero */
+.hero{padding-block:80px 64px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
+.hero-copy{display:grid;gap:26px;justify-items:start}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:600;color:var(--muted);padding:6px 14px 6px 6px;border-radius:999px;max-width:100%}
+.kicker b{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:4px 10px;font-size:.72rem;flex:none}
+.hero h1{font-size:clamp(3rem,8vw,6.4rem);font-weight:800;letter-spacing:-.05em;line-height:.98}
+.hero h1 .line{display:block;overflow:hidden;padding-block:.02em .1em}
+.hero h1 .line span{display:inline-block}
+.hero h1 em{font-family:var(--f-serif);font-weight:400;font-style:italic;letter-spacing:-.015em;color:var(--accent-text);padding-right:.06em}
+.lead{color:var(--muted);font-size:1.1rem;line-height:1.62;max-width:60ch}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px}
+.pill{display:inline-flex;align-items:baseline;gap:7px;padding:10px 16px;border-radius:999px;font-size:.88rem;font-weight:600;line-height:1.2}
+.pill small{color:var(--muted);font-weight:500;font-size:.84rem}
+
+/* Lock screen */
+.lock{padding:30px 16px 16px;border-radius:44px;display:grid;gap:10px;width:100%;max-width:430px;justify-self:end}
+.lock-time{text-align:center;display:grid;gap:2px;margin-bottom:12px}
+.lock-time small{font-size:.92rem;color:var(--muted);font-weight:600}
+.lock-time b{font-size:4.4rem;font-weight:700;letter-spacing:-.04em;line-height:1}
+.notif{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:13px 14px;border-radius:24px;align-items:start}
+.appicon{width:40px;height:40px;border-radius:11px;background:linear-gradient(150deg,var(--accent),var(--blob-2));display:grid;place-items:center;color:#ffffff;font-weight:800;font-size:.6rem;letter-spacing:.06em}
+.notif .top{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--muted);margin-bottom:2px}
+.notif .top b{color:var(--fg);font-weight:600}
+.notif p{font-size:.88rem;line-height:1.4}
+.notif p b{font-weight:600}
+
+/* Sections */
+section{padding-block:96px}
+.sec-head{display:grid;gap:16px;margin-bottom:44px;max-width:800px}
+.eyebrow{font-size:.82rem;font-weight:600;color:var(--accent-text);letter-spacing:0}
+h2{font-size:clamp(2.2rem,5.2vw,3.8rem);font-weight:800;letter-spacing:-.045em;line-height:1.02}
+h2 em,.answer em{font-family:var(--f-serif);font-weight:400;font-style:italic;letter-spacing:-.01em;color:var(--accent-text);padding-right:.05em}
+h3{font-size:1.35rem;letter-spacing:-.03em;line-height:1.15}
+
+/* Plate */
+.plate{display:inline-grid;grid-template-rows:auto 1fr;background:var(--plate-bg);color:var(--plate-ink);border:1.5px solid var(--plate-edge);border-radius:5px;overflow:hidden;min-width:90px;text-align:center;vertical-align:middle;letter-spacing:0;line-height:1.1}
+.plate i{font-style:normal;background:var(--plate-band);color:#ffffff;font-family:var(--f-sans);font-size:6.5px;font-weight:700;letter-spacing:.12em;padding:1.5px 6px;text-transform:uppercase}
+.plate b{font-family:var(--f-plate);font-weight:700;font-size:1.05rem;letter-spacing:.09em;padding:1px 8px 2px}
+.plate{white-space:nowrap}.plate.lg{min-width:0;max-width:100%}.plate.lg i{font-size:9px;padding:3px}.plate.lg b{font-size:1.9rem;padding:2px 12px 4px}
+
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;line-height:1.3}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.c-ok{color:var(--ok);background:var(--ok-bg)} .c-60{color:var(--w60);background:var(--w60-bg)} .c-30{color:var(--w30);background:var(--w30-bg)} .c-bad{color:var(--bad);background:var(--bad-bg)}
+.new{font-size:.62rem;font-weight:700;letter-spacing:.05em;background:var(--accent-soft);color:var(--accent-text);padding:2px 7px;border-radius:999px;vertical-align:1px;margin-left:4px;white-space:nowrap}
+
+/* Segmented control */
+.seg{display:inline-flex;padding:4px;gap:2px;border-radius:999px;position:relative;max-width:100%}
+.seg button{position:relative;z-index:1;font:600 .92rem var(--f-sans);letter-spacing:-.01em;border:0;background:transparent;color:var(--muted);padding:10px 22px;border-radius:999px;cursor:pointer;transition:color .3s;white-space:nowrap}
+.seg button[aria-selected="true"]{color:var(--fg)}
+.seg .thumb{position:absolute;top:4px;bottom:4px;left:4px;width:0;border-radius:999px;background:var(--glass-1);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),0 6px 18px rgba(0,0,0,.18);transition:transform .45s cubic-bezier(.3,1.4,.5,1),width .45s cubic-bezier(.3,1.4,.5,1)}
+.seg.sm button{padding:8px 16px;font-size:.84rem}
+.demo-note{font-size:.86rem;color:var(--faint);margin-top:16px;line-height:1.5}
+
+/* Desktop window */
+.window{margin-top:26px;overflow:hidden;border-radius:26px}
+.win-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.win-bar .dots{display:flex;gap:7px}.win-bar .dots span{width:11px;height:11px;border-radius:50%}
+.win-bar .dots span:nth-child(1){background:#ff5f57}.win-bar .dots span:nth-child(2){background:#febc2e}.win-bar .dots span:nth-child(3){background:#28c840}
+.win-bar .url{margin-inline:auto;font-size:.76rem;color:var(--muted);background:var(--hi-soft);padding:4px 16px;border-radius:8px}
+.app{display:grid;grid-template-columns:212px minmax(0,1fr);min-height:600px}
+.side{border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:3px}
+.side .logo{font-weight:800;letter-spacing:.06em;font-size:.9rem;padding:4px 10px 18px;display:flex;gap:8px;align-items:center}
+.side .logo .sq{background:var(--accent)}
+.side button{all:unset;cursor:pointer;padding:9px 12px;border-radius:12px;font-size:.9rem;font-weight:500;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px;transition:background .25s,color .25s}
+.side button:hover{background:var(--hi-soft);color:var(--fg)}
+.side button[aria-selected="true"]{background:var(--accent);color:var(--on-accent);font-weight:600}
+.side button:focus-visible{outline:2px solid var(--accent)}
+.side .badge{font-size:.7rem;background:var(--bad);color:#ffffff;border-radius:999px;padding:1px 7px;font-weight:700}
+.side .who{margin-top:auto;padding:12px 8px 4px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.who-txt{display:grid;gap:1px;line-height:1.25;min-width:0}
+.who-txt b{font-size:.86rem;font-weight:600}
+.who-txt small{font-size:.74rem;color:var(--faint)}
+.photo-ph{width:38px;height:38px;border-radius:50%;flex:none;overflow:hidden;background:linear-gradient(150deg,var(--accent-2),var(--accent));border:2px solid var(--edge);box-shadow:0 4px 12px rgba(0,0,0,.25);position:relative}
+.photo-ph svg{width:100%;height:100%;display:block}
+.photo-ph::after{content:"";position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:var(--ok);border:2px solid var(--bg)}
+.main{padding:24px;min-width:0}
+.view{display:grid;gap:18px}
+.main-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.main-head h4{font-size:1.7rem;font-weight:800;letter-spacing:-.04em}
+.select{font-size:.82rem;font-weight:500;border-radius:999px;padding:7px 14px;color:var(--fg);background:var(--hi-soft);border:1px solid var(--line);white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{padding:16px;border-radius:20px;display:grid;gap:6px;background:var(--hi-soft);border:1px solid var(--line);min-width:0}
+.kpi small{font-size:.76rem;color:var(--muted);font-weight:500}
+.kpi b{font-size:1.7rem;line-height:1.05;font-weight:700;letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi em{font-style:normal;font-size:.76rem;color:var(--faint);line-height:1.35}
+.kpi em.up{color:var(--ok)}
+.spark{height:28px;width:100%;display:block}
+.panel{border-radius:20px;background:var(--hi-soft);border:1px solid var(--line);min-width:0;overflow:hidden}
+.panel-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line);font-weight:600;font-size:.92rem}
+.panel-h span{font-weight:400;color:var(--faint);font-size:.78rem}
+.tbl-wrap{overflow:hidden}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+th,td{padding:10px 12px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line);vertical-align:middle}
+th.l,td.l{text-align:left}
+td.l{white-space:normal}
+th{font-size:.72rem;color:var(--muted);font-weight:500}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+td.flag{color:var(--bad);font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+.row{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);font-size:.86rem;line-height:1.35}
+.row:last-child{border-bottom:0}
+.row .grow{flex:1;min-width:0}
+.row .grow small{display:block;color:var(--faint);font-size:.76rem;margin-top:2px}
+.bars{display:grid;gap:12px;padding:16px}
+.bar{display:grid;grid-template-columns:78px minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:.82rem}
+.bar .track{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar .fill{height:100%;background:linear-gradient(90deg,var(--accent-2),var(--accent));border-radius:99px;transform-origin:left}
+.bar .fill.hot{background:linear-gradient(90deg,var(--w30),var(--bad))}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+
+.row .chip{min-width:92px;justify-content:center}
+
+/* Perfil chofer */
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+.pick button{font:500 .86rem var(--f-sans);letter-spacing:-.01em;color:var(--muted);background:var(--hi-soft);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;transition:background .25s,color .25s}
+.pick button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.prof{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;align-items:center;padding:18px}
+.p-av{width:76px;height:76px;border-radius:50%;overflow:hidden;background:linear-gradient(150deg,var(--accent-2),var(--accent));border:2px solid var(--edge)}
+.p-av svg{width:100%;height:100%;display:block}
+.p-main{display:grid;gap:12px;min-width:0}
+.p-name{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.p-name b{font-size:1.5rem;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.p-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.p-meta > span{display:grid;gap:4px;align-content:start;min-width:0}
+.p-meta small{font-size:.74rem;color:var(--muted)}
+.p-meta b{font-size:.92rem;font-weight:600;line-height:1.3}
+.p-meta .plate{justify-self:start}
+.p-meta .plate b{font-size:.95rem}
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px}
+.dcard{display:grid;grid-template-rows:auto 1fr auto;gap:12px;padding:14px;border-radius:16px;background:var(--hi-soft);border:1px solid var(--line);min-width:0}
+.d-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.d-ic{width:34px;height:34px;border-radius:10px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center}
+.d-ic svg{width:20px;height:20px}
+.d-txt{display:grid;gap:3px;align-content:start}
+.d-txt b{font-size:.94rem;letter-spacing:-.02em;line-height:1.25}
+.d-txt small{font-size:.76rem;color:var(--faint);line-height:1.35}
+.d-date{font-size:.8rem;color:var(--muted);margin-top:4px}
+.d-act{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mini{font:600 .78rem var(--f-sans);text-align:center;color:var(--fg);background:var(--hi-soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;white-space:nowrap}
+.mini.pri{background:var(--accent-soft);color:var(--accent-text);border-color:transparent}
+.mini:focus-within,.mini:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:14px}
+.ph{margin:0;display:grid;gap:8px;min-width:0}
+.ph-img{aspect-ratio:4/3;max-width:100%;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,var(--hi-soft),var(--accent-soft));border:1px solid var(--line);display:grid;place-items:center}
+.ph-img svg{width:78%;height:auto}
+.ph-img img{width:100%;height:100%;object-fit:cover;display:block}
+.ph figcaption{display:grid;gap:2px;line-height:1.3}
+.ph figcaption b{font-size:.86rem;font-weight:600}
+.ph figcaption small{font-size:.74rem;color:var(--faint)}
+.panel-h .mini{font-size:.76rem;padding:6px 12px}
+
+/* Maps */
+.armap{display:block}
+.armap text{paint-order:stroke;stroke:var(--bg);stroke-linejoin:round;font-family:var(--f-sans);letter-spacing:0}
+#m-map .armap text{stroke-width:2.4px}
+.map-wrap .armap text{stroke-width:1.5px}
+.pulse{transform-origin:center;transform-box:fill-box}
+.map-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--map-bg)}
+.map-wrap .map-box{display:grid;place-items:center;padding:10px;min-width:0}
+.map-wrap .armap{width:100%;height:auto;max-height:540px}
+.map-side{border-left:1px solid var(--line);display:grid;align-content:start}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+
+/* Rutas */
+.rutas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.map-card{padding:18px;border-radius:32px;display:grid;gap:14px}
+.map-card .armap{width:100%;height:auto;max-height:780px;margin-inline:auto}
+.map-card #m-map{display:grid;place-items:center;border-radius:22px;background:var(--map-bg);padding:12px 6px}
+.map-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.8rem;color:var(--muted);padding-inline:6px}
+.map-legend span{display:inline-flex;align-items:center;gap:7px}
+.map-legend i{width:18px;height:3px;border-radius:2px;display:inline-block}
+.trips{display:grid;gap:14px}
+.trip{padding:18px 20px;border-radius:24px;display:grid;gap:12px}
+.trip-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.trip-top div{display:grid;gap:3px;min-width:0}
+.trip-top b{font-size:1.02rem;letter-spacing:-.02em}
+.trip-top small{font-size:.8rem;color:var(--muted)}
+.trip-top .who-t{font-weight:600;color:var(--accent-text)}
+.trip-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.trip-bar div{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent-2),var(--accent));transform-origin:left}
+.trip-bar div.warn{background:linear-gradient(90deg,var(--w60),var(--w30))}
+.trip-meta{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.month{padding:20px;border-radius:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.month div{display:grid;gap:4px}
+.month b{font-size:1.6rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+.month small{font-size:.78rem;color:var(--muted);line-height:1.3}
+
+/* Phones */
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:26px 0 22px}
+.phones::-webkit-scrollbar{display:none}
+.phone-col{display:grid;gap:16px;align-content:start;min-width:0}
+.phone-col p{font-size:.88rem;color:var(--muted);line-height:1.5}
+.phone-col p b{color:var(--fg);display:block;font-size:1rem;letter-spacing:-.02em;margin-bottom:2px}
+.phone{border-radius:46px;height:590px;overflow:hidden;display:flex;flex-direction:column;padding:8px}
+.screen{flex:1;border-radius:38px;background:var(--glass-solid);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.island{width:92px;height:26px;border-radius:99px;background:#000000;margin:10px auto 0;position:relative;z-index:1}
+.ph-status{display:flex;justify-content:space-between;padding:0 24px;margin-top:-24px;font-size:.74rem;font-weight:700;font-variant-numeric:tabular-nums;height:22px;align-items:center}
+.ph-body{flex:1;padding:20px 16px 14px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.ph-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ph-title{font-size:1.7rem;font-weight:800;letter-spacing:-.045em;line-height:1.05}
+.fld{display:grid;gap:5px;font-size:.74rem;color:var(--muted)}
+.fld .in{border-radius:14px;padding:11px 13px;color:var(--fg);font-size:.92rem;background:var(--hi-soft);border:1px solid var(--line)}
+.btn{background:var(--accent);color:var(--on-accent);font-weight:600;border-radius:16px;padding:14px;text-align:center;font-size:.94rem;box-shadow:0 8px 20px rgba(10,132,255,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+.deadline{border-radius:22px;background:var(--hi-soft);border:1px solid var(--line);padding:14px;display:grid;gap:8px}
+.deadline .big{font-size:2.1rem;font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--w30)}
+.dl-track{height:7px;border-radius:99px;background:var(--line);overflow:hidden}
+.dl-track div{height:100%;width:76%;background:linear-gradient(90deg,var(--w60),var(--w30));border-radius:99px;transform-origin:left}
+.tl{list-style:none;padding:0;display:grid}
+.tl li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;position:relative;padding-bottom:7px;font-size:.84rem;line-height:1.3}
+.tl li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent);margin-top:4px;margin-left:4px;position:relative;z-index:1}
+.tl li::after{content:"";position:absolute;left:8px;top:14px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::after{display:none}
+.tl li.now::before{background:var(--bg);box-shadow:0 0 0 2.5px var(--accent)}
+.tl li.next::before{background:var(--faint)}
+.tl li small{display:block;color:var(--faint);font-size:.74rem;margin-top:1px}
+.photo{border-radius:20px;height:122px;display:grid;place-items:center;background:var(--hi-soft);border:1px dashed var(--edge);overflow:hidden}
+.ticket{width:92px;height:106px;background:#ffffff;color:#333333;transform:rotate(-4deg);font-family:var(--f-mono);font-size:6px;padding:7px;line-height:1.5;box-shadow:0 6px 16px rgba(0,0,0,.3);text-align:left;letter-spacing:0}
+.ticket hr{border:0;border-top:1px dashed #999999;margin:3px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.doc{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:16px;background:var(--hi-soft);border:1px solid var(--line);font-size:.86rem;line-height:1.3}
+.doc .ic{width:30px;height:36px;border-radius:6px;background:var(--accent-soft);display:grid;place-items:center;font-size:.55rem;font-weight:700;color:var(--accent-text);flex:none}
+.doc .grow{flex:1;min-width:0}.doc small{display:block;color:var(--faint);font-size:.72rem;margin-top:1px}
+.doc .dl{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#ffffff;display:grid;place-items:center;font-size:.8rem;font-weight:700;flex:none}
+.tabbar{margin:0 12px 12px;border-radius:999px;display:flex;justify-content:space-around;padding:9px 6px;font-size:.68rem;color:var(--muted);font-weight:500}
+.tabbar span.on{color:var(--accent-text);font-weight:700}
+
+.webnote{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:18px 20px;border-radius:22px;margin-top:22px;max-width:880px}
+.wn-ic{width:44px;height:44px;border-radius:13px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center}
+.wn-ic svg{width:24px;height:24px}
+.webnote b{display:block;font-size:1rem;letter-spacing:-.02em;margin-bottom:4px;line-height:1.3}
+.webnote p{font-size:.9rem;color:var(--muted);line-height:1.55}
+
+/* Alerts */
+.al-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}
+.al-bar p{font-size:.88rem;color:var(--muted)}
+.alerts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.alert{padding:20px;border-radius:24px;display:flex;flex-direction:column;gap:12px}
+.alert[hidden]{display:none}
+.al-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.al-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.al-ic svg{width:22px;height:22px}
+.al-ic.r{background:var(--bad-bg);color:var(--bad)} .al-ic.o{background:var(--w30-bg);color:var(--w30)} .al-ic.y{background:var(--w60-bg);color:var(--w60)} .al-ic.b{background:var(--accent-soft);color:var(--accent-text)}
+.src{font-size:.7rem;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.src.s2{color:var(--accent-text);border-color:var(--accent-soft);background:var(--accent-soft)}
+.alert h3{font-size:1.08rem;line-height:1.2}
+.alert p{font-size:.88rem;color:var(--muted);line-height:1.5}
+.al-foot{display:flex;justify-content:space-between;gap:8px;font-size:.76rem;color:var(--faint);border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+
+/* Roles */
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.role{padding:30px;display:grid;gap:20px;grid-template-rows:auto 1fr auto}
+.role .who-line{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.role ul{align-self:start;padding:0;list-style:none;display:grid;gap:11px;color:var(--muted);line-height:1.45}
+.role li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px}
+.role li::before{content:"✓";color:var(--accent-text);font-weight:700}
+.role li.no::before{content:"–";color:var(--faint)}
+.role ul b{color:var(--fg);font-weight:600}
+.cred{font-family:var(--f-mono);font-size:.78rem;line-height:1.5;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;letter-spacing:0}
+
+/* Sitrack */
+.sit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
+.sit-card{padding:34px;display:grid;gap:22px;align-content:start}
+.answer{font-size:clamp(2rem,4.2vw,3.1rem);font-weight:800;letter-spacing:-.05em;line-height:1.02}
+.callout{padding:18px 20px;border-radius:20px;background:var(--accent-soft);display:grid;gap:6px}
+.callout b{font-size:.96rem}
+.callout p{color:var(--muted);font-size:.92rem;line-height:1.55}
+.flow{list-style:none;padding:10px 30px;margin:0;display:grid;grid-auto-rows:1fr;counter-reset:f}
+.flow li{counter-increment:f;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:20px 0;border-bottom:1px solid var(--line);align-items:center}
+.flow li:last-child{border-bottom:0}
+.flow li::before{content:counter(f);width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:700;font-size:.86rem}
+.flow li b{display:block;margin-bottom:4px;letter-spacing:-.02em}
+.flow li span{color:var(--muted);font-size:.93rem;line-height:1.55}
+
+/* Scope */
+.scope{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.scope > div{padding:26px;display:grid;gap:12px;align-content:start;border-radius:24px}
+.scope ul{padding-left:1.05em;display:grid;gap:8px;color:var(--muted);font-size:.93rem;line-height:1.5}
+.scope .tag{font-size:.76rem;font-weight:600;color:var(--accent-text)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px}
+.notes div{display:grid;gap:6px;align-content:start;font-size:.93rem;color:var(--muted);line-height:1.55}
+.notes b{color:var(--fg);letter-spacing:-.02em}
+
+/* Gantt */
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.86rem;color:var(--muted);margin-bottom:16px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:26px;height:10px;border-radius:99px;display:inline-block}
+.lg-s{background:var(--accent)} .lg-c{background:var(--accent-2)} .lg-o{border:2px dashed var(--accent)} .lg-t{background:var(--ok)}
+.gantt-wrap{overflow:hidden;border-radius:26px}
+.gantt{display:grid;grid-template-columns:220px repeat(7,minmax(0,1fr));min-width:0}
+.gantt > div{padding:11px 12px;border-bottom:1px solid var(--line);font-size:.85rem}
+.gantt .wk{font-size:.74rem;color:var(--muted);text-align:center;font-weight:600;border-left:1px solid var(--line)}
+.gantt .lbl{line-height:1.3}
+.gantt .lbl b{display:block;font-size:.92rem;letter-spacing:-.02em}
+.gantt .lbl small{color:var(--faint);font-size:.76rem}
+.gantt .bar-c{display:flex;align-items:center;padding:11px 5px;border-left:1px solid var(--line)}
+.gantt .gb{height:16px;border-radius:99px;background:var(--accent);width:100%;transform-origin:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.gantt .gb.comp{background:var(--accent-2)}
+.gantt .gb.opt{background:transparent;border:2px dashed var(--accent);box-shadow:none}
+.gantt .gb.test{background:var(--ok)}
+.gantt .end{grid-column:1/-1;border-bottom:0;color:var(--muted);font-size:.86rem;padding:14px 16px}
+.milestones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.ms{padding:20px 22px;border-radius:22px;display:grid;gap:6px}
+.ms small{font-size:.8rem;color:var(--muted);font-weight:500}
+.ms b{font-size:1.45rem;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.ms span{font-size:.88rem;color:var(--muted);line-height:1.45}
+
+/* Budget */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.plan{padding:30px;display:grid;gap:22px;align-content:start}
+.plan-rec{border:1.5px solid var(--accent);box-shadow:inset 0 1px 0 var(--hi),0 0 0 6px var(--accent-soft),var(--shadow)}
+.plan-top{display:grid;gap:8px}
+.plan-name{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.plan-name span{font-size:1rem;font-weight:700;letter-spacing:-.02em}
+.rec{font-size:.72rem;font-weight:700;background:var(--accent);color:var(--on-accent);border-radius:999px;padding:4px 10px}
+.price{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
+.price b{font-size:3.5rem;line-height:1;font-weight:800;letter-spacing:-.055em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price s{font-size:1.15rem;color:var(--faint);font-weight:600}
+.plan-top small{color:var(--muted);font-size:.88rem;line-height:1.4}
+.save{font-size:.76rem;font-weight:700;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:4px 10px;width:max-content;max-width:100%}
+.plan ul{padding:0;list-style:none;display:grid;gap:10px;color:var(--muted);font-size:.94rem;line-height:1.45}
+.plan li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px}
+.plan li::before{content:"✓";color:var(--accent-text);font-weight:700}
+.plan ul b{color:var(--fg);font-weight:600}
+.pays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pays div{background:var(--hi-soft);border:1px solid var(--line);border-radius:16px;padding:12px 13px;display:grid;gap:5px;align-content:start}
+.pays b{font-size:1.35rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+.pays span{font-size:.76rem;color:var(--muted);line-height:1.4}
+.extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.extras > div{padding:22px;display:grid;gap:8px;align-content:start;border-radius:24px}
+.extras small{font-size:.8rem;font-weight:600;color:var(--accent-text)}
+.extras b{font-size:1.6rem;line-height:1.05;font-weight:800;letter-spacing:-.04em}
+.extras p{color:var(--muted);font-size:.9rem;line-height:1.5}
+.detail{margin-top:20px;border-radius:24px}
+.detail summary{cursor:pointer;padding:18px 22px;font-weight:600;font-size:.94rem;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.detail summary::-webkit-details-marker{display:none}
+.detail summary::after{content:"+";color:var(--accent-text);font-weight:700;font-size:1.1rem;line-height:1}
+.detail[open] summary::after{content:"–"}
+.detail[open] summary{border-bottom:1px solid var(--line)}
+.btable td,.btable th{padding:13px 18px}
+.btable td:first-child{white-space:normal;min-width:220px;line-height:1.35}
+.btable td:first-child b{display:block;font-weight:600}
+.btable td:first-child small{color:var(--faint);font-size:.78rem}
+.btable tr.sub td{font-weight:700;background:var(--hi-soft)}
+.btable tr.disc td{color:var(--ok);font-weight:600}
+.fine{font-size:.86rem;color:var(--faint);margin-top:18px;line-height:1.5}
+
+.deal{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.side-col{display:grid;gap:20px}
+.cols{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+.support{padding:26px;border-radius:28px;display:grid;gap:14px;align-content:start}
+.deal .support{grid-template-rows:auto auto auto auto auto 1fr}
+.deal .support > p:last-child{align-self:end}
+.support small{font-size:.82rem;font-weight:600;color:var(--accent-text)}
+.support p{font-size:.88rem;color:var(--muted);line-height:1.5}
+.support p.big{font-size:1.15rem;color:var(--fg);font-weight:600;letter-spacing:-.02em;line-height:1.35}
+.support ul{padding:0;list-style:none;display:grid;gap:9px;color:var(--muted);font-size:.92rem;line-height:1.45}
+.support li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px}
+.support li::before{content:"✓";color:var(--accent-text);font-weight:700}
+.price.sm b{font-size:2.8rem}
+.price.sm span{color:var(--muted);font-size:1rem;font-weight:500}
+.addons-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin:52px 0 18px}
+.addons-head h3{font-size:1.7rem;font-weight:800;letter-spacing:-.04em}
+.addons-head p{font-size:.88rem;color:var(--muted)}
+.addons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.addon{padding:22px;border-radius:24px;display:grid;gap:12px;align-content:start;grid-template-rows:auto auto 1fr}
+.addon b{font-size:1.05rem;letter-spacing:-.02em;display:block;margin-bottom:4px}
+.addon p{font-size:.88rem;color:var(--muted);line-height:1.5}
+.ap{font-size:1.5rem;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--accent-text)}
+.addon small{font-size:.78rem;color:var(--faint);align-self:end;line-height:1.4}
+
+/* Hitos */
+.hitos{list-style:none;padding:0;display:grid;gap:12px}
+.hito{display:grid;grid-template-columns:170px minmax(0,1fr) 150px;gap:24px;align-items:start;padding:22px 24px;border-radius:24px}
+.hito.hl{border-color:var(--accent);box-shadow:inset 0 1px 0 var(--hi),0 0 0 4px var(--accent-soft),var(--shadow)}
+.h-when{display:grid;gap:3px}
+.h-n{font-size:.76rem;font-weight:700;color:var(--accent-text);letter-spacing:.02em}
+.h-when b{font-size:1.15rem;letter-spacing:-.03em;line-height:1.2}
+.h-when small{font-size:.8rem;color:var(--muted)}
+.h-what{display:grid;gap:8px}
+.h-what h3{font-size:1.2rem}
+.h-what p{font-size:.92rem;color:var(--muted);line-height:1.55}
+.h-what .h-ok{font-size:.84rem}
+.h-what .h-ok b{color:var(--fg);font-weight:600}
+.h-pay{display:grid;gap:3px;text-align:right}
+.h-pay b{font-size:1.6rem;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.h-pay small{font-size:.8rem;color:var(--muted)}
+.h-pay.muted b{color:var(--faint)}
+.h-total{margin-top:16px;padding:20px 24px;border-radius:24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.h-total span{font-weight:600}
+.h-total b{font-size:2rem;font-weight:800;letter-spacing:-.05em;margin-left:auto;font-variant-numeric:tabular-nums}
+.h-total small{flex-basis:100%;text-align:right;color:var(--muted);font-size:.84rem}
+
+/* Pautas */
+.pautas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pautas > div{padding:22px;border-radius:24px;display:grid;gap:6px;align-content:start}
+.pautas small{font-size:.78rem;font-weight:600;color:var(--accent-text)}
+.pautas b{font-size:1.1rem;letter-spacing:-.025em;line-height:1.25}
+.pautas p{font-size:.9rem;color:var(--muted);line-height:1.55}
+
+.cancel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cancel > div{padding:22px;border-radius:24px;display:grid;gap:6px;grid-template-rows:auto auto 1fr auto}
+.cancel .art{margin-top:10px}
+.law-by{display:inline-block;margin-top:8px;color:var(--fg);font-weight:600}
+.law-note{margin-top:20px;font-size:.86rem;color:var(--muted);line-height:1.6;max-width:90ch}
+.cancel small{font-size:.78rem;font-weight:600;color:var(--accent-text)}
+.cancel b{font-size:1.1rem;letter-spacing:-.025em;line-height:1.25}
+.cancel p{font-size:.9rem;color:var(--muted);line-height:1.55}
+
+/* Marco legal */
+.law{margin-top:20px;padding:26px;border-radius:28px;display:grid;gap:20px}
+.law-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.law-head div{display:grid;gap:4px}
+.law-head small{font-size:.8rem;font-weight:600;color:var(--accent-text)}
+.law-head b{font-size:1.3rem;letter-spacing:-.03em;line-height:1.2}
+.law-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.law-grid > div{display:grid;grid-template-rows:auto auto 1fr;gap:6px;padding:16px 18px;border-radius:18px;background:var(--hi-soft);border:1px solid var(--line)}
+.art{justify-self:start;font-size:.72rem;font-weight:700;color:var(--accent-text);background:var(--accent-soft);border-radius:999px;padding:3px 10px;letter-spacing:.01em}
+.law-grid b{font-size:1rem;letter-spacing:-.02em}
+.law-grid p{font-size:.88rem;color:var(--muted);line-height:1.55}
+
+/* Llamada */
+.talk-sec{padding-block:0 24px}
+.talk{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:20px;align-items:center;padding:24px 26px;border-radius:28px}
+.talk-ic{color:var(--accent-text)}
+.talk-ic{width:56px;height:56px;border-radius:16px;background:var(--accent-soft);display:grid;place-items:center}
+.talk-ic svg{width:28px;height:28px}
+.talk-txt{display:grid;gap:4px}
+.talk-txt small{font-size:.8rem;font-weight:600;color:var(--accent-text)}
+.talk-txt b{font-size:1.3rem;letter-spacing:-.03em;line-height:1.2}
+.talk-txt p{font-size:.9rem;color:var(--muted);line-height:1.55;max-width:60ch}
+.talk-btn{display:inline-flex;justify-content:center;padding:14px 26px;white-space:nowrap;color:var(--on-accent)}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.hero-cta span{font-size:.88rem;color:var(--muted)}
+.cal-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;color:var(--on-accent)}
+.cal-btn svg{width:18px;height:18px;color:var(--on-accent)}
+.foot-cal{color:var(--accent-text);font-weight:600}
+
+/* Aceptación */
+.sign-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+.sign{padding:28px;border-radius:28px;display:grid;gap:18px;align-content:start}
+.hako-sign{grid-template-rows:auto auto auto 1fr}
+.hako-sign .sum-list{align-self:end}
+.sign-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.sign-head b{font-size:1.15rem;letter-spacing:-.025em}
+.f-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fld2{display:grid;gap:6px;font-size:.8rem;font-weight:500;color:var(--muted)}
+.fld2 input{font:500 .95rem var(--f-sans);color:var(--fg);background:var(--hi-soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;min-width:0;letter-spacing:-.01em}
+.fld2 input::placeholder{color:var(--faint)}
+.fld2 input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.pad-wrap{position:relative;display:grid;gap:6px}
+.pad-top{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;font-weight:500;color:var(--muted)}
+.linkbtn{all:unset;cursor:pointer;color:var(--accent-text);font-weight:600;font-size:.82rem;padding:4px 6px;border-radius:8px}
+.linkbtn:focus-visible{outline:2px solid var(--accent)}
+#s-pad{display:block;width:100%;height:170px;border-radius:18px;background:var(--hi-soft);border:1.5px dashed var(--edge);touch-action:none;cursor:crosshair}
+.pad-hint{position:absolute;left:0;right:0;top:calc(50% + 10px);text-align:center;font-size:.86rem;color:var(--faint);pointer-events:none}
+.check{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-size:.9rem;color:var(--muted);line-height:1.5;cursor:pointer}
+.check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent)}
+.err{font-size:.86rem;color:var(--bad);font-weight:500}
+.btn.big{border:0;font:600 1rem var(--f-sans);padding:16px;cursor:pointer;width:100%}
+.btn.big:disabled{opacity:.5;cursor:default}
+.done{display:grid;gap:8px;justify-items:start;padding:18px;border-radius:20px;background:var(--ok-bg)}
+.stamp{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;color:var(--ok);border:2px solid var(--ok);border-radius:8px;padding:4px 10px;transform:rotate(-2deg)}
+.done p{font-size:.92rem;line-height:1.5}
+.done p.small{font-size:.84rem;color:var(--muted)}
+.sig-hako{font-family:var(--f-serif);font-style:italic;font-size:2.6rem;line-height:1.1;height:170px;display:grid;place-items:center;border-radius:18px;background:var(--hi-soft);border:1.5px solid var(--line);color:var(--fg)}
+.sig-data{margin:0;display:grid;gap:10px}
+.sig-data div{display:flex;justify-content:space-between;gap:12px;font-size:.9rem}
+.sig-data dt{color:var(--muted)}
+.sig-data dd{margin:0;font-weight:600;text-align:right}
+.sum-list{display:grid;border-top:1px solid var(--line);padding-top:8px}
+.sum-list div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:.9rem;border-bottom:1px solid var(--line)}
+.sum-list div:last-child{border-bottom:0}
+.sum-list span{color:var(--muted)}
+.sum-list b{font-variant-numeric:tabular-nums}
+
+.split{display:grid;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.split div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;background:var(--hi-soft)}
+.split div + div{border-top:1px solid var(--line)}
+.split span{font-size:.9rem;font-weight:500;line-height:1.3}
+.split span small{display:block;font-size:.76rem;color:var(--muted);font-weight:400;margin-top:2px}
+.split b{font-size:1.05rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Needs */
+.needs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.needs > div{padding:22px;border-radius:24px;display:grid;gap:10px;align-content:start}
+.needs .ico{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;font-weight:800;font-size:.78rem}
+.needs b{font-size:1.05rem;letter-spacing:-.02em}
+.needs p{color:var(--muted);font-size:.9rem;line-height:1.5}
+
+footer{padding-block:30px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.86rem;color:var(--faint);border-top:1px solid var(--line)}
+footer .hako{color:var(--fg);font-weight:600}
+footer .hako a{color:var(--fg);font-weight:800}
+
+@media (max-width: 1100px){
+  .phones{grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:28px}
+}
+@media (max-width: 760px){
+  .gantt{grid-template-columns:repeat(7,minmax(0,1fr));min-width:0}
+  .gantt .wk:first-child,.gantt .lbl{grid-column:1/-1;border-left:0}
+  .gantt .lbl{padding-bottom:2px;border-bottom:0}
+  .gantt .wk{font-size:.66rem;padding:10px 2px}
+  .gantt .bar-c{padding:6px 3px 14px}
+  .gantt .wk:nth-child(2),.gantt .bar-c:first-of-type{border-left:0}
+  table.rt thead{display:none}
+  table.rt,table.rt tbody,table.rt tr,table.rt td{display:block;width:100%}
+  table.rt tr{padding:10px 14px;border-bottom:1px solid var(--line)}
+  table.rt tr:last-child{border-bottom:0}
+  table.rt td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 0;border:0;text-align:right;white-space:normal}
+  table.rt td::before{content:attr(data-l);font-size:.74rem;color:var(--muted);font-weight:500;text-align:left}
+  table.rt td:first-child{font-weight:600}
+}
+@media (max-width: 1040px){
+  .alerts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rutas{grid-template-columns:1fr}
+  .map-card .armap{max-height:640px}
+}
+@media (max-width: 920px){
+  .hero,.sit,.roles,.plans{grid-template-columns:1fr}
+  .hero{padding-block:56px 40px;gap:40px}
+  .lock{justify-self:center}
+  .app{grid-template-columns:1fr;min-height:0}
+  .side{flex-direction:row;flex-wrap:wrap;gap:6px;border-right:0;border-bottom:1px solid var(--line);padding:10px}
+  .side .logo,.side .who{display:none}
+  .side button{white-space:nowrap;flex:none}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .docs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .p-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two,.map-wrap{grid-template-columns:1fr}
+  .map-side{border-left:0;border-top:1px solid var(--line)}
+  .scope,.notes,.extras,.milestones,.deal,.sign-grid{grid-template-columns:1fr}
+  .pautas,.cancel{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .talk{grid-template-columns:56px minmax(0,1fr)}
+  .talk-btn{grid-column:1/-1}
+  .hito{grid-template-columns:140px minmax(0,1fr);}
+  .h-pay{grid-column:2;text-align:left;display:flex;align-items:baseline;gap:10px}
+  .addons{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .needs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  section{padding-block:72px}
+}
+@media (max-width: 560px){
+  .wrap{padding-inline:16px}
+  .phones{grid-template-columns:minmax(0,300px)}
+  .needs,.addons,.pautas,.cancel,.f-row,.law-grid{grid-template-columns:1fr}
+  .law{padding:20px}
+  .talk{grid-template-columns:1fr;padding:22px}
+  .hito{grid-template-columns:1fr;gap:12px;padding:20px}
+  .h-pay{grid-column:auto}
+  .sign{padding:20px}
+  .sig-hako{font-size:2.2rem}
+  .cols{grid-template-columns:1fr}
+  .alerts{grid-template-columns:1fr}
+  .btable td,.btable th{padding:11px 10px}
+  .btable td:first-child{min-width:0}
+  .main{padding:14px}
+  .docs{grid-template-columns:1fr}
+  .photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prof{grid-template-columns:1fr;justify-items:start}
+  section{padding-block:60px}
+  .sec-head{margin-bottom:32px;gap:12px}
+  .pays{grid-template-columns:1fr}
+  .role,.plan,.sit-card{padding:22px}
+  .flow{padding:4px 20px}
+  .price b{font-size:2.9rem}
+  .kpi b{font-size:1.4rem}
+  .month{grid-template-columns:1fr 1fr 1fr;padding:16px}
+  .month b{font-size:1.3rem}
+  .lock{padding:24px 12px 12px;border-radius:38px}
+  .lock-time b{font-size:3.6rem}
+  .lead{font-size:1.02rem}
+  .hero-meta{display:grid;grid-template-columns:1fr;width:100%}
+  .hero-meta .pill{font-size:.84rem;padding:11px 16px;justify-content:space-between}
+  .hero-cta{width:100%}
+  .cal-btn{width:100%;justify-content:center}
+  .hero-cta span{width:100%;text-align:center}
+  .nav{padding-left:14px}
+}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+</style>
+
+<div class="field" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+  <div class="grain"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-speed" viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 16l4.5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.8" fill="currentColor"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v6M14 9v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></symbol>
+  <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M5 20V5a1.5 1.5 0 0 1 1.5-1.5h6A1.5 1.5 0 0 1 14 5v15M3.5 20h12M7.5 7.5h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 9h2.5a1.5 1.5 0 0 1 1.5 1.5V16a1.5 1.5 0 0 0 3 0V8l-2.5-2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.5h6M9 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 13l1.8 1.8L15 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L20.5 9l.6.6a5 5 0 0 1-6.3 6.3L9 21.7a2 2 0 0 1-2.8-2.8L12 13.2a5 5 0 0 1 6.3-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="page">
+  <nav class="nav glass" aria-label="Secciones">
+    <span class="brand"><span class="sq"></span>HAKO</span>
+    <a href="#preview">Vista previa</a>
+    <a href="#rutas">Rutas</a>
+    <a href="#alertas">Alertas</a>
+    <a href="#hitos">Hitos</a>
+    <a href="#presupuesto">Presupuesto</a>
+    <a href="#cancelacion">Cancelación</a>
+    <a href="#aceptacion" class="cta">Aceptar</a>
+  </nav>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-copy">
+        <span class="kicker glass soft h-in"><b>Propuesta</b>Panel de gestión de flota · 29/09/2026</span>
+        <h1>
+          <span class="line"><span>Toda la flota,</span></span>
+          <span class="line"><span><em>en un solo</em></span></span>
+          <span class="line"><span>panel.</span></span>
+        </h1>
+        <p class="lead h-in">Un sistema propio en la web para controlar camiones, choferes, viajes, combustible, gastos y vencimientos. La oficina lo usa desde la computadora. Cada chofer entra desde el celular con la patente de su unidad, carga sus tickets, baja sus papeles y ve cuánto le queda para entregar.</p>
+        <div class="hero-meta h-in">
+          <span class="pill glass soft">2 accesos <small>oficina y choferes</small></span>
+          <span class="pill glass soft">5 choferes <small>con su unidad</small></span>
+          <span class="pill glass soft">2/11 al 18/12 <small>7 semanas</small></span>
+        </div>
+        <div class="hero-cta h-in"><a class="btn cal-btn" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Agendar una llamada</a><span>30 minutos por Google Meet para revisar la propuesta</span></div>
+      </div>
+      <div class="lock glass" aria-label="Avisos de ejemplo en el celular de la oficina">
+        <div class="lock-time"><small>Martes 29 de septiembre</small><b class="num">17:56</b></div>
+        <div class="notif glass soft n-in"><span class="appicon">FLOTA</span><div><div class="top"><b>Ticket cargado</b><span>ahora</span></div><p><b>Gonzalo</b> cargó 380 L en YPF Caleta Olivia. $ 627.000.</p></div></div>
+        <div class="notif glass soft n-in"><span class="appicon">FLOTA</span><div><div class="top"><b>Plazo de entrega</b><span>hace 20 min</span></div><p>Viaje 0412 a Ushuaia: <b>queda 1 día</b>. Llega en 13 h.</p></div></div>
+        <div class="notif glass soft n-in"><span class="appicon">FLOTA</span><div><div class="top"><b>Vencimiento</b><span>hace 2 h</span></div><p>La RTO de <b>CA 316 WE</b> vence en 14 días.</p></div></div>
+      </div>
+    </header>
+
+    <section id="preview">
+      <div class="sec-head rv">
+        <p class="eyebrow">Cómo se ve</p>
+        <h2>La oficina y la cabina, <em>cada una</em> con su pantalla</h2>
+        <p class="lead">Las pantallas usan los nombres de los cinco choferes y la unidad CA316WE del documento de control actual. El resto de las patentes, cargas y montos son de ejemplo.</p>
+      </div>
+      <div class="seg glass soft" id="seg-main" role="tablist" aria-label="Vista previa">
+        <span class="thumb" aria-hidden="true"></span>
+        <button role="tab" id="t-office" aria-selected="true" aria-controls="p-office">Oficina</button>
+        <button role="tab" id="t-driver" aria-selected="false" aria-controls="p-driver">Chofer</button>
+      </div>
+
+      <div id="p-office" role="tabpanel" aria-labelledby="t-office">
+        <div class="window glass rv">
+          <div class="win-bar"><div class="dots"><span></span><span></span><span></span></div><div class="url">flota.weber · panel</div></div>
+          <div class="app">
+            <nav class="side" role="tablist" aria-label="Secciones del panel">
+              <div class="logo"><span class="sq"></span>FLOTA</div>
+              <button role="tab" aria-selected="true" data-view="v-resumen">Resumen</button>
+              <button role="tab" aria-selected="false" data-view="v-chof">Choferes</button>
+              <button role="tab" aria-selected="false" data-view="v-mapa">Mapa en vivo</button>
+              <button role="tab" aria-selected="false" data-view="v-venc">Vencimientos <span class="badge">3</span></button>
+              <button role="tab" aria-selected="false" data-view="v-comb">Combustible</button>
+              <div class="who">
+                <span class="photo-ph" title="Foto de perfil"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15.5" r="7" fill="rgba(255,255,255,.9)"/><path d="M6 38c1.5-8 7-12 14-12s12.5 4 14 12z" fill="rgba(255,255,255,.9)"/></svg></span>
+                <span class="who-txt"><b>Camila Weber</b><small>Administración</small></span>
+              </div>
+            </nav>
+            <div class="main">
+              <div class="view" id="v-resumen">
+                <div class="main-head"><h4>Resumen del mes</h4><span class="select">Septiembre 2026 ▾</span></div>
+                <div class="kpis">
+                  <div class="kpi"><small>Viajes</small><b class="cnt" data-to="9">9</b><svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 L20 18 L40 20 L60 12 L80 14 L100 6" fill="none" stroke="var(--accent)" stroke-width="2"/></svg><em class="up">+1 vs. agosto</em></div>
+                  <div class="kpi"><small>Km recorridos</small><b class="cnt" data-to="56250">56.250</b><svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 L20 16 L40 18 L60 10 L80 12 L100 8" fill="none" stroke="var(--accent)" stroke-width="2"/></svg><em>6.250 km por viaje</em></div>
+                  <div class="kpi"><small>Combustible</small><b class="cnt" data-to="32.8" data-dec="1" data-pre="$ " data-suf=" M">$ 32,8 M</b><svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 L20 16 L40 14 L60 15 L80 10 L100 8" fill="none" stroke="var(--w30)" stroke-width="2"/></svg><em>19.880 L · $ 583/km</em></div>
+                  <div class="kpi"><small>Resultado</small><b class="cnt" data-to="33.4" data-dec="1" data-pre="$ " data-suf=" M">$ 33,4 M</b><svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 L20 20 L40 16 L60 17 L80 10 L100 7" fill="none" stroke="var(--ok)" stroke-width="2"/></svg><em class="up">Margen 38,8 %</em></div>
+                </div>
+                <div class="panel">
+                  <div class="panel-h">Comparación por chofer <span>Septiembre 2026</span></div>
+                  <div class="tbl-wrap">
+                    <table class="rt">
+<thead><tr><th class="l">Chofer</th><th>Viajes</th><th>Km</th><th>Litros</th><th>L/100 km</th><th>$/km</th><th>Ingresos</th><th>Resultado</th></tr></thead>
+<tbody>
+<tr><td class="l" data-l="Chofer">Cristian</td><td data-l="Viajes">2</td><td data-l="Km">12.480</td><td data-l="Litros">4.300</td><td data-l="L/100 km">34,5</td><td data-l="$/km">568</td><td data-l="Ingresos">$ 19,2 M</td><td data-l="Resultado">$ 7,9 M</td></tr>
+<tr><td class="l" data-l="Chofer">Gonzalo</td><td data-l="Viajes">2</td><td data-l="Km">12.620</td><td data-l="Litros">4.340</td><td data-l="L/100 km">34,4</td><td data-l="$/km">567</td><td data-l="Ingresos">$ 19,4 M</td><td data-l="Resultado">$ 8,1 M</td></tr>
+<tr><td class="l" data-l="Chofer">Sebastián</td><td data-l="Viajes">2</td><td data-l="Km">12.350</td><td data-l="Litros">4.300</td><td data-l="L/100 km">34,8</td><td data-l="$/km">574</td><td data-l="Ingresos">$ 19,0 M</td><td data-l="Resultado">$ 7,6 M</td></tr>
+<tr><td class="l" data-l="Chofer">Nahuel</td><td data-l="Viajes">2</td><td data-l="Km">12.560</td><td data-l="Litros">4.890</td><td data-l="L/100 km">38,9</td><td data-l="$/km">642</td><td data-l="Ingresos">$ 18,8 M</td><td class="flag" data-l="Resultado">$ 5,9 M</td></tr>
+<tr><td class="l" data-l="Chofer">Mauro</td><td data-l="Viajes">1</td><td data-l="Km">6.240</td><td data-l="Litros">2.050</td><td data-l="L/100 km">32,9</td><td data-l="$/km">543</td><td data-l="Ingresos">$ 9,6 M</td><td data-l="Resultado">$ 3,9 M</td></tr>
+</tbody>
+</table>
+                  </div>
+                </div>
+                <div class="two">
+                  <div class="panel">
+                    <div class="panel-h">Consumo cada 100 km <span>promedio flota 35,3</span></div>
+                    <div class="bars">
+                      <div class="bar"><span>Cristian</span><div class="track"><div class="fill" style="width:77%"></div></div><span>34,5 L</span></div>
+                      <div class="bar"><span>Gonzalo</span><div class="track"><div class="fill" style="width:76%"></div></div><span>34,4 L</span></div>
+                      <div class="bar"><span>Sebastián</span><div class="track"><div class="fill" style="width:77%"></div></div><span>34,8 L</span></div>
+                      <div class="bar"><span>Nahuel</span><div class="track"><div class="fill hot" style="width:86%"></div></div><span>38,9 L</span></div>
+                      <div class="bar"><span>Mauro</span><div class="track"><div class="fill" style="width:73%"></div></div><span>32,9 L</span></div>
+                    </div>
+                  </div>
+                  <div class="panel">
+                    <div class="panel-h">Para atender <span>4 pendientes</span></div>
+                    <div>
+                      <div class="row"><span class="chip c-bad">Vencido</span><div class="grow">Permiso de carga<small>AF 205 RS · hace 2 días</small></div></div>
+                      <div class="row"><span class="chip c-30">30 días</span><div class="grow">RTO<small>CA 316 WE · vence en 14 días</small></div></div>
+                      <div class="row"><span class="chip c-60">Service</span><div class="grow">Cambio de aceite<small>CA 316 WE · faltan 700 km</small></div></div>
+                      <div class="row"><span class="chip c-30">Plazo</span><div class="grow">Viaje 0412 a Ushuaia<small>Gonzalo · entrega mañana 18:00</small></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="view" id="v-chof" hidden>
+                <div class="main-head"><h4>Perfil del chofer</h4><span class="select">5 choferes</span></div>
+                <div class="pick" role="tablist" aria-label="Elegir chofer">
+                  <button type="button" data-c="gonzalo" aria-selected="true">Gonzalo</button><button type="button" data-c="cristian" aria-selected="false">Cristian</button><button type="button" data-c="sebastian" aria-selected="false">Sebastián</button><button type="button" data-c="nahuel" aria-selected="false">Nahuel</button><button type="button" data-c="mauro" aria-selected="false">Mauro</button>
+                </div>
+                <div class="panel prof">
+                  <span class="p-av" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="15.5" r="7" fill="rgba(255,255,255,.9)"/><path d="M6 38c1.5-8 7-12 14-12s12.5 4 14 12z" fill="rgba(255,255,255,.9)"/></svg></span>
+                  <div class="p-main">
+                    <div class="p-name"><b id="pf-name">Gonzalo</b><span class="chip c-60" id="pf-state">2 por vencer</span></div>
+                    <div class="p-meta">
+                      <span><small>Unidad</small><span class="plate"><i>República Argentina</i><b id="pf-plate">AE 482 KT</b></span></span>
+                      <span><small>En la empresa desde</small><b id="pf-since">2019</b></span>
+                      <span><small>Teléfono</small><b id="pf-phone">11 •••• 4821</b></span>
+                      <span><small>Viaje actual</small><b id="pf-trip">0412 a Ushuaia</b></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="kpis">
+                  <div class="kpi"><small>Viajes en septiembre</small><b id="pf-k1">2</b><em>Plazos cumplidos: todos</em></div>
+                  <div class="kpi"><small>Km recorridos</small><b id="pf-k2">12.620</b><em>En septiembre</em></div>
+                  <div class="kpi"><small>Consumo</small><b id="pf-k3">34,4 L</b><em>Cada 100 km</em></div>
+                  <div class="kpi"><small>Tickets sin original</small><b id="pf-k4">1</b><em>Para controlar</em></div>
+                </div>
+                <div class="panel">
+                  <div class="panel-h">Documentación personal <span>Solo la ve la oficina</span></div>
+                  <div class="docs"><div class="dcard" data-doc="lic"><div class="d-top"><span class="d-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 12.5h5M10 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="chip c-ok d-st">OK</span></div><div class="d-txt"><b>Licencia de conducir</b><small>Categoría E1</small><span class="d-date">—</span></div><div class="d-act"><button type="button" class="mini">Ver</button><label class="mini pri">Reemplazar<input type="file" accept="image/*,application/pdf" hidden></label></div></div><div class="dcard" data-doc="linti"><div class="d-top"><span class="d-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 12.5h5M10 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="chip c-ok d-st">OK</span></div><div class="d-txt"><b>LiNTI</b><small>Transporte interjurisdiccional</small><span class="d-date">—</span></div><div class="d-act"><button type="button" class="mini">Ver</button><label class="mini pri">Reemplazar<input type="file" accept="image/*,application/pdf" hidden></label></div></div><div class="dcard" data-doc="ant"><div class="d-top"><span class="d-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 12.5h5M10 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="chip c-ok d-st">OK</span></div><div class="d-txt"><b>Antecedentes penales</b><small>Registro Nacional de Reincidencia</small><span class="d-date">—</span></div><div class="d-act"><button type="button" class="mini">Ver</button><label class="mini pri">Reemplazar<input type="file" accept="image/*,application/pdf" hidden></label></div></div><div class="dcard" data-doc="psi"><div class="d-top"><span class="d-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 12.5h5M10 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="chip c-ok d-st">OK</span></div><div class="d-txt"><b>Apto psicofísico</b><small>Examen médico</small><span class="d-date">—</span></div><div class="d-act"><button type="button" class="mini">Ver</button><label class="mini pri">Reemplazar<input type="file" accept="image/*,application/pdf" hidden></label></div></div><div class="dcard" data-doc="dni"><div class="d-top"><span class="d-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 12.5h5M10 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="chip c-ok d-st">OK</span></div><div class="d-txt"><b>DNI</b><small>Frente y dorso</small><span class="d-date">—</span></div><div class="d-act"><button type="button" class="mini">Ver</button><label class="mini pri">Reemplazar<input type="file" accept="image/*,application/pdf" hidden></label></div></div><div class="dcard" data-doc="seg"><div class="d-top"><span class="d-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 12.5h5M10 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="chip c-ok d-st">OK</span></div><div class="d-txt"><b>Seguro de vida y ART</b><small>Póliza vigente</small><span class="d-date">—</span></div><div class="d-act"><button type="button" class="mini">Ver</button><label class="mini pri">Reemplazar<input type="file" accept="image/*,application/pdf" hidden></label></div></div></div>
+                </div>
+                <div class="panel">
+                  <div class="panel-h">Fotos del camión <label class="mini pri">Subir foto<input type="file" accept="image/*" id="pf-up" hidden></label></div>
+                  <div class="photos" id="pf-photos">
+                    <figure class="ph"><div class="ph-img"><svg viewBox="0 0 160 110" aria-hidden="true"><rect x="0" y="92" width="160" height="2" fill="var(--line)"/><rect x="14" y="30" width="92" height="50" rx="4" fill="var(--accent-2)" opacity=".85"/><path d="M106 44h22l14 18v18h-36z" fill="var(--accent)"/><path d="M112 49h14l9 12h-23z" fill="var(--bg)" opacity=".7"/><rect x="10" y="78" width="136" height="6" rx="2" fill="var(--fg)" opacity=".7"/><g fill="var(--bg)" stroke="var(--fg)" stroke-width="3"><circle cx="34" cy="88" r="8"/><circle cx="54" cy="88" r="8"/><circle cx="126" cy="88" r="8"/></g><rect x="24" y="40" width="72" height="4" rx="2" fill="var(--bg)" opacity=".25"/></svg></div><figcaption><b>Lateral</b><small id="pf-d1">26/09 · antes de salir</small></figcaption></figure>
+                    <figure class="ph"><div class="ph-img"><svg viewBox="0 0 160 110" aria-hidden="true"><rect x="0" y="96" width="160" height="2" fill="var(--line)"/><rect x="44" y="14" width="72" height="72" rx="8" fill="var(--accent)"/><rect x="52" y="22" width="56" height="26" rx="4" fill="var(--bg)" opacity=".7"/><g fill="var(--bg)" opacity=".45"><rect x="60" y="56" width="40" height="3" rx="1.5"/><rect x="60" y="62" width="40" height="3" rx="1.5"/><rect x="60" y="68" width="40" height="3" rx="1.5"/></g><circle cx="53" cy="64" r="4" fill="var(--w60)"/><circle cx="107" cy="64" r="4" fill="var(--w60)"/><rect x="66" y="76" width="28" height="7" rx="1.5" fill="#ffffff"/><g fill="var(--fg)" opacity=".8"><rect x="46" y="84" width="14" height="12" rx="3"/><rect x="100" y="84" width="14" height="12" rx="3"/></g></svg></div><figcaption><b>Frente</b><small>26/09 · antes de salir</small></figcaption></figure>
+                    <figure class="ph"><div class="ph-img"><svg viewBox="0 0 160 110" aria-hidden="true"><circle cx="80" cy="58" r="40" fill="none" stroke="var(--line)" stroke-width="8"/><path d="M47 81A40 40 0 1 1 113 81" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" stroke-dasharray="150 400"/><path d="M80 58l20-18" stroke="var(--fg)" stroke-width="3" stroke-linecap="round"/><circle cx="80" cy="58" r="4" fill="var(--fg)"/><rect x="50" y="72" width="60" height="16" rx="4" fill="var(--bg)" opacity=".8"/><text x="80" y="84" text-anchor="middle" font-family="SF Mono, ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--fg)">218.440</text></svg></div><figcaption><b>Tablero y km</b><small>26/09 · antes de salir</small></figcaption></figure>
+                    <figure class="ph"><div class="ph-img"><svg viewBox="0 0 160 110" aria-hidden="true"><rect x="0" y="96" width="160" height="2" fill="var(--line)"/><rect x="30" y="14" width="100" height="78" rx="4" fill="none" stroke="var(--accent-2)" stroke-width="4"/><line x1="80" y1="14" x2="80" y2="92" stroke="var(--accent-2)" stroke-width="3"/><g fill="var(--w30)" opacity=".85"><rect x="38" y="62" width="34" height="26" rx="2"/><rect x="88" y="62" width="34" height="26" rx="2"/><rect x="38" y="34" width="34" height="24" rx="2" opacity=".7"/><rect x="88" y="40" width="34" height="18" rx="2" opacity=".7"/></g><g stroke="var(--bg)" stroke-width="2" opacity=".5"><line x1="55" y1="62" x2="55" y2="88"/><line x1="105" y1="62" x2="105" y2="88"/></g></svg></div><figcaption><b>Carga</b><small>26/09 · antes de salir</small></figcaption></figure>
+                  </div>
+                </div>
+                <p style="font-size:.88rem;color:var(--muted);line-height:1.55">La oficina carga o reemplaza cada papel y el chofer puede sumar las fotos del camión desde el celular antes de cada viaje. Cuando algo está por vencer, aparece en Vencimientos y llega el aviso.</p>
+              </div>
+
+              <div class="view" id="v-mapa" hidden>
+                <div class="main-head"><h4>Mapa en vivo</h4><span class="select">Posiciones de Sitrack · hace 1 min</span></div>
+                <div class="map-wrap">
+                  <div class="map-box"><svg viewBox="23.1 198.8 235.5 366.4" class="armap" role="img" aria-label="Mapa de Argentina con la ruta 3 de Buenos Aires a Ushuaia y el tramo en barco a Chile"><g stroke="var(--grid)" stroke-width="0.425"><line x1="43.6" y1="198.8" x2="43.6" y2="565.2"/><line x1="94.8" y1="198.8" x2="94.8" y2="565.2"/><line x1="146.0" y1="198.8" x2="146.0" y2="565.2"/><line x1="197.2" y1="198.8" x2="197.2" y2="565.2"/><line x1="248.4" y1="198.8" x2="248.4" y2="565.2"/><line x1="23.1" y1="58.0" x2="258.6" y2="58.0"/><line x1="23.1" y1="122.0" x2="258.6" y2="122.0"/><line x1="23.1" y1="186.0" x2="258.6" y2="186.0"/><line x1="23.1" y1="250.0" x2="258.6" y2="250.0"/><line x1="23.1" y1="314.0" x2="258.6" y2="314.0"/><line x1="23.1" y1="378.0" x2="258.6" y2="378.0"/><line x1="23.1" y1="442.0" x2="258.6" y2="442.0"/><line x1="23.1" y1="506.0" x2="258.6" y2="506.0"/></g><g fill="var(--land)" stroke="var(--land-edge)" stroke-width="0.85" stroke-linejoin="round"><path d="M110.2 27.6 L125.5 27.6 L142.2 38.8 L147.3 26.0 L161.4 26.0 L163.9 30.8 L184.4 45.2 L197.2 54.8 L220.2 77.2 L227.9 80.4 L221.5 96.4 L215.1 110.8 L231.8 114.0 L242.0 112.4 L252.2 112.4 L263.8 99.6 L266.3 83.6 L276.6 86.8 L279.1 93.2 L276.6 107.6 L261.2 120.4 L248.4 134.8 L227.9 157.2 L224.1 178.0 L220.2 202.0 L216.4 216.4 L217.7 227.6 L230.5 238.8 L231.8 248.4 L239.4 256.4 L235.6 269.2 L229.2 282.0 L213.8 291.6 L190.8 296.4 L171.6 296.4 L167.8 302.8 L170.3 310.8 L166.5 323.6 L148.6 331.6 L133.2 326.8 L131.9 346.0 L142.2 349.2 L151.1 355.6 L143.4 360.4 L134.5 365.2 L129.4 386.0 L112.7 394.0 L101.2 410.0 L107.6 419.6 L123.0 429.2 L112.7 440.4 L99.9 451.6 L91.0 467.6 L80.7 482.0 L83.3 499.6 L89.7 510.8 L75.6 509.2 L44.9 506.0 L39.8 490.0 L28.2 482.0 L35.9 458.0 L39.8 442.0 L44.9 426.0 L48.7 410.0 L47.4 390.8 L52.6 378.0 L46.2 365.2 L47.4 346.0 L48.7 330.0 L46.2 314.0 L51.3 301.2 L59.0 282.0 L57.7 266.0 L64.1 250.0 L69.2 227.6 L70.5 206.8 L67.9 192.4 L62.8 173.2 L70.5 154.0 L76.9 136.4 L84.6 120.4 L88.4 106.0 L91.0 90.0 L88.4 74.0 L91.0 58.0 L103.8 45.2 L107.6 35.6 Z"/><path d="M87.1 515.6 L96.1 523.6 L108.9 534.8 L129.4 547.6 L115.3 554.0 L87.1 552.4 Z"/><path d="M180.6 494.8 L194.6 493.2 L204.9 496.4 L217.7 494.8 L226.6 499.6 L217.7 507.6 L202.3 510.8 L189.5 506.0 L181.8 501.2 Z"/></g><path id="o-ship" class="ship" d="M91.0 550.8 L78.2 553.2 L64.1 552.4 L52.6 546.8" fill="none" stroke="var(--accent-2)" stroke-width="1.36" stroke-dasharray="3.4 2.55" stroke-linecap="round"/><path id="o-r" class="route" d="M217.9 227.6 L213.1 234.8 L198.7 262.5 L193.6 288.1 L168.1 293.5 L158.8 326.8 L133.8 325.7 L132.7 358.3 L129.4 366.0 L101.5 407.8 L100.8 417.0 L107.2 426.5 L98.4 462.8 L83.3 474.0 L79.2 499.9 L78.2 507.6 L75.6 513.2 L87.1 526.8 L98.6 534.6 L105.0 546.0 L91.0 550.8" fill="none" stroke="var(--accent)" stroke-width="1.87" stroke-linecap="round" stroke-linejoin="round"/><g font-size="7.4" fill="var(--muted)" font-weight="500"><circle cx="217.9" cy="227.6" r="1.9549999999999998" fill="var(--fg)" opacity=".75"/><text x="223.0" y="231.8" text-anchor="start">Buenos Aires</text><circle cx="94.0" cy="297.2" r="1.9549999999999998" fill="var(--fg)" opacity=".75"/><text x="89.8" y="299.8" text-anchor="end">Neuquén</text><circle cx="168.1" cy="293.5" r="1.9549999999999998" fill="var(--fg)" opacity=".75"/><text x="172.3" y="298.6" text-anchor="start">Bahía Blanca</text><circle cx="158.8" cy="326.8" r="1.9549999999999998" fill="var(--fg)" opacity=".75"/><text x="163.1" y="331.1" text-anchor="start">Viedma</text><circle cx="129.4" cy="366.0" r="1.9549999999999998" fill="var(--fg)" opacity=".75"/><text x="133.7" y="368.6" text-anchor="start">Trelew</text><circle cx="101.5" cy="407.8" r="1.9549999999999998" fill="var(--fg)" opacity=".75"/><text x="105.8" y="410.4" text-anchor="start">Comodoro Rivadavia</text><circle cx="98.4" cy="462.8" r="1.9549999999999998" fill="var(--fg)" opacity=".75"/><text x="102.7" y="465.4" text-anchor="start">Puerto San Julián</text><circle cx="79.2" cy="499.9" r="1.9549999999999998" fill="var(--fg)" opacity=".75"/><text x="83.5" y="502.4" text-anchor="start">Río Gallegos</text><circle cx="98.6" cy="534.6" r="1.9549999999999998" fill="var(--fg)" opacity=".75"/><text x="102.8" y="537.1" text-anchor="start">Río Grande</text><circle cx="91.0" cy="550.8" r="1.9549999999999998" fill="var(--fg)" opacity=".75"/><text x="97.8" y="554.2" text-anchor="start">Ushuaia</text><text x="50.9" y="558.7" text-anchor="start" fill="var(--accent-text)" font-weight="600">Barco a Chile</text></g><circle cx="91.0" cy="550.8" r="4.42" fill="var(--accent-2)" class="pulse" opacity=".6"/><g font-size="7.7700000000000005" font-weight="700" fill="var(--fg)"><g class="truck" data-path="#o-r" data-a="0.7" data-b="0.74" transform="translate(97.5 463.4)"><circle r="8.398" fill="var(--w30)" opacity=".18"/><circle r="4.42" fill="var(--w30)" stroke="var(--bg)" stroke-width="1.105"/><text x="-7.0" y="2.5" text-anchor="end">Gonzalo</text></g><g class="truck" data-path="#o-r" data-a="0.82" data-b="0.86" transform="translate(78.4 506.3)"><circle r="8.398" fill="var(--accent)" opacity=".18"/><circle r="4.42" fill="var(--accent)" stroke="var(--bg)" stroke-width="1.105"/><text x="-7.0" y="2.5" text-anchor="end">Cristian</text></g><g class="truck" data-path="#o-r" data-a="0.29" data-b="0.35" transform="translate(151.2 326.5)"><circle r="8.398" fill="var(--accent)" opacity=".18"/><circle r="4.42" fill="var(--accent)" stroke="var(--bg)" stroke-width="1.105"/><text x="-7.0" y="2.5" text-anchor="end">Sebastián</text></g><g transform="translate(91.0 550.8)"><circle r="4.42" fill="var(--accent-2)" stroke="var(--bg)" stroke-width="1.105"/><text x="-6.1" y="-7.0" text-anchor="end">Nahuel · puerto</text></g><g transform="translate(217.9 227.6)"><circle r="4.42" fill="var(--faint)" stroke="var(--bg)" stroke-width="1.105"/><text x="7.0" y="-6.1">Mauro · base</text></g></g></svg></div>
+                  <div class="map-side">
+                    <div class="row"><span class="dot" style="background:var(--w30)"></span><div class="grow"><b>Gonzalo</b> · a Ushuaia<small>Faltan 870 km · llega en 13 h</small></div></div>
+                    <div class="row"><span class="dot" style="background:var(--accent)"></span><div class="grow"><b>Cristian</b> · a Ushuaia<small>Faltan 490 km · cruce a Tierra del Fuego</small></div></div>
+                    <div class="row"><span class="dot" style="background:var(--accent)"></span><div class="grow"><b>Sebastián</b> · a Ushuaia<small>Faltan 2.100 km · llega en 2 días</small></div></div>
+                    <div class="row"><span class="dot" style="background:var(--accent-2)"></span><div class="grow"><b>Nahuel</b> · puerto de Ushuaia<small>Embarca a Chile a las 21:00</small></div></div>
+                    <div class="row"><span class="dot" style="background:var(--faint)"></span><div class="grow"><b>Mauro</b> · En base<small>Detenido desde las 14:20</small></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="view" id="v-venc" hidden>
+                <div class="main-head"><h4>Vencimientos</h4><span class="select">Todas las unidades ▾</span></div>
+                <div class="panel">
+                  <div class="tbl-wrap">
+                    <table class="rt">
+<thead><tr><th class="l">Unidad</th><th class="l">Documento</th><th>Vence</th><th>Días</th><th class="l">Estado</th></tr></thead>
+<tbody>
+<tr><td class="l" data-l="Unidad"><span class="plate"><i>República Argentina</i><b>AF 205 RS</b></span></td><td class="l" data-l="Documento">Permiso de carga</td><td data-l="Vence">27/09/2026</td><td data-l="Días">−2</td><td class="l" data-l="Estado"><span class="chip c-bad">Vencido</span></td></tr>
+<tr><td class="l" data-l="Unidad"><span class="plate"><i>República Argentina</i><b>CA 316 WE</b></span></td><td class="l" data-l="Documento">RTO</td><td data-l="Vence">13/10/2026</td><td data-l="Días">14</td><td class="l" data-l="Estado"><span class="chip c-30">Dentro de 30 días</span></td></tr>
+<tr><td class="l" data-l="Unidad"><span class="plate"><i>República Argentina</i><b>AE 482 KT</b></span></td><td class="l" data-l="Documento">Seguro</td><td data-l="Vence">13/11/2026</td><td data-l="Días">45</td><td class="l" data-l="Estado"><span class="chip c-60">Dentro de 60 días</span></td></tr>
+<tr><td class="l" data-l="Unidad"><span class="plate"><i>República Argentina</i><b>AD 917 LM</b></span></td><td class="l" data-l="Documento">RTO</td><td data-l="Vence">04/02/2027</td><td data-l="Días">128</td><td class="l" data-l="Estado"><span class="chip c-ok">OK</span></td></tr>
+<tr><td class="l" data-l="Unidad"><span class="plate"><i>República Argentina</i><b>AC 774 JN</b></span></td><td class="l" data-l="Documento">Seguro para Chile</td><td data-l="Vence">20/03/2027</td><td data-l="Días">172</td><td class="l" data-l="Estado"><span class="chip c-ok">OK</span></td></tr>
+</tbody>
+</table>
+                  </div>
+                </div>
+                <p style="font-size:.88rem;color:var(--muted);line-height:1.55">Cada documento se sube una vez en PDF o foto. El chofer de esa unidad lo ve y lo descarga desde el celular, y la oficina recibe un aviso por mail 60 y 30 días antes.</p>
+              </div>
+
+              <div class="view" id="v-comb" hidden>
+                <div class="main-head"><h4>Tickets de combustible</h4><span class="select">Esta semana ▾</span></div>
+                <div class="panel">
+                  <div class="tbl-wrap">
+                    <table class="rt">
+<thead><tr><th class="l">Fecha</th><th class="l">Chofer</th><th class="l">Estación</th><th class="l">Ticket</th><th>Litros</th><th>Importe</th><th>Km</th><th class="l">Estado</th></tr></thead>
+<tbody>
+<tr><td class="l" data-l="Fecha">29/09 11:42</td><td class="l" data-l="Chofer">Gonzalo</td><td class="l" data-l="Estación">YPF Caleta Olivia</td><td class="l" data-l="Ticket">0004-8812</td><td data-l="Litros">380</td><td data-l="Importe">$ 627.000</td><td data-l="Km">218.440</td><td class="l" data-l="Estado"><span class="chip c-60">Falta original</span></td></tr>
+<tr><td class="l" data-l="Fecha">29/09 08:15</td><td class="l" data-l="Chofer">Cristian</td><td class="l" data-l="Estación">Shell Río Gallegos</td><td class="l" data-l="Ticket">0012-3390</td><td data-l="Litros">310</td><td data-l="Importe">$ 514.600</td><td data-l="Km">301.225</td><td class="l" data-l="Estado"><span class="chip c-ok">Controlado</span></td></tr>
+<tr><td class="l" data-l="Fecha">28/09 19:03</td><td class="l" data-l="Chofer">Nahuel</td><td class="l" data-l="Estación">Axion Río Grande</td><td class="l" data-l="Ticket">0007-1204</td><td data-l="Litros">295</td><td data-l="Importe">$ 492.650</td><td data-l="Km">187.902</td><td class="l" data-l="Estado"><span class="chip c-bad">Revisar</span></td></tr>
+<tr><td class="l" data-l="Fecha">28/09 14:50</td><td class="l" data-l="Chofer">Sebastián</td><td class="l" data-l="Estación">YPF Bahía Blanca</td><td class="l" data-l="Ticket">0021-7765</td><td data-l="Litros">340</td><td data-l="Importe">$ 561.000</td><td data-l="Km">254.118</td><td class="l" data-l="Estado"><span class="chip c-ok">Controlado</span></td></tr>
+</tbody>
+</table>
+                  </div>
+                </div>
+                <p style="font-size:.88rem;color:var(--muted);line-height:1.55">El chofer saca la foto del ticket en la estación y la carga ahí mismo. El original sigue yendo a la caja por patente del galpón: cuando llega, la oficina lo marca como controlado.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="demo-note">Tocá las secciones del menú para recorrer el panel. Montos, patentes y cargas de ejemplo.</p>
+      </div>
+
+      <div id="p-driver" role="tabpanel" aria-labelledby="t-driver" hidden>
+        <div class="webnote glass soft">
+          <span class="wn-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+          <div><b>Es una página web, no una app de Google Play o App Store</b><p>El chofer entra desde el navegador del celular, con la patente y su contraseña. Se puede agregar a la pantalla de inicio para abrirla como un ícono más, pero no hay que descargar nada de ninguna tienda ni actualizarla.</p></div>
+        </div>
+        <div class="phones">
+          <div class="phone-col">
+            <div class="phone glass"><div class="screen">
+              <div class="island"></div><div class="ph-status"><span>17:56</span><span>5G</span></div>
+              <div class="ph-body" style="justify-content:center;gap:18px">
+                <div style="display:grid;gap:8px"><span class="eyebrow">Flota Weber</span><div class="ph-title">Ingresá con tu patente</div></div>
+                <div style="display:grid;place-items:center;padding:6px 0"><span class="plate lg"><i>República Argentina</i><b>AE 482 KT</b></span></div>
+                <div class="fld">Contraseña<div class="in">••••••••</div></div>
+                <div class="btn">Entrar</div>
+                <p style="font-size:.76rem;color:var(--faint);text-align:center;line-height:1.4">¿Te olvidaste la contraseña? Pedísela a la oficina.</p>
+              </div>
+            </div></div>
+            <p><b>Ingreso</b>Desde el navegador del celular. Usuario: la patente de la unidad; la oficina crea y cambia las contraseñas.</p>
+          </div>
+
+          <div class="phone-col">
+            <div class="phone glass"><div class="screen">
+              <div class="island"></div><div class="ph-status"><span>17:56</span><span>5G</span></div>
+              <div class="ph-body">
+                <div class="ph-top"><div class="ph-title">Mi viaje</div><span class="plate"><i>República Argentina</i><b>AE 482 KT</b></span></div>
+                <div class="deadline">
+                  <span style="font-size:.76rem;color:var(--muted)">Viaje 0412 · Buenos Aires → Ushuaia</span>
+                  <div class="big">Queda 1 día</div>
+                  <div class="dl-track"><div></div></div>
+                  <span style="font-size:.76rem;color:var(--muted);line-height:1.4">Entregar en el puerto de Ushuaia hasta el miércoles 30/09 a las 18:00</span>
+                </div>
+                <ol class="tl">
+                  <li><div>Carga y salida<small>Sáb 26/09 · 09:10</small></div></li>
+                  <li><div>Paso por Bahía Blanca<small>Dom 27/09 · 03:20</small></div></li>
+                  <li><div>Paso por Trelew<small>Lun 28/09 · 15:40</small></div></li>
+                  <li class="now"><div>En ruta a Río Gallegos<small>Faltan 870 km a Ushuaia</small></div></li>
+                  <li class="next"><div>Entrega en Ushuaia<small>Plazo: mié 30/09 · 18:00</small></div></li>
+                </ol>
+              </div>
+              <div class="tabbar glass soft"><span class="on">Viaje</span><span>Tickets</span><span>Papeles</span><span>Cuenta</span></div>
+            </div></div>
+            <p><b>Línea de tiempo</b>Cada viaje con su plazo. Cambia de color a medida que se acerca el límite de días.</p>
+          </div>
+
+          <div class="phone-col">
+            <div class="phone glass"><div class="screen">
+              <div class="island"></div><div class="ph-status"><span>17:56</span><span>5G</span></div>
+              <div class="ph-body">
+                <div class="ph-title">Cargar ticket</div>
+                <div class="photo"><div class="ticket">YPF · CALETA OLIVIA<hr>FACTURA A 0004-00008812<br>29/09/26 11:42<hr>GASOIL GRADO 3<br>380,00 L x 1.650,00<hr>TOTAL $ 627.000,00</div></div>
+                <div class="grid2">
+                  <div class="fld">Litros<div class="in num">380</div></div>
+                  <div class="fld">Importe<div class="in num">$ 627.000</div></div>
+                </div>
+                <div class="fld">Km del tablero<div class="in num">218.440</div></div>
+                <div class="btn">Enviar ticket</div>
+              </div>
+              <div class="tabbar glass soft"><span>Viaje</span><span class="on">Tickets</span><span>Papeles</span><span>Cuenta</span></div>
+            </div></div>
+            <p><b>Tickets</b>Foto con la cámara del celular y tres datos. Llega a la oficina en el momento.</p>
+          </div>
+
+          <div class="phone-col">
+            <div class="phone glass"><div class="screen">
+              <div class="island"></div><div class="ph-status"><span>17:56</span><span>5G</span></div>
+              <div class="ph-body">
+                <div class="ph-title">Papeles</div>
+                <span style="font-size:.78rem;color:var(--muted);line-height:1.4">Unidad AE 482 KT · para mostrar en un control</span>
+                <div class="doc"><span class="ic">PDF</span><div class="grow">Seguro<small>Vence 13/11/2026</small></div><span class="dl">↓</span></div>
+                <div class="doc"><span class="ic">PDF</span><div class="grow">RTO<small>Vence 02/05/2027</small></div><span class="dl">↓</span></div>
+                                <div class="doc"><span class="ic">JPG</span><div class="grow">Permiso de carga<small>Vence 21/04/2027</small></div><span class="dl">↓</span></div>
+                <div class="doc"><span class="ic">PDF</span><div class="grow">Cruce a Chile<small>Viaje 0412 · de la oficina</small></div><span class="dl">↓</span></div>
+              </div>
+              <div class="tabbar glass soft"><span>Viaje</span><span>Tickets</span><span class="on">Papeles</span><span>Cuenta</span></div>
+            </div></div>
+            <p><b>Documentación</b>Los papeles de su unidad y del viaje, siempre a mano y en la última versión.</p>
+          </div>
+        </div>
+        <p class="demo-note">Así se ve la página web en el celular del chofer.</p>
+      </div>
+    </section>
+
+    <section id="rutas">
+      <div class="sec-head rv">
+        <p class="eyebrow">Rutas</p>
+        <h2>Cada viaje, <em>sobre el mapa</em></h2>
+        <p class="lead">De Buenos Aires a Ushuaia por la Ruta 3, cruzando a Tierra del Fuego, y de ahí en barco a Chile. Así se ve un martes cualquiera: tres camiones bajando, uno en el puerto y uno en base. Con Sitrack conectado, cada punto se mueve solo.</p>
+      </div>
+      <div class="rutas">
+        <div class="map-card glass rv">
+          <div id="m-map"><svg viewBox="0 0 304.8 580.0" class="armap" role="img" aria-label="Mapa de Argentina con la ruta 3 de Buenos Aires a Ushuaia y el tramo en barco a Chile"><g stroke="var(--grid)" stroke-width="0.5"><line x1="43.6" y1="0" x2="43.6" y2="580.0"/><line x1="94.8" y1="0" x2="94.8" y2="580.0"/><line x1="146.0" y1="0" x2="146.0" y2="580.0"/><line x1="197.2" y1="0" x2="197.2" y2="580.0"/><line x1="248.4" y1="0" x2="248.4" y2="580.0"/><line x1="0" y1="58.0" x2="304.8" y2="58.0"/><line x1="0" y1="122.0" x2="304.8" y2="122.0"/><line x1="0" y1="186.0" x2="304.8" y2="186.0"/><line x1="0" y1="250.0" x2="304.8" y2="250.0"/><line x1="0" y1="314.0" x2="304.8" y2="314.0"/><line x1="0" y1="378.0" x2="304.8" y2="378.0"/><line x1="0" y1="442.0" x2="304.8" y2="442.0"/><line x1="0" y1="506.0" x2="304.8" y2="506.0"/></g><g fill="var(--land)" stroke="var(--land-edge)" stroke-width="1" stroke-linejoin="round"><path d="M110.2 27.6 L125.5 27.6 L142.2 38.8 L147.3 26.0 L161.4 26.0 L163.9 30.8 L184.4 45.2 L197.2 54.8 L220.2 77.2 L227.9 80.4 L221.5 96.4 L215.1 110.8 L231.8 114.0 L242.0 112.4 L252.2 112.4 L263.8 99.6 L266.3 83.6 L276.6 86.8 L279.1 93.2 L276.6 107.6 L261.2 120.4 L248.4 134.8 L227.9 157.2 L224.1 178.0 L220.2 202.0 L216.4 216.4 L217.7 227.6 L230.5 238.8 L231.8 248.4 L239.4 256.4 L235.6 269.2 L229.2 282.0 L213.8 291.6 L190.8 296.4 L171.6 296.4 L167.8 302.8 L170.3 310.8 L166.5 323.6 L148.6 331.6 L133.2 326.8 L131.9 346.0 L142.2 349.2 L151.1 355.6 L143.4 360.4 L134.5 365.2 L129.4 386.0 L112.7 394.0 L101.2 410.0 L107.6 419.6 L123.0 429.2 L112.7 440.4 L99.9 451.6 L91.0 467.6 L80.7 482.0 L83.3 499.6 L89.7 510.8 L75.6 509.2 L44.9 506.0 L39.8 490.0 L28.2 482.0 L35.9 458.0 L39.8 442.0 L44.9 426.0 L48.7 410.0 L47.4 390.8 L52.6 378.0 L46.2 365.2 L47.4 346.0 L48.7 330.0 L46.2 314.0 L51.3 301.2 L59.0 282.0 L57.7 266.0 L64.1 250.0 L69.2 227.6 L70.5 206.8 L67.9 192.4 L62.8 173.2 L70.5 154.0 L76.9 136.4 L84.6 120.4 L88.4 106.0 L91.0 90.0 L88.4 74.0 L91.0 58.0 L103.8 45.2 L107.6 35.6 Z"/><path d="M87.1 515.6 L96.1 523.6 L108.9 534.8 L129.4 547.6 L115.3 554.0 L87.1 552.4 Z"/><path d="M180.6 494.8 L194.6 493.2 L204.9 496.4 L217.7 494.8 L226.6 499.6 L217.7 507.6 L202.3 510.8 L189.5 506.0 L181.8 501.2 Z"/></g><path id="m-ship" class="ship" d="M91.0 550.8 L78.2 553.2 L64.1 552.4 L52.6 546.8" fill="none" stroke="var(--accent-2)" stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round"/><path id="m-r" class="route" d="M217.9 227.6 L213.1 234.8 L198.7 262.5 L193.6 288.1 L168.1 293.5 L158.8 326.8 L133.8 325.7 L132.7 358.3 L129.4 366.0 L101.5 407.8 L100.8 417.0 L107.2 426.5 L98.4 462.8 L83.3 474.0 L79.2 499.9 L78.2 507.6 L75.6 513.2 L87.1 526.8 L98.6 534.6 L105.0 546.0 L91.0 550.8" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><g font-size="8.4" fill="var(--muted)" font-weight="500"><circle cx="217.9" cy="227.6" r="2.3" fill="var(--fg)" opacity=".75"/><text x="223.9" y="232.6" text-anchor="start">Buenos Aires</text><circle cx="189.0" cy="201.2" r="2.3" fill="var(--fg)" opacity=".75"/><text x="194.0" y="198.2" text-anchor="start">Rosario</text><circle cx="143.7" cy="176.7" r="2.3" fill="var(--fg)" opacity=".75"/><text x="143.7" y="170.7" text-anchor="middle">Córdoba</text><circle cx="84.0" cy="200.2" r="2.3" fill="var(--fg)" opacity=".75"/><text x="79.0" y="203.2" text-anchor="end">Mendoza</text><circle cx="94.0" cy="297.2" r="2.3" fill="var(--fg)" opacity=".75"/><text x="89.0" y="300.2" text-anchor="end">Neuquén</text><circle cx="128.0" cy="70.5" r="2.3" fill="var(--fg)" opacity=".75"/><text x="133.0" y="73.5" text-anchor="start">Salta</text><circle cx="168.1" cy="293.5" r="2.3" fill="var(--fg)" opacity=".75"/><text x="173.1" y="299.5" text-anchor="start">Bahía Blanca</text><circle cx="158.8" cy="326.8" r="2.3" fill="var(--fg)" opacity=".75"/><text x="163.8" y="331.8" text-anchor="start">Viedma</text><circle cx="129.4" cy="366.0" r="2.3" fill="var(--fg)" opacity=".75"/><text x="134.4" y="369.0" text-anchor="start">Trelew</text><circle cx="101.5" cy="407.8" r="2.3" fill="var(--fg)" opacity=".75"/><text x="106.5" y="410.8" text-anchor="start">Comodoro Rivadavia</text><circle cx="98.4" cy="462.8" r="2.3" fill="var(--fg)" opacity=".75"/><text x="103.4" y="465.8" text-anchor="start">Puerto San Julián</text><circle cx="79.2" cy="499.9" r="2.3" fill="var(--fg)" opacity=".75"/><text x="84.2" y="502.9" text-anchor="start">Río Gallegos</text><circle cx="98.6" cy="534.6" r="2.3" fill="var(--fg)" opacity=".75"/><text x="103.6" y="537.6" text-anchor="start">Río Grande</text><circle cx="91.0" cy="550.8" r="2.3" fill="var(--fg)" opacity=".75"/><text x="99.0" y="554.8" text-anchor="start">Ushuaia</text><text x="50.6" y="560.8" text-anchor="start" fill="var(--accent-text)" font-weight="600">Barco a Chile</text></g><circle cx="91.0" cy="550.8" r="5.2" fill="var(--accent-2)" class="pulse" opacity=".6"/><g font-size="8.82" font-weight="700" fill="var(--fg)"><g class="truck" data-path="#m-r" data-a="0.7" data-b="0.74" transform="translate(97.5 463.4)"><circle r="9.879999999999999" fill="var(--w30)" opacity=".18"/><circle r="5.2" fill="var(--w30)" stroke="var(--bg)" stroke-width="1.3"/><text x="-8.2" y="3" text-anchor="end">Gonzalo</text></g><g class="truck" data-path="#m-r" data-a="0.82" data-b="0.86" transform="translate(78.4 506.3)"><circle r="9.879999999999999" fill="var(--accent)" opacity=".18"/><circle r="5.2" fill="var(--accent)" stroke="var(--bg)" stroke-width="1.3"/><text x="-8.2" y="3" text-anchor="end">Cristian</text></g><g class="truck" data-path="#m-r" data-a="0.29" data-b="0.35" transform="translate(151.2 326.5)"><circle r="9.879999999999999" fill="var(--accent)" opacity=".18"/><circle r="5.2" fill="var(--accent)" stroke="var(--bg)" stroke-width="1.3"/><text x="-8.2" y="3" text-anchor="end">Sebastián</text></g><g transform="translate(91.0 550.8)"><circle r="5.2" fill="var(--accent-2)" stroke="var(--bg)" stroke-width="1.3"/><text x="-7.2" y="-8.2" text-anchor="end">Nahuel · puerto</text></g><g transform="translate(217.9 227.6)"><circle r="5.2" fill="var(--faint)" stroke="var(--bg)" stroke-width="1.3"/><text x="8.2" y="-7.2">Mauro · base</text></g></g></svg></div>
+          <div class="map-legend">
+            <span><i style="background:var(--accent)"></i>Ruta 3</span>
+            <span><i style="background:var(--w30)"></i>Plazo cerca</span>
+            <span><i style="background:var(--accent-2)"></i>Barco a Chile</span>
+          </div>
+        </div>
+        <div class="trips">
+          <div class="trip glass rv">
+            <div class="trip-top"><div><small class="who-t">Gonzalo</small><b>Buenos Aires → Ushuaia</b><small>Viaje 0412 · AE 482 KT · RN 3</small></div><span class="chip c-30">Mañana 18:00</span></div>
+            <div class="trip-bar"><div class="warn" style="width:72%"></div></div>
+            <div class="trip-meta"><span>2.210 de 3.080 km</span><span>Llega en 13 h</span></div>
+          </div>
+          <div class="trip glass rv">
+            <div class="trip-top"><div><small class="who-t">Cristian</small><b>Buenos Aires → Ushuaia</b><small>Viaje 0413 · CA 316 WE · RN 3</small></div><span class="chip c-ok">A tiempo</span></div>
+            <div class="trip-bar"><div style="width:84%"></div></div>
+            <div class="trip-meta"><span>2.590 de 3.080 km</span><span>Cruza a Tierra del Fuego</span></div>
+          </div>
+          <div class="trip glass rv">
+            <div class="trip-top"><div><small class="who-t">Sebastián</small><b>Buenos Aires → Ushuaia</b><small>Viaje 0415 · AD 917 LM · RN 3</small></div><span class="chip c-ok">A tiempo</span></div>
+            <div class="trip-bar"><div style="width:32%"></div></div>
+            <div class="trip-meta"><span>980 de 3.080 km</span><span>Llega en 2 días</span></div>
+          </div>
+          <div class="trip glass rv">
+            <div class="trip-top"><div><small class="who-t">Nahuel</small><b>Ushuaia → Chile, en barco</b><small>Viaje 0409 · AF 205 RS · puerto de Ushuaia</small></div><span class="chip c-60">Embarca 21:00</span></div>
+            <div class="trip-bar"><div style="width:100%"></div></div>
+            <div class="trip-meta"><span>3.080 de 3.080 km</span><span>Tramo en barco</span></div>
+          </div>
+          <div class="month glass rv">
+            <div><b class="cnt" data-to="9">9</b><small>viajes en septiembre</small></div>
+            <div><b class="cnt" data-to="56250">56.250</b><small>km recorridos</small></div>
+            <div><b class="cnt" data-to="3080">3.080</b><small>km hasta Ushuaia</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="alertas">
+      <div class="sec-head rv">
+        <p class="eyebrow">Alertas</p>
+        <h2>Lo importante <em>llega solo</em></h2>
+        <p class="lead">El panel revisa tickets, viajes, papeles y kilómetros todo el tiempo y avisa cuando algo se sale de lo normal. Las alertas de ruta necesitan a Sitrack; el resto funciona desde el primer día.</p>
+      </div>
+      <div class="al-bar rv">
+        <div class="seg sm glass soft" id="seg-al" role="tablist" aria-label="Filtrar alertas">
+          <span class="thumb" aria-hidden="true"></span>
+          <button role="tab" aria-selected="true" data-f="all">Todas</button>
+          <button role="tab" aria-selected="false" data-f="panel">Del panel</button>
+          <button role="tab" aria-selected="false" data-f="sit">Con Sitrack</button>
+        </div>
+        <p>Llegan al panel y por mail. Ejemplos con datos de muestra.</p>
+      </div>
+      <div class="alerts">
+        <article class="alert glass rv" data-src="sit">
+          <div class="al-top"><span class="al-ic r"><svg><use href="#i-speed"/></svg></span><span class="src s2">Con Sitrack</span></div>
+          <h3>Exceso de velocidad</h3>
+          <p>Sebastián iba a 98 km/h en la Ruta 3, a la altura de Viedma. El tope para la unidad es 80 km/h.</p>
+          <div class="al-foot"><span>Oficina</span><span>hace 12 min</span></div>
+        </article>
+        <article class="alert glass rv" data-src="sit">
+          <div class="al-top"><span class="al-ic r"><svg><use href="#i-pin"/></svg></span><span class="src s2">Con Sitrack</span></div>
+          <h3>Ticket lejos del camión</h3>
+          <p>El ticket de Axion Río Grande es de las 19:03. A esa hora, Sitrack ubica la unidad AF 205 RS a 40 km de la estación.</p>
+          <div class="al-foot"><span>Oficina</span><span>ayer</span></div>
+        </article>
+        <article class="alert glass rv" data-src="sit">
+          <div class="al-top"><span class="al-ic o"><svg><use href="#i-stop"/></svg></span><span class="src s2">Con Sitrack</span></div>
+          <h3>Detención larga</h3>
+          <p>Gonzalo lleva 48 minutos detenido cerca de Puerto San Julián, fuera de una estación de servicio.</p>
+          <div class="al-foot"><span>Oficina</span><span>hace 5 min</span></div>
+        </article>
+        <article class="alert glass rv" data-src="panel">
+          <div class="al-top"><span class="al-ic o"><svg><use href="#i-clock"/></svg></span><span class="src">Del panel</span></div>
+          <h3>Plazo cerca</h3>
+          <p>El viaje 0412 tiene que estar en el puerto de Ushuaia mañana a las 18:00. Gonzalo ve la misma cuenta regresiva en su celular.</p>
+          <div class="al-foot"><span>Oficina y chofer</span><span>hace 20 min</span></div>
+        </article>
+        <article class="alert glass rv" data-src="panel">
+          <div class="al-top"><span class="al-ic y"><svg><use href="#i-fuel"/></svg></span><span class="src">Del panel</span></div>
+          <h3>Consumo alto</h3>
+          <p>Nahuel promedió 38,9 L cada 100 km en septiembre, 10 % más que el promedio de la flota.</p>
+          <div class="al-foot"><span>Oficina</span><span>cierre de mes</span></div>
+        </article>
+        <article class="alert glass rv" data-src="panel">
+          <div class="al-top"><span class="al-ic y"><svg><use href="#i-receipt"/></svg></span><span class="src">Del panel</span></div>
+          <h3>Falta el original</h3>
+          <p>El ticket 0004-8812 de YPF Caleta Olivia se cargó con foto pero todavía no llegó a la caja del galpón.</p>
+          <div class="al-foot"><span>Oficina</span><span>hace 6 h</span></div>
+        </article>
+        <article class="alert glass rv" data-src="panel">
+          <div class="al-top"><span class="al-ic r"><svg><use href="#i-doc"/></svg></span><span class="src">Del panel</span></div>
+          <h3>Papeles por vencer</h3>
+          <p>El permiso de carga de AF 205 RS venció hace 2 días. La RTO de CA 316 WE vence en 14.</p>
+          <div class="al-foot"><span>Oficina y chofer</span><span>hoy 08:00</span></div>
+        </article>
+        <article class="alert glass rv" data-src="panel">
+          <div class="al-top"><span class="al-ic b"><svg><use href="#i-wrench"/></svg></span><span class="src">Del panel</span></div>
+          <h3>Service cerca</h3>
+          <p>A CA 316 WE le faltan 700 km para el cambio de aceite. Conviene hacerlo al volver de Ushuaia.</p>
+          <div class="al-foot"><span>Oficina</span><span>hoy 08:00</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head rv">
+        <p class="eyebrow">Accesos</p>
+        <h2>Quién entra <em>y qué ve</em></h2>
+      </div>
+      <div class="roles">
+        <div class="role glass rv">
+          <div class="who-line"><h3>Oficina</h3><span class="chip c-ok">Acceso completo</span></div>
+          <ul>
+            <li><span><b>Camila y su hermano</b>, cada uno con su mail y contraseña</span></li>
+            <li><span>Resumen del mes y comparación por chofer y por período</span></li>
+            <li><span>Carga y edición de viajes, gastos, mantenimiento y documentos</span></li>
+            <li><span>Control de los tickets que mandan los choferes</span></li>
+            <li><span>Mapa con los camiones en ruta, si Sitrack lo habilita</span></li>
+            <li><span>Perfil de cada chofer, alta y cambio de contraseñas</span></li>
+          </ul>
+          <p class="cred">usuario: mail · contraseña personal</p>
+        </div>
+        <div class="role glass rv">
+          <div class="who-line"><h3>Choferes</h3><span class="chip c-60">Solo su unidad</span></div>
+          <ul>
+            <li><span><b>Su viaje en curso</b> con la línea de tiempo y el plazo de entrega</span></li>
+            <li><span>Carga de tickets de combustible con foto</span></li>
+            <li><span>Carga de otros gastos del viaje, como peajes</span></li>
+            <li><span>Descarga de la documentación de su unidad y del viaje</span></li>
+            <li><span>Fotos del camión antes de cada viaje</span></li>
+            <li class="no"><span>No ven ingresos, resultados ni datos de otros choferes</span></li>
+          </ul>
+          <p class="cred">navegador · usuario: patente · clave de la oficina</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sitrack">
+      <div class="sit">
+        <div class="sit-card glass rv">
+          <p class="eyebrow">La pregunta por Sitrack</p>
+          <p class="answer">Es posible.<br><em>Falta que Sitrack lo confirme.</em></p>
+          <p class="lead">Sitrack puede entregar las posiciones de los camiones a otro sistema por un servicio web, pero lo habilita cliente por cliente: hace falta un usuario de Sitrack con acceso a la API. Con eso, el panel las lee solo y las muestra en el mapa, junto con el viaje y su plazo.</p>
+          <div class="callout">
+            <b>Esa consulta la hacemos nosotros, sin cargo</b>
+            <p>Con el contacto de su ejecutivo de Sitrack, Hako Studio pregunta si su plan incluye acceso a la API, qué datos entrega y si tiene un costo de parte de Sitrack. El mapa se cotiza recién con esa respuesta: si no hay API, no se cobra nada y el panel funciona igual.</p>
+          </div>
+        </div>
+        <ol class="flow glass rv">
+          <li><div><b>Sitrack manda la posición</b><span>Cada camión ya reporta por satélite. El panel consulta a Sitrack cada uno o dos minutos, según lo que permita su servicio.</span></div></li>
+          <li><div><b>El panel la une al viaje</b><span>Como sabe qué patente hace qué viaje, calcula cuánto falta y si llega dentro del plazo.</span></div></li>
+          <li><div><b>La oficina ve todo junto</b><span>Camiones en ruta, recorrido del viaje, velocidad y alertas en el mismo lugar, sin abrir Sitrack aparte.</span></div></li>
+          <li><div><b>Si Sitrack no lo habilita</b><span>El panel funciona igual y queda un botón por unidad que abre Sitrack.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="alcance">
+      <div class="sec-head rv">
+        <p class="eyebrow">Alcance</p>
+        <h2>Qué hace <em>el panel</em></h2>
+        <p class="lead">Toma los seis puntos del documento de control que ya armaron y les suma lo que pidió Camila. Lo marcado como nuevo no estaba en ese documento.</p>
+      </div>
+      <div class="scope">
+        <div class="glass rv"><span class="tag">Operación</span><h3>Viajes y cargas</h3>
+          <ul>
+            <li>Fecha, chofer, origen, destino, carga y cliente</li>
+            <li>Km, ingreso, peajes, combustible y otros gastos</li>
+            <li>Gasto total, resultado y margen de cada viaje, calculados solos</li>
+            <li>Plazo en días, tramo en barco y línea de tiempo para el chofer <span class="new">NUEVO</span></li>
+          </ul></div>
+        <div class="glass rv"><span class="tag">Costos</span><h3>Combustible y gastos</h3>
+          <ul>
+            <li>Tickets con estación, número, litros, importe y km</li>
+            <li>Precio por litro, $/km y L/100 km por chofer</li>
+            <li>Carga del ticket con foto desde el celular <span class="new">NUEVO</span></li>
+            <li>Reparaciones, mantenimiento, peajes y otros gastos</li>
+          </ul></div>
+        <div class="glass rv"><span class="tag">Unidades</span><h3>Papeles y mantenimiento</h3>
+          <ul>
+            <li>RTO, seguros, seguro para Chile, permisos y otros vencimientos</li>
+            <li>Estados OK, 60 días, 30 días y vencido</li>
+            <li>Aviso por mail antes de cada vencimiento <span class="new">NUEVO</span></li>
+            <li>Service por kilómetros, como el aceite de CA316WE</li>
+          </ul></div>
+        <div class="glass rv"><span class="tag">Gestión</span><h3>Resumen y comparación</h3>
+          <ul>
+            <li>Indicadores del mes: viajes, km, litros, ingresos, resultado</li>
+            <li>Comparación de los cinco choferes</li>
+            <li>Comparación entre meses</li>
+            <li>Exportar a Excel para el contador</li>
+          </ul></div>
+        <div class="glass rv"><span class="tag">Accesos</span><h3>Choferes</h3>
+          <ul>
+            <li>Página web en el celular, con ingreso por patente y contraseña <span class="new">NUEVO</span></li>
+            <li>Papeles de la unidad para descargar <span class="new">NUEVO</span></li>
+            <li>Perfil de cada chofer: licencia, LiNTI, antecedentes, psicofísico y fotos del camión <span class="new">NUEVO</span></li>
+            <li>Cada chofer ve solo lo suyo</li>
+          </ul></div>
+        <div class="glass rv"><span class="tag">Adicional</span><h3>Mapa y alertas de ruta</h3>
+          <ul>
+            <li>Posiciones de Sitrack en el mapa del panel <span class="new">NUEVO</span></li>
+            <li>Recorrido del viaje y tiempo estimado de llegada</li>
+            <li>Velocidad, detenciones y tickets lejos del camión</li>
+          </ul></div>
+      </div>
+      <div class="notes rv">
+        <div><b>Se carga una sola vez</b>Lo que manda el chofer ya queda en el viaje y en el resumen del mes. Nadie lo pasa a una planilla.</div>
+        <div><b>Arranca con lo que ya tienen</b>La planilla y los datos actuales se cargan al panel antes de empezar a usarlo.</div>
+        <div><b>Crece de a poco</b>Nuevas unidades, choferes o vencimientos se cargan desde el panel. Lo que haga falta después se suma con los adicionales.</div>
+      </div>
+    </section>
+
+    <section id="plan">
+      <div class="sec-head rv">
+        <p class="eyebrow">Plan de trabajo</p>
+        <h2>Del 2 de noviembre <em>al 18 de diciembre</em></h2>
+        <p class="lead">Siete semanas. A las cinco, los choferes ya cargan tickets y viajes reales; a las siete se entrega todo, antes de las fiestas. Cada viernes se muestra el avance en el panel.</p>
+      </div>
+      <div class="legend rv"><span><i class="lg-s"></i>Primera versión</span><span><i class="lg-c"></i>Segunda parte</span><span><i class="lg-t"></i>Prueba con choferes</span><span><i class="lg-o"></i>Adicional, a confirmar</span></div>
+      <div class="gantt-wrap glass rv">
+        <div class="gantt">
+          <div class="wk" style="text-align:left;border-left:0">Semana del</div><div class="wk">2 nov</div><div class="wk">9 nov</div><div class="wk">16 nov</div><div class="wk">23 nov</div><div class="wk">30 nov</div><div class="wk">7 dic</div><div class="wk">14 dic</div>
+          <div class="lbl"><b>Base</b><small>Ingresos, unidades y choferes</small></div><div class="bar-c"><div class="gb"></div></div><div class="bar-c" style="grid-column:span 6"></div>
+          <div class="lbl"><b>Papeles</b><small>Vencimientos y documentos</small></div><div class="bar-c"></div><div class="bar-c"><div class="gb"></div></div><div class="bar-c" style="grid-column:span 5"></div>
+          <div class="lbl"><b>Viajes</b><small>Cargas, plazo, barco y línea de tiempo</small></div><div class="bar-c"></div><div class="bar-c" style="grid-column:span 2"><div class="gb"></div></div><div class="bar-c" style="grid-column:span 4"></div>
+          <div class="lbl"><b>Tickets</b><small>Combustible con foto y control</small></div><div class="bar-c" style="grid-column:span 2"></div><div class="bar-c" style="grid-column:span 2"><div class="gb"></div></div><div class="bar-c" style="grid-column:span 3"></div>
+          <div class="lbl"><b>Resumen del mes</b><small>Indicadores principales</small></div><div class="bar-c" style="grid-column:span 3"></div><div class="bar-c"><div class="gb"></div></div><div class="bar-c" style="grid-column:span 3"></div>
+          <div class="lbl"><b>Puesta en marcha</b><small>Carga inicial, prueba y capacitación</small></div><div class="bar-c" style="grid-column:span 4"></div><div class="bar-c"><div class="gb test"></div></div><div class="bar-c" style="grid-column:span 2"></div>
+          <div class="lbl"><b>Gastos y mantenimiento</b><small>Service por km y otros gastos</small></div><div class="bar-c" style="grid-column:span 5"></div><div class="bar-c"><div class="gb comp"></div></div><div class="bar-c"></div>
+          <div class="lbl"><b>Comparación y avisos</b><small>Por chofer, entre meses, mails</small></div><div class="bar-c" style="grid-column:span 5"></div><div class="bar-c" style="grid-column:span 2"><div class="gb comp"></div></div>
+          <div class="lbl"><b>Mapa y alertas Sitrack</b><small>Adicional · si Sitrack confirma la API</small></div><div class="bar-c" style="grid-column:span 5"></div><div class="bar-c" style="grid-column:span 2"><div class="gb opt"></div></div>
+          <div class="end">El mapa de Sitrack se programa cuando Sitrack responda y no mueve las otras fechas.</div>
+        </div>
+      </div>
+      <p class="demo-note rv">El detalle de cada hito, con lo que se entrega y lo que se paga, está más abajo.</p>
+    </section>
+
+    <section id="presupuesto">
+      <div class="sec-head rv">
+        <p class="eyebrow">Presupuesto</p>
+        <h2>Un precio, <em>todo incluido</em></h2>
+        <p class="lead">Todo lo que se ve en esta propuesta, salvo el mapa y las alertas de Sitrack, por un precio cerrado. Si alguna etapa lleva más horas de las estimadas, no se cobran.</p>
+      </div>
+      <div class="deal">
+        <div class="plan plan-rec glass rv">
+          <div class="plan-top">
+            <div class="plan-name"><span>Panel de flota</span><span class="rec">Precio especial</span></div>
+            <div class="price"><b>US$ <span class="cnt" data-to="1800">1.800</span></b><s>US$ 2.100</s></div>
+            <span class="save">Descuento de US$ 300</span>
+            <small>7 semanas · 122 horas estimadas · del 2/11 al 18/12</small>
+          </div>
+          <ul class="cols">
+            <li><span>Página web para la oficina y para los choferes, con ingreso por patente</span></li>
+            <li><span>Perfil de cada chofer, con sus papeles y fotos del camión</span></li>
+            <li><span>Vencimientos y papeles para descargar, con el seguro para Chile</span></li>
+            <li><span>Viajes con plazo, tramo en barco y línea de tiempo</span></li>
+            <li><span>Tickets de combustible con foto desde el celular</span></li>
+            <li><span>Gastos, peajes y mantenimiento por kilómetros</span></li>
+            <li><span>Resumen del mes y comparación de los cinco choferes</span></li>
+            <li><span>Comparación entre meses y exportación a Excel</span></li>
+            <li><span>Alertas del panel y avisos por mail</span></li>
+            <li><span>Carga de los datos actuales y capacitación</span></li>
+          </ul>
+          <div class="pays"><div><b>40 %</b><span>US$ 720<br>al arrancar, lun 2/11</span></div><div><b>30 %</b><span>US$ 540<br>primera versión, vie 4/12</span></div><div><b>30 %</b><span>US$ 540<br>entrega final, vie 18/12</span></div></div>
+        </div>
+        <div class="side-col">
+          <div class="support glass rv">
+            <small>Servidor, soporte y mantenimiento</small>
+            <div class="price sm"><b>US$ 100</b><span>/ mes</span></div>
+            <div class="split">
+              <div><span>Servidor y base de datos<small>Se paga a Vercel</small></span><b>US$ 25</b></div>
+              <div><span>Soporte y mantenimiento<small>Hako Studio</small></span><b>US$ 75</b></div>
+            </div>
+            <ul>
+              <li><span>Fotos, documentos y copia de seguridad diaria</span></li>
+              <li><span>Ajustes menores y soporte por WhatsApp</span></li>
+              <li><span>Revisión anual del 3 % en dólares</span></li>
+            </ul>
+            <span class="save">Primer mes: solo se pagan los US$ 25 de Vercel</span>
+            <p>El soporte del primer mes, del 18/12 al 18/01, va bonificado. La primera cuota completa es en enero de 2027. Si el uso crece y Vercel cobra más, se avisa antes de ajustar.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="addons-head rv">
+        <h3>Para sumar después</h3>
+        <p>Precios estimados. Se confirman al momento de pedirlos.</p>
+      </div>
+      <div class="addons">
+        <div class="addon glass rv"><div><b>Mapa y alertas Sitrack</b><p>Posiciones en vivo, velocidad, detenciones y tickets lejos del camión.</p></div><span class="ap">US$ 350–450</span><small>Si Sitrack habilita la API. La consulta es sin cargo.</small></div>
+        <div class="addon glass rv"><div><b>Lectura automática de tickets</b><p>La foto del ticket completa sola litros, importe, estación y número.</p></div><span class="ap">US$ 300</span><small>Con inteligencia artificial</small></div>
+        <div class="addon glass rv"><div><b>Avisos por WhatsApp</b><p>Vencimientos, plazos y alertas al celular de la oficina y del chofer.</p></div><span class="ap">US$ 250</span><small>Más el costo por mensaje de WhatsApp</small></div>
+        <div class="addon glass rv"><div><b>Seguimiento para clientes</b><p>Un link para que cada cliente vea dónde está su carga y cuándo llega.</p></div><span class="ap">US$ 450</span><small>Requiere el mapa de Sitrack</small></div>
+        <div class="addon glass rv"><div><b>App nativa en las tiendas</b><p>Si más adelante la quieren descargable desde Google Play y App Store.</p></div><span class="ap">US$ 1.200</span><small>No hace falta: la página web ya funciona en el celular</small></div>
+        <div class="addon glass rv"><div><b>Reporte a medida</b><p>Un informe o exportación nueva, por ejemplo para el contador.</p></div><span class="ap">US$ 120</span><small>Por reporte</small></div>
+      </div>
+
+      <details class="detail glass rv">
+        <summary>Detalle de horas por etapa</summary>
+        <div class="tbl-wrap">
+          <table class="btable">
+<thead><tr><th class="l">Etapa</th><th>Horas</th><th>US$</th></tr></thead>
+<tbody>
+<tr><td class="l" data-l="Etapa"><b>Base</b><small>Proyecto, ingresos, unidades y choferes</small></td><td data-l="Horas">16</td><td data-l="US$">270</td></tr>
+<tr><td class="l" data-l="Etapa"><b>Papeles</b><small>Vencimientos, estados y documentos descargables</small></td><td data-l="Horas">12</td><td data-l="US$">205</td></tr>
+<tr><td class="l" data-l="Etapa"><b>Viajes</b><small>Registro, resultado, plazo y línea de tiempo</small></td><td data-l="Horas">20</td><td data-l="US$">340</td></tr>
+<tr><td class="l" data-l="Etapa"><b>Tramo en barco y papeles para Chile</b><small>Etapas del viaje, seguro y documentación del cruce</small></td><td data-l="Horas">12</td><td data-l="US$">200</td></tr>
+<tr><td class="l" data-l="Etapa"><b>Tickets</b><small>Carga con foto y control de originales</small></td><td data-l="Horas">16</td><td data-l="US$">275</td></tr>
+<tr><td class="l" data-l="Etapa"><b>Resumen del mes</b><small>Indicadores principales</small></td><td data-l="Horas">10</td><td data-l="US$">170</td></tr>
+<tr><td class="l" data-l="Etapa"><b>Gastos y mantenimiento</b><small>Otros gastos y service por kilómetros</small></td><td data-l="Horas">12</td><td data-l="US$">215</td></tr>
+<tr><td class="l" data-l="Etapa"><b>Comparación y avisos</b><small>Por chofer, entre meses, Excel, alertas y mails</small></td><td data-l="Horas">16</td><td data-l="US$">285</td></tr>
+<tr><td class="l" data-l="Etapa"><b>Puesta en marcha</b><small>Carga inicial, prueba y capacitación</small></td><td data-l="Horas">8</td><td data-l="US$">140</td></tr>
+<tr class="sub"><td class="l" data-l="Etapa">Total</td><td data-l="Horas">122</td><td data-l="US$">2.100</td></tr>
+<tr class="disc"><td class="l" data-l="Etapa">Precio especial</td><td data-l="Horas"></td><td data-l="US$">−300</td></tr>
+<tr class="sub"><td class="l" data-l="Etapa">Total con descuento</td><td data-l="Horas"></td><td data-l="US$">1.800</td></tr>
+</tbody>
+</table>
+        </div>
+      </details>
+    </section>
+
+    <section id="hitos">
+      <div class="sec-head rv">
+        <p class="eyebrow">Hitos, tiempos y costos</p>
+        <h2>Qué se entrega, <em>cuándo y cuánto</em></h2>
+        <p class="lead">Cada hito cierra con una demo del panel funcionando. Los pagos están atados a entregas concretas, no al paso del tiempo.</p>
+      </div>
+      <ol class="hitos">
+        <li class="hito glass rv">
+          <div class="h-when"><span class="h-n">Hito 0</span><b>Hasta el 30/10</b><small>Antes de arrancar</small></div>
+          <div class="h-what"><h3>Aprobación y datos</h3><p>Firma de esta propuesta, anticipo no reembolsable y envío de la planilla actual, las patentes, los choferes y los papeles de cada unidad.</p><p class="h-ok"><b>Aprueba la empresa:</b> la propuesta.</p></div>
+          <div class="h-pay"><b>US$ 720</b><small>40 % · anticipo</small></div>
+        </li>
+        <li class="hito glass rv">
+          <div class="h-when"><span class="h-n">Hito 1</span><b>2/11 al 13/11</b><small>2 semanas · 28 h</small></div>
+          <div class="h-what"><h3>Base, accesos y papeles</h3><p>Ingreso de la oficina y de los choferes por patente, unidades, perfil de cada chofer con sus papeles y fotos del camión, vencimientos y documentos para descargar.</p><p class="h-ok"><b>Aprueba la empresa:</b> los accesos y la lista de vencimientos.</p></div>
+          <div class="h-pay muted"><b>—</b><small>Sin pago</small></div>
+        </li>
+        <li class="hito glass rv">
+          <div class="h-when"><span class="h-n">Hito 2</span><b>9/11 al 27/11</b><small>3 semanas · 58 h</small></div>
+          <div class="h-what"><h3>Viajes, tickets y resumen</h3><p>Viajes con plazo, tramo en barco y línea de tiempo; carga de tickets con foto; papeles para Chile; resumen del mes.</p><p class="h-ok"><b>Aprueba la empresa:</b> un viaje de prueba completo, de la carga al barco.</p></div>
+          <div class="h-pay muted"><b>—</b><small>Sin pago</small></div>
+        </li>
+        <li class="hito glass rv hl">
+          <div class="h-when"><span class="h-n">Hito 3</span><b>Vie 4/12</b><small>1 semana · 8 h</small></div>
+          <div class="h-what"><h3>Primera versión en marcha</h3><p>Carga de los datos actuales, capacitación a la oficina y a los cinco choferes, y una semana de uso real con viajes reales.</p><p class="h-ok"><b>Aprueba la empresa:</b> el uso real de la primera semana.</p></div>
+          <div class="h-pay"><b>US$ 540</b><small>30 %</small></div>
+        </li>
+        <li class="hito glass rv">
+          <div class="h-when"><span class="h-n">Hito 4</span><b>7/12 al 18/12</b><small>2 semanas · 28 h</small></div>
+          <div class="h-what"><h3>Costos, mantenimiento y avisos</h3><p>Gastos y peajes, service por kilómetros, comparación entre choferes y entre meses, exportación a Excel, alertas y avisos por mail.</p><p class="h-ok"><b>Aprueba la empresa:</b> el cierre de un mes de prueba.</p></div>
+          <div class="h-pay muted"><b>—</b><small>Sin pago</small></div>
+        </li>
+        <li class="hito glass rv hl">
+          <div class="h-when"><span class="h-n">Hito 5</span><b>Vie 18/12</b><small>Entrega final</small></div>
+          <div class="h-what"><h3>Entrega y garantía</h3><p>Panel completo andando, accesos entregados y 30 días de correcciones sin cargo desde esta fecha.</p><p class="h-ok"><b>Aprueba la empresa:</b> la entrega final.</p></div>
+          <div class="h-pay"><b>US$ 540</b><small>30 % · saldo</small></div>
+        </li>
+        <li class="hito glass rv">
+          <div class="h-when"><span class="h-n">Después</span><b>Desde el 18/12</b><small>Soporte del primer mes bonificado</small></div>
+          <div class="h-what"><h3>Mantenimiento</h3><p>US$ 25 de Vercel por el servidor y la base de datos, más US$ 75 de soporte y ajustes. El primer mes se paga solo Vercel. Revisión anual del 3 % en dólares.</p></div>
+          <div class="h-pay"><b>US$ 100</b><small>por mes, desde enero</small></div>
+        </li>
+      </ol>
+      <div class="h-total glass rv"><span>Total del proyecto</span><b>US$ 1.800</b><small>122 horas estimadas · 7 semanas · precio cerrado</small></div>
+    </section>
+
+    <section id="pautas">
+      <div class="sec-head rv">
+        <p class="eyebrow">Pautas de trabajo</p>
+        <h2>Cómo <em>trabajamos</em></h2>
+      </div>
+      <div class="pautas">
+        <div class="glass rv"><small>Comunicación</small><b>Un grupo de WhatsApp</b><p>Con Camila como referente de la empresa. Respondemos dentro de las 24 h hábiles.</p></div>
+        <div class="glass rv"><small>Avance</small><b>Demo todos los viernes</b><p>Un link al panel de prueba para ver y probar lo hecho en la semana.</p></div>
+        <div class="glass rv"><small>Revisiones</small><b>Dos rondas por hito</b><p>Incluidas en el precio. Se juntan los pedidos en una lista y se resuelven juntos.</p></div>
+        <div class="glass rv"><small>Aprobaciones</small><b>3 días hábiles</b><p>Para aprobar cada hito. Si no hay comentarios en ese plazo, el hito se da por aprobado.</p></div>
+        <div class="glass rv"><small>Cambios</small><b>Se cotizan antes</b><p>Lo que no está en esta propuesta se presupuesta aparte y se hace solo con el visto bueno de la empresa.</p></div>
+        <div class="glass rv"><small>Fechas</small><b>Dependen de los datos</b><p>Si la planilla, los papeles o las respuestas llegan tarde, las fechas se corren lo mismo.</p></div>
+        <div class="glass rv"><small>Datos</small><b>Son de la empresa</b><p>Se pueden exportar a Excel en cualquier momento. Cada chofer ve solo lo suyo y hay copia diaria.</p></div>
+        <div class="glass rv"><small>No incluye</small><b>Otros costos de terceros</b><p>Lo que cobre Sitrack por la API, los mensajes de WhatsApp o un dominio propio. Vercel ya está en el mantenimiento.</p></div>
+        <div class="glass rv"><small>Validez</small><b>Hasta el 14/10/2026</b><p>El precio especial se mantiene arrancando el lunes 2 de noviembre.</p></div>
+      </div>
+    </section>
+
+    <section id="cancelacion">
+      <div class="sec-head rv">
+        <p class="eyebrow">Cancelación</p>
+        <h2>Si hay que frenar, <em>reglas claras</em></h2>
+        <p class="lead">El proyecto arranca el lunes 2 de noviembre. Cualquiera de las dos partes puede cancelarlo avisando por escrito, por mail o por el grupo de WhatsApp. Esto es lo que pasa en cada caso.</p>
+      </div>
+      <div class="cancel">
+        <div class="glass rv"><small>Anticipo</small><b>No se devuelve</b><p>El 40 % (US$ 720) confirma el proyecto y cubre el relevamiento, esta propuesta, las reuniones y la reserva de la agenda desde el 2/11.</p><span class="art">Arts. 1059 y 1060 CCyC · seña confirmatoria</span></div>
+        <div class="glass rv"><small>Antes del 2/11</small><b>Se cancela sin otro costo</b><p>Si la empresa cancela después de firmar y antes de arrancar, no debe nada más, pero el anticipo queda para Hako Studio.</p><span class="art">Arts. 958 y 959 CCyC · lo firmado obliga</span></div>
+        <div class="glass rv"><small>Desde el 2/11</small><b>Se paga lo hecho</b><p>Se cobran los hitos terminados y las horas del hito en curso, a US$ 15 la hora, descontando lo ya pagado. El anticipo nunca se devuelve.</p><span class="art">Art. 1261 CCyC · desistimiento del comitente</span></div>
+        <div class="glass rv"><small>Si cancela Hako Studio</small><b>Se devuelve lo no entregado</b><p>Se reintegra lo cobrado por trabajo no entregado, anticipo incluido, y se entrega todo lo avanzado con sus datos.</p><span class="art">Art. 1080 CCyC · restitución</span></div>
+        <div class="glass rv"><small>Pagos atrasados</small><b>Se frena el trabajo</b><p>Si un pago se atrasa más de 7 días, el trabajo se pausa hasta que se regularice y las fechas se corren lo mismo.</p><span class="art">Arts. 886 y 1031 CCyC · mora y suspensión</span></div>
+        <div class="glass rv"><small>Pausas</small><b>Hasta 30 días</b><p>El proyecto se puede pausar sin costo. Después de 30 días sin respuesta de la empresa, las fechas se reprograman según la agenda.</p><span class="art">Arts. 961 y 1031 CCyC · buena fe</span></div>
+        <div class="glass rv"><small>Mantenimiento</small><b>Aviso de 30 días</b><p>Se da de baja mes a mes. Al cancelar, se entregan los datos en Excel o se pasa el panel a una cuenta de Vercel de la empresa.</p><span class="art">Arts. 1011 y 1077 CCyC · preaviso</span></div>
+        <div class="glass rv"><small>Propiedad</small><b>Al pagar el total</b><p>Con el saldo pagado, el panel es de la empresa. Mientras tanto, el código queda en manos de Hako Studio.</p><span class="art">Leyes 11.723 y 25.036 · software</span></div>
+        <div class="glass rv"><small>Datos y terceros</small><b>Los datos siempre se entregan</b><p>La información cargada nunca queda retenida. Lo pagado a Vercel o a Sitrack por meses ya usados no se devuelve.</p><span class="art">Ley 25.326 · datos personales</span></div>
+      </div>
+      <p class="law-note rv">Esta propuesta firmada es un contrato de obra regido por el Código Civil y Comercial de la Nación (arts. 1251 a 1261). Ante un incumplimiento, se intima por escrito con 15 días para cumplir (arts. 1087 a 1089). La firma de esta página es una firma electrónica (Ley 25.506). Jurisdicción: tribunales ordinarios de la Ciudad Autónoma de Buenos Aires.<br><span class="law-by">Asesoramiento legal: Dra. Martina Alejandra Renó, abogada.</span></p>
+    </section>
+
+    <section>
+      <div class="sec-head rv">
+        <p class="eyebrow">De parte de la empresa</p>
+        <h2>Lo que hace falta <em>para arrancar</em></h2>
+      </div>
+      <div class="needs">
+        <div class="glass rv"><span class="ico">XLS</span><b>Planilla actual</b><p>El control que llevan hoy, con viajes, tickets y gastos, para cargarlo al panel.</p></div>
+        <div class="glass rv"><span class="ico">5</span><b>Unidades y choferes</b><p>Las cinco patentes, qué chofer maneja cada una y un celular de cada uno.</p></div>
+        <div class="glass rv"><span class="ico">PDF</span><b>Papeles</b><p>RTO, seguros y permisos de cada unidad, en PDF o foto, con sus fechas.</p></div>
+        <div class="glass rv"><span class="ico">GPS</span><b>Contacto de Sitrack</b><p>El ejecutivo de la cuenta, para consultar el acceso a la API y si tiene costo.</p></div>
+      </div>
+    </section>
+
+    <section id="hablemos" class="talk-sec">
+      <div class="talk glass rv">
+        <span class="talk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <div class="talk-txt"><small>¿Dudas antes de firmar?</small><b>Hablemos 30 minutos por Google Meet</b><p>Elegí el día y la hora que te queden cómodos. Revisamos la propuesta juntos y respondemos todo antes de arrancar.</p></div>
+        <a class="btn talk-btn" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener">Elegir horario</a>
+      </div>
+    </section>
+
+    <section id="aceptacion">
+      <div class="sec-head rv">
+        <p class="eyebrow">Aceptación</p>
+        <h2>Firmá y <em>arrancamos</em></h2>
+        <p class="lead">Al firmar, la empresa acepta el alcance, el precio de US$ 1.800, los hitos de pago, el mantenimiento, las pautas de trabajo y las condiciones de cancelación de esta propuesta, incluido que el anticipo no se devuelve.</p>
+      </div>
+      <div class="sign-grid">
+        <form class="sign glass rv" id="sign-form" novalidate>
+          <div class="sign-head"><b>Por la empresa</b><span class="chip c-60" id="sign-state">Pendiente de firma</span></div>
+          <div class="f-row">
+            <label class="fld2" for="s-name">Nombre y apellido<input id="s-name" type="text" autocomplete="name" placeholder="Camila Weber"></label>
+            <label class="fld2" for="s-role">Cargo<input id="s-role" type="text" placeholder="Administración"></label>
+          </div>
+          <div class="f-row">
+            <label class="fld2" for="s-doc">DNI o CUIT<input id="s-doc" type="text" inputmode="numeric" placeholder="Sin puntos ni guiones"></label>
+            <label class="fld2" for="s-date">Fecha<input id="s-date" type="text" inputmode="numeric" placeholder="dd/mm/aaaa"></label>
+          </div>
+          <div class="pad-wrap">
+            <div class="pad-top"><span>Firma</span><button type="button" class="linkbtn" id="s-clear">Borrar</button></div>
+            <canvas id="s-pad" aria-label="Espacio para firmar con el dedo o el mouse"></canvas>
+            <span class="pad-hint" id="s-hint">Firmá acá con el dedo o el mouse</span>
+          </div>
+          <label class="check" for="s-ok"><input id="s-ok" type="checkbox"><span>Leí y acepto la propuesta: alcance, precio, hitos de pago, mantenimiento, pautas de trabajo y condiciones de cancelación.</span></label>
+          <p class="err" id="s-err" hidden></p>
+          <button type="submit" class="btn big" id="s-submit">Aceptar presupuesto</button>
+          <div class="done" id="s-done" hidden>
+            <span class="stamp">Aceptado</span>
+            <p id="s-summary"></p>
+            <p class="small">Mandale una captura de esta pantalla a Hako Studio por WhatsApp para confirmar el arranque.</p>
+          </div>
+        </form>
+        <div class="sign glass rv hako-sign">
+          <div class="sign-head"><b>Por Hako Studio</b><span class="chip c-ok">Firmado</span></div>
+          <div class="sig-hako">Lucas Benítez</div>
+          <dl class="sig-data">
+            <div><dt>Aclaración</dt><dd>Lucas Benítez</dd></div>
+            <div><dt>Cargo</dt><dd>Fundador, Hako Studio</dd></div>
+            <div><dt>Fecha</dt><dd>29/09/2026</dd></div>
+          </dl>
+          <div class="sum-list">
+            <div><span>Proyecto</span><b>US$ 1.800</b></div>
+            <div><span>Anticipo al firmar</span><b>US$ 720</b></div>
+            <div><span>Mantenimiento, con Vercel</span><b>US$ 100 / mes</b></div>
+            <div><span>Primer mes</span><b>US$ 25, solo Vercel</b></div>
+            <div><span>Entrega final</span><b>18/12/2026</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Panel de flota · septiembre de 2026 · Una propuesta de Hako Studio</span>
+      <a class="foot-cal" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener">Agendar una llamada · 30 min por Meet</a>
+      <span class="hako">Desarrollado por <a href="https://instagram.com/hako.std">箱.</a></span>
+    </footer>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var G = window.gsap;
+  var anim = !!G && !reduce;
+
+  function fmt(v, dec){
+    var s = v.toFixed(dec||0).split('.');
+    s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+    return s.join(',');
+  }
+  function count(el){
+    if(!anim || el.dataset.done) return;
+    el.dataset.done = 1;
+    var to = parseFloat(el.dataset.to), dec = +(el.dataset.dec||0), pre = el.dataset.pre||'', suf = el.dataset.suf||'';
+    var o = {v:0};
+    G.to(o,{v:to,duration:1.4,ease:'power3.out',onUpdate:function(){ el.textContent = pre+fmt(o.v,dec)+suf; }});
+  }
+
+  /* Segmented controls */
+  function segment(root, onPick){
+    var thumb = root.querySelector('.thumb'), btns = root.querySelectorAll('button');
+    function place(b){ thumb.style.width = b.offsetWidth+'px'; thumb.style.transform = 'translateX('+(b.offsetLeft-4)+'px)'; }
+    btns.forEach(function(b){
+      b.addEventListener('click',function(){
+        btns.forEach(function(o){ o.setAttribute('aria-selected', o===b ? 'true' : 'false'); });
+        place(b); onPick(b);
+      });
+    });
+    function current(){ return root.querySelector('[aria-selected="true"]'); }
+    place(current());
+    window.addEventListener('resize',function(){ place(current()); });
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ place(current()); });
+  }
+  segment(document.getElementById('seg-main'), function(b){
+    ['t-office','t-driver'].forEach(function(id){
+      var t = document.getElementById(id);
+      document.getElementById(t.getAttribute('aria-controls')).hidden = (t !== b);
+    });
+    if(anim){
+      var panel = document.getElementById(b.getAttribute('aria-controls'));
+      G.fromTo(panel.querySelectorAll('.phone-col, .window'),{y:24,opacity:0},{y:0,opacity:1,duration:.7,stagger:.08,ease:'power3.out'});
+    }
+  });
+  segment(document.getElementById('seg-al'), function(b){
+    var f = b.dataset.f, shown = [];
+    document.querySelectorAll('.alert').forEach(function(a){
+      var on = f==='all' || a.dataset.src===f; a.hidden = !on; if(on) shown.push(a);
+    });
+    if(anim) G.fromTo(shown,{y:16,opacity:0,scale:.98},{y:0,opacity:1,scale:1,duration:.5,stagger:.05,ease:'power3.out'});
+  });
+
+  /* Panel sidebar */
+  var side = document.querySelectorAll('.side button[data-view]');
+  side.forEach(function(b){
+    b.addEventListener('click',function(){
+      side.forEach(function(o){
+        var on = o===b; o.setAttribute('aria-selected', on ? 'true' : 'false');
+        document.getElementById(o.dataset.view).hidden = !on;
+      });
+      var v = document.getElementById(b.dataset.view);
+      if(anim){
+        G.fromTo(v.children,{y:14,opacity:0},{y:0,opacity:1,duration:.5,stagger:.06,ease:'power2.out'});
+        if(b.dataset.view==='v-mapa') drawRoutes(v);
+      }
+    });
+  });
+
+
+
+  /* Perfil de chofer */
+  (function(){
+    var D = {
+      gonzalo:{n:'Gonzalo',p:'AE 482 KT',s:'2019',t:'11 •••• 4821',v:'0412 a Ushuaia',st:['c-60','2 por vencer'],k:['2','12.620','34,4 L','1'],
+        d:{lic:['c-ok','OK','Vence 14/03/2028'],linti:['c-60','60 días','Vence 02/11/2026'],ant:['c-ok','Vigente','Emitido 12/08/2026'],psi:['c-30','30 días','Vence 20/10/2026'],dni:['c-ok','OK','Sin vencimiento'],seg:['c-ok','OK','Vence 31/12/2026']}},
+      cristian:{n:'Cristian',p:'CA 316 WE',s:'2021',t:'11 •••• 1307',v:'0413 a Ushuaia',st:['c-ok','Papeles al día'],k:['2','12.480','34,5 L','0'],
+        d:{lic:['c-ok','OK','Vence 08/07/2029'],linti:['c-ok','OK','Vence 15/05/2027'],ant:['c-ok','Vigente','Emitido 03/09/2026'],psi:['c-ok','OK','Vence 15/05/2027'],dni:['c-ok','OK','Sin vencimiento'],seg:['c-ok','OK','Vence 31/12/2026']}},
+      sebastian:{n:'Sebastián',p:'AD 917 LM',s:'2020',t:'11 •••• 6690',v:'0415 a Ushuaia',st:['c-bad','1 vencido'],k:['2','12.350','34,8 L','0'],
+        d:{lic:['c-ok','OK','Vence 22/01/2028'],linti:['c-ok','OK','Vence 30/06/2027'],ant:['c-bad','Vencido','Emitido 10/02/2026 · pedir uno nuevo'],psi:['c-ok','OK','Vence 30/06/2027'],dni:['c-ok','OK','Sin vencimiento'],seg:['c-ok','OK','Vence 31/12/2026']}},
+      nahuel:{n:'Nahuel',p:'AF 205 RS',s:'2022',t:'11 •••• 2254',v:'0409 · barco a Chile',st:['c-60','1 faltante'],k:['2','12.560','38,9 L','0'],
+        d:{lic:['c-ok','OK','Vence 11/11/2027'],linti:['c-ok','OK','Vence 09/04/2027'],ant:['c-60','Falta','Todavía no se cargó'],psi:['c-ok','OK','Vence 09/04/2027'],dni:['c-ok','OK','Sin vencimiento'],seg:['c-ok','OK','Vence 31/12/2026']}},
+      mauro:{n:'Mauro',p:'AC 774 JN',s:'2018',t:'11 •••• 9038',v:'En base',st:['c-ok','Papeles al día'],k:['1','6.240','32,9 L','0'],
+        d:{lic:['c-ok','OK','Vence 30/09/2029'],linti:['c-ok','OK','Vence 19/02/2027'],ant:['c-ok','Vigente','Emitido 21/07/2026'],psi:['c-ok','OK','Vence 19/02/2027'],dni:['c-ok','OK','Sin vencimiento'],seg:['c-ok','OK','Vence 31/12/2026']}}
+    };
+    var root = document.getElementById('v-chof'); if(!root) return;
+    function $(id){ return document.getElementById(id); }
+    function show(key){
+      var c = D[key];
+      $('pf-name').textContent = c.n; $('pf-plate').textContent = c.p; $('pf-since').textContent = c.s; $('pf-phone').textContent = c.t; $('pf-trip').textContent = c.v;
+      var st = $('pf-state'); st.className = 'chip ' + c.st[0]; st.textContent = c.st[1];
+      ['pf-k1','pf-k2','pf-k3','pf-k4'].forEach(function(id,i){ $(id).textContent = c.k[i]; });
+      root.querySelectorAll('.dcard').forEach(function(card){
+        var d = c.d[card.dataset.doc], chip = card.querySelector('.d-st');
+        chip.className = 'chip d-st ' + d[0]; chip.textContent = d[1];
+        card.querySelector('.d-date').textContent = d[2];
+      });
+      root.querySelectorAll('.pick button').forEach(function(b){ b.setAttribute('aria-selected', b.dataset.c===key ? 'true' : 'false'); });
+      if(window.gsap && !reduce) gsap.fromTo(root.querySelectorAll('.prof, .kpis, .docs .dcard'),{opacity:.3,y:6},{opacity:1,y:0,duration:.4,stagger:.02,ease:'power2.out'});
+    }
+    root.querySelectorAll('.pick button').forEach(function(b){ b.addEventListener('click',function(){ show(b.dataset.c); }); });
+    root.querySelectorAll('.dcard input[type=file]').forEach(function(inp){
+      inp.addEventListener('change',function(){
+        var f = inp.files && inp.files[0]; if(!f) return;
+        var card = inp.closest('.dcard'), chip = card.querySelector('.d-st');
+        chip.className = 'chip d-st c-60'; chip.textContent = 'En revisión';
+        card.querySelector('.d-date').textContent = 'Cargado recién: ' + f.name;
+      });
+    });
+    var up = $('pf-up');
+    up.addEventListener('change',function(){
+      var f = up.files && up.files[0]; if(!f || !/^image\//.test(f.type)) return;
+      var r = new FileReader();
+      r.onload = function(){
+        var box = $('pf-photos'), fig = document.createElement('figure'); fig.className = 'ph';
+        var im = document.createElement('div'); im.className = 'ph-img';
+        var img = document.createElement('img'); img.src = r.result; img.alt = 'Foto del camión subida recién'; im.appendChild(img);
+        var cap = document.createElement('figcaption'); var b = document.createElement('b'); b.textContent = 'Foto nueva'; var s = document.createElement('small'); s.textContent = 'Subida recién';
+        cap.appendChild(b); cap.appendChild(s); fig.appendChild(im); fig.appendChild(cap);
+        box.insertBefore(fig, box.firstChild);
+        while(box.children.length > 4) box.removeChild(box.lastChild);
+      };
+      r.readAsDataURL(f);
+    });
+    show('gonzalo');
+  })();
+  /* Firma */
+  (function(){
+    var form = document.getElementById('sign-form'); if(!form) return;
+    var pad = document.getElementById('s-pad'), ctx = pad.getContext('2d'), hint = document.getElementById('s-hint');
+    var drawing = false, drawn = false, strokes = [], cur = null;
+    var dateIn = document.getElementById('s-date');
+    try{ var d = new Date(); dateIn.value = String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear(); }catch(e){}
+    function ink(){ return getComputedStyle(document.documentElement).getPropertyValue('--fg').trim() || '#000'; }
+    function size(){
+      var r = pad.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+      pad.width = Math.max(1, Math.round(r.width*dpr)); pad.height = Math.max(1, Math.round(r.height*dpr));
+      ctx.setTransform(dpr,0,0,dpr,0,0); redraw();
+    }
+    function redraw(){
+      ctx.clearRect(0,0,pad.width,pad.height);
+      ctx.strokeStyle = ink(); ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      strokes.forEach(function(s){ ctx.beginPath(); s.forEach(function(p,i){ i ? ctx.lineTo(p[0],p[1]) : ctx.moveTo(p[0],p[1]); }); ctx.stroke(); });
+    }
+    function pos(e){ var r = pad.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; }
+    pad.addEventListener('pointerdown',function(e){ if(form.dataset.locked) return; drawing = true; cur = [pos(e)]; strokes.push(cur); pad.setPointerCapture(e.pointerId); hint.hidden = true; });
+    pad.addEventListener('pointermove',function(e){ if(!drawing) return; cur.push(pos(e)); drawn = true; redraw(); });
+    ['pointerup','pointercancel','pointerleave'].forEach(function(ev){ pad.addEventListener(ev,function(){ drawing = false; }); });
+    document.getElementById('s-clear').addEventListener('click',function(){ if(form.dataset.locked) return; strokes = []; drawn = false; hint.hidden = false; redraw(); });
+    window.addEventListener('resize', size);
+    if(window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw);
+    size();
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var name = document.getElementById('s-name').value.trim(), ok = document.getElementById('s-ok').checked, err = document.getElementById('s-err');
+      var miss = [];
+      if(!name) miss.push('tu nombre y apellido');
+      if(!drawn) miss.push('la firma');
+      if(!ok) miss.push('marcar la aceptación');
+      if(miss.length){ err.textContent = 'Falta completar ' + miss.join(', ') + '.'; err.hidden = false; return; }
+      err.hidden = true;
+      var role = document.getElementById('s-role').value.trim(), doc = document.getElementById('s-doc').value.trim(), dv = dateIn.value;
+      var fecha = dv || '';
+      var now = new Date(), hora = String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+      document.getElementById('s-summary').textContent = name + (role ? ' ('+role+')' : '') + (doc ? ' · DNI/CUIT ' + doc : '') + ' aceptó la propuesta de US$ 1.800 el ' + fecha + ' a las ' + hora + '.';
+      form.dataset.locked = '1';
+      form.querySelectorAll('input').forEach(function(i){ i.disabled = true; });
+      document.getElementById('s-submit').hidden = true;
+      var st = document.getElementById('sign-state'); st.textContent = 'Firmado'; st.className = 'chip c-ok';
+      var done = document.getElementById('s-done'); done.hidden = false;
+      if(window.gsap && !reduce) gsap.fromTo(done,{y:12,opacity:0,scale:.98},{y:0,opacity:1,scale:1,duration:.6,ease:'back.out(1.6)'});
+    });
+  })();
+  if(!anim) return;
+  if(window.ScrollTrigger) G.registerPlugin(ScrollTrigger);
+
+  function pts(p){
+    var n = p.getAttribute('d').match(/-?[\d.]+/g).map(Number), out = [];
+    for(var i=0;i<n.length;i+=2) out.push([n[i],n[i+1]]);
+    return out;
+  }
+  function lens(ps){ var l=[0]; for(var i=1;i<ps.length;i++) l.push(l[i-1]+Math.hypot(ps[i][0]-ps[i-1][0],ps[i][1]-ps[i-1][1])); return l; }
+  function pointAt(ps,ls,f){
+    var d = ls[ls.length-1]*f;
+    for(var i=1;i<ps.length;i++){ if(d<=ls[i]){ var t=(d-ls[i-1])/((ls[i]-ls[i-1])||1); return [ps[i-1][0]+(ps[i][0]-ps[i-1][0])*t, ps[i-1][1]+(ps[i][1]-ps[i-1][1])*t]; } }
+    return ps[ps.length-1];
+  }
+  function drawRoutes(scope){
+    scope.querySelectorAll('.route,.ship').forEach(function(r,i){
+      var ps = pts(r), ls = lens(ps), L = ls[ls.length-1];
+      if(r.classList.contains('ship')) return;
+      G.fromTo(r,{strokeDasharray:L,strokeDashoffset:L},{strokeDashoffset:0,duration:1.6,delay:i*.12,ease:'power2.inOut',onComplete:function(){ r.style.strokeDasharray='none'; }});
+    });
+  }
+
+  /* Ambient light */
+  G.to('.b1',{x:'8vw',y:'6vh',duration:18,ease:'sine.inOut',yoyo:true,repeat:-1});
+  G.to('.b2',{x:'-10vw',y:'-8vh',duration:22,ease:'sine.inOut',yoyo:true,repeat:-1});
+  G.to('.b3',{x:'6vw',y:'-6vh',duration:20,ease:'sine.inOut',yoyo:true,repeat:-1});
+  G.to('.b4',{x:'-5vw',y:'5vh',scale:1.2,duration:14,ease:'sine.inOut',yoyo:true,repeat:-1});
+
+  /* Hero entrance */
+  var tl = G.timeline({defaults:{ease:'power4.out'}});
+  tl.from('.nav',{y:-30,opacity:0,duration:.9})
+    .from('.hero h1 .line > span',{yPercent:110,duration:1.1,stagger:.1},'-=.6')
+    .from('.h-in',{y:20,opacity:0,duration:.8,stagger:.08},'-=.85')
+    .from('.lock',{y:40,opacity:0,scale:.96,duration:1.1},'-=1')
+    .from('.n-in',{y:-26,opacity:0,scale:.94,duration:.8,stagger:.14,ease:'back.out(1.6)'},'-=.6');
+
+  document.querySelectorAll('#v-resumen .cnt').forEach(count);
+
+  /* Pulses and trucks */
+  document.querySelectorAll('.pulse').forEach(function(c){
+    var cx = c.getAttribute('cx'), cy = c.getAttribute('cy');
+    G.to(c,{attr:{r:+c.getAttribute('r')*3},opacity:0,duration:2.2,repeat:-1,ease:'power1.out'});
+  });
+  document.querySelectorAll('.truck').forEach(function(t){
+    var p = document.querySelector(t.dataset.path); if(!p) return;
+    var ps = pts(p), ls = lens(ps), o = {f:+t.dataset.a};
+    G.to(o,{f:+t.dataset.b,duration:16,ease:'sine.inOut',yoyo:true,repeat:-1,onUpdate:function(){
+      var q = pointAt(ps,ls,o.f); t.setAttribute('transform','translate('+q[0].toFixed(1)+' '+q[1].toFixed(1)+')');
+    }});
+  });
+  document.querySelectorAll('.ship').forEach(function(s){
+    G.to(s,{attr:{'stroke-dashoffset':-28},duration:2.4,ease:'none',repeat:-1});
+  });
+  G.from('.dl-track div',{scaleX:0,duration:1.4,ease:'power3.out',delay:.4});
+
+  if(!window.ScrollTrigger) return;
+
+  var fold = window.innerHeight*0.92;
+  document.querySelectorAll('.rv').forEach(function(el){
+    if(el.getBoundingClientRect().top > fold) G.set(el,{y:34,opacity:0});
+  });
+  document.querySelectorAll('.deal .cnt, .month .cnt').forEach(function(el){
+    if(el.getBoundingClientRect().top > fold) el.textContent = (el.dataset.pre||'')+'0'+(el.dataset.suf||'');
+  });
+  ScrollTrigger.batch('.rv',{
+    start:'top 92%', once:true,
+    onEnter:function(b){ G.to(b,{y:0,opacity:1,duration:.9,stagger:.07,ease:'power3.out',overwrite:true}); }
+  });
+
+  ScrollTrigger.create({trigger:'#m-map',start:'top 80%',once:true,onEnter:function(){ drawRoutes(document.getElementById('m-map')); }});
+  G.from('.trip-bar div',{scaleX:0,duration:1.3,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:'.trips',start:'top 85%',once:true}});
+  G.from('.bar .fill',{scaleX:0,duration:1.2,stagger:.07,ease:'power3.out',scrollTrigger:{trigger:'.bars',start:'top 88%',once:true}});
+  G.from('.gantt .gb',{scaleX:0,duration:.9,stagger:.07,ease:'power3.out',scrollTrigger:{trigger:'.gantt',start:'top 82%',once:true}});
+  document.querySelectorAll('.deal .cnt, .month .cnt').forEach(function(el){
+    ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:function(){ count(el); }});
+  });
+  G.to('.lock',{y:-40,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+})();
+</script>
+</body>
+</html>
