@@ -12,9 +12,10 @@
 <meta property="og:title" content="Panel de Flota Weber">
 <meta property="og:description" content="Propuesta de Hako Studio: panel web para controlar la flota, los choferes, los viajes a Ushuaia y el combustible.">
 <meta property="og:locale" content="es_AR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233d86ff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230a2a78%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M7%209l4.2%2013L16%2013.2%2020.8%2022%2025%209%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=DM+Serif+Display:ital@1&family=Barlow+Condensed:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=DM+Serif+Display:ital@1&family=Pinyon+Script&family=Barlow+Condensed:wght@700&display=swap">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -120,7 +121,8 @@ a{color:var(--accent-text);text-decoration:none}
 .lock-time small{font-size:.92rem;color:var(--muted);font-weight:600}
 .lock-time b{font-size:4.4rem;font-weight:700;letter-spacing:-.04em;line-height:1}
 .notif{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:13px 14px;border-radius:24px;align-items:start}
-.appicon{width:40px;height:40px;border-radius:11px;background:linear-gradient(150deg,var(--accent),var(--blob-2));display:grid;place-items:center;color:#ffffff;font-weight:800;font-size:.6rem;letter-spacing:.06em}
+.appicon{width:40px;height:40px;border-radius:11px;overflow:hidden;display:block;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.appicon svg{width:100%;height:100%;display:block}
 .notif .top{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--muted);margin-bottom:2px}
 .notif .top b{color:var(--fg);font-weight:600}
 .notif p{font-size:.88rem;line-height:1.4}
@@ -159,9 +161,14 @@ h3{font-size:1.35rem;letter-spacing:-.03em;line-height:1.15}
 .win-bar .dots{display:flex;gap:7px}.win-bar .dots span{width:11px;height:11px;border-radius:50%}
 .win-bar .dots span:nth-child(1){background:#ff5f57}.win-bar .dots span:nth-child(2){background:#febc2e}.win-bar .dots span:nth-child(3){background:#28c840}
 .win-bar .url{margin-inline:auto;font-size:.76rem;color:var(--muted);background:var(--hi-soft);padding:4px 16px;border-radius:8px}
-.app{display:grid;grid-template-columns:212px minmax(0,1fr);min-height:600px}
+.app{display:grid;grid-template-columns:212px minmax(0,1fr);height:760px}
 .side{border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:3px}
-.side .logo{font-weight:800;letter-spacing:.06em;font-size:.9rem;padding:4px 10px 18px;display:flex;gap:8px;align-items:center}
+.side .logo{padding:2px 8px 18px;display:flex;gap:10px;align-items:center}
+.wlogo{width:34px;height:34px;border-radius:10px;overflow:hidden;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.wlogo svg{width:100%;height:100%;display:block}
+.brand-t{display:grid;line-height:1.1}
+.brand-t b{font-size:1rem;font-weight:800;letter-spacing:-.02em}
+.brand-t small{font-size:.72rem;color:var(--muted);font-weight:500;letter-spacing:.02em}
 .side .logo .sq{background:var(--accent)}
 .side button{all:unset;cursor:pointer;padding:9px 12px;border-radius:12px;font-size:.9rem;font-weight:500;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px;transition:background .25s,color .25s}
 .side button:hover{background:var(--hi-soft);color:var(--fg)}
@@ -175,7 +182,8 @@ h3{font-size:1.35rem;letter-spacing:-.03em;line-height:1.15}
 .photo-ph{width:38px;height:38px;border-radius:50%;flex:none;overflow:hidden;background:linear-gradient(150deg,var(--accent-2),var(--accent));border:2px solid var(--edge);box-shadow:0 4px 12px rgba(0,0,0,.25);position:relative}
 .photo-ph svg{width:100%;height:100%;display:block}
 .photo-ph::after{content:"";position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:var(--ok);border:2px solid var(--bg)}
-.main{padding:24px;min-width:0}
+.main{padding:24px;min-width:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
+.main::-webkit-scrollbar{width:8px}.main::-webkit-scrollbar-thumb{background:var(--edge);border-radius:8px}
 .view{display:grid;gap:18px}
 .main-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
 .main-head h4{font-size:1.7rem;font-weight:800;letter-spacing:-.04em}
@@ -389,7 +397,7 @@ td.flag{color:var(--bad);font-weight:700}
 .legend i{width:26px;height:10px;border-radius:99px;display:inline-block}
 .lg-s{background:var(--accent)} .lg-c{background:var(--accent-2)} .lg-o{border:2px dashed var(--accent)} .lg-t{background:var(--ok)}
 .gantt-wrap{overflow:hidden;border-radius:26px}
-.gantt{display:grid;grid-template-columns:220px repeat(7,minmax(0,1fr));min-width:0}
+.gantt{display:grid;grid-template-columns:220px repeat(8,minmax(0,1fr));min-width:0}
 .gantt > div{padding:11px 12px;border-bottom:1px solid var(--line);font-size:.85rem}
 .gantt .wk{font-size:.74rem;color:var(--muted);text-align:center;font-weight:600;border-left:1px solid var(--line)}
 .gantt .lbl{line-height:1.3}
@@ -565,7 +573,7 @@ td.flag{color:var(--bad);font-weight:700}
 .stamp{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;color:var(--ok);border:2px solid var(--ok);border-radius:8px;padding:4px 10px;transform:rotate(-2deg)}
 .done p{font-size:.92rem;line-height:1.5}
 .done p.small{font-size:.84rem;color:var(--muted)}
-.sig-hako{font-family:var(--f-serif);font-style:italic;font-size:2.6rem;line-height:1.1;height:170px;display:grid;place-items:center;border-radius:18px;background:var(--hi-soft);border:1.5px solid var(--line);color:var(--fg)}
+.sig-hako{font-family:"Pinyon Script","Snell Roundhand","Apple Chancery",cursive;font-style:normal;font-weight:400;font-size:3.2rem;letter-spacing:0;line-height:1.1;height:170px;display:grid;place-items:center;border-radius:18px;background:var(--hi-soft);border:1.5px solid var(--line);color:var(--fg)}
 .sig-data{margin:0;display:grid;gap:10px}
 .sig-data div{display:flex;justify-content:space-between;gap:12px;font-size:.9rem}
 .sig-data dt{color:var(--muted)}
@@ -583,6 +591,12 @@ td.flag{color:var(--bad);font-weight:700}
 .split span small{display:block;font-size:.76rem;color:var(--muted);font-weight:400;margin-top:2px}
 .split b{font-size:1.05rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 
+.methods{display:grid;gap:8px}
+.methods small{font-size:.8rem;font-weight:600;color:var(--accent-text)}
+.methods div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.methods span{text-align:center;font-size:.86rem;font-weight:600;padding:10px 6px;border-radius:12px;background:var(--hi-soft);border:1px solid var(--line)}
+.pay-note{font-size:.86rem;color:var(--muted);text-align:center}
+
 /* Needs */
 .needs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .needs > div{padding:22px;border-radius:24px;display:grid;gap:10px;align-content:start}
@@ -598,7 +612,7 @@ footer .hako a{color:var(--fg);font-weight:800}
   .phones{grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:28px}
 }
 @media (max-width: 760px){
-  .gantt{grid-template-columns:repeat(7,minmax(0,1fr));min-width:0}
+  .gantt{grid-template-columns:repeat(8,minmax(0,1fr));min-width:0}
   .gantt .wk:first-child,.gantt .lbl{grid-column:1/-1;border-left:0}
   .gantt .lbl{padding-bottom:2px;border-bottom:0}
   .gantt .wk{font-size:.66rem;padding:10px 2px}
@@ -621,7 +635,7 @@ footer .hako a{color:var(--fg);font-weight:800}
   .hero,.sit,.roles,.plans{grid-template-columns:1fr}
   .hero{padding-block:56px 40px;gap:40px}
   .lock{justify-self:center}
-  .app{grid-template-columns:1fr;min-height:0}
+  .app{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);height:820px}
   .side{flex-direction:row;flex-wrap:wrap;gap:6px;border-right:0;border-bottom:1px solid var(--line);padding:10px}
   .side .logo,.side .who{display:none}
   .side button{white-space:nowrap;flex:none}
@@ -649,12 +663,13 @@ footer .hako a{color:var(--fg);font-weight:800}
   .hito{grid-template-columns:1fr;gap:12px;padding:20px}
   .h-pay{grid-column:auto}
   .sign{padding:20px}
-  .sig-hako{font-size:2.2rem}
+  .sig-hako{font-size:2.7rem}
   .cols{grid-template-columns:1fr}
   .alerts{grid-template-columns:1fr}
   .btable td,.btable th{padding:11px 10px}
   .btable td:first-child{min-width:0}
   .main{padding:14px}
+  .app{height:720px}
   .docs{grid-template-columns:1fr}
   .photos{grid-template-columns:repeat(2,minmax(0,1fr))}
   .prof{grid-template-columns:1fr;justify-items:start}
@@ -686,6 +701,8 @@ footer .hako a{color:var(--fg);font-weight:800}
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <linearGradient id="wg-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d86ff"/><stop offset="1" stop-color="#0a2a78"/></linearGradient>
+  <symbol id="i-weber" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="url(#wg-grad)"/><path d="M7 9l4.2 13L16 13.2 20.8 22 25 9" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 26.2h3.2M14.4 26.2h3.2M20.3 26.2h3.2" stroke="#9ec3ff" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="i-speed" viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 16l4.5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.8" fill="currentColor"/></symbol>
   <symbol id="i-stop" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v6M14 9v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
@@ -711,7 +728,7 @@ footer .hako a{color:var(--fg);font-weight:800}
   <div class="wrap">
     <header class="hero">
       <div class="hero-copy">
-        <span class="kicker glass soft h-in"><b>Propuesta</b>Panel de gestión de flota · 29/09/2026</span>
+        <span class="kicker glass soft h-in"><b>Propuesta</b>Panel de gestión de flota · 01/10/2026</span>
         <h1>
           <span class="line"><span>Toda la flota,</span></span>
           <span class="line"><span><em>en un solo</em></span></span>
@@ -721,15 +738,15 @@ footer .hako a{color:var(--fg);font-weight:800}
         <div class="hero-meta h-in">
           <span class="pill glass soft">2 accesos <small>oficina y choferes</small></span>
           <span class="pill glass soft">5 choferes <small>con su unidad</small></span>
-          <span class="pill glass soft">2/11 al 18/12 <small>7 semanas</small></span>
+          <span class="pill glass soft">2/11 al 23/12 <small>8 semanas</small></span>
         </div>
         <div class="hero-cta h-in"><a class="btn cal-btn" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Agendar una llamada</a><span>30 minutos por Google Meet para revisar la propuesta</span></div>
       </div>
       <div class="lock glass" aria-label="Avisos de ejemplo en el celular de la oficina">
         <div class="lock-time"><small>Martes 29 de septiembre</small><b class="num">17:56</b></div>
-        <div class="notif glass soft n-in"><span class="appicon">FLOTA</span><div><div class="top"><b>Ticket cargado</b><span>ahora</span></div><p><b>Gonzalo</b> cargó 380 L en YPF Caleta Olivia. $ 627.000.</p></div></div>
-        <div class="notif glass soft n-in"><span class="appicon">FLOTA</span><div><div class="top"><b>Plazo de entrega</b><span>hace 20 min</span></div><p>Viaje 0412 a Ushuaia: <b>queda 1 día</b>. Llega en 13 h.</p></div></div>
-        <div class="notif glass soft n-in"><span class="appicon">FLOTA</span><div><div class="top"><b>Vencimiento</b><span>hace 2 h</span></div><p>La RTO de <b>CA 316 WE</b> vence en 14 días.</p></div></div>
+        <div class="notif glass soft n-in"><span class="appicon"><svg aria-hidden="true"><use href="#i-weber"/></svg></span><div><div class="top"><b>Ticket cargado</b><span>ahora</span></div><p><b>Gonzalo</b> cargó 380 L en YPF Caleta Olivia. $ 627.000.</p></div></div>
+        <div class="notif glass soft n-in"><span class="appicon"><svg aria-hidden="true"><use href="#i-weber"/></svg></span><div><div class="top"><b>Plazo de entrega</b><span>hace 20 min</span></div><p>Viaje 0412 a Ushuaia: <b>queda 1 día</b>. Llega en 13 h.</p></div></div>
+        <div class="notif glass soft n-in"><span class="appicon"><svg aria-hidden="true"><use href="#i-weber"/></svg></span><div><div class="top"><b>Vencimiento</b><span>hace 2 h</span></div><p>La RTO de <b>CA 316 WE</b> vence en 14 días.</p></div></div>
       </div>
     </header>
 
@@ -747,10 +764,10 @@ footer .hako a{color:var(--fg);font-weight:800}
 
       <div id="p-office" role="tabpanel" aria-labelledby="t-office">
         <div class="window glass rv">
-          <div class="win-bar"><div class="dots"><span></span><span></span><span></span></div><div class="url">flota.weber · panel</div></div>
+          <div class="win-bar"><div class="dots"><span></span><span></span><span></span></div><div class="url">Weber Transportes · panel</div></div>
           <div class="app">
             <nav class="side" role="tablist" aria-label="Secciones del panel">
-              <div class="logo"><span class="sq"></span>FLOTA</div>
+              <div class="logo"><span class="wlogo"><svg aria-hidden="true"><use href="#i-weber"/></svg></span><span class="brand-t"><b>Weber</b><small>Transportes</small></span></div>
               <button role="tab" aria-selected="true" data-view="v-resumen">Resumen</button>
               <button role="tab" aria-selected="false" data-view="v-chof">Choferes</button>
               <button role="tab" aria-selected="false" data-view="v-mapa">Mapa en vivo</button>
@@ -914,7 +931,7 @@ footer .hako a{color:var(--fg);font-weight:800}
             <div class="phone glass"><div class="screen">
               <div class="island"></div><div class="ph-status"><span>17:56</span><span>5G</span></div>
               <div class="ph-body" style="justify-content:center;gap:18px">
-                <div style="display:grid;gap:8px"><span class="eyebrow">Flota Weber</span><div class="ph-title">Ingresá con tu patente</div></div>
+                <div style="display:grid;gap:8px"><span class="eyebrow">Weber Transportes</span><div class="ph-title">Ingresá con tu patente</div></div>
                 <div style="display:grid;place-items:center;padding:6px 0"><span class="plate lg"><i>República Argentina</i><b>AE 482 KT</b></span></div>
                 <div class="fld">Contraseña<div class="in">••••••••</div></div>
                 <div class="btn">Entrar</div>
@@ -1210,22 +1227,22 @@ footer .hako a{color:var(--fg);font-weight:800}
     <section id="plan">
       <div class="sec-head rv">
         <p class="eyebrow">Plan de trabajo</p>
-        <h2>Del 2 de noviembre <em>al 18 de diciembre</em></h2>
-        <p class="lead">Siete semanas. A las cinco, los choferes ya cargan tickets y viajes reales; a las siete se entrega todo, antes de las fiestas. Cada viernes se muestra el avance en el panel.</p>
+        <h2>Del 2 de noviembre <em>al 23 de diciembre</em></h2>
+        <p class="lead">Ocho semanas. A las seis, los choferes ya cargan tickets y viajes reales; a las ocho se entrega todo, antes de Navidad. Cada viernes se muestra el avance en el panel.</p>
       </div>
       <div class="legend rv"><span><i class="lg-s"></i>Primera versión</span><span><i class="lg-c"></i>Segunda parte</span><span><i class="lg-t"></i>Prueba con choferes</span><span><i class="lg-o"></i>Adicional, a confirmar</span></div>
       <div class="gantt-wrap glass rv">
         <div class="gantt">
-          <div class="wk" style="text-align:left;border-left:0">Semana del</div><div class="wk">2 nov</div><div class="wk">9 nov</div><div class="wk">16 nov</div><div class="wk">23 nov</div><div class="wk">30 nov</div><div class="wk">7 dic</div><div class="wk">14 dic</div>
-          <div class="lbl"><b>Base</b><small>Ingresos, unidades y choferes</small></div><div class="bar-c"><div class="gb"></div></div><div class="bar-c" style="grid-column:span 6"></div>
-          <div class="lbl"><b>Papeles</b><small>Vencimientos y documentos</small></div><div class="bar-c"></div><div class="bar-c"><div class="gb"></div></div><div class="bar-c" style="grid-column:span 5"></div>
-          <div class="lbl"><b>Viajes</b><small>Cargas, plazo, barco y línea de tiempo</small></div><div class="bar-c"></div><div class="bar-c" style="grid-column:span 2"><div class="gb"></div></div><div class="bar-c" style="grid-column:span 4"></div>
-          <div class="lbl"><b>Tickets</b><small>Combustible con foto y control</small></div><div class="bar-c" style="grid-column:span 2"></div><div class="bar-c" style="grid-column:span 2"><div class="gb"></div></div><div class="bar-c" style="grid-column:span 3"></div>
-          <div class="lbl"><b>Resumen del mes</b><small>Indicadores principales</small></div><div class="bar-c" style="grid-column:span 3"></div><div class="bar-c"><div class="gb"></div></div><div class="bar-c" style="grid-column:span 3"></div>
-          <div class="lbl"><b>Puesta en marcha</b><small>Carga inicial, prueba y capacitación</small></div><div class="bar-c" style="grid-column:span 4"></div><div class="bar-c"><div class="gb test"></div></div><div class="bar-c" style="grid-column:span 2"></div>
-          <div class="lbl"><b>Gastos y mantenimiento</b><small>Service por km y otros gastos</small></div><div class="bar-c" style="grid-column:span 5"></div><div class="bar-c"><div class="gb comp"></div></div><div class="bar-c"></div>
-          <div class="lbl"><b>Comparación y avisos</b><small>Por chofer, entre meses, mails</small></div><div class="bar-c" style="grid-column:span 5"></div><div class="bar-c" style="grid-column:span 2"><div class="gb comp"></div></div>
-          <div class="lbl"><b>Mapa y alertas Sitrack</b><small>Adicional · si Sitrack confirma la API</small></div><div class="bar-c" style="grid-column:span 5"></div><div class="bar-c" style="grid-column:span 2"><div class="gb opt"></div></div>
+          <div class="wk" style="text-align:left;border-left:0">Semana del</div><div class="wk">2 nov</div><div class="wk">9 nov</div><div class="wk">16 nov</div><div class="wk">23 nov</div><div class="wk">30 nov</div><div class="wk">7 dic</div><div class="wk">14 dic</div><div class="wk">21 dic</div>
+          <div class="lbl"><b>Base</b><small>Ingresos, unidades y choferes</small></div><div class="bar-c" style="grid-column:span 1"><div class="gb "></div></div><div class="bar-c" style="grid-column:span 7"></div>
+          <div class="lbl"><b>Papeles</b><small>Vencimientos y documentos</small></div><div class="bar-c" style="grid-column:span 1"></div><div class="bar-c" style="grid-column:span 1"><div class="gb "></div></div><div class="bar-c" style="grid-column:span 6"></div>
+          <div class="lbl"><b>Viajes</b><small>Cargas, plazo, barco y línea de tiempo</small></div><div class="bar-c" style="grid-column:span 2"></div><div class="bar-c" style="grid-column:span 2"><div class="gb "></div></div><div class="bar-c" style="grid-column:span 4"></div>
+          <div class="lbl"><b>Tickets</b><small>Combustible con foto y control</small></div><div class="bar-c" style="grid-column:span 3"></div><div class="bar-c" style="grid-column:span 2"><div class="gb "></div></div><div class="bar-c" style="grid-column:span 3"></div>
+          <div class="lbl"><b>Resumen del mes</b><small>Indicadores principales</small></div><div class="bar-c" style="grid-column:span 4"></div><div class="bar-c" style="grid-column:span 1"><div class="gb "></div></div><div class="bar-c" style="grid-column:span 3"></div>
+          <div class="lbl"><b>Puesta en marcha</b><small>Carga inicial, prueba y capacitación</small></div><div class="bar-c" style="grid-column:span 5"></div><div class="bar-c" style="grid-column:span 1"><div class="gb test"></div></div><div class="bar-c" style="grid-column:span 2"></div>
+          <div class="lbl"><b>Gastos y mantenimiento</b><small>Service por km y otros gastos</small></div><div class="bar-c" style="grid-column:span 6"></div><div class="bar-c" style="grid-column:span 1"><div class="gb comp"></div></div><div class="bar-c" style="grid-column:span 1"></div>
+          <div class="lbl"><b>Comparación y avisos</b><small>Por chofer, entre meses, mails</small></div><div class="bar-c" style="grid-column:span 6"></div><div class="bar-c" style="grid-column:span 2"><div class="gb comp"></div></div>
+          <div class="lbl"><b>Mapa y alertas Sitrack</b><small>Adicional · si Sitrack confirma la API</small></div><div class="bar-c" style="grid-column:span 6"></div><div class="bar-c" style="grid-column:span 2"><div class="gb opt"></div></div>
           <div class="end">El mapa de Sitrack se programa cuando Sitrack responda y no mueve las otras fechas.</div>
         </div>
       </div>
@@ -1242,9 +1259,9 @@ footer .hako a{color:var(--fg);font-weight:800}
         <div class="plan plan-rec glass rv">
           <div class="plan-top">
             <div class="plan-name"><span>Panel de flota</span><span class="rec">Precio especial</span></div>
-            <div class="price"><b>US$ <span class="cnt" data-to="1800">1.800</span></b><s>US$ 2.100</s></div>
-            <span class="save">Descuento de US$ 300</span>
-            <small>7 semanas · 122 horas estimadas · del 2/11 al 18/12</small>
+            <div class="price"><b>US$ <span class="cnt" data-to="1700">1.700</span></b><s>US$ 2.100</s></div>
+            <span class="save">Descuento de US$ 400</span>
+            <small>8 semanas · 122 horas estimadas · del 2/11 al 23/12</small>
           </div>
           <ul class="cols">
             <li><span>Página web para la oficina y para los choferes, con ingreso por patente</span></li>
@@ -1258,23 +1275,25 @@ footer .hako a{color:var(--fg);font-weight:800}
             <li><span>Alertas del panel y avisos por mail</span></li>
             <li><span>Carga de los datos actuales y capacitación</span></li>
           </ul>
-          <div class="pays"><div><b>40 %</b><span>US$ 720<br>al arrancar, lun 2/11</span></div><div><b>30 %</b><span>US$ 540<br>primera versión, vie 4/12</span></div><div><b>30 %</b><span>US$ 540<br>entrega final, vie 18/12</span></div></div>
+          <div class="pays"><div><b>40 %</b><span>US$ 680<br>al firmar, hasta el 29/10</span></div><div><b>30 %</b><span>US$ 510<br>primera versión, vie 11/12</span></div><div><b>30 %</b><span>US$ 510<br>entrega final, mié 23/12</span></div></div>
+          <p class="pay-note">Pagos en efectivo, por transferencia o en USDT. Los datos para pagar se envían con cada cobro.</p>
         </div>
         <div class="side-col">
           <div class="support glass rv">
             <small>Servidor, soporte y mantenimiento</small>
             <div class="price sm"><b>US$ 100</b><span>/ mes</span></div>
             <div class="split">
-              <div><span>Servidor y base de datos<small>Se paga a Vercel</small></span><b>US$ 25</b></div>
-              <div><span>Soporte y mantenimiento<small>Hako Studio</small></span><b>US$ 75</b></div>
+              <div><span>Servicios de terceros<small>Servidor, base de datos, fotos y mails</small></span><b>US$ 40</b></div>
+              <div><span>Soporte y mantenimiento<small>Hako Studio</small></span><b>US$ 60</b></div>
             </div>
             <ul>
-              <li><span>Fotos, documentos y copia de seguridad diaria</span></li>
+              <li><span>Copia de seguridad diaria</span></li>
               <li><span>Ajustes menores y soporte por WhatsApp</span></li>
               <li><span>Revisión anual del 3 % en dólares</span></li>
             </ul>
-            <span class="save">Primer mes: solo se pagan los US$ 25 de Vercel</span>
-            <p>El soporte del primer mes, del 18/12 al 18/01, va bonificado. La primera cuota completa es en enero de 2027. Si el uso crece y Vercel cobra más, se avisa antes de ajustar.</p>
+            <span class="save">Se cobra completo desde enero de 2027</span>
+            <div class="methods"><small>Medios de pago</small><div><span>Efectivo</span><span>Transferencia</span><span>USDT</span></div></div>
+            <p>Se paga del 1 al 10 de cada mes, en efectivo, por transferencia o en USDT. Los US$ 40 cubren servicios de terceros, como Vercel, ajenos a Hako Studio. Si su costo sube, se avisa antes de ajustar.</p>
           </div>
         </div>
       </div>
@@ -1284,9 +1303,9 @@ footer .hako a{color:var(--fg);font-weight:800}
         <p>Precios estimados. Se confirman al momento de pedirlos.</p>
       </div>
       <div class="addons">
-        <div class="addon glass rv"><div><b>Mapa y alertas Sitrack</b><p>Posiciones en vivo, velocidad, detenciones y tickets lejos del camión.</p></div><span class="ap">US$ 350–450</span><small>Si Sitrack habilita la API. La consulta es sin cargo.</small></div>
+        <div class="addon glass rv"><div><b>Mapa y alertas Sitrack</b><p>Posiciones en vivo, velocidad, detenciones y tickets lejos del camión.</p></div><span class="ap">US$ 200–350</span><small>Si Sitrack habilita la API. La consulta es sin cargo.</small></div>
         <div class="addon glass rv"><div><b>Lectura automática de tickets</b><p>La foto del ticket completa sola litros, importe, estación y número.</p></div><span class="ap">US$ 300</span><small>Con inteligencia artificial</small></div>
-        <div class="addon glass rv"><div><b>Avisos por WhatsApp</b><p>Vencimientos, plazos y alertas al celular de la oficina y del chofer.</p></div><span class="ap">US$ 250</span><small>Más el costo por mensaje de WhatsApp</small></div>
+        <div class="addon glass rv"><div><b>Avisos por WhatsApp</b><p>Vencimientos, plazos y alertas al celular de la oficina y del chofer.</p></div><span class="ap">US$ 150</span><small>Más el costo por mensaje de WhatsApp</small></div>
         <div class="addon glass rv"><div><b>Seguimiento para clientes</b><p>Un link para que cada cliente vea dónde está su carga y cuándo llega.</p></div><span class="ap">US$ 450</span><small>Requiere el mapa de Sitrack</small></div>
         <div class="addon glass rv"><div><b>App nativa en las tiendas</b><p>Si más adelante la quieren descargable desde Google Play y App Store.</p></div><span class="ap">US$ 1.200</span><small>No hace falta: la página web ya funciona en el celular</small></div>
         <div class="addon glass rv"><div><b>Reporte a medida</b><p>Un informe o exportación nueva, por ejemplo para el contador.</p></div><span class="ap">US$ 120</span><small>Por reporte</small></div>
@@ -1308,8 +1327,8 @@ footer .hako a{color:var(--fg);font-weight:800}
 <tr><td class="l" data-l="Etapa"><b>Comparación y avisos</b><small>Por chofer, entre meses, Excel, alertas y mails</small></td><td data-l="Horas">16</td><td data-l="US$">285</td></tr>
 <tr><td class="l" data-l="Etapa"><b>Puesta en marcha</b><small>Carga inicial, prueba y capacitación</small></td><td data-l="Horas">8</td><td data-l="US$">140</td></tr>
 <tr class="sub"><td class="l" data-l="Etapa">Total</td><td data-l="Horas">122</td><td data-l="US$">2.100</td></tr>
-<tr class="disc"><td class="l" data-l="Etapa">Precio especial</td><td data-l="Horas"></td><td data-l="US$">−300</td></tr>
-<tr class="sub"><td class="l" data-l="Etapa">Total con descuento</td><td data-l="Horas"></td><td data-l="US$">1.800</td></tr>
+<tr class="disc"><td class="l" data-l="Etapa">Precio especial</td><td data-l="Horas"></td><td data-l="US$">−400</td></tr>
+<tr class="sub"><td class="l" data-l="Etapa">Total con descuento</td><td data-l="Horas"></td><td data-l="US$">1.700</td></tr>
 </tbody>
 </table>
         </div>
@@ -1324,9 +1343,9 @@ footer .hako a{color:var(--fg);font-weight:800}
       </div>
       <ol class="hitos">
         <li class="hito glass rv">
-          <div class="h-when"><span class="h-n">Hito 0</span><b>Hasta el 30/10</b><small>Antes de arrancar</small></div>
+          <div class="h-when"><span class="h-n">Hito 0</span><b>Hasta el 29/10</b><small>Antes de arrancar</small></div>
           <div class="h-what"><h3>Aprobación y datos</h3><p>Firma de esta propuesta, anticipo no reembolsable y envío de la planilla actual, las patentes, los choferes y los papeles de cada unidad.</p><p class="h-ok"><b>Aprueba la empresa:</b> la propuesta.</p></div>
-          <div class="h-pay"><b>US$ 720</b><small>40 % · anticipo</small></div>
+          <div class="h-pay"><b>US$ 680</b><small>40 % · anticipo</small></div>
         </li>
         <li class="hito glass rv">
           <div class="h-when"><span class="h-n">Hito 1</span><b>2/11 al 13/11</b><small>2 semanas · 28 h</small></div>
@@ -1334,32 +1353,32 @@ footer .hako a{color:var(--fg);font-weight:800}
           <div class="h-pay muted"><b>—</b><small>Sin pago</small></div>
         </li>
         <li class="hito glass rv">
-          <div class="h-when"><span class="h-n">Hito 2</span><b>9/11 al 27/11</b><small>3 semanas · 58 h</small></div>
+          <div class="h-when"><span class="h-n">Hito 2</span><b>16/11 al 4/12</b><small>3 semanas · 58 h</small></div>
           <div class="h-what"><h3>Viajes, tickets y resumen</h3><p>Viajes con plazo, tramo en barco y línea de tiempo; carga de tickets con foto; papeles para Chile; resumen del mes.</p><p class="h-ok"><b>Aprueba la empresa:</b> un viaje de prueba completo, de la carga al barco.</p></div>
           <div class="h-pay muted"><b>—</b><small>Sin pago</small></div>
         </li>
         <li class="hito glass rv hl">
-          <div class="h-when"><span class="h-n">Hito 3</span><b>Vie 4/12</b><small>1 semana · 8 h</small></div>
+          <div class="h-when"><span class="h-n">Hito 3</span><b>Vie 11/12</b><small>1 semana · 8 h</small></div>
           <div class="h-what"><h3>Primera versión en marcha</h3><p>Carga de los datos actuales, capacitación a la oficina y a los cinco choferes, y una semana de uso real con viajes reales.</p><p class="h-ok"><b>Aprueba la empresa:</b> el uso real de la primera semana.</p></div>
-          <div class="h-pay"><b>US$ 540</b><small>30 %</small></div>
+          <div class="h-pay"><b>US$ 510</b><small>30 %</small></div>
         </li>
         <li class="hito glass rv">
-          <div class="h-when"><span class="h-n">Hito 4</span><b>7/12 al 18/12</b><small>2 semanas · 28 h</small></div>
+          <div class="h-when"><span class="h-n">Hito 4</span><b>14/12 al 23/12</b><small>2 semanas · 28 h</small></div>
           <div class="h-what"><h3>Costos, mantenimiento y avisos</h3><p>Gastos y peajes, service por kilómetros, comparación entre choferes y entre meses, exportación a Excel, alertas y avisos por mail.</p><p class="h-ok"><b>Aprueba la empresa:</b> el cierre de un mes de prueba.</p></div>
           <div class="h-pay muted"><b>—</b><small>Sin pago</small></div>
         </li>
         <li class="hito glass rv hl">
-          <div class="h-when"><span class="h-n">Hito 5</span><b>Vie 18/12</b><small>Entrega final</small></div>
+          <div class="h-when"><span class="h-n">Hito 5</span><b>Mié 23/12</b><small>Entrega final</small></div>
           <div class="h-what"><h3>Entrega y garantía</h3><p>Panel completo andando, accesos entregados y 30 días de correcciones sin cargo desde esta fecha.</p><p class="h-ok"><b>Aprueba la empresa:</b> la entrega final.</p></div>
-          <div class="h-pay"><b>US$ 540</b><small>30 % · saldo</small></div>
+          <div class="h-pay"><b>US$ 510</b><small>30 % · saldo</small></div>
         </li>
         <li class="hito glass rv">
-          <div class="h-when"><span class="h-n">Después</span><b>Desde el 18/12</b><small>Soporte del primer mes bonificado</small></div>
-          <div class="h-what"><h3>Mantenimiento</h3><p>US$ 25 de Vercel por el servidor y la base de datos, más US$ 75 de soporte y ajustes. El primer mes se paga solo Vercel. Revisión anual del 3 % en dólares.</p></div>
+          <div class="h-when"><span class="h-n">Después</span><b>Desde enero 2027</b><small>Del 1 al 10 de cada mes</small></div>
+          <div class="h-what"><h3>Mantenimiento</h3><p>US$ 40 de servicios de terceros, como el servidor y la base de datos, y US$ 60 de soporte y ajustes de Hako Studio. Se cobra completo desde enero de 2027, en efectivo, por transferencia o en USDT. Revisión anual del 3 % en dólares.</p></div>
           <div class="h-pay"><b>US$ 100</b><small>por mes, desde enero</small></div>
         </li>
       </ol>
-      <div class="h-total glass rv"><span>Total del proyecto</span><b>US$ 1.800</b><small>122 horas estimadas · 7 semanas · precio cerrado</small></div>
+      <div class="h-total glass rv"><span>Total del proyecto</span><b>US$ 1.700</b><small>122 horas estimadas · 8 semanas · precio cerrado</small></div>
     </section>
 
     <section id="pautas">
@@ -1375,8 +1394,8 @@ footer .hako a{color:var(--fg);font-weight:800}
         <div class="glass rv"><small>Cambios</small><b>Se cotizan antes</b><p>Lo que no está en esta propuesta se presupuesta aparte y se hace solo con el visto bueno de la empresa.</p></div>
         <div class="glass rv"><small>Fechas</small><b>Dependen de los datos</b><p>Si la planilla, los papeles o las respuestas llegan tarde, las fechas se corren lo mismo.</p></div>
         <div class="glass rv"><small>Datos</small><b>Son de la empresa</b><p>Se pueden exportar a Excel en cualquier momento. Cada chofer ve solo lo suyo y hay copia diaria.</p></div>
-        <div class="glass rv"><small>No incluye</small><b>Otros costos de terceros</b><p>Lo que cobre Sitrack por la API, los mensajes de WhatsApp o un dominio propio. Vercel ya está en el mantenimiento.</p></div>
-        <div class="glass rv"><small>Validez</small><b>Hasta el 14/10/2026</b><p>El precio especial se mantiene arrancando el lunes 2 de noviembre.</p></div>
+        <div class="glass rv"><small>No incluye</small><b>Otros costos de terceros</b><p>Lo que cobre Sitrack por la API, los mensajes de WhatsApp o un dominio propio. Los servicios de terceros del panel ya están en el mantenimiento.</p></div>
+        <div class="glass rv"><small>Validez</small><b>Hasta el 29/10/2026</b><p>El precio especial se mantiene arrancando el lunes 2 de noviembre.</p></div>
       </div>
     </section>
 
@@ -1387,11 +1406,11 @@ footer .hako a{color:var(--fg);font-weight:800}
         <p class="lead">El proyecto arranca el lunes 2 de noviembre. Cualquiera de las dos partes puede cancelarlo avisando por escrito, por mail o por el grupo de WhatsApp. Esto es lo que pasa en cada caso.</p>
       </div>
       <div class="cancel">
-        <div class="glass rv"><small>Anticipo</small><b>No se devuelve</b><p>El 40 % (US$ 720) confirma el proyecto y cubre el relevamiento, esta propuesta, las reuniones y la reserva de la agenda desde el 2/11.</p><span class="art">Arts. 1059 y 1060 CCyC · seña confirmatoria</span></div>
+        <div class="glass rv"><small>Anticipo</small><b>No se devuelve</b><p>El 40 % (US$ 680) confirma el proyecto y cubre el relevamiento, esta propuesta, las reuniones y la reserva de la agenda desde el 2/11.</p><span class="art">Arts. 1059 y 1060 CCyC · seña confirmatoria</span></div>
         <div class="glass rv"><small>Antes del 2/11</small><b>Se cancela sin otro costo</b><p>Si la empresa cancela después de firmar y antes de arrancar, no debe nada más, pero el anticipo queda para Hako Studio.</p><span class="art">Arts. 958 y 959 CCyC · lo firmado obliga</span></div>
         <div class="glass rv"><small>Desde el 2/11</small><b>Se paga lo hecho</b><p>Se cobran los hitos terminados y las horas del hito en curso, a US$ 15 la hora, descontando lo ya pagado. El anticipo nunca se devuelve.</p><span class="art">Art. 1261 CCyC · desistimiento del comitente</span></div>
         <div class="glass rv"><small>Si cancela Hako Studio</small><b>Se devuelve lo no entregado</b><p>Se reintegra lo cobrado por trabajo no entregado, anticipo incluido, y se entrega todo lo avanzado con sus datos.</p><span class="art">Art. 1080 CCyC · restitución</span></div>
-        <div class="glass rv"><small>Pagos atrasados</small><b>Se frena el trabajo</b><p>Si un pago se atrasa más de 7 días, el trabajo se pausa hasta que se regularice y las fechas se corren lo mismo.</p><span class="art">Arts. 886 y 1031 CCyC · mora y suspensión</span></div>
+        <div class="glass rv"><small>Pagos atrasados</small><b>Se frena el trabajo</b><p>Si un pago del proyecto se atrasa más de 7 días, o la cuota no se paga del 1 al 10 del mes, el trabajo se pausa hasta regularizarlo.</p><span class="art">Arts. 886 y 1031 CCyC · mora y suspensión</span></div>
         <div class="glass rv"><small>Pausas</small><b>Hasta 30 días</b><p>El proyecto se puede pausar sin costo. Después de 30 días sin respuesta de la empresa, las fechas se reprograman según la agenda.</p><span class="art">Arts. 961 y 1031 CCyC · buena fe</span></div>
         <div class="glass rv"><small>Mantenimiento</small><b>Aviso de 30 días</b><p>Se da de baja mes a mes. Al cancelar, se entregan los datos en Excel o se pasa el panel a una cuenta de Vercel de la empresa.</p><span class="art">Arts. 1011 y 1077 CCyC · preaviso</span></div>
         <div class="glass rv"><small>Propiedad</small><b>Al pagar el total</b><p>Con el saldo pagado, el panel es de la empresa. Mientras tanto, el código queda en manos de Hako Studio.</p><span class="art">Leyes 11.723 y 25.036 · software</span></div>
@@ -1425,7 +1444,7 @@ footer .hako a{color:var(--fg);font-weight:800}
       <div class="sec-head rv">
         <p class="eyebrow">Aceptación</p>
         <h2>Firmá y <em>arrancamos</em></h2>
-        <p class="lead">Al firmar, la empresa acepta el alcance, el precio de US$ 1.800, los hitos de pago, el mantenimiento, las pautas de trabajo y las condiciones de cancelación de esta propuesta, incluido que el anticipo no se devuelve.</p>
+        <p class="lead">Al firmar, la empresa acepta el alcance, el precio de US$ 1.700, los hitos de pago, el mantenimiento, las pautas de trabajo y las condiciones de cancelación de esta propuesta, incluido que el anticipo no se devuelve.</p>
       </div>
       <div class="sign-grid">
         <form class="sign glass rv" id="sign-form" novalidate>
@@ -1458,21 +1477,21 @@ footer .hako a{color:var(--fg);font-weight:800}
           <dl class="sig-data">
             <div><dt>Aclaración</dt><dd>Lucas Benítez</dd></div>
             <div><dt>Cargo</dt><dd>Fundador, Hako Studio</dd></div>
-            <div><dt>Fecha</dt><dd>29/09/2026</dd></div>
+            <div><dt>Fecha</dt><dd>01/10/2026</dd></div>
           </dl>
           <div class="sum-list">
-            <div><span>Proyecto</span><b>US$ 1.800</b></div>
-            <div><span>Anticipo al firmar</span><b>US$ 720</b></div>
-            <div><span>Mantenimiento, con Vercel</span><b>US$ 100 / mes</b></div>
-            <div><span>Primer mes</span><b>US$ 25, solo Vercel</b></div>
-            <div><span>Entrega final</span><b>18/12/2026</b></div>
+            <div><span>Proyecto</span><b>US$ 1.700</b></div>
+            <div><span>Anticipo al firmar</span><b>US$ 680</b></div>
+            <div><span>Mantenimiento</span><b>US$ 100 / mes</b></div>
+            <div><span>Primera cuota</span><b>Enero 2027, del 1 al 10</b></div>
+            <div><span>Entrega final</span><b>23/12/2026</b></div>
           </div>
         </div>
       </div>
     </section>
 
     <footer>
-      <span>Panel de flota · septiembre de 2026 · Una propuesta de Hako Studio</span>
+      <span>Panel de flota · octubre de 2026 · Una propuesta de Hako Studio</span>
       <a class="foot-cal" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener">Agendar una llamada · 30 min por Meet</a>
       <span class="hako">Desarrollado por <a href="https://instagram.com/hako.std">箱.</a></span>
     </footer>
@@ -1542,6 +1561,7 @@ footer .hako a{color:var(--fg);font-weight:800}
         document.getElementById(o.dataset.view).hidden = !on;
       });
       var v = document.getElementById(b.dataset.view);
+      var mainEl = v.closest('.main'); if(mainEl) mainEl.scrollTop = 0;
       if(anim){
         G.fromTo(v.children,{y:14,opacity:0},{y:0,opacity:1,duration:.5,stagger:.06,ease:'power2.out'});
         if(b.dataset.view==='v-mapa') drawRoutes(v);
@@ -1644,7 +1664,7 @@ footer .hako a{color:var(--fg);font-weight:800}
       var role = document.getElementById('s-role').value.trim(), doc = document.getElementById('s-doc').value.trim(), dv = dateIn.value;
       var fecha = dv || '';
       var now = new Date(), hora = String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
-      document.getElementById('s-summary').textContent = name + (role ? ' ('+role+')' : '') + (doc ? ' · DNI/CUIT ' + doc : '') + ' aceptó la propuesta de US$ 1.800 el ' + fecha + ' a las ' + hora + '.';
+      document.getElementById('s-summary').textContent = name + (role ? ' ('+role+')' : '') + (doc ? ' · DNI/CUIT ' + doc : '') + ' aceptó la propuesta de US$ 1.700 el ' + fecha + ' a las ' + hora + '.';
       form.dataset.locked = '1';
       form.querySelectorAll('input').forEach(function(i){ i.disabled = true; });
       document.getElementById('s-submit').hidden = true;
