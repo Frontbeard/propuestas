@@ -12,7 +12,7 @@
 <meta property="og:title" content="Panel de Flota Weber">
 <meta property="og:description" content="Propuesta de Hako Studio: panel web para controlar la flota, los choferes, los viajes a Ushuaia y el combustible.">
 <meta property="og:locale" content="es_AR">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233d86ff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230a2a78%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M7%209l4.2%2013L16%2013.2%2020.8%2022%2025%209%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231f6bff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23071a4d%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M15.2%209.5l4.6%2013%204.6-13%22%20fill%3D%22none%22%20stroke%3D%22%239ec3ff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M7.6%209.5l4.6%2013%204.6-13%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=DM+Serif+Display:ital@1&family=Pinyon+Script&family=Barlow+Condensed:wght@700&display=swap">
@@ -596,6 +596,19 @@ td.flag{color:var(--bad);font-weight:700}
 .methods small{font-size:.8rem;font-weight:600;color:var(--accent-text)}
 .methods div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .methods span{text-align:center;font-size:.86rem;font-weight:600;padding:10px 6px;border-radius:12px;background:var(--hi-soft);border:1px solid var(--line)}
+.paybox{margin-top:20px;padding:26px;border-radius:28px;display:grid;gap:18px}
+.pb-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 24px;flex-wrap:wrap}
+.pb-head div{display:grid;gap:4px}
+.pb-head small{font-size:.8rem;font-weight:600;color:var(--accent-text)}
+.pb-head b{font-size:1.3rem;letter-spacing:-.03em;line-height:1.2}
+.pb-head p{font-size:.86rem;color:var(--muted);max-width:44ch;line-height:1.5}
+.pb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pm{display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;padding:18px;border-radius:20px;background:var(--hi-soft);border:1px solid var(--line)}
+.pm-ic{width:44px;height:44px;border-radius:13px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;margin-bottom:4px}
+.pm-ic svg{width:24px;height:24px}
+.pm b{font-size:1.05rem;letter-spacing:-.02em}
+.pm p{font-size:.88rem;color:var(--muted);line-height:1.55}
+.pm-tag{justify-self:start;font-size:.74rem;font-weight:700;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:4px 10px;margin-top:4px}
 .pay-note{font-size:.86rem;color:var(--muted);text-align:center}
 
 /* Needs */
@@ -658,7 +671,8 @@ footer .hako a{color:var(--fg);font-weight:800}
 @media (max-width: 560px){
   .wrap{padding-inline:16px}
   .phones{grid-template-columns:minmax(0,300px)}
-  .needs,.addons,.pautas,.cancel,.f-row,.law-grid{grid-template-columns:1fr}
+  .needs,.addons,.pautas,.cancel,.f-row,.law-grid,.pb-grid{grid-template-columns:1fr}
+  .paybox{padding:20px}
   .law{padding:20px}
   .talk{grid-template-columns:1fr;padding:22px}
   .hito{grid-template-columns:1fr;gap:12px;padding:20px}
@@ -702,8 +716,8 @@ footer .hako a{color:var(--fg);font-weight:800}
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <linearGradient id="wg-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d86ff"/><stop offset="1" stop-color="#0a2a78"/></linearGradient>
-  <symbol id="i-weber" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="url(#wg-grad)"/><path d="M7 9l4.2 13L16 13.2 20.8 22 25 9" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 26.2h3.2M14.4 26.2h3.2M20.3 26.2h3.2" stroke="#9ec3ff" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <linearGradient id="wg-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f6bff"/><stop offset="1" stop-color="#071a4d"/></linearGradient>
+  <symbol id="i-weber" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="url(#wg-grad)"/><rect x=".5" y=".5" width="31" height="31" rx="8.5" fill="none" stroke="#ffffff" stroke-opacity=".18"/><path d="M15.2 9.5l4.6 13 4.6-13" fill="none" stroke="#9ec3ff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.6 9.5l4.6 13 4.6-13" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-speed" viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 16l4.5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.8" fill="currentColor"/></symbol>
   <symbol id="i-stop" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v6M14 9v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
@@ -1277,7 +1291,7 @@ footer .hako a{color:var(--fg);font-weight:800}
             <li><span>Carga de los datos actuales y capacitación</span></li>
           </ul>
           <div class="pays"><div><b>40 %</b><span>US$ 680<br>al firmar, hasta el 29/10</span></div><div><b>30 %</b><span>US$ 510<br>primera versión, vie 11/12</span></div><div><b>30 %</b><span>US$ 510<br>entrega final, mié 23/12</span></div></div>
-          <p class="pay-note">Pagos en efectivo, por transferencia o en USDT. Los datos para pagar se envían con cada cobro.</p>
+          <p class="pay-note">Se paga en efectivo, por transferencia o en USDT. Detalle abajo.</p>
         </div>
         <div class="side-col">
           <div class="support glass rv">
@@ -1293,9 +1307,17 @@ footer .hako a{color:var(--fg);font-weight:800}
               <li><span>Revisión anual del 3 % en dólares</span></li>
             </ul>
             <span class="save">Se cobra completo desde enero de 2027</span>
-            <div class="methods"><small>Medios de pago</small><div><span>Efectivo</span><span>Transferencia</span><span>USDT</span></div></div>
-            <p>Se paga del 1 al 10 de cada mes, en efectivo, por transferencia o en USDT. Los US$ 40 cubren servicios de terceros, como Vercel, ajenos a Hako Studio. Si su costo sube, se avisa antes de ajustar.</p>
+            <p>Se paga del 1 al 10 de cada mes, con cualquiera de los medios de pago de abajo. Los US$ 40 cubren servicios de terceros, como Vercel, ajenos a Hako Studio. Si su costo sube, se avisa antes de ajustar.</p>
           </div>
+        </div>
+      </div>
+
+      <div class="paybox glass rv">
+        <div class="pb-head"><div><small>Medios de pago</small><b>Para el proyecto y el mantenimiento</b></div><p>Los datos para pagar se envían por privado con cada cobro, nunca por esta página.</p></div>
+        <div class="pb-grid">
+          <div class="pm"><span class="pm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 9.5v5M18 9.5v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><b>Efectivo</b><p>En mano, en dólares. Se entrega recibo firmado en el momento.</p><span class="pm-tag">Recibo en el momento</span></div>
+          <div class="pm"><span class="pm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5L12 4.5l8.5 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 10v7M10 10v7M14 10v7M18 10v7M3.5 19.5h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><b>Transferencia bancaria</b><p>A la cuenta de Hako Studio. El CBU y el alias se mandan por WhatsApp con cada cobro.</p><span class="pm-tag">Datos por WhatsApp</span></div>
+          <div class="pm"><span class="pm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8.2h8M12 8.2v8.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="12" cy="11.6" rx="4.4" ry="1.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><b>USDT por Lemon</b><p>USDT es un dólar digital: 1 USDT vale 1 dólar. Se envía desde Lemon, o desde otra billetera con la red que se indique en cada cobro.</p><span class="pm-tag">1 USDT = US$ 1</span></div>
         </div>
       </div>
 
