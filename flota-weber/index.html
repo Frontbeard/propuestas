@@ -1502,8 +1502,8 @@ footer .hako a{color:var(--fg);font-weight:800}
           <div class="done" id="s-done" hidden>
             <span class="stamp">Aceptado</span>
             <p id="s-summary"></p>
-            <p class="small" id="s-mail">Enviando la firma a Hako Studio…</p>
-            <a class="btn wa-btn" id="s-wa" href="https://wa.me/" target="_blank" rel="noopener">Avisar a Lucas por WhatsApp</a>
+            <p class="small" id="s-mail">Último paso: tocá el botón para mandarle la aceptación a Lucas por WhatsApp. El mensaje ya está escrito.</p>
+            <a class="btn wa-btn" id="s-wa" href="https://wa.me/5491152400334" target="_blank" rel="noopener">Avisar a Lucas por WhatsApp</a>
           </div>
         </form>
         <div class="sign glass rv hako-sign">
@@ -1712,7 +1712,7 @@ footer .hako a{color:var(--fg);font-weight:800}
         + 'Nombre: ' + name + (role ? ' · ' + role : '') + '\n'
         + (doc ? 'DNI/CUIT: ' + doc + '\n' : '')
         + 'Firmado el ' + fecha + ' a las ' + hora + '.';
-      document.getElementById('s-wa').href = 'https://wa.me/?text=' + encodeURIComponent(txt);
+      document.getElementById('s-wa').href = 'https://wa.me/5491152400334?text=' + encodeURIComponent(txt);
 
       /* Firma en PNG con fondo blanco y trazo oscuro, para el mail */
       var firma = '';
@@ -1725,26 +1725,6 @@ footer .hako a{color:var(--fg);font-weight:800}
         firma = ex.toDataURL('image/png');
       }catch(err){}
 
-      var mailMsg = document.getElementById('s-mail');
-      var ok = function(){ mailMsg.textContent = 'Listo: a Hako Studio le llegó un mail con tu firma. Si querés, avisale también por WhatsApp.'; };
-      var fail = function(){ mailMsg.textContent = 'No se pudo enviar el aviso automático. Tocá el botón para avisarle a Lucas por WhatsApp.'; };
-      try{
-        if(document.getElementById('s-hp').value){ ok(); return; }
-        var fd = new FormData();
-        fd.append('_subject','Firmada: Panel de flota · Weber Transportes — ' + name);
-        fd.append('_template','table'); fd.append('_captcha','false');
-        fd.append('Propuesta','Panel de flota · Weber Transportes'); fd.append('Monto','US$ 1.700');
-        fd.append('Nombre',name); fd.append('Cargo',role); fd.append('DNI o CUIT',doc);
-        fd.append('Fecha',fecha); fd.append('Hora',hora); fd.append('Pagina',location.href);
-        if(firma){
-          var bin = atob(firma.split(',')[1]), arr = new Uint8Array(bin.length);
-          for(var k=0;k<bin.length;k++) arr[k] = bin.charCodeAt(k);
-          fd.append('attachment', new Blob([arr],{type:'image/png'}), 'firma.png');
-        }
-        fetch('https://formsubmit.co/ajax/lufbenitez@gmail.com', {method:'POST', headers:{'Accept':'application/json'}, body:fd})
-          .then(function(res){ return res.json().catch(function(){ return {}; }).then(function(j){ return res.ok && String(j.success) !== 'false'; }); })
-          .then(function(sent){ sent ? ok() : fail(); }).catch(fail);
-      }catch(err){ fail(); }
     });
   })();
   if(!anim) return;
