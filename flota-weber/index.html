@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=DM+Serif+Display:ital@1&family=Pinyon+Script&family=Barlow+Condensed:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&text=%E7%AE%B1&display=swap">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -94,7 +95,7 @@ a{color:var(--accent-text);text-decoration:none}
 
 /* Nav */
 .nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:20;margin:14px auto 0;width:max-content;max-width:calc(100% - 32px);border-radius:999px;display:flex;align-items:center;gap:2px;padding:6px 6px 6px 16px}
-.nav .brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.06em;font-size:.84rem;margin-right:10px}
+.nav .brand{display:grid;place-items:center;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;font-weight:900;font-size:1.15rem;line-height:1;margin-right:8px;padding-inline:2px}
 .sq{width:10px;height:10px;background:var(--fg);display:inline-block;border-radius:2px;flex:none}
 .nav a{color:var(--muted);font-size:.86rem;font-weight:500;padding:8px 12px;border-radius:999px;transition:background .25s,color .25s;white-space:nowrap}
 .nav a:hover{color:var(--fg);background:var(--hi-soft)}
@@ -715,7 +716,7 @@ footer .hako a{color:var(--fg);font-weight:800}
 
 <div class="page">
   <nav class="nav glass" aria-label="Secciones">
-    <span class="brand"><span class="sq"></span>HAKO</span>
+    <span class="brand" aria-label="Hako Studio">箱</span>
     <a href="#preview">Vista previa</a>
     <a href="#rutas">Rutas</a>
     <a href="#alertas">Alertas</a>
