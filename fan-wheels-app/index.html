@@ -7,7 +7,7 @@
 <meta name="description" content="La app de Fan Wheels para iOS y Android: cómo se ve, qué hace, cuánto cuesta y cuándo sale.">
 <!-- Propuesta comercial: que no la indexe nadie. -->
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0b0c10">
+<meta name="theme-color" content="#04060b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="App Fan Wheels · Propuesta y presupuesto">
 <meta property="og:description" content="La app de Fan Wheels para iOS y Android: cómo se ve, qué hace, cuánto cuesta y cuándo sale.">
@@ -24,68 +24,474 @@
 <link rel="icon" href="fotos/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Pinyon+Script&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=DM+Serif+Display:ital@1&family=Pinyon+Script&family=Anton&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&text=%E7%AE%B1&display=swap">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
 <style>
-  /* ============================================================ página */
-  :root {
-    --fondo: #efeeea;
-    --superficie: #f7f6f3;
-    --tinta: #14161c;
-    --media: #3e4149;
-    --suave: #6b6d74;
-    --linea: #dcdad3;
-    --azul: #254795;
-    --azul-suave: rgba(37, 71, 149, .12);
-    --amarillo: #fdea14;
-    --titulo: "Anton", "Impact", "Arial Narrow", sans-serif;
-    --sans: -apple-system, "SF Pro Text", "Inter", "Segoe UI", Arial, sans-serif;
-    --mono: "SF Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --fondo: #111217; --superficie: #1a1c22; --tinta: #ecebe6; --media: #c4c3bd;
-      --suave: #8f9097; --linea: #2c2f37; --azul: #8aa4e6; --azul-suave: rgba(138, 164, 230, .14);
-    }
-  }
-  :root[data-theme="dark"] {
-    --fondo: #111217; --superficie: #1a1c22; --tinta: #ecebe6; --media: #c4c3bd;
-    --suave: #8f9097; --linea: #2c2f37; --azul: #8aa4e6; --azul-suave: rgba(138, 164, 230, .14);
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--fondo); color: var(--tinta); font: 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
-  h1, h2, h3 { margin: 0; text-wrap: balance; }
-  p { margin: 0; }
-  .envoltura { max-width: 1120px; margin: 0 auto; padding-inline: 20px; }
-  .etiqueta { font: 600 11px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--suave); }
-  .num { font-variant-numeric: tabular-nums; }
+/* Layout: el sistema de vidrio líquido de las propuestas de Hako, con el azul y el amarillo de Fan Wheels; las pantallas de la app conservan su propio diseño */
+:root{
+  --bg:#04060b;
+  --blob-1:#2a5fe0; --blob-2:#12306f; --blob-3:#6c7fae; --blob-4:#fdea14;
+  --fg:#f5f7fb; --muted:rgba(232,238,250,.66); --faint:rgba(232,238,250,.44); --line:rgba(255,255,255,.10);
+  --glass-1:rgba(255,255,255,.11); --glass-2:rgba(255,255,255,.035); --glass-solid:rgba(16,22,34,.62);
+  --edge:rgba(255,255,255,.16); --hi:rgba(255,255,255,.30); --hi-soft:rgba(255,255,255,.07);
+  --shadow:0 24px 60px rgba(0,0,0,.45);
+  --accent:#2f5fd8; --accent-text:#8fb0ff; --on-accent:#ffffff; --accent-soft:rgba(59,114,240,.2); --accent-2:#9ab4ff;
+  --yellow:#fdea14; --on-yellow:#14161c; --yellow-soft:rgba(253,234,20,.14); --yellow-text:#fdea14;
+  --ok:#30d158; --w60:#ffd60a; --w30:#ff9f0a; --bad:#ff453a;
+  --ok-bg:rgba(48,209,88,.16); --w60-bg:rgba(255,214,10,.14); --w30-bg:rgba(255,159,10,.16); --bad-bg:rgba(255,69,58,.16);
+  --road:rgba(158,195,255,.30); --grid:rgba(255,255,255,.045); --land:rgba(120,160,230,.08); --land-edge:rgba(158,195,255,.38); --map-bg:rgba(6,12,24,.5);
+  --plate-bg:#ffffff; --plate-ink:#111111; --plate-band:#1f4e9c; --plate-edge:#9aa0a6;
+  --f-sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+  --f-serif:"DM Serif Display",Georgia,serif;
+  --f-mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  --f-plate:"Barlow Condensed","Arial Narrow",sans-serif;
+  --titulo:"Anton","Impact","Arial Narrow",sans-serif; --sans:-apple-system,"SF Pro Text","Inter","Segoe UI",Arial,sans-serif; --mono:"SF Mono",ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
+  --bg:#eceef3;
+  --blob-1:#6f93ff; --blob-2:#b7c8ff; --blob-3:#c2c8d6; --blob-4:#ffe94d;
+  --fg:#0a0f18; --muted:rgba(18,28,48,.66); --faint:rgba(18,28,48,.46); --line:rgba(15,30,60,.10);
+  --glass-1:rgba(255,255,255,.72); --glass-2:rgba(255,255,255,.42); --glass-solid:rgba(255,255,255,.66);
+  --edge:rgba(255,255,255,.85); --hi:rgba(255,255,255,.95); --hi-soft:rgba(255,255,255,.5);
+  --shadow:0 24px 60px rgba(30,50,90,.16);
+  --accent:#254795; --accent-text:#254795; --on-accent:#ffffff; --accent-soft:rgba(37,71,149,.12); --accent-2:#7d97d6; --yellow-soft:rgba(190,160,0,.16); --yellow-text:#7a6500;
+  --ok:#1f9d48; --w60:#9a7b00; --w30:#c46a00; --bad:#d62d23;
+  --ok-bg:rgba(52,199,89,.16); --w60-bg:rgba(255,204,0,.2); --w30-bg:rgba(255,149,0,.16); --bad-bg:rgba(255,59,48,.13);
+  --road:rgba(0,96,214,.32); --grid:rgba(15,30,60,.06); --land:rgba(255,255,255,.75); --land-edge:rgba(0,96,214,.35); --map-bg:rgba(220,230,245,.45);
+  color-scheme:light; } }
+:root[data-theme="light"]{
+  --bg:#eceef3;
+  --blob-1:#6f93ff; --blob-2:#b7c8ff; --blob-3:#c2c8d6; --blob-4:#ffe94d;
+  --fg:#0a0f18; --muted:rgba(18,28,48,.66); --faint:rgba(18,28,48,.46); --line:rgba(15,30,60,.10);
+  --glass-1:rgba(255,255,255,.72); --glass-2:rgba(255,255,255,.42); --glass-solid:rgba(255,255,255,.66);
+  --edge:rgba(255,255,255,.85); --hi:rgba(255,255,255,.95); --hi-soft:rgba(255,255,255,.5);
+  --shadow:0 24px 60px rgba(30,50,90,.16);
+  --accent:#254795; --accent-text:#254795; --on-accent:#ffffff; --accent-soft:rgba(37,71,149,.12); --accent-2:#7d97d6; --yellow-soft:rgba(190,160,0,.16); --yellow-text:#7a6500;
+  --ok:#1f9d48; --w60:#9a7b00; --w30:#c46a00; --bad:#d62d23;
+  --ok-bg:rgba(52,199,89,.16); --w60-bg:rgba(255,204,0,.2); --w30-bg:rgba(255,149,0,.16); --bad-bg:rgba(255,59,48,.13);
+  --road:rgba(0,96,214,.32); --grid:rgba(15,30,60,.06); --land:rgba(255,255,255,.75); --land-edge:rgba(0,96,214,.35); --map-bg:rgba(220,230,245,.45);
+  color-scheme:light;
+}
 
-  /* ------------------------------------------------------------ escenario */
-  .escenario {
-    background:
-      radial-gradient(60% 50% at 50% 38%, rgba(37, 71, 149, .55), transparent 70%),
-      radial-gradient(40% 35% at 80% 80%, rgba(253, 234, 20, .10), transparent 70%),
-      #0b0c10;
-    color: #f4f3f0;
-    overflow: hidden;
-  }
-  .escenario .envoltura { padding-block: 28px 0; }
-  .cabecera { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .cabecera img { width: 32px; }
-  .cabecera .etiqueta { color: #9a9ca3; }
-  .cabecera .de { margin-left: auto; text-align: right; }
-  .tesis { text-align: center; margin: 56px auto 0; max-width: 900px; display: grid; gap: 16px; justify-items: center; }
-  .tesis h1 { font: 400 clamp(42px, 7.4vw, 88px)/.92 var(--titulo); text-transform: uppercase; }
-  .tesis h1 span { color: var(--amarillo); }
-  .tesis p { font-size: 17px; color: #b9b7b0; max-width: 58ch; }
-  .tiendas { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-  .tienda-chip { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 20px; border: 1px solid #3a3d46; font-size: 13px; font-weight: 600; color: #e9e8e3; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;overflow-x:hidden}
+.num{font-variant-numeric:tabular-nums}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+ul,ol{margin:0}
+a{color:var(--accent-text);text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
 
-  .trio { display: flex; justify-content: center; align-items: flex-end; margin-top: 56px; gap: 0; }
-  .trio .iphone:nth-child(1) { --s: .6; margin-right: -46px; transform: rotate(-6deg) translateY(40px); z-index: 1; }
-  .trio .iphone:nth-child(2) { --s: .74; z-index: 2; }
-  .trio .iphone:nth-child(3) { --s: .6; margin-left: -46px; transform: rotate(6deg) translateY(40px); z-index: 1; }
-  .trio-pie { height: 90px; background: linear-gradient(transparent, var(--fondo)); margin-top: -90px; position: relative; z-index: 3; }
+/* Light field */
+.field{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.72}
+.b1{width:60vw;height:60vw;max-width:720px;max-height:720px;background:var(--blob-1);top:-14%;left:-12%}
+.b2{width:54vw;height:54vw;max-width:640px;max-height:640px;background:var(--blob-2);top:32%;right:-16%}
+.b3{width:44vw;height:44vw;max-width:520px;max-height:520px;background:var(--blob-3);bottom:-14%;left:16%;opacity:.42}
+.b4{width:26vw;height:26vw;max-width:300px;max-height:300px;background:var(--blob-4);top:12%;right:20%;opacity:.32}
+.grain{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:3px 3px;opacity:.5}
 
+.page{position:relative;z-index:1}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:20px}
+
+/* Liquid glass */
+.glass{position:relative;background:linear-gradient(145deg,var(--glass-1),var(--glass-2));-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);border:1px solid var(--edge);border-radius:28px;box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--hi-soft),var(--shadow);isolation:isolate}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 60% at 12% 0%,var(--hi-soft),transparent 55%);pointer-events:none;z-index:-1}
+.glass.soft{box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--hi-soft)}
+
+/* Nav */
+.nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:20;margin:14px auto 0;width:max-content;max-width:calc(100% - 32px);border-radius:999px;display:flex;align-items:center;gap:2px;padding:6px 6px 6px 16px}
+.nav .brand{display:grid;place-items:center;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;font-weight:900;font-size:1.15rem;line-height:1;margin-right:8px;padding-inline:2px}
+.sq{width:10px;height:10px;background:var(--fg);display:inline-block;border-radius:2px;flex:none}
+.nav a{color:var(--muted);font-size:.86rem;font-weight:500;padding:8px 12px;border-radius:999px;transition:background .25s,color .25s;white-space:nowrap}
+.nav a:hover{color:var(--fg);background:var(--hi-soft)}
+.nav a.cta{background:var(--accent);color:var(--on-accent);font-weight:600;margin-left:4px}
+@media (max-width:1080px){.nav a:not(.cta){display:none}}
+
+/* Hero */
+.hero{padding-block:80px 64px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
+.hero-copy{display:grid;gap:26px;justify-items:start}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:600;color:var(--muted);padding:6px 14px 6px 6px;border-radius:999px;max-width:100%}
+.kicker b{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:4px 10px;font-size:.72rem;flex:none}
+.hero h1{font-size:clamp(3rem,8vw,6.4rem);font-weight:800;letter-spacing:-.05em;line-height:.98}
+.hero h1 .line{display:block;overflow:hidden;padding-block:.02em .1em}
+.hero h1 .line span{display:inline-block}
+.hero h1 em{font-family:var(--f-serif);font-weight:400;font-style:italic;letter-spacing:-.015em;color:var(--accent-text);padding-right:.06em}
+.lead{color:var(--muted);font-size:1.1rem;line-height:1.62;max-width:60ch}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px}
+.pill{display:inline-flex;align-items:baseline;gap:7px;padding:10px 16px;border-radius:999px;font-size:.88rem;font-weight:600;line-height:1.2}
+.pill small{color:var(--muted);font-weight:500;font-size:.84rem}
+
+/* Lock screen */
+.lock{padding:30px 16px 16px;border-radius:44px;display:grid;gap:10px;width:100%;max-width:430px;justify-self:end}
+.lock-time{text-align:center;display:grid;gap:2px;margin-bottom:12px}
+.lock-time small{font-size:.92rem;color:var(--muted);font-weight:600}
+.lock-time b{font-size:4.4rem;font-weight:700;letter-spacing:-.04em;line-height:1}
+.notif{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:13px 14px;border-radius:24px;align-items:start}
+.appicon{width:40px;height:40px;border-radius:11px;overflow:hidden;display:block;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.appicon svg{width:100%;height:100%;display:block}
+.notif .top{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--muted);margin-bottom:2px}
+.notif .top b{color:var(--fg);font-weight:600}
+.notif p{font-size:.88rem;line-height:1.4}
+.notif p b{font-weight:600}
+
+/* Sections */
+section{padding-block:96px}
+.sec-head{display:grid;gap:16px;margin-bottom:44px;max-width:800px}
+.eyebrow{font-size:.82rem;font-weight:600;color:var(--accent-text);letter-spacing:0}
+h2{font-size:clamp(2.2rem,5.2vw,3.8rem);font-weight:800;letter-spacing:-.045em;line-height:1.02}
+h2 em,.answer em{font-family:var(--f-serif);font-weight:400;font-style:italic;letter-spacing:-.01em;color:var(--accent-text);padding-right:.05em}
+h3{font-size:1.35rem;letter-spacing:-.03em;line-height:1.15}
+
+/* Plate */
+.plate{display:inline-grid;grid-template-rows:auto 1fr;background:var(--plate-bg);color:var(--plate-ink);border:1.5px solid var(--plate-edge);border-radius:5px;overflow:hidden;min-width:90px;text-align:center;vertical-align:middle;letter-spacing:0;line-height:1.1}
+.plate i{font-style:normal;background:var(--plate-band);color:#ffffff;font-family:var(--f-sans);font-size:6.5px;font-weight:700;letter-spacing:.12em;padding:1.5px 6px;text-transform:uppercase}
+.plate b{font-family:var(--f-plate);font-weight:700;font-size:1.05rem;letter-spacing:.09em;padding:1px 8px 2px}
+.plate{white-space:nowrap}.plate.lg{min-width:0;max-width:100%}.plate.lg i{font-size:9px;padding:3px}.plate.lg b{font-size:1.9rem;padding:2px 12px 4px}
+
+.st{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;line-height:1.3}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.c-ok{color:var(--ok);background:var(--ok-bg)} .c-60{color:var(--w60);background:var(--w60-bg)} .c-30{color:var(--w30);background:var(--w30-bg)} .c-bad{color:var(--bad);background:var(--bad-bg)}
+.new{font-size:.62rem;font-weight:700;letter-spacing:.05em;background:var(--accent-soft);color:var(--accent-text);padding:2px 7px;border-radius:999px;vertical-align:1px;margin-left:4px;white-space:nowrap}
+
+/* Segmented control */
+.seg{display:inline-flex;padding:4px;gap:2px;border-radius:999px;position:relative;max-width:100%}
+.seg button{position:relative;z-index:1;font:600 .92rem var(--f-sans);letter-spacing:-.01em;border:0;background:transparent;color:var(--muted);padding:10px 22px;border-radius:999px;cursor:pointer;transition:color .3s;white-space:nowrap}
+.seg button[aria-selected="true"]{color:var(--fg)}
+.seg .thumb{position:absolute;top:4px;bottom:4px;left:4px;width:0;border-radius:999px;background:var(--glass-1);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),0 6px 18px rgba(0,0,0,.18);transition:transform .45s cubic-bezier(.3,1.4,.5,1),width .45s cubic-bezier(.3,1.4,.5,1)}
+.seg.sm button{padding:8px 16px;font-size:.84rem}
+.demo-note{font-size:.86rem;color:var(--faint);margin-top:16px;line-height:1.5}
+
+.btn{background:var(--accent);color:var(--on-accent);font-weight:600;border-radius:16px;padding:14px;text-align:center;font-size:.94rem;box-shadow:0 8px 20px rgba(47,95,216,.38),inset 0 1px 0 rgba(255,255,255,.3)}
+/* Scope */
+.scope{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.scope > div{padding:26px;display:grid;gap:12px;align-content:start;border-radius:24px}
+.scope ul{padding-left:1.05em;display:grid;gap:8px;color:var(--muted);font-size:.93rem;line-height:1.5}
+.scope .tag{font-size:.76rem;font-weight:600;color:var(--accent-text)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px}
+.notes div{display:grid;gap:6px;align-content:start;font-size:.93rem;color:var(--muted);line-height:1.55}
+.notes b{color:var(--fg);letter-spacing:-.02em}
+
+/* Gantt */
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.86rem;color:var(--muted);margin-bottom:16px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:26px;height:10px;border-radius:99px;display:inline-block}
+.lg-s{background:var(--accent)} .lg-c{background:var(--accent-2)} .lg-o{border:2px dashed var(--accent)} .lg-t{background:var(--ok)}
+.gantt-wrap{overflow:hidden;border-radius:26px}
+.gantt{display:grid;grid-template-columns:220px repeat(9,minmax(0,1fr));min-width:0}
+.gantt > div{padding:11px 12px;border-bottom:1px solid var(--line);font-size:.85rem}
+.gantt .wk{font-size:.74rem;color:var(--muted);text-align:center;font-weight:600;border-left:1px solid var(--line)}
+.gantt .lbl{line-height:1.3}
+.gantt .lbl b{display:block;font-size:.92rem;letter-spacing:-.02em}
+.gantt .lbl small{color:var(--faint);font-size:.76rem}
+.gantt .bar-c{display:flex;align-items:center;padding:11px 5px;border-left:1px solid var(--line)}
+.gantt .gb{height:16px;border-radius:99px;background:var(--accent);width:100%;transform-origin:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.gantt .gb.comp{background:var(--accent-2)}
+.gantt .gb.opt{background:transparent;border:2px dashed var(--accent);box-shadow:none}
+.gantt .gb.test{background:var(--ok)}
+.gantt .end{grid-column:1/-1;border-bottom:0;color:var(--muted);font-size:.86rem;padding:14px 16px}
+.milestones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.ms{padding:20px 22px;border-radius:22px;display:grid;gap:6px}
+.ms small{font-size:.8rem;color:var(--muted);font-weight:500}
+.ms b{font-size:1.45rem;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.ms span{font-size:.88rem;color:var(--muted);line-height:1.45}
+
+/* Budget */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.plan{padding:30px;display:grid;gap:22px;align-content:start}
+.plan-rec{border:1.5px solid var(--accent);box-shadow:inset 0 1px 0 var(--hi),0 0 0 6px var(--accent-soft),var(--shadow)}
+.plan-top{display:grid;gap:8px}
+.plan-name{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.plan-name span{font-size:1rem;font-weight:700;letter-spacing:-.02em}
+.rec{font-size:.72rem;font-weight:700;background:var(--accent);color:var(--on-accent);border-radius:999px;padding:4px 10px}
+.price{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
+.price b{font-size:3.5rem;line-height:1;font-weight:800;letter-spacing:-.055em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price s{font-size:1.15rem;color:var(--faint);font-weight:600}
+.plan-top small{color:var(--muted);font-size:.88rem;line-height:1.4}
+.save{font-size:.76rem;font-weight:700;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:4px 10px;width:max-content;max-width:100%}
+.plan ul{padding:0;list-style:none;display:grid;gap:10px;color:var(--muted);font-size:.94rem;line-height:1.45}
+.plan li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px}
+.plan li::before{content:"✓";color:var(--accent-text);font-weight:700}
+.plan ul b{color:var(--fg);font-weight:600}
+.pays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pays div{background:var(--hi-soft);border:1px solid var(--line);border-radius:16px;padding:12px 13px;display:grid;gap:5px;align-content:start}
+.pays b{font-size:1.35rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+.pays span{font-size:.76rem;color:var(--muted);line-height:1.4}
+.extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.extras > div{padding:22px;display:grid;gap:8px;align-content:start;border-radius:24px}
+.extras small{font-size:.8rem;font-weight:600;color:var(--accent-text)}
+.extras b{font-size:1.6rem;line-height:1.05;font-weight:800;letter-spacing:-.04em}
+.extras p{color:var(--muted);font-size:.9rem;line-height:1.5}
+.detail{margin-top:20px;border-radius:24px}
+.detail summary{cursor:pointer;padding:18px 22px;font-weight:600;font-size:.94rem;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.detail summary::-webkit-details-marker{display:none}
+.detail summary::after{content:"+";color:var(--accent-text);font-weight:700;font-size:1.1rem;line-height:1}
+.detail[open] summary::after{content:"–"}
+.detail[open] summary{border-bottom:1px solid var(--line)}
+.btable td,.btable th{padding:13px 18px}
+.btable td:first-child{white-space:normal;min-width:220px;line-height:1.35}
+.btable td:first-child b{display:block;font-weight:600}
+.btable td:first-child small{color:var(--faint);font-size:.78rem}
+.btable tr.sub td{font-weight:700;background:var(--hi-soft)}
+.btable tr.disc td{color:var(--ok);font-weight:600}
+.fine{font-size:.86rem;color:var(--faint);margin-top:18px;line-height:1.5}
+
+.deal{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.side-col{display:grid;gap:20px}
+.cols{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+.support{padding:26px;border-radius:28px;display:grid;gap:14px;align-content:start}
+.deal .support{grid-template-rows:auto auto auto auto auto 1fr}
+.deal .support > p:last-child{align-self:end}
+.support small{font-size:.82rem;font-weight:600;color:var(--accent-text)}
+.support p{font-size:.88rem;color:var(--muted);line-height:1.5}
+.support p.big{font-size:1.15rem;color:var(--fg);font-weight:600;letter-spacing:-.02em;line-height:1.35}
+.support ul{padding:0;list-style:none;display:grid;gap:9px;color:var(--muted);font-size:.92rem;line-height:1.45}
+.support li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px}
+.support li::before{content:"✓";color:var(--accent-text);font-weight:700}
+.price.sm b{font-size:2.8rem}
+.price.sm span{color:var(--muted);font-size:1rem;font-weight:500}
+.addons-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin:52px 0 18px}
+.addons-head h3{font-size:1.7rem;font-weight:800;letter-spacing:-.04em}
+.addons-head p{font-size:.88rem;color:var(--muted)}
+.addons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.addon{padding:22px;border-radius:24px;display:grid;gap:12px;align-content:start;grid-template-rows:auto auto 1fr}
+.addon b{font-size:1.05rem;letter-spacing:-.02em;display:block;margin-bottom:4px}
+.addon p{font-size:.88rem;color:var(--muted);line-height:1.5}
+.ap{font-size:1.5rem;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--accent-text)}
+.addon small{font-size:.78rem;color:var(--faint);align-self:end;line-height:1.4}
+
+/* Hitos */
+.hitos{list-style:none;padding:0;display:grid;gap:12px}
+.hito{display:grid;grid-template-columns:170px minmax(0,1fr) 150px;gap:24px;align-items:start;padding:22px 24px;border-radius:24px}
+.hito.hl{border-color:var(--accent);box-shadow:inset 0 1px 0 var(--hi),0 0 0 4px var(--accent-soft),var(--shadow)}
+.h-when{display:grid;gap:3px}
+.h-n{font-size:.76rem;font-weight:700;color:var(--accent-text);letter-spacing:.02em}
+.h-when b{font-size:1.15rem;letter-spacing:-.03em;line-height:1.2}
+.h-when small{font-size:.8rem;color:var(--muted)}
+.h-what{display:grid;gap:8px}
+.h-what h3{font-size:1.2rem}
+.h-what p{font-size:.92rem;color:var(--muted);line-height:1.55}
+.h-what .h-ok{font-size:.84rem}
+.h-what .h-ok b{color:var(--fg);font-weight:600}
+.h-pay{display:grid;gap:3px;text-align:right}
+.h-pay b{font-size:1.6rem;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.h-pay small{font-size:.8rem;color:var(--muted)}
+.h-pay.muted b{color:var(--faint)}
+.h-total{margin-top:16px;padding:20px 24px;border-radius:24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.h-total span{font-weight:600}
+.h-total b{font-size:2rem;font-weight:800;letter-spacing:-.05em;margin-left:auto;font-variant-numeric:tabular-nums}
+.h-total small{flex-basis:100%;text-align:right;color:var(--muted);font-size:.84rem}
+
+/* Pautas */
+.pautas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pautas > div{padding:22px;border-radius:24px;display:grid;gap:6px;align-content:start}
+.pautas small{font-size:.78rem;font-weight:600;color:var(--accent-text)}
+.pautas b{font-size:1.1rem;letter-spacing:-.025em;line-height:1.25}
+.pautas p{font-size:.9rem;color:var(--muted);line-height:1.55}
+
+.cancel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cancel > div{padding:22px;border-radius:24px;display:grid;gap:6px;grid-template-rows:auto auto 1fr auto}
+.cancel .art{margin-top:10px}
+.law-by{display:inline-block;margin-top:8px;color:var(--fg);font-weight:600}
+.law-note{margin-top:20px;font-size:.86rem;color:var(--muted);line-height:1.6;max-width:90ch}
+.cancel small{font-size:.78rem;font-weight:600;color:var(--accent-text)}
+.cancel b{font-size:1.1rem;letter-spacing:-.025em;line-height:1.25}
+.cancel p{font-size:.9rem;color:var(--muted);line-height:1.55}
+
+/* Marco legal */
+.law{margin-top:20px;padding:26px;border-radius:28px;display:grid;gap:20px}
+.law-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.law-head div{display:grid;gap:4px}
+.law-head small{font-size:.8rem;font-weight:600;color:var(--accent-text)}
+.law-head b{font-size:1.3rem;letter-spacing:-.03em;line-height:1.2}
+.law-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.law-grid > div{display:grid;grid-template-rows:auto auto 1fr;gap:6px;padding:16px 18px;border-radius:18px;background:var(--hi-soft);border:1px solid var(--line)}
+.art{justify-self:start;font-size:.72rem;font-weight:700;color:var(--accent-text);background:var(--accent-soft);border-radius:999px;padding:3px 10px;letter-spacing:.01em}
+.law-grid b{font-size:1rem;letter-spacing:-.02em}
+.law-grid p{font-size:.88rem;color:var(--muted);line-height:1.55}
+
+/* Llamada */
+.talk-sec{padding-block:0 24px}
+.talk{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:20px;align-items:center;padding:24px 26px;border-radius:28px}
+.talk-ic{color:var(--accent-text)}
+.talk-ic{width:56px;height:56px;border-radius:16px;background:var(--accent-soft);display:grid;place-items:center}
+.talk-ic svg{width:28px;height:28px}
+.talk-txt{display:grid;gap:4px}
+.talk-txt small{font-size:.8rem;font-weight:600;color:var(--accent-text)}
+.talk-txt b{font-size:1.3rem;letter-spacing:-.03em;line-height:1.2}
+.talk-txt p{font-size:.9rem;color:var(--muted);line-height:1.55;max-width:60ch}
+.talk-btn{display:inline-flex;justify-content:center;padding:14px 26px;white-space:nowrap;color:var(--on-accent)}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.hero-cta span{font-size:.88rem;color:var(--muted)}
+.cal-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;color:var(--on-accent)}
+.cal-btn svg{width:18px;height:18px;color:var(--on-accent)}
+.foot-cal{color:var(--accent-text);font-weight:600}
+
+/* Aceptación */
+.sign-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+.sign{padding:28px;border-radius:28px;display:grid;gap:18px;align-content:start}
+.hako-sign{grid-template-rows:auto auto auto 1fr}
+.hako-sign .sum-list{align-self:end}
+.sign-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.sign-head b{font-size:1.15rem;letter-spacing:-.025em}
+.f-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fld2{display:grid;gap:6px;font-size:.8rem;font-weight:500;color:var(--muted)}
+.fld2 input{font:500 .95rem var(--f-sans);color:var(--fg);background:var(--hi-soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;min-width:0;letter-spacing:-.01em}
+.fld2 input::placeholder{color:var(--faint)}
+.fld2 input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.pad-wrap{position:relative;display:grid;gap:6px}
+.pad-top{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;font-weight:500;color:var(--muted)}
+.linkbtn{all:unset;cursor:pointer;color:var(--accent-text);font-weight:600;font-size:.82rem;padding:4px 6px;border-radius:8px}
+.linkbtn:focus-visible{outline:2px solid var(--accent)}
+#s-pad{display:block;width:100%;height:170px;border-radius:18px;background:var(--hi-soft);border:1.5px dashed var(--edge);touch-action:none;cursor:crosshair}
+.pad-hint{position:absolute;left:0;right:0;top:calc(50% + 10px);text-align:center;font-size:.86rem;color:var(--faint);pointer-events:none}
+.check{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-size:.9rem;color:var(--muted);line-height:1.5;cursor:pointer}
+.check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent)}
+.err{font-size:.86rem;color:var(--bad);font-weight:500}
+.btn.big{border:0;font:600 1rem var(--f-sans);padding:16px;cursor:pointer;width:100%}
+.btn.big:disabled{opacity:.5;cursor:default}
+.done{display:grid;gap:8px;justify-items:start;padding:18px;border-radius:20px;background:var(--ok-bg)}
+.stamp{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;color:var(--ok);border:2px solid var(--ok);border-radius:8px;padding:4px 10px;transform:rotate(-2deg)}
+.done p{font-size:.92rem;line-height:1.5}
+.done p.small{font-size:.84rem;color:var(--muted)}
+.sig-hako{font-family:"Pinyon Script","Snell Roundhand","Apple Chancery",cursive;font-style:normal;font-weight:400;font-size:3.2rem;letter-spacing:0;line-height:1.1;height:170px;display:grid;place-items:center;border-radius:18px;background:var(--hi-soft);border:1.5px solid var(--line);color:var(--fg)}
+.sig-data{margin:0;display:grid;gap:10px}
+.sig-data div{display:flex;justify-content:space-between;gap:12px;font-size:.9rem}
+.sig-data dt{color:var(--muted)}
+.sig-data dd{margin:0;font-weight:600;text-align:right}
+.sum-list{display:grid;border-top:1px solid var(--line);padding-top:8px}
+.sum-list div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:.9rem;border-bottom:1px solid var(--line)}
+.sum-list div:last-child{border-bottom:0}
+.sum-list span{color:var(--muted)}
+.sum-list b{font-variant-numeric:tabular-nums}
+
+.split{display:grid;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.split div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;background:var(--hi-soft)}
+.split div + div{border-top:1px solid var(--line)}
+.split span{font-size:.9rem;font-weight:500;line-height:1.3}
+.split span small{display:block;font-size:.76rem;color:var(--muted);font-weight:400;margin-top:2px}
+.split b{font-size:1.05rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.methods{display:grid;gap:8px}
+.methods small{font-size:.8rem;font-weight:600;color:var(--accent-text)}
+.methods div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.methods span{text-align:center;font-size:.86rem;font-weight:600;padding:10px 6px;border-radius:12px;background:var(--hi-soft);border:1px solid var(--line)}
+.paybox{margin-top:20px;padding:26px;border-radius:28px;display:grid;gap:18px}
+.pb-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 24px;flex-wrap:wrap}
+.pb-head div{display:grid;gap:4px}
+.pb-head small{font-size:.8rem;font-weight:600;color:var(--accent-text)}
+.pb-head b{font-size:1.3rem;letter-spacing:-.03em;line-height:1.2}
+.pb-head p{font-size:.86rem;color:var(--muted);max-width:44ch;line-height:1.5}
+.pb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pm{display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;padding:18px;border-radius:20px;background:var(--hi-soft);border:1px solid var(--line)}
+.pm-ic{width:44px;height:44px;border-radius:13px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;margin-bottom:4px}
+.pm-ic svg{width:24px;height:24px}
+.pm b{font-size:1.05rem;letter-spacing:-.02em}
+.pm p{font-size:.88rem;color:var(--muted);line-height:1.55}
+.pm-tag{justify-self:start;font-size:.74rem;font-weight:700;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:4px 10px;margin-top:4px}
+.wa-btn{display:flex;justify-content:center;align-items:center;width:100%;margin-top:4px;background:#25d366;color:#06240f;box-shadow:none;text-decoration:none}
+.pay-note{font-size:.86rem;color:var(--muted);text-align:center}
+
+/* Needs */
+.needs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.needs > div{padding:22px;border-radius:24px;display:grid;gap:10px;align-content:start}
+.needs .ico{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;font-weight:800;font-size:.78rem}
+.needs b{font-size:1.05rem;letter-spacing:-.02em}
+.needs p{color:var(--muted);font-size:.9rem;line-height:1.5}
+
+footer{padding-block:30px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.86rem;color:var(--faint);border-top:1px solid var(--line)}
+footer .hako{color:var(--fg);font-weight:600}
+footer .hako a{color:var(--fg);font-weight:800}
+
+@media (max-width: 1100px){
+}
+@media (max-width: 760px){
+  .gantt{grid-template-columns:repeat(9,minmax(0,1fr));min-width:0}
+  .gantt .wk:first-child,.gantt .lbl{grid-column:1/-1;border-left:0}
+  .gantt .lbl{padding-bottom:2px;border-bottom:0}
+  .gantt .wk{font-size:.66rem;padding:10px 2px}
+  .gantt .bar-c{padding:6px 3px 14px}
+  .gantt .wk:nth-child(2),.gantt .bar-c:first-of-type{border-left:0}
+  table.rt thead{display:none}
+  table.rt,table.rt tbody,table.rt tr,table.rt td{display:block;width:100%}
+  table.rt tr{padding:10px 14px;border-bottom:1px solid var(--line)}
+  table.rt tr:last-child{border-bottom:0}
+  table.rt td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 0;border:0;text-align:right;white-space:normal}
+  table.rt td::before{content:attr(data-l);font-size:.74rem;color:var(--muted);font-weight:500;text-align:left}
+  table.rt td:first-child{font-weight:600}
+}
+@media (max-width: 1040px){
+  .alerts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rutas{grid-template-columns:1fr}
+  .map-card .armap{max-height:640px}
+}
+@media (max-width: 920px){
+  .hero,.sit,.roles,.plans{grid-template-columns:1fr}
+  .hero{padding-block:56px 40px;gap:40px}
+  .lock{justify-self:center}
+  .side{flex-direction:row;flex-wrap:wrap;gap:6px;border-right:0;border-bottom:1px solid var(--line);padding:10px}
+  .side .logo,.side .who{display:none}
+  .side button{white-space:nowrap;flex:none}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .docs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .p-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two,.map-wrap{grid-template-columns:1fr}
+  .map-side{border-left:0;border-top:1px solid var(--line)}
+  .scope,.notes,.extras,.milestones,.deal,.sign-grid{grid-template-columns:1fr}
+  .pautas,.cancel{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .talk{grid-template-columns:56px minmax(0,1fr)}
+  .talk-btn{grid-column:1/-1}
+  .hito{grid-template-columns:140px minmax(0,1fr);}
+  .h-pay{grid-column:2;text-align:left;display:flex;align-items:baseline;gap:10px}
+  .addons{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .needs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  section{padding-block:72px}
+}
+@media (max-width: 560px){
+  .wrap{padding-inline:16px}
+  .needs,.addons,.pautas,.cancel,.f-row,.law-grid,.pb-grid{grid-template-columns:1fr}
+  .paybox{padding:20px}
+  .law{padding:20px}
+  .talk{grid-template-columns:1fr;padding:22px}
+  .hito{grid-template-columns:1fr;gap:12px;padding:20px}
+  .h-pay{grid-column:auto}
+  .sign{padding:20px}
+  .sig-hako{font-size:2.7rem}
+  .cols{grid-template-columns:1fr}
+  .alerts{grid-template-columns:1fr}
+  .btable td,.btable th{padding:11px 10px}
+  .btable td:first-child{min-width:0}
+  .main{padding:14px}
+  .docs{grid-template-columns:1fr}
+  .photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prof{grid-template-columns:1fr;justify-items:start}
+  section{padding-block:60px}
+  .sec-head{margin-bottom:32px;gap:12px}
+  .pays{grid-template-columns:1fr}
+  .role,.plan,.sit-card{padding:22px}
+  .flow{padding:4px 20px}
+  .price b{font-size:2.9rem}
+  .kpi b{font-size:1.4rem}
+  .month{grid-template-columns:1fr 1fr 1fr;padding:16px}
+  .month b{font-size:1.3rem}
+  .lock{padding:24px 12px 12px;border-radius:38px}
+  .lock-time b{font-size:3.6rem}
+  .lead{font-size:1.02rem}
+  .hero-meta{display:grid;grid-template-columns:1fr;width:100%}
+  .hero-meta .pill{font-size:.84rem;padding:11px 16px;justify-content:space-between}
+  .hero-cta{width:100%}
+  .cal-btn{width:100%;justify-content:center}
+  .hero-cta span{width:100%;text-align:center}
+  .nav{padding-left:14px}
+}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+
+/* ============================================================ pantallas de la app */
   /* ============================================================ iPhone 16 Pro
      Pantalla a tamaño real de iOS (393 × 852 pt) y todo el cuerpo escalado
      con --s: así las medidas de adentro son las de un iPhone de verdad. */
@@ -213,7 +619,7 @@
   .item b { display: block; font-size: 15px; letter-spacing: -.02em; }
   .item small { font-size: 12.5px; color: #6b6d74; }
   .item .precio { font-weight: 800; font-size: 16px; }
-  .sub { font: 600 10.5px var(--mono); letter-spacing: .14em; color: #6b6d74; text-transform: uppercase; margin: 18px 0 8px; }
+  .hoja-pedido .sub { font: 600 10.5px var(--mono); letter-spacing: .14em; color: #6b6d74; text-transform: uppercase; margin: 18px 0 8px; }
   .opcion { display: grid; grid-template-columns: 22px 1fr auto; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 16px; border: 1px solid #e2e0da; margin-bottom: 7px; background: #fbfaf8; }
   .opcion .radio { width: 22px; height: 22px; border-radius: 11px; border: 2px solid #cfcdc6; }
   .opcion.si { border-color: #254795; background: rgba(37, 71, 149, .06); }
@@ -280,76 +686,6 @@
   .accesos { position: absolute; bottom: 44px; left: 46px; right: 46px; display: flex; justify-content: space-between; }
   .accesos span { width: 50px; height: 50px; border-radius: 25px; background: rgba(38, 40, 48, .5); backdrop-filter: blur(20px); display: grid; place-items: center; }
 
-  /* ============================================================ secciones */
-  section.bloque { margin-top: 90px; }
-  .encabezado-seccion { display: grid; gap: 10px; margin-bottom: 30px; max-width: 70ch; }
-  .encabezado-seccion h2 { font: 400 clamp(34px, 5vw, 50px)/.98 var(--titulo); text-transform: uppercase; }
-  .encabezado-seccion p { color: var(--media); }
-
-  .recorrido { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 40px 24px; justify-items: center; }
-  .recorrido figure { margin: 0; display: grid; gap: 18px; justify-items: center; }
-  .recorrido .iphone { --s: .62; }
-  .recorrido figcaption { max-width: 280px; font-size: 14px; color: var(--media); text-align: center; }
-  .recorrido figcaption b { display: block; color: var(--tinta); font-size: 16px; margin-bottom: 2px; }
-
-  .alcance { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--linea); border: 1px solid var(--linea); border-radius: 22px; overflow: hidden; }
-  .alcance > div { background: var(--superficie); padding: 22px; display: grid; align-content: start; gap: 12px; }
-  .alcance h3 { font: 700 17px/1.2 var(--sans); }
-  .alcance ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-  .alcance li { padding-left: 16px; position: relative; color: var(--media); font-size: 14px; line-height: 1.5; }
-  .alcance li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 2px; background: var(--azul); }
-  .nuevo { font: 700 9.5px var(--mono); letter-spacing: .1em; background: var(--amarillo); color: #14161c; padding: 2px 6px; border-radius: 5px; margin-left: 4px; vertical-align: 1px; }
-  .fuera { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 28px; }
-  .fuera p { font-size: 14px; color: var(--media); padding-top: 12px; border-top: 1px solid var(--linea); }
-  .fuera b { color: var(--tinta); display: block; }
-
-  .porque { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
-  .porque > div { border-radius: 22px; padding: 24px; display: grid; gap: 14px; align-content: start; }
-  .porque .web { border: 1px dashed var(--linea); }
-  .porque .nativa { background: var(--tinta); color: var(--fondo); }
-  .porque .nativa .etiqueta { color: var(--fondo); opacity: .6; }
-  .porque ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 14.5px; }
-  .porque li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; }
-  .porque .web li { color: var(--suave); }
-
-  .plan { border: 1px solid var(--linea); border-radius: 22px; background: var(--superficie); overflow-x: auto; }
-  .plan-tabla { min-width: 760px; display: grid; grid-template-columns: 220px repeat(9, 1fr); }
-  .plan-tabla > div { border-bottom: 1px solid var(--linea); padding: 14px 10px; }
-  .plan-tabla .cab { font: 600 10px/1.3 var(--mono); letter-spacing: .08em; color: var(--suave); text-transform: uppercase; padding-block: 12px; }
-  .plan-tabla .tarea { padding-left: 20px; display: grid; gap: 2px; }
-  .plan-tabla .tarea b { font-size: 14px; }
-  .plan-tabla .tarea small { color: var(--suave); font-size: 12.5px; line-height: 1.4; }
-  .plan-tabla .celda { display: flex; align-items: center; padding-inline: 2px; }
-  .plan-tabla .ultima { border-bottom: 0; }
-  .barra { height: 22px; border-radius: 7px; background: var(--azul); width: 100%; }
-  .barra.prueba { background: repeating-linear-gradient(135deg, var(--azul) 0 6px, var(--azul-suave) 6px 12px); }
-  .barra.tienda { background: var(--amarillo); }
-  .barra.ini { border-radius: 7px 0 0 7px; }
-  .barra.fin { border-radius: 0 7px 7px 0; }
-  .plan-nota { margin-top: 14px; font-size: 13.5px; color: var(--suave); max-width: 80ch; }
-
-  .necesita { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
-  .necesita > div { border-top: 2px solid var(--tinta); padding-top: 14px; display: grid; gap: 6px; align-content: start; }
-  .necesita b { font-size: 15px; }
-  .necesita p { font-size: 14px; color: var(--media); }
-
-  footer { margin-top: 72px; padding-block: 22px 48px; border-top: 1px solid var(--linea); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 13px; color: var(--suave); }
-  footer a { color: var(--tinta); font-weight: 600; text-decoration: none; }
-  a:focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
-
-  @media (max-width: 900px) {
-    .trio .iphone:nth-child(1), .trio .iphone:nth-child(3) { display: none; }
-    .trio .iphone:nth-child(2) { --s: .7; }
-  }
-  @media (max-width: 760px) {
-    .porque { grid-template-columns: 1fr; }
-    .cabecera .de { margin-left: 0; text-align: left; width: 100%; }
-    section.bloque { margin-top: 64px; }
-  }
-  @media (max-width: 380px) {
-    .trio .iphone:nth-child(2), .recorrido .iphone { --s: .56; }
-  }
-
   .f-chevy{background-image:url(fotos/chevy.webp)}
   .f-corvette{background-image:url(fotos/corvette.webp)}
   .f-bagger{background-image:url(fotos/bagger.webp)}
@@ -362,14 +698,10 @@
   :root { --resorte: cubic-bezier(.34, 1.56, .64, 1); --suave-ease: cubic-bezier(.2, .7, .2, 1); }
 
   /* trío: flotan un poco, cada uno a su ritmo, y siguen al puntero */
-  .trio { transform: perspective(1800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .6s var(--suave-ease); transform-style: preserve-3d; }
-  .trio .iphone { animation: flotar 7s ease-in-out infinite alternate; }
-  .trio .iphone:nth-child(1) { animation-delay: -2s; }
-  .trio .iphone:nth-child(3) { animation-delay: -4.5s; animation-duration: 8s; }
   @keyframes flotar { from { translate: 0 0; } to { translate: 0 -14px; } }
 
   /* bloqueo: el aviso de arriba entra cada tanto */
-  .trio .avisos .aviso:first-child { animation: aviso-llega 7s var(--resorte) infinite; transform-origin: top center; }
+  .iphone .avisos .aviso:first-child { animation: aviso-llega 7s var(--resorte) infinite; transform-origin: top center; }
   @keyframes aviso-llega {
     0% { transform: translateY(-34px) scale(.92); }
     9% { transform: translateY(0) scale(1); }
@@ -401,27 +733,12 @@
   .boton-wa { position: absolute; }
 
   /* plan: las barras crecen cuando llegás */
-  .plan.visto .barra { animation: crecer .9s var(--suave-ease) both; transform-origin: left center; }
-  .plan.visto .plan-tabla > div:nth-child(n+21) .barra { animation-delay: .12s; }
-  .plan.visto .plan-tabla > div:nth-child(n+31) .barra { animation-delay: .24s; }
-  .plan.visto .plan-tabla > div:nth-child(n+41) .barra { animation-delay: .36s; }
-  .plan.visto .plan-tabla > div:nth-child(n+51) .barra { animation-delay: .48s; }
-  .plan.visto .plan-tabla > div:nth-child(n+61) .barra { animation-delay: .6s; }
   @keyframes crecer { from { transform: scaleX(0); } }
 
-  .tienda-chip { transition: background .2s, border-color .2s, transform .2s var(--resorte); }
-  .tienda-chip:hover { background: rgba(255, 255, 255, .06); border-color: #5a5d66; transform: translateY(-2px); }
 
   /* ------------------------------------------------ escena: pantalla de inicio */
   .escena-inicio { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; }
   .escena-inicio .iphone { --s: .72; }
-  .pasos-escena { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 10px; }
-  .pasos-escena li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; padding: 16px 18px; border-radius: 20px; border: 1px solid transparent; transition: background .45s, border-color .45s; }
-  .pasos-escena li .n { width: 40px; height: 40px; border-radius: 20px; display: grid; place-items: center; font: 600 13px var(--mono); border: 1px solid var(--linea); color: var(--suave); transition: background .45s, color .45s, border-color .45s; }
-  .pasos-escena li b { display: block; font-size: 16px; margin-bottom: 2px; }
-  .pasos-escena li p { font-size: 14px; color: var(--suave); }
-  .pasos-escena li.activo { background: var(--superficie); border-color: var(--linea); }
-  .pasos-escena li.activo .n { background: var(--tinta); color: var(--fondo); border-color: var(--tinta); }
 
   .fondo-inicio { position: absolute; inset: 0; background: radial-gradient(90% 60% at 80% 0%, #3b5bb0 0%, transparent 60%), radial-gradient(80% 55% at 0% 100%, #7a1a2a 0%, transparent 62%), linear-gradient(170deg, #1a2140, #0a0b10); }
   .grilla-inicio { position: absolute; top: 76px; left: 26px; right: 26px; display: grid; grid-template-columns: repeat(4, 62px); justify-content: space-between; row-gap: 24px; }
@@ -472,213 +789,99 @@
   @media (max-width: 380px) { .escena-inicio .iphone { --s: .6; } }
 
 
-  /* ============================================================ presupuesto */
-  :root { --ok: #1d7f47; --ok-suave: rgba(29, 127, 71, .12); --mal: #c42f2b; --pausa: #9a6a00; --pausa-suave: rgba(190, 140, 0, .14); }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ok: #5fcf8f; --ok-suave: rgba(95, 207, 143, .14); --mal: #ff7a70; --pausa: #f0c85a; --pausa-suave: rgba(240, 200, 90, .14); } }
-  :root[data-theme="dark"] { --ok: #5fcf8f; --ok-suave: rgba(95, 207, 143, .14); --mal: #ff7a70; --pausa: #f0c85a; --pausa-suave: rgba(240, 200, 90, .14); }
+/* ------------------------------------------------ Fan Wheels sobre el sistema de Hako */
+.rec.y{background:var(--yellow);color:var(--on-yellow)}
+.hero h1 em{color:var(--accent-text)}
+.kicker b{background:var(--yellow);color:var(--on-yellow)}
+.pill svg{width:15px;height:15px;align-self:center;flex:none}
+.lock{max-width:410px}
+.appicon.fw{background:#14161c;display:grid;place-items:center;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.25),0 4px 12px rgba(0,0,0,.25)}
+.appicon.fw img{width:22px;height:auto}
+.notif.con-foto{grid-template-columns:40px minmax(0,1fr) 44px}
+.nimg{width:44px;height:44px;border-radius:10px;background-size:cover;background-position:center;align-self:center}
 
-  #presupuesto [hidden], #aceptacion [hidden] { display: none !important; }
-  .caja { background: var(--superficie); border: 1px solid var(--linea); border-radius: 22px; }
-  .pildora { justify-self: start; display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: 13px; font: 700 12px/1 var(--sans); letter-spacing: -.005em; white-space: nowrap; }
-  .pildora.ok { color: var(--ok); background: var(--ok-suave); }
-  .pildora.pausa { color: var(--pausa); background: var(--pausa-suave); }
-  .pildora.azul { color: var(--azul); background: var(--azul-suave); }
+/* Pantallas */
+.seg-wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
+.seg-wrap .demo-note{margin-top:0}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;justify-items:center;padding:34px 0 8px}
+.shots figure{margin:0;display:grid;gap:18px;justify-items:center;align-content:start;min-width:0}
+.shots .iphone{--s:.62}
+.shots figcaption{max-width:280px;font-size:.9rem;color:var(--muted);line-height:1.5;text-align:center}
+.shots figcaption b{display:block;color:var(--fg);font-size:1.02rem;letter-spacing:-.02em;margin-bottom:2px}
 
-  /* precio + mensual */
-  .trato { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
-  .precio-card { border-radius: 22px; padding: 28px; display: grid; gap: 22px; align-content: start; color: #f4f3f0; background: radial-gradient(70% 60% at 85% 0%, rgba(37, 71, 149, .6), transparent 70%), radial-gradient(50% 40% at 0% 100%, rgba(253, 234, 20, .08), transparent 70%), #0b0c10; }
-  .precio-card .fila-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .precio-card .fila-top b { font-size: 17px; }
-  .precio-card .etiqueta { color: #9a9ca3; }
-  .sello-precio { font: 700 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; background: var(--amarillo); color: #14161c; padding: 7px 10px; border-radius: 9px; }
-  .monto { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
-  .monto b { font: 400 clamp(52px, 8vw, 76px)/.9 var(--titulo); color: var(--amarillo); letter-spacing: .005em; }
-  .monto s { font-size: 20px; color: #8f9097; font-weight: 600; }
-  .monto-nota { display: grid; gap: 8px; }
-  .ahorro { justify-self: start; min-height: 28px; padding: 5px 12px; border-radius: 14px; display: inline-flex; align-items: center; line-height: 1.35; font-size: 13px; font-weight: 700; color: #0b0c10; background: #b9e8cb; }
-  .monto-nota small { font-size: 13.5px; color: #b9b7b0; }
-  .incluye { list-style: none; margin: 0; padding: 20px 0 0; border-top: 1px solid #2a2d36; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 22px; }
-  .incluye li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; font-size: 14px; line-height: 1.45; color: #d9d8d3; }
-  .incluye li::before { content: ""; width: 10px; height: 6px; margin-top: 5px; border-left: 2px solid var(--amarillo); border-bottom: 2px solid var(--amarillo); transform: rotate(-45deg); }
-  .cuotas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #2a2d36; border: 1px solid #2a2d36; border-radius: 16px; overflow: hidden; }
-  .cuotas div { background: #121319; padding: 14px 16px; display: grid; gap: 4px; align-content: start; }
-  .cuotas b { font: 400 30px/1 var(--titulo); }
-  .cuotas span { font-size: 12.5px; color: #9a9ca3; line-height: 1.4; }
-  .cuotas span strong { display: block; color: #f4f3f0; font-size: 14px; font-weight: 700; }
+/* Escena de inicio */
+.escena-inicio{padding-block:96px}
+.escena-inicio .sec-head{margin-bottom:0}
+.pasos-escena{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:10px}
+.pasos-escena li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;padding:16px 18px;border-radius:22px;border:1px solid transparent;transition:background .45s,border-color .45s,box-shadow .45s}
+.pasos-escena li .n{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:.95rem;background:var(--hi-soft);border:1px solid var(--line);color:var(--muted);transition:background .45s,color .45s,border-color .45s}
+.pasos-escena li b{display:block;font-size:1.05rem;letter-spacing:-.02em;margin-bottom:2px}
+.pasos-escena li p{font-size:.9rem;color:var(--muted);line-height:1.5}
+.pasos-escena li.activo{background:linear-gradient(145deg,var(--glass-1),var(--glass-2));border-color:var(--edge);box-shadow:inset 0 1px 0 var(--hi),var(--shadow);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%)}
+.pasos-escena li.activo .n{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 
-  .columna-lado { display: grid; grid-template-rows: auto 1fr; gap: 16px; }
-  .mensual, .tiendas-costo { padding: 24px; display: grid; gap: 14px; align-content: start; }
-  .mensual .monto b { font-size: 48px; color: var(--tinta); }
-  .mensual .monto span { font-size: 15px; color: var(--suave); font-weight: 600; }
-  .mensual ul, .extra-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  .mensual li, .extra-lista li { padding-left: 16px; position: relative; color: var(--media); font-size: 14px; line-height: 1.45; }
-  .mensual li::before, .extra-lista li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 2px; background: var(--azul); }
-  .mensual p, .tiendas-costo p { font-size: 13px; color: var(--suave); line-height: 1.5; }
-  .renglones { display: grid; border: 1px solid var(--linea); border-radius: 16px; overflow: hidden; }
-  .renglones div { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; background: var(--fondo); }
-  .renglones div + div { border-top: 1px solid var(--linea); }
-  .renglones span { font-size: 14px; font-weight: 600; line-height: 1.3; }
-  .renglones span small { display: block; font-size: 12px; color: var(--suave); font-weight: 400; margin-top: 2px; }
-  .renglones b { font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Cuatro columnas parejas */
+.scope.four,.addons.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.scope.four > div{grid-template-rows:auto auto 1fr}
+.notes.three{margin-top:26px}
 
-  /* medios de pago */
-  .medios { margin-top: 16px; padding: 24px; display: grid; gap: 18px; }
-  .medios-cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px 24px; flex-wrap: wrap; }
-  .medios-cab div { display: grid; gap: 6px; }
-  .medios-cab b { font-size: 19px; letter-spacing: -.02em; }
-  .medios-cab p { font-size: 13.5px; color: var(--suave); max-width: 46ch; }
-  .medios-grilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .medio { display: grid; grid-template-rows: auto auto 1fr auto; gap: 8px; padding: 18px; border-radius: 18px; background: var(--fondo); border: 1px solid var(--linea); }
-  .medio-ic { width: 44px; height: 44px; border-radius: 13px; background: var(--azul-suave); color: var(--azul); display: grid; place-items: center; margin-bottom: 4px; }
-  .medio-ic svg { width: 24px; height: 24px; }
-  .medio b { font-size: 16px; }
-  .medio p { font-size: 13.5px; color: var(--media); line-height: 1.55; }
+/* Roles */
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.role{padding:30px;display:grid;gap:20px;grid-template-rows:auto 1fr auto}
+.role .who-line{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.role ul{align-self:start;padding:0;list-style:none;display:grid;gap:11px;color:var(--muted);line-height:1.45}
+.role li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px}
+.role li::before{content:"✓";color:var(--accent-text);font-weight:700}
+.role li.no::before{content:"–";color:var(--faint)}
+.role ul b{color:var(--fg);font-weight:600}
+.cred{font-family:var(--f-mono);font-size:.78rem;line-height:1.5;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;letter-spacing:0}
 
-  /* para sumar después */
-  .extras-cab { margin: 36px 0 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 6px 20px; flex-wrap: wrap; }
-  .extras-cab h3 { font: 400 26px/1 var(--titulo); text-transform: uppercase; }
-  .extras-cab p { font-size: 13.5px; color: var(--suave); }
-  .extras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-  .extra { padding: 20px; display: grid; grid-template-rows: auto 1fr auto auto; gap: 8px; }
-  .extra b { font-size: 15.5px; }
-  .extra p { font-size: 13.5px; color: var(--media); line-height: 1.5; }
-  .extra .cuanto { font: 400 26px/1 var(--titulo); margin-top: 6px; }
-  .extra small { font-size: 12px; color: var(--suave); }
+.scope ul{align-content:start}
+/* Web contra app */
+.role.web{background:transparent;border:1px dashed var(--edge);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.role.web::before{display:none}
+.role.app-c{border:1.5px solid var(--accent);box-shadow:inset 0 1px 0 var(--hi),0 0 0 6px var(--accent-soft),var(--shadow)}
+.role .who-line h3{font-size:1.35rem}
+.role p.foot{font-size:.86rem;color:var(--muted);line-height:1.5;border-top:1px solid var(--line);padding-top:14px}
 
-  /* detalle de horas */
-  .detalle { margin-top: 16px; padding: 0; overflow: hidden; }
-  .detalle summary { cursor: pointer; list-style: none; padding: 18px 22px; font-weight: 700; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
-  .detalle summary::-webkit-details-marker { display: none; }
-  .detalle summary::after { content: "+"; font: 400 22px/1 var(--sans); color: var(--suave); }
-  .detalle[open] summary::after { content: "–"; }
-  .detalle summary:focus-visible { outline: 2px solid var(--azul); outline-offset: -2px; border-radius: 22px; }
-  .horas { width: 100%; border-collapse: collapse; font-size: 14px; }
-  .horas th, .horas td { padding: 12px 22px; text-align: right; border-top: 1px solid var(--linea); font-variant-numeric: tabular-nums; }
-  .horas th { font: 600 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--suave); }
-  .horas th:first-child, .horas td:first-child { text-align: left; }
-  .horas td:first-child b { display: block; }
-  .horas td:first-child small { color: var(--suave); font-size: 12.5px; }
-  .horas td:not(:first-child) { width: 90px; white-space: nowrap; }
-  .horas tr.total td { font-weight: 800; border-top: 2px solid var(--tinta); }
-  .horas tr.desc td { color: var(--ok); font-weight: 700; }
+/* Gantt de 9 semanas */
+.gantt .gb.store{background:var(--yellow);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.lg-y{background:var(--yellow)}
 
-  /* hitos */
-  .hitos { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  .hito { display: grid; grid-template-columns: 180px minmax(0, 1fr) 160px; gap: 24px; align-items: center; padding: 20px 24px; }
-  .hito.pago { border-color: var(--azul); }
-  .hito-cuando { display: grid; gap: 3px; }
-  .hito-cuando .etiqueta { color: var(--azul); }
-  .hito-cuando b { font-size: 16px; font-variant-numeric: tabular-nums; }
-  .hito-cuando small { font-size: 12.5px; color: var(--suave); }
-  .hito-que { display: grid; gap: 5px; }
-  .hito-que h3 { font: 700 17px/1.25 var(--sans); }
-  .hito-que p { font-size: 14px; color: var(--media); line-height: 1.5; }
-  .hito-que .aprueba { font-size: 13px; color: var(--suave); }
-  .hito-que .aprueba b { color: var(--tinta); font-weight: 600; }
-  .hito-pago { text-align: right; display: grid; gap: 3px; }
-  .hito-pago b { font: 400 30px/1 var(--titulo); }
-  .hito-pago small { font-size: 12.5px; color: var(--suave); }
-  .hito-pago.sin b { color: var(--suave); }
-  .total-proyecto { margin-top: 10px; padding: 20px 24px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; align-items: center; background: var(--tinta); color: var(--fondo); border-color: var(--tinta); }
-  .total-proyecto span { font-weight: 700; font-size: 16px; }
-  .total-proyecto b { font: 400 36px/1 var(--titulo); grid-row: span 2; }
-  .total-proyecto small { font-size: 13px; opacity: .65; }
+@media (max-width: 1080px){
+  .scope.four,.addons.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width: 920px){
+  .escena-inicio{padding-block:72px;grid-template-columns:1fr;justify-items:center}
+  .escena-inicio > div:first-child{justify-self:stretch}
+  .shots{grid-template-columns:1fr;gap:44px}
+}
+@media (max-width: 560px){
+  .scope.four,.addons.four{grid-template-columns:1fr}
+  .escena-inicio{padding-block:60px}
+  .seg-wrap{justify-content:center}
+}
+@media (max-width: 380px){ .escena-inicio .iphone,.shots .iphone{--s:.56} }
+.plan-top,.plan,.deal > *{min-width:0}
+.plan-name{flex-wrap:wrap}
+.deal .plan{grid-template-rows:auto 1fr auto auto}
+.deal .plan ul{align-self:start}
+.addons.four .addon{grid-template-rows:1fr auto auto}
+.addons.four .addon small{align-self:start}
+.b4{opacity:.2}
+.save{line-height:1.4;width:auto;justify-self:start;display:inline-block}
+@media (max-width: 920px){ .deal,.sign-grid,.roles{grid-template-columns:minmax(0,1fr)} }
 
-  /* pautas y cancelación */
-  .tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .tres > div { padding: 20px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 6px; align-content: start; }
-  .tres .etiqueta { color: var(--azul); }
-  .tres b { font-size: 16px; }
-  .tres p { font-size: 13.5px; color: var(--media); line-height: 1.55; }
-  .articulo { justify-self: start; margin-top: 8px; font-size: 11.5px; font-weight: 700; color: var(--azul); background: var(--azul-suave); border-radius: 12px; padding: 5px 10px; line-height: 1.3; }
-  .nota-legal { margin-top: 18px; font-size: 13px; color: var(--suave); line-height: 1.65; max-width: 90ch; }
-  .nota-legal span { display: block; margin-top: 6px; font-weight: 600; color: var(--media); }
-
-  /* hablemos */
-  .hablemos { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 20px; align-items: center; padding: 24px 26px; }
-  .hablemos-ic { width: 56px; height: 56px; border-radius: 16px; background: var(--azul-suave); color: var(--azul); display: grid; place-items: center; }
-  .hablemos-ic svg { width: 28px; height: 28px; }
-  .hablemos-txt { display: grid; gap: 4px; }
-  .hablemos-txt b { font-size: 19px; letter-spacing: -.02em; line-height: 1.25; }
-  .hablemos-txt p { font-size: 14px; color: var(--media); max-width: 60ch; }
-  .boton-lleno { display: inline-flex; align-items: center; justify-content: center; height: 50px; padding: 0 24px; border-radius: 25px; background: var(--tinta); color: var(--fondo); font: 700 15px var(--sans); text-decoration: none; white-space: nowrap; border: 0; cursor: pointer; }
-  .boton-lleno:focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
-
-  /* firma */
-  .firmas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
-  .firma { padding: 26px; display: grid; gap: 16px; align-content: start; }
-  .firma-hako { grid-template-rows: auto auto auto 1fr; }
-  .firma-cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; min-height: 26px; }
-  .firma-cab b { font-size: 17px; }
-  .dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .campo { display: grid; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--suave); }
-  .campo input { font: 500 15px var(--sans); color: var(--tinta); background: var(--fondo); border: 1px solid var(--linea); border-radius: 14px; height: 46px; padding: 0 14px; width: 100%; min-width: 0; }
-  .campo input::placeholder { color: var(--suave); opacity: .7; }
-  .campo input:focus { outline: 2px solid var(--azul); outline-offset: 1px; }
-  .lienzo { position: relative; display: grid; gap: 6px; }
-  .lienzo-cab { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 600; color: var(--suave); height: 26px; }
-  .borrar { all: unset; cursor: pointer; color: var(--azul); font-weight: 700; font-size: 13px; padding: 4px 6px; border-radius: 8px; }
-  .borrar:focus-visible { outline: 2px solid var(--azul); }
-  #s-pad { display: block; width: 100%; height: 170px; border-radius: 18px; background: var(--fondo); border: 1.5px dashed var(--linea); touch-action: none; cursor: crosshair; }
-  .lienzo-guia { position: absolute; left: 0; right: 0; top: calc(50% + 16px); text-align: center; font-size: 13.5px; color: var(--suave); pointer-events: none; }
-  .acepto { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 14px; color: var(--media); line-height: 1.5; cursor: pointer; }
-  .acepto input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--azul); }
-  .falta { font-size: 13.5px; color: var(--mal); font-weight: 600; }
-  .firma .boton-lleno { width: 100%; height: 54px; font-size: 16px; }
-  .listo { display: grid; gap: 8px; justify-items: start; padding: 18px; border-radius: 18px; background: var(--ok-suave); }
-  .listo .estampa { font: 700 12px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ok); border: 2px solid var(--ok); border-radius: 8px; padding: 4px 10px; transform: rotate(-2deg); }
-  .listo p { font-size: 14px; line-height: 1.5; }
-  .listo p.chico { font-size: 13px; color: var(--media); }
-  .boton-whatsapp { display: flex; justify-content: center; align-items: center; gap: 8px; width: 100%; height: 50px; border-radius: 25px; background: #1fa855; color: #fff; font: 700 15px var(--sans); text-decoration: none; margin-top: 4px; }
-  .firma-lucas { font-family: "Pinyon Script", "Snell Roundhand", "Apple Chancery", cursive; font-size: 52px; line-height: 1.1; height: 170px; display: grid; place-items: center; border-radius: 18px; background: var(--fondo); border: 1.5px solid var(--linea); color: var(--tinta); }
-  .datos-firma { margin: 0; display: grid; gap: 10px; }
-  .datos-firma div { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
-  .datos-firma dt { color: var(--suave); }
-  .datos-firma dd { margin: 0; font-weight: 600; text-align: right; }
-  .resumen-firma { align-self: end; display: grid; border-top: 1px solid var(--linea); padding-top: 6px; }
-  .resumen-firma div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; font-size: 14px; border-bottom: 1px solid var(--linea); }
-  .resumen-firma div:last-child { border-bottom: 0; }
-  .resumen-firma span { color: var(--suave); }
-  .resumen-firma b { font-variant-numeric: tabular-nums; text-align: right; }
-
-  footer .agenda { color: var(--azul); }
-
-  @media (max-width: 1000px) {
-    .extras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 900px) {
-    .trato, .firmas { grid-template-columns: 1fr; }
-    .columna-lado { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
-    .tres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .hito { grid-template-columns: 150px minmax(0, 1fr) 130px; gap: 18px; }
-  }
-  @media (max-width: 760px) {
-    .columna-lado, .medios-grilla, .tres, .extras { grid-template-columns: 1fr; }
-    .incluye { grid-template-columns: 1fr; }
-    .hito { grid-template-columns: minmax(0, 1fr) auto; gap: 12px 16px; padding: 18px 20px; }
-    .hito-cuando { grid-column: 1; grid-row: 1; }
-    .hito-pago { grid-column: 2; grid-row: 1; }
-    .hito-que { grid-column: 1 / -1; }
-    .hablemos { grid-template-columns: 56px minmax(0, 1fr); }
-    .hablemos .boton-lleno { grid-column: 1 / -1; }
-    .precio-card, .mensual, .tiendas-costo, .medios, .firma { padding: 22px 20px; }
-    .horas th, .horas td { padding: 11px 14px; }
-    .horas td:not(:first-child) { width: 64px; }
-  }
-  @media (max-width: 440px) {
-    .cuotas { grid-template-columns: 1fr; }
-    .dos { grid-template-columns: 1fr; }
-    .firma-lucas { font-size: 44px; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    .trio { transform: none !important; }
-  }
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .iphone *,.iphone *::before,.iphone *::after{animation:none!important;transition:none!important}
+}
 </style>
+<div class="field" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+  <div class="grain"></div>
+</div>
 
-</head>
-<body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="senal" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".8" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx=".8" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx=".8" fill="currentColor"/></symbol>
   <symbol id="wifi" viewBox="0 0 16 12"><path d="M8 11.6 5.6 9.2a3.4 3.4 0 0 1 4.8 0zM3.4 7A6.5 6.5 0 0 1 12.6 7l1.5-1.5a8.6 8.6 0 0 0-12.2 0zM.4 4A10.7 10.7 0 0 1 15.6 4L17 2.6A12.7 12.7 0 0 0-1 2.6z" fill="currentColor"/></symbol>
@@ -699,84 +902,90 @@
   <symbol id="i-camara" viewBox="0 0 24 24"><path d="M4 8h3.5L9 5.5h6L16.5 8H20a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.5" fill="none" stroke="#fff" stroke-width="1.8"/></symbol>
 </svg>
 
-<!-- ============================================================ ESCENARIO -->
-<div class="escenario">
-  <div class="envoltura">
-    <header class="cabecera">
-      <img src="fotos/logo.png" alt="Fan Wheels">
-      <div>
-        <div class="etiqueta">Propuesta · App para iOS y Android</div>
-        <div style="font-weight:700">Fan Wheels</div>
+<div class="page">
+  <nav class="nav glass" aria-label="Secciones">
+    <span class="brand" aria-label="Hako Studio">箱</span>
+    <a href="#preview">Vista previa</a>
+    <a href="#alcance">Alcance</a>
+    <a href="#plan">Plan</a>
+    <a href="#presupuesto">Presupuesto</a>
+    <a href="#hitos">Hitos</a>
+    <a href="#cancelacion">Cancelación</a>
+    <a href="#aceptacion" class="cta">Aceptar</a>
+  </nav>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-copy">
+        <span class="kicker glass soft h-in"><b>Propuesta</b>App para iOS y Android · 30/09/2026</span>
+        <h1>
+          <span class="line"><span>Fan Wheels,</span></span>
+          <span class="line"><span><em>en el</em></span></span>
+          <span class="line"><span>bolsillo.</span></span>
+        </h1>
+        <p class="lead h-in">Una app propia en el App Store y en Google Play. Usa el mismo catálogo, el mismo panel y las mismas cuentas que la web, así que nada se carga dos veces. Y hace lo que la web no puede: avisarle al cliente cuando entra lo que busca.</p>
+        <div class="hero-meta h-in">
+          <span class="pill glass soft"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8A4.5 4.5 0 0 0 4.7 9.7c-1.6 2.8-.4 6.9 1.1 9.2.8 1.1 1.7 2.3 2.9 2.3 1.1-.1 1.6-.8 3-.8s1.8.8 3 .7c1.2 0 2-1.1 2.8-2.2.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.4-.9-2.4-3.7zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.6-1.3z"/></svg>App Store <small>y Google Play</small></span>
+          <span class="pill glass soft">1 catálogo <small>web y app</small></span>
+          <span class="pill glass soft">19/10 al 18/12 <small>9 semanas</small></span>
+        </div>
+        <div class="hero-cta h-in"><a class="btn cal-btn" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Agendar una llamada</a><span>30 minutos por Google Meet para revisar la propuesta</span></div>
       </div>
-      <div class="de">
-        <div class="etiqueta">Hako Studio</div>
-        <div class="num" style="color:#9a9ca3;font-size:13px">30 de septiembre de 2026</div>
+      <div class="lock glass" aria-label="Avisos de ejemplo en el celular de un cliente">
+        <div class="lock-time"><small>Viernes 18 de diciembre</small><b class="num">18:30</b></div>
+        <div class="notif con-foto glass soft n-in"><span class="appicon fw"><img src="fotos/logo.png" alt=""></span><div><div class="top"><b>Fan Wheels</b><span>ahora</span></div><p><b>Entró un Super Treasure Hunt.</b> Custom Chevy dorado, US$ 40. Hay uno solo.</p></div><span class="nimg f-chevy"></span></div>
+        <div class="notif con-foto glass soft n-in"><span class="appicon fw"><img src="fotos/logo.png" alt=""></span><div><div class="top"><b>Fan Wheels</b><span>hace 1 h</span></div><p><b>Volvió a entrar la Hor54 IMÁN.</b> La tenías en favoritos.</p></div><span class="nimg f-hor54"></span></div>
+        <div class="notif glass soft n-in"><span class="appicon fw"><img src="fotos/logo.png" alt=""></span><div><div class="top"><b>Fan Wheels</b><span>hace 3 h</span></div><p><b>Tu pedido va en camino.</b> Correo Argentino · CP 482 913 551 AR</p></div></div>
       </div>
     </header>
 
-    <div class="tesis">
-      <h1>Fan Wheels,<br><span>en el bolsillo.</span></h1>
-      <p>Una app propia en el App Store y en Google Play. Usa el mismo catálogo, el mismo panel y las mismas cuentas que la web, así que nada se carga dos veces. Y hace lo que la web no puede: avisarle al cliente cuando entra lo que busca.</p>
-      <div class="tiendas">
-        <span class="tienda-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8A4.5 4.5 0 0 0 4.7 9.7c-1.6 2.8-.4 6.9 1.1 9.2.8 1.1 1.7 2.3 2.9 2.3 1.1-.1 1.6-.8 3-.8s1.8.8 3 .7c1.2 0 2-1.1 2.8-2.2.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.4-.9-2.4-3.7zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.6-1.3z"/></svg>App Store</span>
-        <span class="tienda-chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.8v18.4c0 .4.4.6.7.4L20.3 12.8c.4-.2.4-.8 0-1L4.7 2.4c-.3-.2-.7 0-.7.4z"/></svg>Google Play</span>
+    <section id="preview">
+      <div class="sec-head rv">
+        <p class="eyebrow">Cómo se ve</p>
+        <h2>Del Instagram al pedido, <em>sin salir</em> de la app</h2>
+        <p class="lead">Las fotos son las del showroom y los autos, precios y formas de envío son los que están cargados hoy en el catálogo. Lo único de ejemplo es el cliente.</p>
       </div>
-    </div>
-
-    <div class="trio" aria-label="Tres pantallas de la app">
-      <!-- bloqueo -->
-      <div class="iphone"><div class="cuerpo">
-        <i class="boton accion"></i><i class="boton vol1"></i><i class="boton vol2"></i><i class="boton encendido"></i><i class="boton camara"></i>
-        <div class="pantalla clara">
-          <div class="fondo-bloqueo"></div>
-          <div class="isla"></div>
-          <div class="barra-estado"><span></span><span class="iconos"><svg width="18" height="12"><use href="#senal"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bateria"/></svg></span></div>
-          <div class="fecha-bloqueo"><small>viernes, 18 de septiembre</small><strong class="num">18:30</strong></div>
-          <div class="avisos">
-            <div class="aviso"><span class="app-icono"><img src="fotos/logo.png" alt=""></span>
-              <div><div class="arriba"><b>Fan Wheels</b><span>ahora</span></div><p><b style="font-size:14px">Entró un Super Treasure Hunt</b><br>Custom Chevy dorado, US$ 40. Hay uno solo.</p></div>
-              <span class="foto f-chevy"></span></div>
-            <div class="aviso"><span class="app-icono"><img src="fotos/logo.png" alt=""></span>
-              <div><div class="arriba"><b>Fan Wheels</b><span>hace 1 h</span></div><p><b style="font-size:14px">Volvió a entrar la Hor54 IMÁN</b><br>La tenías en favoritos.</p></div>
-              <span class="foto f-hor54"></span></div>
-            <div class="aviso sin-foto"><span class="app-icono"><img src="fotos/logo.png" alt=""></span>
-              <div><div class="arriba"><b>Fan Wheels</b><span>hace 3 h</span></div><p><b style="font-size:14px">Tu pedido va en camino</b><br>Correo Argentino · CP 482 913 551 AR</p></div></div>
-          </div>
-          <div class="accesos"><span><svg width="24" height="24"><use href="#i-linterna"/></svg></span><span><svg width="24" height="24"><use href="#i-camara"/></svg></span></div>
-          <div class="indicador"></div>
+      <div class="seg-wrap rv">
+        <div class="seg glass soft" id="seg-main" role="tablist" aria-label="Pantallas de la app">
+          <span class="thumb" aria-hidden="true"></span>
+          <button role="tab" id="t-tienda" aria-selected="true" aria-controls="p-tienda">Tienda</button>
+          <button role="tab" id="t-pedido" aria-selected="false" aria-controls="p-pedido">Pedido y avisos</button>
         </div>
-      </div></div>
-
-      <!-- ficha -->
-      <div class="iphone"><div class="cuerpo">
-        <i class="boton accion"></i><i class="boton vol1"></i><i class="boton vol2"></i><i class="boton encendido"></i><i class="boton camara"></i>
-        <div class="pantalla">
-          <div class="ficha-foto foto f-chevy"></div>
-          <div class="isla"></div>
-          <div class="barra-estado"><span class="num">18:31</span><span class="iconos"><svg width="18" height="12"><use href="#senal"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bateria"/></svg></span></div>
-          <span class="circulo vidrio" style="top:60px;left:16px"><svg width="20" height="20"><use href="#i-atras"/></svg></span>
-          <span class="circulo vidrio" style="top:60px;right:16px"><svg width="20" height="20"><use href="#i-compartir"/></svg></span>
-          <span class="puntos"><i></i><i></i><i></i></span>
-          <div class="hoja-ficha">
-            <div class="arriba"><span class="sello">SUPER TREASURE HUNT</span><span class="queda"><i></i>Queda 1</span></div>
-            <span class="ceja">Hot Wheels · 1:64</span>
-            <h3 class="titular">Custom Chevy dorado</h3>
-            <span class="precio num">US$ 40</span>
-            <div class="rasgos">
-              <div><small>Estado</small><b>Nuevo en blister</b></div>
-              <div><small>Blister</small><b>Impecable</b></div>
+        <p class="demo-note">Seis pantallas reales de la app, de a tres.</p>
+      </div>
+      <div id="p-tienda" role="tabpanel" aria-labelledby="t-tienda" class="shots">
+        <figure><div class="iphone"><div class="cuerpo">
+          <i class="boton accion"></i><i class="boton vol1"></i><i class="boton vol2"></i><i class="boton encendido"></i><i class="boton camara"></i>
+          <div class="pantalla">
+            <div class="fondo-app"></div>
+            <div class="isla"></div>
+            <div class="barra-estado"><span class="num">18:28</span><span class="iconos"><svg width="18" height="12"><use href="#senal"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bateria"/></svg></span></div>
+            <div class="encabezado-app vidrio"><img src="fotos/logo.png" alt=""><span class="mi-pedido">Mi pedido <i>0</i></span></div>
+            <div class="hero-app">
+              <div class="foto f-chevy"></div>
+              <div class="texto">
+                <span class="ceja">Catálogo 2026 · 308 piezas en vidriera</span>
+                <h3 class="titular">Autos a escala de verdad</h3>
+                <span class="raya"></span>
+              </div>
+              <div class="cinta">Hot Wheels <i></i> Majorette <i></i> Kaido House <i></i> M2 <i></i> Greenlight</div>
             </div>
+            <div class="fila-seccion"><div><span class="ceja">En vidriera</span><h3 class="titular">Super Treasure Hunt</h3></div><a>Ver todos</a></div>
+            <div class="carrusel">
+              <div class="mini foto f-ford34"><span class="pastilla-sth">STH</span></div>
+              <div class="mini foto f-corvette"><span class="pastilla-sth">STH</span></div>
+              <div class="mini foto f-bagger"><span class="pastilla-sth">STH</span></div>
+            </div>
+            <div class="barra-pestanas vidrio">
+              <span class="activa"><svg><use href="#i-inicio"/></svg>Inicio</span>
+              <span><svg><use href="#i-catalogo"/></svg>Catálogo</span>
+              <span><svg><use href="#i-fav"/></svg>Favoritos</span>
+              <span><svg><use href="#i-cuenta"/></svg>Cuenta</span>
+            </div>
+            <div class="indicador"></div>
           </div>
-          <div class="barra-compra">
-            <span class="fav vidrio"><svg width="26" height="26"><use href="#i-fav-lleno"/></svg></span>
-            <span class="principal"><svg width="22" height="22"><use href="#i-bolsa"/></svg>Agregar al pedido</span>
-          </div>
-          <div class="indicador"></div>
-        </div>
-      </div></div>
-
-      <!-- catálogo -->
-      <div class="iphone"><div class="cuerpo">
+        </div></div><figcaption><b>Inicio</b>Los banners y las secciones que se cargan en el panel, con las novedades arriba.</figcaption></figure>
+        <figure><div class="iphone" id="tel-catalogo"><div class="cuerpo">
         <i class="boton accion"></i><i class="boton vol1"></i><i class="boton vol2"></i><i class="boton encendido"></i><i class="boton camara"></i>
         <div class="pantalla">
           <div class="fondo-app"></div>
@@ -803,29 +1012,134 @@
           </div>
           <div class="indicador"></div>
         </div>
-      </div></div>
-    </div>
-  </div>
-  <div class="trio-pie"></div>
-</div>
-
-<div class="envoltura">
-  <!-- ============================================================ escena de inicio -->
-  <section class="bloque escena-inicio" aria-label="Cómo llega la app al teléfono">
-    <div>
-      <div class="encabezado-seccion" style="margin-bottom:0">
-        <span class="etiqueta">En el teléfono</span>
-        <h2>Al lado de sus otras apps</h2>
-        <p>La app se baja una vez y queda en la pantalla de inicio. Desde ahí, la tienda le puede hablar al cliente en el momento justo.</p>
+      </div></div><figcaption><b>Catálogo</b>Grilla con filtros por marca y TH · STH, búsqueda, y agregar al pedido con un toque.</figcaption></figure>
+        <figure><div class="iphone"><div class="cuerpo">
+        <i class="boton accion"></i><i class="boton vol1"></i><i class="boton vol2"></i><i class="boton encendido"></i><i class="boton camara"></i>
+        <div class="pantalla">
+          <div class="ficha-foto foto f-chevy"></div>
+          <div class="isla"></div>
+          <div class="barra-estado"><span class="num">18:31</span><span class="iconos"><svg width="18" height="12"><use href="#senal"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bateria"/></svg></span></div>
+          <span class="circulo vidrio" style="top:60px;left:16px"><svg width="20" height="20"><use href="#i-atras"/></svg></span>
+          <span class="circulo vidrio" style="top:60px;right:16px"><svg width="20" height="20"><use href="#i-compartir"/></svg></span>
+          <span class="puntos"><i></i><i></i><i></i></span>
+          <div class="hoja-ficha">
+            <div class="arriba"><span class="sello">SUPER TREASURE HUNT</span><span class="queda"><i></i>Queda 1</span></div>
+            <span class="ceja">Hot Wheels · 1:64</span>
+            <h3 class="titular">Custom Chevy dorado</h3>
+            <span class="precio num">US$ 40</span>
+            <div class="rasgos">
+              <div><small>Estado</small><b>Nuevo en blister</b></div>
+              <div><small>Blister</small><b>Impecable</b></div>
+            </div>
+          </div>
+          <div class="barra-compra">
+            <span class="fav vidrio"><svg width="26" height="26"><use href="#i-fav-lleno"/></svg></span>
+            <span class="principal"><svg width="22" height="22"><use href="#i-bolsa"/></svg>Agregar al pedido</span>
+          </div>
+          <div class="indicador"></div>
+        </div>
+      </div></div><figcaption><b>Ficha</b>Fotos a pantalla completa, estado del blister y el aviso de cuando queda uno solo.</figcaption></figure>
       </div>
-      <ol class="pasos-escena">
-        <li data-paso="1"><span class="n">1</span><div><b>Se instala</b><p>Desde el App Store o Google Play, con el logo de Fan Wheels.</p></div></li>
-        <li data-paso="2" class="activo"><span class="n">2</span><div><b>Llega un aviso</b><p>Entró un Super Treasure Hunt: el aviso sale con la foto del auto.</p></div></li>
-        <li data-paso="3"><span class="n">3</span><div><b>Un toque y está en la ficha</b><p>Sin buscarlo en el catálogo, listo para agregarlo al pedido.</p></div></li>
-      </ol>
-    </div>
+      <div id="p-pedido" role="tabpanel" aria-labelledby="t-pedido" class="shots" hidden>
+        <figure><div class="iphone"><div class="cuerpo">
+          <i class="boton accion"></i><i class="boton vol1"></i><i class="boton vol2"></i><i class="boton encendido"></i><i class="boton camara"></i>
+          <div class="pantalla clara">
+            <div class="ficha-foto foto f-chevy"></div>
+            <div class="velo-oscuro"></div>
+            <div class="isla"></div>
+            <div class="barra-estado"><span class="num">18:32</span><span class="iconos"><svg width="18" height="12"><use href="#senal"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bateria"/></svg></span></div>
+            <div class="hoja-pedido">
+              <div class="agarre"></div>
+              <div class="cabeza"><h3 class="titular">Tu pedido</h3><span class="etiqueta" style="color:#6b6d74">2 piezas</span></div>
+              <div class="item"><span class="foto f-chevy"></span><div><b>Custom Chevy dorado</b><small>Hot Wheels · STH</small></div><span class="precio num">US$ 40</span></div>
+              <div class="item"><span class="foto f-corvette"></span><div><b>Corvette C6R gris</b><small>Hot Wheels · STH</small></div><span class="precio num">US$ 30</span></div>
+              <div class="sub">Cómo lo recibís</div>
+              <div class="opcion"><span class="radio"></span><div><b>Correo Argentino a sucursal</b><small>La retirás en la que elijas</small></div><span class="costo num">$ 7.000</span></div>
+              <div class="opcion si"><span class="radio"></span><div><b>Correo Argentino a domicilio</b><small>Llega a tu casa</small></div><span class="costo num">$ 10.000</span></div>
+              <div class="opcion"><span class="radio"></span><div><b>Moto en CABA</b><small>En el día</small></div><span class="costo num">$ 6.000</span></div>
+              <div class="opcion"><span class="radio"></span><div><b>Retiro en Parque Rivadavia</b><small>Los domingos, en la feria</small></div><span class="costo">Sin costo</span></div>
+              <div class="resumen"><small>El envío se paga aparte, en pesos.</small><span class="total num">US$ 70</span></div>
+            </div>
+            <span class="boton-wa" style="z-index:30"><svg width="24" height="24"><use href="#i-chat"/></svg>Enviar pedido por WhatsApp</span>
+            <div class="indicador" style="background:#111"></div>
+          </div>
+        </div></div><figcaption><b>Pedido</b>Las formas de envío del panel y el cierre por WhatsApp de siempre, con el enlace a las fotos.</figcaption></figure>
+        <figure><div class="iphone"><div class="cuerpo">
+          <i class="boton accion"></i><i class="boton vol1"></i><i class="boton vol2"></i><i class="boton encendido"></i><i class="boton camara"></i>
+          <div class="pantalla">
+            <div class="fondo-app"></div>
+            <div class="isla"></div>
+            <div class="barra-estado"><span class="num">18:33</span><span class="iconos"><svg width="18" height="12"><use href="#senal"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bateria"/></svg></span></div>
+            <div class="encabezado-app vidrio"><img src="fotos/logo.png" alt=""><span class="mi-pedido">Mi pedido <i>0</i></span></div>
+            <div class="credencial">
+              <div class="arriba"><img src="fotos/logo.png" alt=""><span class="chip-nivel">ORO</span></div>
+              <div class="quien"><span class="avatar">JG</span><div><small>SOCIO</small><b>Juan Gómez</b></div></div>
+              <div class="pie"><span class="num">CLIENTE DESDE 12/03/2026</span><span>FAN WHEELS</span></div>
+            </div>
+            <div class="tarjeta-nivel">
+              <div class="fila"><b>Oro</b><span class="etiqueta" style="color:#6b6d74">Tu nivel</span></div>
+              <p>Envío bonificado en compras grandes.</p>
+              <div class="barra-nivel"><i></i></div>
+              <p class="falta num">Te faltan $ 212.000 para Platino</p>
+            </div>
+            <div class="tarjeta-compra">
+              <div class="fila"><span><span class="chip-estado">En camino</span><span class="fechita num">15/09/2026</span></span><span class="monto-compra num">US$ 70</span></div>
+              <div class="miniaturas"><span class="foto f-chevy"></span><span class="foto f-corvette"></span></div>
+              <ol class="pasos">
+                <li><span class="l"><i class="p"></i><i class="t"></i></span><small>Pedido</small></li>
+                <li><span class="l"><i class="p"></i><i class="t"></i></span><small>Pagado</small></li>
+                <li><span class="l"><i class="p"></i><i class="t"></i></span><small>Preparando</small></li>
+                <li><span class="l"><i class="p ahora"></i><i class="t no"></i></span><small class="ahora">En camino</small></li>
+                <li><span class="l"><i class="p no"></i></span><small>Entregado</small></li>
+              </ol>
+            </div>
+            <div class="barra-pestanas vidrio">
+              <span><svg><use href="#i-inicio"/></svg>Inicio</span>
+              <span><svg><use href="#i-catalogo"/></svg>Catálogo</span>
+              <span><svg><use href="#i-fav"/></svg>Favoritos</span>
+              <span class="activa"><svg><use href="#i-cuenta-llena"/></svg>Cuenta</span>
+            </div>
+            <div class="indicador"></div>
+          </div>
+        </div></div><figcaption><b>Cuenta</b>Credencial, nivel y cada compra con su seguimiento, a un toque desde cualquier pantalla.</figcaption></figure>
+        <figure><div class="iphone"><div class="cuerpo">
+        <i class="boton accion"></i><i class="boton vol1"></i><i class="boton vol2"></i><i class="boton encendido"></i><i class="boton camara"></i>
+        <div class="pantalla clara">
+          <div class="fondo-bloqueo"></div>
+          <div class="isla"></div>
+          <div class="barra-estado"><span></span><span class="iconos"><svg width="18" height="12"><use href="#senal"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bateria"/></svg></span></div>
+          <div class="fecha-bloqueo"><small>viernes, 18 de diciembre</small><strong class="num">18:30</strong></div>
+          <div class="avisos">
+            <div class="aviso"><span class="app-icono"><img src="fotos/logo.png" alt=""></span>
+              <div><div class="arriba"><b>Fan Wheels</b><span>ahora</span></div><p><b style="font-size:14px">Entró un Super Treasure Hunt</b><br>Custom Chevy dorado, US$ 40. Hay uno solo.</p></div>
+              <span class="foto f-chevy"></span></div>
+            <div class="aviso"><span class="app-icono"><img src="fotos/logo.png" alt=""></span>
+              <div><div class="arriba"><b>Fan Wheels</b><span>hace 1 h</span></div><p><b style="font-size:14px">Volvió a entrar la Hor54 IMÁN</b><br>La tenías en favoritos.</p></div>
+              <span class="foto f-hor54"></span></div>
+            <div class="aviso sin-foto"><span class="app-icono"><img src="fotos/logo.png" alt=""></span>
+              <div><div class="arriba"><b>Fan Wheels</b><span>hace 3 h</span></div><p><b style="font-size:14px">Tu pedido va en camino</b><br>Correo Argentino · CP 482 913 551 AR</p></div></div>
+          </div>
+          <div class="accesos"><span><svg width="24" height="24"><use href="#i-linterna"/></svg></span><span><svg width="24" height="24"><use href="#i-camara"/></svg></span></div>
+          <div class="indicador"></div>
+        </div>
+      </div></div><figcaption><b>Avisos</b>Un Super Treasure Hunt, un favorito que vuelve a entrar o el pedido en camino, en la pantalla bloqueada.</figcaption></figure>
+      </div>
+    </section>
 
-    <div class="iphone" id="escena"><div class="cuerpo">
+    <section class="escena-inicio" aria-label="Cómo llega la app al teléfono">
+      <div>
+        <div class="sec-head rv">
+          <p class="eyebrow">En el teléfono</p>
+          <h2>Al lado de <em>sus otras</em> apps</h2>
+          <p class="lead">La app se baja una vez y queda en la pantalla de inicio. Desde ahí, la tienda le puede hablar al cliente en el momento justo.</p>
+        </div>
+        <ol class="pasos-escena rv">
+          <li data-paso="1"><span class="n">1</span><div><b>Se instala</b><p>Desde el App Store o Google Play, con el logo de Fan Wheels.</p></div></li>
+          <li data-paso="2" class="activo"><span class="n">2</span><div><b>Llega un aviso</b><p>Entró un Super Treasure Hunt: el aviso sale con la foto del auto.</p></div></li>
+          <li data-paso="3"><span class="n">3</span><div><b>Un toque y está en la ficha</b><p>Sin buscarlo en el catálogo, listo para agregarlo al pedido.</p></div></li>
+        </ol>
+      </div>
+      <div class="iphone" id="escena"><div class="cuerpo">
       <i class="boton accion"></i><i class="boton vol1"></i><i class="boton vol2"></i><i class="boton encendido"></i><i class="boton camara"></i>
       <div class="pantalla clara">
         <div class="fondo-inicio"></div>
@@ -864,514 +1178,507 @@
         <div class="indicador"></div>
       </div>
     </div></div>
-  </section>
+    </section>
 
-  <!-- ============================================================ recorrido -->
-  <section class="bloque">
-    <div class="encabezado-seccion">
-      <span class="etiqueta">Cómo se ve</span>
-      <h2>Del Instagram al pedido, sin salir de la app</h2>
-      <p>Las fotos son las del showroom y los autos, precios y formas de envío son los que están cargados hoy en el catálogo. Lo único de ejemplo es el cliente.</p>
-    </div>
-
-    <div class="recorrido">
-      <!-- inicio -->
-      <figure>
-        <div class="iphone"><div class="cuerpo">
-          <i class="boton accion"></i><i class="boton vol1"></i><i class="boton vol2"></i><i class="boton encendido"></i><i class="boton camara"></i>
-          <div class="pantalla">
-            <div class="fondo-app"></div>
-            <div class="isla"></div>
-            <div class="barra-estado"><span class="num">18:28</span><span class="iconos"><svg width="18" height="12"><use href="#senal"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bateria"/></svg></span></div>
-            <div class="encabezado-app vidrio"><img src="fotos/logo.png" alt=""><span class="mi-pedido">Mi pedido <i>0</i></span></div>
-            <div class="hero-app">
-              <div class="foto f-chevy"></div>
-              <div class="texto">
-                <span class="ceja">Catálogo 2026 · 308 piezas en vidriera</span>
-                <h3 class="titular">Autos a escala de verdad</h3>
-                <span class="raya"></span>
-              </div>
-              <div class="cinta">Hot Wheels <i></i> Majorette <i></i> Kaido House <i></i> M2 <i></i> Greenlight</div>
-            </div>
-            <div class="fila-seccion"><div><span class="ceja">En vidriera</span><h3 class="titular">Super Treasure Hunt</h3></div><a>Ver todos</a></div>
-            <div class="carrusel">
-              <div class="mini foto f-ford34"><span class="pastilla-sth">STH</span></div>
-              <div class="mini foto f-corvette"><span class="pastilla-sth">STH</span></div>
-              <div class="mini foto f-bagger"><span class="pastilla-sth">STH</span></div>
-            </div>
-            <div class="barra-pestanas vidrio">
-              <span class="activa"><svg><use href="#i-inicio"/></svg>Inicio</span>
-              <span><svg><use href="#i-catalogo"/></svg>Catálogo</span>
-              <span><svg><use href="#i-fav"/></svg>Favoritos</span>
-              <span><svg><use href="#i-cuenta"/></svg>Cuenta</span>
-            </div>
-            <div class="indicador"></div>
-          </div>
-        </div></div>
-        <figcaption><b>Inicio</b>Los banners y las secciones que se cargan en el panel, con las novedades arriba.</figcaption>
-      </figure>
-
-      <!-- pedido -->
-      <figure>
-        <div class="iphone"><div class="cuerpo">
-          <i class="boton accion"></i><i class="boton vol1"></i><i class="boton vol2"></i><i class="boton encendido"></i><i class="boton camara"></i>
-          <div class="pantalla clara">
-            <div class="ficha-foto foto f-chevy"></div>
-            <div class="velo-oscuro"></div>
-            <div class="isla"></div>
-            <div class="barra-estado"><span class="num">18:32</span><span class="iconos"><svg width="18" height="12"><use href="#senal"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bateria"/></svg></span></div>
-            <div class="hoja-pedido">
-              <div class="agarre"></div>
-              <div class="cabeza"><h3 class="titular">Tu pedido</h3><span class="etiqueta" style="color:#6b6d74">2 piezas</span></div>
-              <div class="item"><span class="foto f-chevy"></span><div><b>Custom Chevy dorado</b><small>Hot Wheels · STH</small></div><span class="precio num">US$ 40</span></div>
-              <div class="item"><span class="foto f-corvette"></span><div><b>Corvette C6R gris</b><small>Hot Wheels · STH</small></div><span class="precio num">US$ 30</span></div>
-              <div class="sub">Cómo lo recibís</div>
-              <div class="opcion"><span class="radio"></span><div><b>Correo Argentino a sucursal</b><small>La retirás en la que elijas</small></div><span class="costo num">$ 7.000</span></div>
-              <div class="opcion si"><span class="radio"></span><div><b>Correo Argentino a domicilio</b><small>Llega a tu casa</small></div><span class="costo num">$ 10.000</span></div>
-              <div class="opcion"><span class="radio"></span><div><b>Moto en CABA</b><small>En el día</small></div><span class="costo num">$ 6.000</span></div>
-              <div class="opcion"><span class="radio"></span><div><b>Retiro en Parque Rivadavia</b><small>Los domingos, en la feria</small></div><span class="costo">Sin costo</span></div>
-              <div class="resumen"><small>El envío se paga aparte, en pesos.</small><span class="total num">US$ 70</span></div>
-            </div>
-            <span class="boton-wa" style="z-index:30"><svg width="24" height="24"><use href="#i-chat"/></svg>Enviar pedido por WhatsApp</span>
-            <div class="indicador" style="background:#111"></div>
-          </div>
-        </div></div>
-        <figcaption><b>Pedido</b>Las formas de envío del panel y el cierre por WhatsApp de siempre, con el enlace a las fotos.</figcaption>
-      </figure>
-
-      <!-- cuenta -->
-      <figure>
-        <div class="iphone"><div class="cuerpo">
-          <i class="boton accion"></i><i class="boton vol1"></i><i class="boton vol2"></i><i class="boton encendido"></i><i class="boton camara"></i>
-          <div class="pantalla">
-            <div class="fondo-app"></div>
-            <div class="isla"></div>
-            <div class="barra-estado"><span class="num">18:33</span><span class="iconos"><svg width="18" height="12"><use href="#senal"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bateria"/></svg></span></div>
-            <div class="encabezado-app vidrio"><img src="fotos/logo.png" alt=""><span class="mi-pedido">Mi pedido <i>0</i></span></div>
-            <div class="credencial">
-              <div class="arriba"><img src="fotos/logo.png" alt=""><span class="chip-nivel">ORO</span></div>
-              <div class="quien"><span class="avatar">JG</span><div><small>SOCIO</small><b>Juan Gómez</b></div></div>
-              <div class="pie"><span class="num">CLIENTE DESDE 12/03/2026</span><span>FAN WHEELS</span></div>
-            </div>
-            <div class="tarjeta-nivel">
-              <div class="fila"><b>Oro</b><span class="etiqueta" style="color:#6b6d74">Tu nivel</span></div>
-              <p>Envío bonificado en compras grandes.</p>
-              <div class="barra-nivel"><i></i></div>
-              <p class="falta num">Te faltan $ 212.000 para Platino</p>
-            </div>
-            <div class="tarjeta-compra">
-              <div class="fila"><span><span class="chip-estado">En camino</span><span class="fechita num">15/09/2026</span></span><span class="monto-compra num">US$ 70</span></div>
-              <div class="miniaturas"><span class="foto f-chevy"></span><span class="foto f-corvette"></span></div>
-              <ol class="pasos">
-                <li><span class="l"><i class="p"></i><i class="t"></i></span><small>Pedido</small></li>
-                <li><span class="l"><i class="p"></i><i class="t"></i></span><small>Pagado</small></li>
-                <li><span class="l"><i class="p"></i><i class="t"></i></span><small>Preparando</small></li>
-                <li><span class="l"><i class="p ahora"></i><i class="t no"></i></span><small class="ahora">En camino</small></li>
-                <li><span class="l"><i class="p no"></i></span><small>Entregado</small></li>
-              </ol>
-            </div>
-            <div class="barra-pestanas vidrio">
-              <span><svg><use href="#i-inicio"/></svg>Inicio</span>
-              <span><svg><use href="#i-catalogo"/></svg>Catálogo</span>
-              <span><svg><use href="#i-fav"/></svg>Favoritos</span>
-              <span class="activa"><svg><use href="#i-cuenta-llena"/></svg>Cuenta</span>
-            </div>
-            <div class="indicador"></div>
-          </div>
-        </div></div>
-        <figcaption><b>Cuenta</b>Credencial, nivel y cada compra con su seguimiento, a un toque desde cualquier pantalla.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ============================================================ alcance -->
-  <section class="bloque">
-    <div class="encabezado-seccion">
-      <span class="etiqueta">Alcance</span>
-      <h2>Qué hace la app</h2>
-      <p>Todo lo que el cliente hace hoy en la web, más tres cosas que solo puede hacer una app instalada. Lo marcado como nuevo no existe en la web.</p>
-    </div>
-    <div class="alcance">
-      <div><h3>Catálogo</h3><ul>
-        <li>Inicio con banners, novedades y las secciones propias (AcrilleX, Chachi Garage, Extras)</li>
-        <li>Grilla con filtros por marca, escala y TH · STH, búsqueda y orden</li>
-        <li>Ficha con fotos a pantalla completa y zoom con los dedos</li>
-        <li>Compartir un auto por WhatsApp o Instagram con su vista previa</li>
-      </ul></div>
-      <div><h3>Pedido</h3><ul>
-        <li>Carrito que queda guardado aunque se cierre la app</li>
-        <li>Formas de envío con los costos del panel</li>
-        <li>Cierre por WhatsApp, con el enlace al pedido con fotos, igual que hoy</li>
-      </ul></div>
-      <div><h3>Cuenta</h3><ul>
-        <li>Ingreso con la misma cuenta de la web</li>
-        <li>Credencial, nivel y beneficios</li>
-        <li>Compras con la línea de tiempo y el código del correo</li>
-        <li>Opinar una compra y volver a pedir</li>
-        <li>Borrar la cuenta desde la app (lo exige Apple)</li>
-      </ul></div>
-      <div><h3>Solo en la app</h3><ul>
-        <li>Avisos del pedido: despachado y entregado <span class="nuevo">NUEVO</span></li>
-        <li>Avisos de novedades que manda la tienda desde el panel, a todos o por nivel <span class="nuevo">NUEVO</span></li>
-        <li>Favoritos, con aviso cuando un auto sin stock vuelve a entrar <span class="nuevo">NUEVO</span></li>
-      </ul></div>
-    </div>
-    <div class="fuera">
-      <p><b>El panel sigue en la web</b>Cargar productos, cobrar y despachar se hace desde la computadora, como hoy. El panel suma una pantalla para mandar avisos.</p>
-      <p><b>Sin pago dentro de la app</b>El pedido se sigue cerrando por WhatsApp. Por vender productos físicos, ni Apple ni Google cobran comisión.</p>
-      <p><b>Una sola base de datos</b>Lo que se carga en el panel aparece en la web y en la app al mismo tiempo.</p>
-    </div>
-  </section>
-
-  <!-- ============================================================ por qué -->
-  <section class="bloque">
-    <div class="encabezado-seccion">
-      <span class="etiqueta">Por qué nativa</span>
-      <h2>No es la web adentro de un ícono</h2>
-      <p>Apple rechaza las apps que solo muestran un sitio web. Esta se construye aparte, con React Native, y habla directo con los mismos datos.</p>
-    </div>
-    <div class="porque">
-      <div class="web"><span class="etiqueta">La web en el teléfono</span><ul>
-        <li><span>–</span>El cliente tiene que acordarse de entrar</li>
-        <li><span>–</span>Instagram la abre en su navegador interno y la sesión se pierde</li>
-        <li><span>–</span>No puede avisar nada: la novedad llega por una historia</li>
-      </ul></div>
-      <div class="nativa"><span class="etiqueta">La app</span><ul>
-        <li><span>✓</span>Queda en la pantalla de inicio, con el logo, al lado de Instagram</li>
-        <li><span>✓</span>La sesión y el carrito quedan guardados</li>
-        <li><span>✓</span>Un Super Treasure Hunt se avisa en el momento en que se publica</li>
-      </ul></div>
-    </div>
-  </section>
-
-  <!-- ============================================================ plan -->
-  <section class="bloque">
-    <div class="encabezado-seccion">
-      <span class="etiqueta">Plan de trabajo</span>
-      <h2>Nueve semanas, de octubre a diciembre</h2>
-      <p>Arranca el lunes 19 de octubre si la propuesta se firma hasta el viernes 16. Cada viernes se muestra el avance en un teléfono de prueba.</p>
-    </div>
-    <div class="plan">
-      <div class="plan-tabla num" role="table" aria-label="Plan por semana">
-        <div class="cab">Etapa</div>
-        <div class="cab">19 oct</div><div class="cab">26 oct</div><div class="cab">2 nov</div><div class="cab">9 nov</div><div class="cab">16 nov</div><div class="cab">23 nov</div><div class="cab">30 nov</div><div class="cab">7 dic</div><div class="cab">14 dic</div>
-
-        <div class="tarea"><b>Base</b><small>Proyecto, marca, ingreso y conexión con los datos</small></div>
-        <div class="celda"><i class="barra"></i></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div>
-
-        <div class="tarea"><b>Catálogo y pedido</b><small>Inicio, grilla, ficha, carrito y WhatsApp</small></div>
-        <div class="celda"></div><div class="celda"><i class="barra ini"></i></div><div class="celda"><i class="barra fin"></i></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div>
-
-        <div class="tarea"><b>Cuenta</b><small>Credencial, compras, seguimiento, opiniones</small></div>
-        <div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"><i class="barra"></i></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div>
-
-        <div class="tarea"><b>Avisos y favoritos</b><small>Avisos automáticos y pantalla de avisos en el panel</small></div>
-        <div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"><i class="barra"></i></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div>
-
-        <div class="tarea"><b>Prueba con clientes</b><small>Clientes de confianza usándola dos semanas antes de publicar</small></div>
-        <div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"><i class="barra prueba ini"></i></div><div class="celda"><i class="barra prueba fin"></i></div><div class="celda"></div><div class="celda"></div>
-
-        <div class="tarea ultima"><b>Tiendas</b><small>Ajustes de la prueba, fichas, revisión y publicación</small></div>
-        <div class="celda ultima"></div><div class="celda ultima"></div><div class="celda ultima"></div><div class="celda ultima"></div><div class="celda ultima"></div><div class="celda ultima"></div><div class="celda ultima"></div><div class="celda ultima"><i class="barra tienda ini"></i></div><div class="celda ultima"><i class="barra tienda fin"></i></div>
+    <section id="alcance">
+      <div class="sec-head rv">
+        <p class="eyebrow">Alcance</p>
+        <h2>Qué hace <em>la app</em></h2>
+        <p class="lead">Todo lo que el cliente hace hoy en la web, más tres cosas que solo puede hacer una app instalada. Lo marcado como nuevo no existe en la web.</p>
       </div>
-    </div>
-    <p class="plan-nota">La publicación queda en la semana del 14 de diciembre. La fecha exacta depende de la revisión de Apple y de Google, que suele tardar entre uno y tres días y no se puede apurar.</p>
-  </section>
-
-  <!-- ============================================================ presupuesto -->
-  <section class="bloque" id="presupuesto">
-    <div class="encabezado-seccion">
-      <span class="etiqueta">Presupuesto</span>
-      <h2>Un precio cerrado, todo incluido</h2>
-      <p>Todo lo que se ve en esta propuesta por un precio fijo. Si alguna etapa lleva más horas de las estimadas, no se cobran.</p>
-    </div>
-    <div class="trato">
-      <div class="precio-card">
-        <div class="fila-top"><b>App Fan Wheels · iOS y Android</b><span class="sello-precio">Precio por el catálogo</span></div>
-        <div class="monto-nota">
-          <div class="monto"><b class="num">US$ 2.600</b><s class="num">US$ 3.100</s></div>
-          <span class="ahorro">Descuento de US$ 500 por haber hecho el catálogo con Hako Studio</span>
-          <small>9 semanas · 150 horas estimadas · del 19/10 al 18/12</small>
-        </div>
-        <ul class="incluye">
-          <li>App nativa para iPhone y Android, con React Native</li>
-          <li>Mismo catálogo, panel y cuentas que la web</li>
-          <li>Inicio, grilla con filtros, ficha y zoom</li>
-          <li>Carrito guardado y cierre por WhatsApp</li>
-          <li>Cuenta con credencial, nivel y compras</li>
-          <li>Avisos del pedido y de novedades</li>
-          <li>Favoritos con aviso de vuelta al stock</li>
-          <li>Pantalla en el panel para mandar avisos</li>
-          <li>Dos semanas de prueba con clientes</li>
-          <li>Fichas, capturas y publicación en las tiendas</li>
-        </ul>
-        <div class="cuotas">
-          <div><b class="num">40 %</b><span><strong class="num">US$ 1.040</strong>al firmar, hasta el 16/10</span></div>
-          <div><b class="num">30 %</b><span><strong class="num">US$ 780</strong>app completa, vie 20/11</span></div>
-          <div><b class="num">30 %</b><span><strong class="num">US$ 780</strong>publicación, vie 18/12</span></div>
-        </div>
-      </div>
-      <div class="columna-lado">
-        <div class="mensual caja">
-          <span class="etiqueta">Soporte y mantenimiento de la app</span>
-          <div class="monto"><b class="num">US$ 50</b><span>/ mes</span></div>
+      <div class="scope four">
+        <div class="glass rv"><span class="tag">Tienda</span><h3>Catálogo</h3>
           <ul>
-            <li>Actualizaciones para cada versión nueva de iOS y Android</li>
-            <li>Envío de avisos y control de errores</li>
-            <li>Ajustes menores y soporte por WhatsApp</li>
-            <li>Revisión anual del 3 % en dólares</li>
+            <li>Inicio con banners, novedades y las secciones propias (AcrilleX, Chachi Garage, Extras)</li>
+            <li>Grilla con filtros por marca, escala y TH · STH, búsqueda y orden</li>
+            <li>Ficha con fotos a pantalla completa y zoom con los dedos</li>
+            <li>Compartir un auto por WhatsApp o Instagram con su vista previa</li>
+          </ul></div>
+        <div class="glass rv"><span class="tag">Compra</span><h3>Pedido</h3>
+          <ul>
+            <li>Carrito que queda guardado aunque se cierre la app</li>
+            <li>Formas de envío con los costos del panel</li>
+            <li>Cierre por WhatsApp, con el enlace al pedido con fotos, igual que hoy</li>
+          </ul></div>
+        <div class="glass rv"><span class="tag">Cliente</span><h3>Cuenta</h3>
+          <ul>
+            <li>Ingreso con la misma cuenta de la web</li>
+            <li>Credencial, nivel y beneficios</li>
+            <li>Compras con la línea de tiempo y el código del correo</li>
+            <li>Opinar una compra y volver a pedir</li>
+            <li>Borrar la cuenta desde la app (lo exige Apple)</li>
+          </ul></div>
+        <div class="glass rv"><span class="tag">Nuevo</span><h3>Solo en la app</h3>
+          <ul>
+            <li>Avisos del pedido: despachado y entregado <span class="new">NUEVO</span></li>
+            <li>Avisos de novedades que manda la tienda desde el panel, a todos o por nivel <span class="new">NUEVO</span></li>
+            <li>Favoritos, con aviso cuando un auto sin stock vuelve a entrar <span class="new">NUEVO</span></li>
+          </ul></div>
+      </div>
+      <div class="notes three">
+        <div class="rv"><b>El panel sigue en la web</b>Cargar productos, cobrar y despachar se hace desde la computadora, como hoy. El panel suma una pantalla para mandar avisos.</div>
+        <div class="rv"><b>Sin pago dentro de la app</b>El pedido se sigue cerrando por WhatsApp. Por vender productos físicos, ni Apple ni Google cobran comisión.</div>
+        <div class="rv"><b>Una sola base de datos</b>Lo que se carga en el panel aparece en la web y en la app al mismo tiempo.</div>
+      </div>
+    </section>
+
+    <section id="nativa">
+      <div class="sec-head rv">
+        <p class="eyebrow">Por qué nativa</p>
+        <h2>No es la web <em>adentro de</em> un ícono</h2>
+        <p class="lead">Apple rechaza las apps que solo muestran un sitio web. Esta se construye aparte, con React Native, y habla directo con los mismos datos.</p>
+      </div>
+      <div class="roles">
+        <div class="role glass web rv">
+          <div class="who-line"><h3>La web en el teléfono</h3><span class="st c-60">Hoy</span></div>
+          <ul>
+            <li class="no">El cliente tiene que acordarse de entrar</li>
+            <li class="no">Instagram la abre en su navegador interno y la sesión se pierde</li>
+            <li class="no">No puede avisar nada: la novedad llega por una historia</li>
           </ul>
-          <span class="pildora ok">Se cobra desde enero de 2027</span>
-          <p>Se paga del 1 al 10 de cada mes. La app usa el mismo servidor y la misma base de datos que la web, así que no suma costos de servidor.</p>
+          <p class="foot">Sigue funcionando igual para quien entra desde Instagram o la computadora.</p>
         </div>
-        <div class="tiendas-costo caja">
-          <span class="etiqueta">Cuentas de las tiendas · aparte</span>
-          <div class="renglones">
-            <div><span>Apple Developer<small>App Store · se renueva cada año</small></span><b class="num">US$ 99 / año</b></div>
-            <div><span>Google Play Console<small>Google Play · un solo pago</small></span><b class="num">US$ 25</b></div>
+        <div class="role glass app-c rv">
+          <div class="who-line"><h3>La app</h3><span class="st c-ok">Con esta propuesta</span></div>
+          <ul>
+            <li>Queda en la pantalla de inicio, con el logo, al lado de Instagram</li>
+            <li>La sesión y el carrito quedan guardados</li>
+            <li>Un Super Treasure Hunt se avisa en el momento en que se publica</li>
+          </ul>
+          <p class="foot">Mismo catálogo, mismo panel y mismas cuentas que la web.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="plan">
+      <div class="sec-head rv">
+        <p class="eyebrow">Plan de trabajo</p>
+        <h2>Del 19 de octubre <em>al 18 de diciembre</em></h2>
+        <p class="lead">Nueve semanas. A las cinco, la app está completa; a las siete, clientes de confianza ya la usan; a las nueve, está en las tiendas. Cada viernes se muestra el avance en un teléfono de prueba.</p>
+      </div>
+      <div class="legend rv"><span><i class="lg-s"></i>Desarrollo</span><span><i class="lg-t"></i>Prueba con clientes</span><span><i class="lg-y"></i>Tiendas y publicación</span></div>
+      <div class="gantt-wrap glass rv">
+        <div class="gantt">
+          <div class="wk" style="text-align:left;border-left:0">Semana del</div><div class="wk">19 oct</div><div class="wk">26 oct</div><div class="wk">2 nov</div><div class="wk">9 nov</div><div class="wk">16 nov</div><div class="wk">23 nov</div><div class="wk">30 nov</div><div class="wk">7 dic</div><div class="wk">14 dic</div>
+          <div class="lbl"><b>Base</b><small>Proyecto, marca, ingreso y datos</small></div><div class="bar-c"><div class="gb"></div></div><div class="bar-c" style="grid-column:span 8"></div>
+          <div class="lbl"><b>Catálogo y pedido</b><small>Inicio, grilla, ficha, carrito y WhatsApp</small></div><div class="bar-c"></div><div class="bar-c" style="grid-column:span 2"><div class="gb"></div></div><div class="bar-c" style="grid-column:span 6"></div>
+          <div class="lbl"><b>Cuenta</b><small>Credencial, compras y seguimiento</small></div><div class="bar-c" style="grid-column:span 3"></div><div class="bar-c"><div class="gb"></div></div><div class="bar-c" style="grid-column:span 5"></div>
+          <div class="lbl"><b>Avisos y favoritos</b><small>Avisos y pantalla en el panel</small></div><div class="bar-c" style="grid-column:span 4"></div><div class="bar-c"><div class="gb"></div></div><div class="bar-c" style="grid-column:span 4"></div>
+          <div class="lbl"><b>Prueba con clientes</b><small>Dos semanas antes de publicar</small></div><div class="bar-c" style="grid-column:span 5"></div><div class="bar-c" style="grid-column:span 2"><div class="gb test"></div></div><div class="bar-c" style="grid-column:span 2"></div>
+          <div class="lbl"><b>Tiendas</b><small>Fichas, revisión y publicación</small></div><div class="bar-c" style="grid-column:span 7"></div><div class="bar-c" style="grid-column:span 2"><div class="gb store"></div></div>
+          <div class="end">La publicación queda en la semana del 14 de diciembre. La fecha exacta depende de la revisión de Apple y de Google, que suele tardar entre uno y tres días y no se puede apurar.</div>
+        </div>
+      </div>
+      <p class="demo-note rv">El detalle de cada hito, con lo que se entrega y lo que se paga, está más abajo.</p>
+    </section>
+
+    <section id="presupuesto">
+      <div class="sec-head rv">
+        <p class="eyebrow">Presupuesto</p>
+        <h2>Un precio, <em>todo incluido</em></h2>
+        <p class="lead">Todo lo que se ve en esta propuesta por un precio cerrado. Si alguna etapa lleva más horas de las estimadas, no se cobran.</p>
+      </div>
+      <div class="deal">
+        <div class="plan plan-rec glass rv">
+          <div class="plan-top">
+            <div class="plan-name"><span>App Fan Wheels · iOS y Android</span><span class="rec y">Precio por el catálogo</span></div>
+            <div class="price"><b>US$ <span class="cnt" data-to="2600">2.600</span></b><s>US$ 3.100</s></div>
+            <span class="save">Descuento de US$ 500 por haber hecho el catálogo con Hako Studio</span>
+            <small>9 semanas · 150 horas estimadas · del 19/10 al 18/12</small>
           </div>
-          <p>Son lo que cobran Apple y Google para tener la app publicada, sin recargo. Se pagan con la publicación y la de Apple se renueva cada diciembre.</p>
+          <ul class="cols">
+            <li><span>App nativa para iPhone y Android, con React Native</span></li>
+            <li><span>Mismo catálogo, panel y cuentas que la web</span></li>
+            <li><span>Inicio, grilla con filtros, ficha y zoom</span></li>
+            <li><span>Carrito guardado y cierre por WhatsApp</span></li>
+            <li><span>Cuenta con credencial, nivel y compras</span></li>
+            <li><span>Avisos del pedido y de novedades</span></li>
+            <li><span>Favoritos con aviso de vuelta al stock</span></li>
+            <li><span>Pantalla en el panel para mandar avisos</span></li>
+            <li><span>Dos semanas de prueba con clientes</span></li>
+            <li><span>Fichas, capturas y publicación en las tiendas</span></li>
+          </ul>
+          <div class="pays"><div><b>40 %</b><span>US$ 1.040<br>al firmar, hasta el 16/10</span></div><div><b>30 %</b><span>US$ 780<br>app completa, vie 20/11</span></div><div><b>30 %</b><span>US$ 780<br>publicación, vie 18/12</span></div></div>
+          <p class="pay-note">Se paga en efectivo, por transferencia o en USDT. Detalle abajo.</p>
+        </div>
+        <div class="side-col">
+          <div class="support glass rv">
+            <small>Soporte y mantenimiento de la app</small>
+            <div class="price sm"><b>US$ 50</b><span>/ mes</span></div>
+            <ul>
+              <li><span>Actualizaciones para cada versión nueva de iOS y Android</span></li>
+              <li><span>Envío de avisos y control de errores</span></li>
+              <li><span>Ajustes menores y soporte por WhatsApp</span></li>
+              <li><span>Revisión anual del 3 % en dólares</span></li>
+            </ul>
+            <span class="save">Se cobra desde enero de 2027</span>
+            <p>Se paga del 1 al 10 de cada mes. La app usa el mismo servidor y la misma base de datos que la web, así que no suma costos de servidor.</p>
+          </div>
+          <div class="support glass rv">
+            <small>Cuentas de las tiendas · aparte</small>
+            <div class="split">
+              <div><span>Apple Developer<small>App Store · se renueva cada año</small></span><b>US$ 99 / año</b></div>
+              <div><span>Google Play Console<small>Google Play · un solo pago</small></span><b>US$ 25</b></div>
+            </div>
+            <p>Son lo que cobran Apple y Google para tener la app publicada, sin recargo. Se pagan con la publicación y la de Apple se renueva cada diciembre.</p>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="medios caja">
-      <div class="medios-cab"><div><span class="etiqueta">Medios de pago</span><b>Para el proyecto, el mantenimiento y las tiendas</b></div><p>Los precios están en dólares. Si se paga en pesos, se toma el dólar blue venta de DolarHoy del día del pago. Los datos para pagar se envían por privado con cada cobro.</p></div>
-      <div class="medios-grilla">
-        <div class="medio"><span class="medio-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 9.5v5M18 9.5v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><b>Efectivo</b><p>En mano, en dólares o en pesos al dólar blue venta de DolarHoy del día. Se entrega recibo firmado en el momento.</p><span class="pildora ok">Dólares o pesos</span></div>
-        <div class="medio"><span class="medio-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5L12 4.5l8.5 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 10v7M10 10v7M14 10v7M18 10v7M3.5 19.5h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><b>Transferencia bancaria</b><p>En pesos, al dólar blue venta de DolarHoy del día del pago. El CBU y el alias se mandan por WhatsApp con cada cobro.</p><span class="pildora ok">Pesos al blue del día</span></div>
-        <div class="medio"><span class="medio-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8.2h8M12 8.2v8.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="12" cy="11.6" rx="4.4" ry="1.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><b>USDT por Lemon</b><p>USDT es un dólar digital: 1 USDT vale 1 dólar, sin conversión. Se envía desde Lemon, o desde otra billetera con la red que se indique en cada cobro.</p><span class="pildora ok">1 USDT = US$ 1</span></div>
-      </div>
-    </div>
-
-    <div class="extras-cab"><h3>Para sumar después</h3><p>Precios estimados. Se confirman al momento de pedirlos.</p></div>
-    <div class="extras">
-      <div class="extra caja"><b>Pago con Mercado Pago</b><p>Pagar el pedido dentro de la app, sin pasar por WhatsApp.</p><span class="cuanto num">US$ 450</span><small>Más la comisión de Mercado Pago</small></div>
-      <div class="extra caja"><b>App en inglés</b><p>Textos, fichas de las tiendas y avisos en inglés para los seguidores de afuera.</p><span class="cuanto num">US$ 250</span><small>Los productos se cargan una vez</small></div>
-      <div class="extra caja"><b>Lanzamientos con cuenta regresiva</b><p>Una pieza especial anunciada con fecha y hora, y aviso a todos cuando sale.</p><span class="cuanto num">US$ 300</span><small>Se arma desde el panel</small></div>
-      <div class="extra caja"><b>Widget en la pantalla de inicio</b><p>Las últimas novedades del catálogo sin abrir la app, en iPhone y Android.</p><span class="cuanto num">US$ 350</span><small>iOS 17 y Android 12 en adelante</small></div>
-    </div>
-
-    <details class="detalle caja">
-      <summary>Detalle de horas por etapa</summary>
-      <table class="horas">
-        <thead><tr><th>Etapa</th><th>Horas</th><th>US$</th></tr></thead>
-        <tbody>
-          <tr><td><b>Base</b><small>Proyecto, marca, ingreso y conexión con los datos</small></td><td>18</td><td>370</td></tr>
-          <tr><td><b>Catálogo y pedido</b><small>Inicio, grilla, ficha, carrito y WhatsApp</small></td><td>40</td><td>830</td></tr>
-          <tr><td><b>Cuenta</b><small>Credencial, compras, seguimiento y opiniones</small></td><td>22</td><td>450</td></tr>
-          <tr><td><b>Avisos y favoritos</b><small>Avisos automáticos y pantalla de avisos en el panel</small></td><td>26</td><td>540</td></tr>
-          <tr><td><b>Prueba con clientes</b><small>Versiones de prueba y correcciones</small></td><td>20</td><td>410</td></tr>
-          <tr><td><b>Tiendas</b><small>Fichas, capturas, privacidad, revisión y publicación</small></td><td>24</td><td>500</td></tr>
-          <tr class="total"><td>Total</td><td>150</td><td>3.100</td></tr>
-          <tr class="desc"><td>Descuento por el catálogo</td><td></td><td>−500</td></tr>
-          <tr class="total"><td>Total con descuento</td><td></td><td>2.600</td></tr>
-        </tbody>
-      </table>
-    </details>
-  </section>
-
-  <!-- ============================================================ hitos -->
-  <section class="bloque" id="hitos">
-    <div class="encabezado-seccion">
-      <span class="etiqueta">Hitos, tiempos y costos</span>
-      <h2>Qué se entrega, cuándo y cuánto</h2>
-      <p>Cada hito cierra con la app andando en un teléfono de prueba. Los pagos están atados a entregas concretas, no al paso del tiempo.</p>
-    </div>
-    <ol class="hitos">
-      <li class="hito caja pago">
-        <div class="hito-cuando"><span class="etiqueta">Hito 0</span><b>Hasta el 16/10</b><small>Antes de arrancar</small></div>
-        <div class="hito-que"><h3>Aprobación y datos</h3><p>Firma de esta propuesta, anticipo no reembolsable y envío del nombre, el logo, el mail y el WhatsApp de contacto para las tiendas.</p><p class="aprueba"><b>Aprueba Fan Wheels:</b> la propuesta.</p></div>
-        <div class="hito-pago"><b class="num">US$ 1.040</b><small>40 % · anticipo</small></div>
-      </li>
-      <li class="hito caja">
-        <div class="hito-cuando"><span class="etiqueta">Hito 1</span><b>19/10 al 6/11</b><small>3 semanas · 58 h</small></div>
-        <div class="hito-que"><h3>Base, catálogo y pedido</h3><p>Ingreso con la cuenta de la web, inicio con banners y secciones, grilla con filtros, ficha con zoom, carrito guardado y cierre por WhatsApp.</p><p class="aprueba"><b>Aprueba Fan Wheels:</b> un pedido de prueba completo, del catálogo al WhatsApp.</p></div>
-        <div class="hito-pago sin"><b>—</b><small>Sin pago</small></div>
-      </li>
-      <li class="hito caja pago">
-        <div class="hito-cuando"><span class="etiqueta">Hito 2</span><b>9/11 al 20/11</b><small>2 semanas · 48 h</small></div>
-        <div class="hito-que"><h3>Cuenta, avisos y favoritos</h3><p>Credencial, nivel y compras con seguimiento; avisos del pedido y de novedades; favoritos con aviso de stock y la pantalla de avisos en el panel.</p><p class="aprueba"><b>Aprueba Fan Wheels:</b> un aviso mandado desde el panel que llega al teléfono.</p></div>
-        <div class="hito-pago"><b class="num">US$ 780</b><small>30 % · app completa</small></div>
-      </li>
-      <li class="hito caja">
-        <div class="hito-cuando"><span class="etiqueta">Hito 3</span><b>23/11 al 4/12</b><small>2 semanas · 20 h</small></div>
-        <div class="hito-que"><h3>Prueba con clientes</h3><p>Una docena de seguidores de confianza, con iPhone y con Android, usan la app en compras reales. Lo que surja se corrige antes de publicar.</p><p class="aprueba"><b>Aprueba Fan Wheels:</b> la versión que se manda a las tiendas.</p></div>
-        <div class="hito-pago sin"><b>—</b><small>Sin pago</small></div>
-      </li>
-      <li class="hito caja pago">
-        <div class="hito-cuando"><span class="etiqueta">Hito 4</span><b>7/12 al 18/12</b><small>2 semanas · 24 h</small></div>
-        <div class="hito-que"><h3>Tiendas y publicación</h3><p>Fichas, capturas, textos y política de privacidad, revisión de Apple y de Google, y publicación. Desde acá corren 30 días de correcciones sin cargo.</p><p class="aprueba"><b>Aprueba Fan Wheels:</b> las fichas antes de mandarlas a revisión.</p></div>
-        <div class="hito-pago"><b class="num">US$ 780</b><small>30 % · saldo</small></div>
-      </li>
-      <li class="hito caja">
-        <div class="hito-cuando"><span class="etiqueta">Después</span><b>Desde enero 2027</b><small>Del 1 al 10 de cada mes</small></div>
-        <div class="hito-que"><h3>Mantenimiento</h3><p>Actualizaciones de iOS y Android, avisos, control de errores y ajustes menores. Revisión anual del 3 % en dólares. Las cuentas de Apple y Google se pagan aparte.</p></div>
-        <div class="hito-pago"><b class="num">US$ 50</b><small>por mes</small></div>
-      </li>
-    </ol>
-    <p class="plan-nota">El saldo se paga con la app publicada. Si la revisión de Apple o de Google se demora por su lado, se paga igual el viernes 18/12 con la app aprobada por Fan Wheels y enviada a revisión.</p>
-    <div class="total-proyecto caja"><span>Total del proyecto</span><b class="num">US$ 2.600</b><small>150 horas estimadas · 9 semanas · precio cerrado</small></div>
-  </section>
-
-  <!-- ============================================================ pautas -->
-  <section class="bloque" id="pautas">
-    <div class="encabezado-seccion">
-      <span class="etiqueta">Pautas de trabajo</span>
-      <h2>Cómo trabajamos</h2>
-    </div>
-    <div class="tres">
-      <div class="caja"><span class="etiqueta">Comunicación</span><b>Un grupo de WhatsApp</b><p>El mismo canal que usamos con el catálogo. Respondemos dentro de las 24 h hábiles.</p></div>
-      <div class="caja"><span class="etiqueta">Avance</span><b>Demo todos los viernes</b><p>Una versión de prueba para instalar en el teléfono y ver lo hecho en la semana.</p></div>
-      <div class="caja"><span class="etiqueta">Revisiones</span><b>Dos rondas por hito</b><p>Incluidas en el precio. Se juntan los pedidos en una lista y se resuelven juntos.</p></div>
-      <div class="caja"><span class="etiqueta">Aprobaciones</span><b>3 días hábiles</b><p>Para aprobar cada hito. Si no hay comentarios en ese plazo, el hito se da por aprobado.</p></div>
-      <div class="caja"><span class="etiqueta">Cambios</span><b>Se cotizan antes</b><p>Lo que no está en esta propuesta se presupuesta aparte y se hace solo con el visto bueno de Fan Wheels.</p></div>
-      <div class="caja"><span class="etiqueta">Fechas</span><b>Dependen de las respuestas</b><p>Si los datos, las aprobaciones o los clientes de prueba llegan tarde, las fechas se corren lo mismo.</p></div>
-      <div class="caja"><span class="etiqueta">Tiendas</span><b>La revisión no se apura</b><p>Apple y Google suelen tardar entre uno y tres días. Si rechazan algo, se corrige sin cargo y se vuelve a mandar.</p></div>
-      <div class="caja"><span class="etiqueta">No incluye</span><b>Cambios en la web</b><p>Salvo la pantalla de avisos del panel. Tampoco el pago dentro de la app ni las cuentas de las tiendas, que van aparte.</p></div>
-      <div class="caja"><span class="etiqueta">Validez</span><b>Hasta el 16/10/2026</b><p>El precio con descuento se mantiene arrancando el lunes 19 de octubre.</p></div>
-    </div>
-  </section>
-
-  <!-- ============================================================ cancelación -->
-  <section class="bloque" id="cancelacion">
-    <div class="encabezado-seccion">
-      <span class="etiqueta">Cancelación</span>
-      <h2>Si hay que frenar, reglas claras</h2>
-      <p>El proyecto arranca el lunes 19 de octubre. Cualquiera de las dos partes puede cancelarlo avisando por escrito, por mail o por el grupo de WhatsApp. Esto es lo que pasa en cada caso.</p>
-    </div>
-    <div class="tres">
-      <div class="caja"><span class="etiqueta">Anticipo</span><b>No se devuelve</b><p>El 40 % (US$ 1.040) confirma el proyecto y cubre esta propuesta, las reuniones y la reserva de la agenda desde el 19/10.</p><span class="articulo">Arts. 1059 y 1060 CCyC · seña confirmatoria</span></div>
-      <div class="caja"><span class="etiqueta">Antes del 19/10</span><b>Se cancela sin otro costo</b><p>Si Fan Wheels cancela después de firmar y antes de arrancar, no debe nada más, pero el anticipo queda para Hako Studio.</p><span class="articulo">Arts. 958 y 959 CCyC · lo firmado obliga</span></div>
-      <div class="caja"><span class="etiqueta">Desde el 19/10</span><b>Se paga lo hecho</b><p>Se cobran los hitos terminados y las horas del hito en curso, a US$ 17 la hora, descontando lo ya pagado. El anticipo nunca se devuelve.</p><span class="articulo">Art. 1261 CCyC · desistimiento del comitente</span></div>
-      <div class="caja"><span class="etiqueta">Si cancela Hako Studio</span><b>Se devuelve lo no entregado</b><p>Se reintegra lo cobrado por trabajo no entregado, anticipo incluido, y se entrega todo lo avanzado con su código.</p><span class="articulo">Art. 1080 CCyC · restitución</span></div>
-      <div class="caja"><span class="etiqueta">Pagos atrasados</span><b>Se frena el trabajo</b><p>Si un pago del proyecto se atrasa más de 7 días, o la cuota no se paga del 1 al 10 del mes, el trabajo se pausa hasta regularizarlo.</p><span class="articulo">Arts. 886 y 1031 CCyC · mora y suspensión</span></div>
-      <div class="caja"><span class="etiqueta">Pausas</span><b>Hasta 30 días</b><p>El proyecto se puede pausar sin costo. Después de 30 días sin respuesta de Fan Wheels, las fechas se reprograman según la agenda.</p><span class="articulo">Arts. 961 y 1031 CCyC · buena fe</span></div>
-      <div class="caja"><span class="etiqueta">Mantenimiento</span><b>Se deja con 30 días de aviso</b><p>No tiene plazo mínimo. Si lo dejan, la app se transfiere a cuentas propias de Fan Wheels en Apple y Google, que pasan a pagar ellos.</p><span class="articulo">Arts. 1011 y 1077 CCyC · preaviso</span></div>
-      <div class="caja"><span class="etiqueta">Propiedad</span><b>Al pagar el total</b><p>Con el saldo pagado, la app es de Fan Wheels. Mientras tanto, el código queda en manos de Hako Studio.</p><span class="articulo">Leyes 11.723 y 25.036 · software</span></div>
-      <div class="caja"><span class="etiqueta">Datos y terceros</span><b>Los datos siempre se entregan</b><p>Los datos de los clientes son de Fan Wheels y nunca quedan retenidos. Lo pagado a Apple o a Google no se devuelve.</p><span class="articulo">Ley 25.326 · datos personales</span></div>
-    </div>
-    <p class="nota-legal">Esta propuesta firmada es un contrato de obra regido por el Código Civil y Comercial de la Nación (arts. 1251 a 1261). Ante un incumplimiento, se intima por escrito con 15 días para cumplir (arts. 1087 a 1089). La firma de esta página es una firma electrónica (Ley 25.506). Jurisdicción: tribunales ordinarios de la Ciudad Autónoma de Buenos Aires.<span>Asesoramiento legal: Estudio Renó.</span></p>
-  </section>
-
-  <!-- ============================================================ necesita -->
-  <section class="bloque">
-    <div class="encabezado-seccion">
-      <span class="etiqueta">De parte de Fan Wheels</span>
-      <h2>Lo que hace falta para arrancar</h2>
-    </div>
-    <div class="necesita">
-      <div><b>Nada de cuentas que abrir</b><p>La app se publica desde las cuentas de desarrollador de Hako Studio en Apple y Google. Fan Wheels solo cubre su costo, que va aparte del presupuesto.</p></div>
-      <div><b>Datos para la ficha</b><p>Nombre, logo, un mail y un WhatsApp de contacto, y quién responde por los datos de los clientes en la política de privacidad.</p></div>
-      <div><b>Clientes de prueba</b><p>Una docena de seguidores de confianza, con iPhone y con Android, que usen la app dos semanas antes de publicarla.</p></div>
-      <div><b>Textos y capturas</b><p>Hako Studio los arma. Fan Wheels los aprueba antes de mandarlos a revisión.</p></div>
-    </div>
-  </section>
-
-  <!-- ============================================================ hablemos -->
-  <section class="bloque" id="hablemos">
-    <div class="hablemos caja">
-      <span class="hablemos-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-      <div class="hablemos-txt"><span class="etiqueta">¿Dudas antes de firmar?</span><b>Hablemos 30 minutos por Google Meet</b><p>Elegí el día y la hora que te queden cómodos. Revisamos la propuesta juntos y respondemos todo antes de arrancar.</p></div>
-      <a class="boton-lleno" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener">Elegir horario</a>
-    </div>
-  </section>
-
-  <!-- ============================================================ aceptación -->
-  <section class="bloque" id="aceptacion">
-    <div class="encabezado-seccion">
-      <span class="etiqueta">Aceptación</span>
-      <h2>Firmá y arrancamos</h2>
-      <p>Al firmar, Fan Wheels acepta el alcance, el precio de US$ 2.600, los hitos de pago, el mantenimiento, el costo de las tiendas, las pautas de trabajo y las condiciones de cancelación de esta propuesta, incluido que el anticipo no se devuelve.</p>
-    </div>
-    <div class="firmas">
-      <form class="firma caja" id="sign-form" novalidate>
-        <div class="firma-cab"><b>Por Fan Wheels</b><span class="pildora pausa" id="sign-state">Pendiente de firma</span></div>
-        <div class="dos">
-          <label class="campo" for="s-name">Nombre y apellido<input id="s-name" type="text" autocomplete="name" placeholder="Como figura en el DNI"></label>
-          <label class="campo" for="s-role">Cargo<input id="s-role" type="text" placeholder="Titular"></label>
-        </div>
-        <div class="dos">
-          <label class="campo" for="s-doc">DNI o CUIT<input id="s-doc" type="text" inputmode="numeric" placeholder="Sin puntos ni guiones"></label>
-          <label class="campo" for="s-date">Fecha<input id="s-date" type="text" inputmode="numeric" placeholder="dd/mm/aaaa"></label>
-        </div>
-        <div class="lienzo">
-          <div class="lienzo-cab"><span>Firma</span><button type="button" class="borrar" id="s-clear">Borrar</button></div>
-          <canvas id="s-pad" aria-label="Espacio para firmar con el dedo o el mouse"></canvas>
-          <span class="lienzo-guia" id="s-hint">Firmá acá con el dedo o el mouse</span>
-        </div>
-        <label class="acepto" for="s-ok"><input id="s-ok" type="checkbox"><span>Leí y acepto la propuesta: alcance, precio, hitos de pago, mantenimiento, costo de las tiendas, pautas de trabajo y condiciones de cancelación.</span></label>
-        <p class="falta" id="s-err" hidden></p>
-        <button type="submit" class="boton-lleno" id="s-submit">Aceptar presupuesto</button>
-        <div class="listo" id="s-done" hidden>
-          <span class="estampa">Aceptado</span>
-          <p id="s-summary"></p>
-          <p class="chico">Último paso: tocá el botón para mandarle la aceptación a Lucas por WhatsApp. El mensaje ya está escrito.</p>
-          <a class="boton-whatsapp" id="s-wa" href="https://wa.me/5491152400334" target="_blank" rel="noopener"><svg width="20" height="20"><use href="#i-chat"/></svg>Avisar a Lucas por WhatsApp</a>
-        </div>
-      </form>
-      <div class="firma firma-hako caja">
-        <div class="firma-cab"><b>Por Hako Studio</b><span class="pildora ok">Firmado</span></div>
-        <div class="firma-lucas">Lucas Benítez</div>
-        <dl class="datos-firma">
-          <div><dt>Aclaración</dt><dd>Lucas Benítez</dd></div>
-          <div><dt>Cargo</dt><dd>Fundador, Hako Studio</dd></div>
-          <div><dt>Fecha</dt><dd class="num">30/09/2026</dd></div>
-        </dl>
-        <div class="resumen-firma">
-          <div><span>Proyecto</span><b>US$ 2.600</b></div>
-          <div><span>Anticipo al firmar</span><b>US$ 1.040</b></div>
-          <div><span>Mantenimiento</span><b>US$ 50 / mes</b></div>
-          <div><span>Tiendas</span><b>US$ 99 / año + US$ 25</b></div>
-          <div><span>Publicación</span><b>18/12/2026</b></div>
+      <div class="paybox glass rv">
+        <div class="pb-head"><div><small>Medios de pago</small><b>Para el proyecto, el mantenimiento y las tiendas</b></div><p>Los precios están en dólares. Si se paga en pesos, se toma el dólar blue venta de DolarHoy del día del pago. Los datos para pagar se envían por privado con cada cobro.</p></div>
+        <div class="pb-grid">
+          <div class="pm"><span class="pm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 9.5v5M18 9.5v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><b>Efectivo</b><p>En mano, en dólares o en pesos al dólar blue venta de DolarHoy del día. Se entrega recibo firmado en el momento.</p><span class="pm-tag">Dólares o pesos</span></div>
+          <div class="pm"><span class="pm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5L12 4.5l8.5 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 10v7M10 10v7M14 10v7M18 10v7M3.5 19.5h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><b>Transferencia bancaria</b><p>En pesos, al dólar blue venta de DolarHoy del día del pago. El CBU y el alias se mandan por WhatsApp con cada cobro.</p><span class="pm-tag">Pesos al blue del día</span></div>
+          <div class="pm"><span class="pm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8.2h8M12 8.2v8.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="12" cy="11.6" rx="4.4" ry="1.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><b>USDT por Lemon</b><p>USDT es un dólar digital: 1 USDT vale 1 dólar, sin conversión. Se envía desde Lemon, o desde otra billetera con la red que se indique en cada cobro.</p><span class="pm-tag">1 USDT = US$ 1</span></div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <footer>
-    <span>Fan Wheels · octubre de 2026 · Una propuesta de Hako Studio</span>
-    <a class="agenda" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener">Agendar una llamada · 30 min por Meet</a>
-    <span>Desarrollado por <a href="https://instagram.com/hako.std">箱.</a></span>
-  </footer>
+      <div class="addons-head rv">
+        <h3>Para sumar después</h3>
+        <p>Precios estimados. Se confirman al momento de pedirlos.</p>
+      </div>
+      <div class="addons four">
+        <div class="addon glass rv"><div><b>Pago con Mercado Pago</b><p>Pagar el pedido dentro de la app, sin pasar por WhatsApp.</p></div><span class="ap">US$ 450</span><small>Más la comisión de Mercado Pago</small></div>
+        <div class="addon glass rv"><div><b>App en inglés</b><p>Textos, fichas de las tiendas y avisos en inglés para los seguidores de afuera.</p></div><span class="ap">US$ 250</span><small>Los productos se cargan una vez</small></div>
+        <div class="addon glass rv"><div><b>Lanzamientos con cuenta regresiva</b><p>Una pieza especial anunciada con fecha y hora, y aviso a todos cuando sale.</p></div><span class="ap">US$ 300</span><small>Se arma desde el panel</small></div>
+        <div class="addon glass rv"><div><b>Widget en la pantalla de inicio</b><p>Las últimas novedades del catálogo sin abrir la app, en iPhone y Android.</p></div><span class="ap">US$ 350</span><small>iOS 17 y Android 12 en adelante</small></div>
+      </div>
+
+      <details class="detail glass rv">
+        <summary>Detalle de horas por etapa</summary>
+        <div class="tbl-wrap">
+          <table class="btable">
+<thead><tr><th class="l">Etapa</th><th>Horas</th><th>US$</th></tr></thead>
+<tbody>
+<tr><td class="l"><b>Base</b><small>Proyecto, marca, ingreso y conexión con los datos</small></td><td>18</td><td>370</td></tr>
+<tr><td class="l"><b>Catálogo y pedido</b><small>Inicio, grilla, ficha, carrito y WhatsApp</small></td><td>40</td><td>830</td></tr>
+<tr><td class="l"><b>Cuenta</b><small>Credencial, compras, seguimiento y opiniones</small></td><td>22</td><td>450</td></tr>
+<tr><td class="l"><b>Avisos y favoritos</b><small>Avisos automáticos y pantalla de avisos en el panel</small></td><td>26</td><td>540</td></tr>
+<tr><td class="l"><b>Prueba con clientes</b><small>Versiones de prueba y correcciones</small></td><td>20</td><td>410</td></tr>
+<tr><td class="l"><b>Tiendas</b><small>Fichas, capturas, privacidad, revisión y publicación</small></td><td>24</td><td>500</td></tr>
+<tr class="sub"><td class="l">Total</td><td>150</td><td>3.100</td></tr>
+<tr class="disc"><td class="l">Descuento por el catálogo</td><td></td><td>−500</td></tr>
+<tr class="sub"><td class="l">Total con descuento</td><td></td><td>2.600</td></tr>
+</tbody>
+</table>
+        </div>
+      </details>
+    </section>
+
+    <section id="hitos">
+      <div class="sec-head rv">
+        <p class="eyebrow">Hitos, tiempos y costos</p>
+        <h2>Qué se entrega, <em>cuándo y cuánto</em></h2>
+        <p class="lead">Cada hito cierra con la app andando en un teléfono de prueba. Los pagos están atados a entregas concretas, no al paso del tiempo.</p>
+      </div>
+      <ol class="hitos">
+        <li class="hito glass rv">
+          <div class="h-when"><span class="h-n">Hito 0</span><b>Hasta el 16/10</b><small>Antes de arrancar</small></div>
+          <div class="h-what"><h3>Aprobación y datos</h3><p>Firma de esta propuesta, anticipo no reembolsable y envío del nombre, el logo, el mail y el WhatsApp de contacto para las tiendas.</p><p class="h-ok"><b>Aprueba Fan Wheels:</b> la propuesta.</p></div>
+          <div class="h-pay"><b>US$ 1.040</b><small>40 % · anticipo</small></div>
+        </li>
+        <li class="hito glass rv">
+          <div class="h-when"><span class="h-n">Hito 1</span><b>19/10 al 6/11</b><small>3 semanas · 58 h</small></div>
+          <div class="h-what"><h3>Base, catálogo y pedido</h3><p>Ingreso con la cuenta de la web, inicio con banners y secciones, grilla con filtros, ficha con zoom, carrito guardado y cierre por WhatsApp.</p><p class="h-ok"><b>Aprueba Fan Wheels:</b> un pedido de prueba completo, del catálogo al WhatsApp.</p></div>
+          <div class="h-pay muted"><b>—</b><small>Sin pago</small></div>
+        </li>
+        <li class="hito glass rv hl">
+          <div class="h-when"><span class="h-n">Hito 2</span><b>9/11 al 20/11</b><small>2 semanas · 48 h</small></div>
+          <div class="h-what"><h3>Cuenta, avisos y favoritos</h3><p>Credencial, nivel y compras con seguimiento; avisos del pedido y de novedades; favoritos con aviso de stock y la pantalla de avisos en el panel.</p><p class="h-ok"><b>Aprueba Fan Wheels:</b> un aviso mandado desde el panel que llega al teléfono.</p></div>
+          <div class="h-pay"><b>US$ 780</b><small>30 % · app completa</small></div>
+        </li>
+        <li class="hito glass rv">
+          <div class="h-when"><span class="h-n">Hito 3</span><b>23/11 al 4/12</b><small>2 semanas · 20 h</small></div>
+          <div class="h-what"><h3>Prueba con clientes</h3><p>Una docena de seguidores de confianza, con iPhone y con Android, usan la app en compras reales. Lo que surja se corrige antes de publicar.</p><p class="h-ok"><b>Aprueba Fan Wheels:</b> la versión que se manda a las tiendas.</p></div>
+          <div class="h-pay muted"><b>—</b><small>Sin pago</small></div>
+        </li>
+        <li class="hito glass rv hl">
+          <div class="h-when"><span class="h-n">Hito 4</span><b>7/12 al 18/12</b><small>2 semanas · 24 h</small></div>
+          <div class="h-what"><h3>Tiendas y publicación</h3><p>Fichas, capturas, textos y política de privacidad, revisión de Apple y de Google, y publicación. Desde acá corren 30 días de correcciones sin cargo.</p><p class="h-ok"><b>Aprueba Fan Wheels:</b> las fichas antes de mandarlas a revisión.</p></div>
+          <div class="h-pay"><b>US$ 780</b><small>30 % · saldo</small></div>
+        </li>
+        <li class="hito glass rv">
+          <div class="h-when"><span class="h-n">Después</span><b>Desde enero 2027</b><small>Del 1 al 10 de cada mes</small></div>
+          <div class="h-what"><h3>Mantenimiento</h3><p>Actualizaciones de iOS y Android, avisos, control de errores y ajustes menores. Revisión anual del 3 % en dólares. Las cuentas de Apple y Google se pagan aparte.</p></div>
+          <div class="h-pay"><b>US$ 50</b><small>por mes, desde enero</small></div>
+        </li>
+      </ol>
+      <p class="demo-note rv">El saldo se paga con la app publicada. Si la revisión de Apple o de Google se demora por su lado, se paga igual el viernes 18/12 con la app aprobada por Fan Wheels y enviada a revisión.</p>
+      <div class="h-total glass rv"><span>Total del proyecto</span><b>US$ 2.600</b><small>150 horas estimadas · 9 semanas · precio cerrado</small></div>
+    </section>
+
+    <section id="pautas">
+      <div class="sec-head rv">
+        <p class="eyebrow">Pautas de trabajo</p>
+        <h2>Cómo <em>trabajamos</em></h2>
+      </div>
+      <div class="pautas">
+        <div class="glass rv"><small>Comunicación</small><b>Un grupo de WhatsApp</b><p>El mismo canal que usamos con el catálogo. Respondemos dentro de las 24 h hábiles.</p></div>
+        <div class="glass rv"><small>Avance</small><b>Demo todos los viernes</b><p>Una versión de prueba para instalar en el teléfono y ver lo hecho en la semana.</p></div>
+        <div class="glass rv"><small>Revisiones</small><b>Dos rondas por hito</b><p>Incluidas en el precio. Se juntan los pedidos en una lista y se resuelven juntos.</p></div>
+        <div class="glass rv"><small>Aprobaciones</small><b>3 días hábiles</b><p>Para aprobar cada hito. Si no hay comentarios en ese plazo, el hito se da por aprobado.</p></div>
+        <div class="glass rv"><small>Cambios</small><b>Se cotizan antes</b><p>Lo que no está en esta propuesta se presupuesta aparte y se hace solo con el visto bueno de Fan Wheels.</p></div>
+        <div class="glass rv"><small>Fechas</small><b>Dependen de las respuestas</b><p>Si los datos, las aprobaciones o los clientes de prueba llegan tarde, las fechas se corren lo mismo.</p></div>
+        <div class="glass rv"><small>Tiendas</small><b>La revisión no se apura</b><p>Apple y Google suelen tardar entre uno y tres días. Si rechazan algo, se corrige sin cargo y se vuelve a mandar.</p></div>
+        <div class="glass rv"><small>No incluye</small><b>Cambios en la web</b><p>Salvo la pantalla de avisos del panel. Tampoco el pago dentro de la app ni las cuentas de las tiendas, que van aparte.</p></div>
+        <div class="glass rv"><small>Validez</small><b>Hasta el 16/10/2026</b><p>El precio con descuento se mantiene arrancando el lunes 19 de octubre.</p></div>
+      </div>
+    </section>
+
+    <section id="cancelacion">
+      <div class="sec-head rv">
+        <p class="eyebrow">Cancelación</p>
+        <h2>Si hay que frenar, <em>reglas claras</em></h2>
+        <p class="lead">El proyecto arranca el lunes 19 de octubre. Cualquiera de las dos partes puede cancelarlo avisando por escrito, por mail o por el grupo de WhatsApp. Esto es lo que pasa en cada caso.</p>
+      </div>
+      <div class="cancel">
+        <div class="glass rv"><small>Anticipo</small><b>No se devuelve</b><p>El 40 % (US$ 1.040) confirma el proyecto y cubre esta propuesta, las reuniones y la reserva de la agenda desde el 19/10.</p><span class="art">Arts. 1059 y 1060 CCyC · seña confirmatoria</span></div>
+        <div class="glass rv"><small>Antes del 19/10</small><b>Se cancela sin otro costo</b><p>Si Fan Wheels cancela después de firmar y antes de arrancar, no debe nada más, pero el anticipo queda para Hako Studio.</p><span class="art">Arts. 958 y 959 CCyC · lo firmado obliga</span></div>
+        <div class="glass rv"><small>Desde el 19/10</small><b>Se paga lo hecho</b><p>Se cobran los hitos terminados y las horas del hito en curso, a US$ 17 la hora, descontando lo ya pagado. El anticipo nunca se devuelve.</p><span class="art">Art. 1261 CCyC · desistimiento del comitente</span></div>
+        <div class="glass rv"><small>Si cancela Hako Studio</small><b>Se devuelve lo no entregado</b><p>Se reintegra lo cobrado por trabajo no entregado, anticipo incluido, y se entrega todo lo avanzado con su código.</p><span class="art">Art. 1080 CCyC · restitución</span></div>
+        <div class="glass rv"><small>Pagos atrasados</small><b>Se frena el trabajo</b><p>Si un pago del proyecto se atrasa más de 7 días, o la cuota no se paga del 1 al 10 del mes, el trabajo se pausa hasta regularizarlo.</p><span class="art">Arts. 886 y 1031 CCyC · mora y suspensión</span></div>
+        <div class="glass rv"><small>Pausas</small><b>Hasta 30 días</b><p>El proyecto se puede pausar sin costo. Después de 30 días sin respuesta de Fan Wheels, las fechas se reprograman según la agenda.</p><span class="art">Arts. 961 y 1031 CCyC · buena fe</span></div>
+        <div class="glass rv"><small>Mantenimiento</small><b>Se deja con 30 días de aviso</b><p>No tiene plazo mínimo. Si lo dejan, la app se transfiere a cuentas propias de Fan Wheels en Apple y Google, que pasan a pagar ellos.</p><span class="art">Arts. 1011 y 1077 CCyC · preaviso</span></div>
+        <div class="glass rv"><small>Propiedad</small><b>Al pagar el total</b><p>Con el saldo pagado, la app es de Fan Wheels. Mientras tanto, el código queda en manos de Hako Studio.</p><span class="art">Leyes 11.723 y 25.036 · software</span></div>
+        <div class="glass rv"><small>Datos y terceros</small><b>Los datos siempre se entregan</b><p>Los datos de los clientes son de Fan Wheels y nunca quedan retenidos. Lo pagado a Apple o a Google no se devuelve.</p><span class="art">Ley 25.326 · datos personales</span></div>
+      </div>
+      <p class="law-note rv">Esta propuesta firmada es un contrato de obra regido por el Código Civil y Comercial de la Nación (arts. 1251 a 1261). Ante un incumplimiento, se intima por escrito con 15 días para cumplir (arts. 1087 a 1089). La firma de esta página es una firma electrónica (Ley 25.506). Jurisdicción: tribunales ordinarios de la Ciudad Autónoma de Buenos Aires.<br><span class="law-by">Asesoramiento legal: Estudio Renó.</span></p>
+    </section>
+
+    <section>
+      <div class="sec-head rv">
+        <p class="eyebrow">De parte de Fan Wheels</p>
+        <h2>Lo que hace falta <em>para arrancar</em></h2>
+      </div>
+      <div class="needs">
+        <div class="glass rv"><span class="ico">0</span><b>Nada de cuentas que abrir</b><p>La app se publica desde las cuentas de desarrollador de Hako Studio en Apple y Google. Fan Wheels solo cubre su costo, que va aparte del presupuesto.</p></div>
+        <div class="glass rv"><span class="ico">PNG</span><b>Datos para la ficha</b><p>Nombre, logo, un mail y un WhatsApp de contacto, y quién responde por los datos de los clientes en la política de privacidad.</p></div>
+        <div class="glass rv"><span class="ico">12</span><b>Clientes de prueba</b><p>Una docena de seguidores de confianza, con iPhone y con Android, que usen la app dos semanas antes de publicarla.</p></div>
+        <div class="glass rv"><span class="ico">Aa</span><b>Textos y capturas</b><p>Hako Studio los arma. Fan Wheels los aprueba antes de mandarlos a revisión.</p></div>
+      </div>
+    </section>
+
+    <section id="hablemos" class="talk-sec">
+      <div class="talk glass rv">
+        <span class="talk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <div class="talk-txt"><small>¿Dudas antes de firmar?</small><b>Hablemos 30 minutos por Google Meet</b><p>Elegí el día y la hora que te queden cómodos. Revisamos la propuesta juntos y respondemos todo antes de arrancar.</p></div>
+        <a class="btn talk-btn" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener">Elegir horario</a>
+      </div>
+    </section>
+
+    <section id="aceptacion">
+      <div class="sec-head rv">
+        <p class="eyebrow">Aceptación</p>
+        <h2>Firmá y <em>arrancamos</em></h2>
+        <p class="lead">Al firmar, Fan Wheels acepta el alcance, el precio de US$ 2.600, los hitos de pago, el mantenimiento, el costo de las tiendas, las pautas de trabajo y las condiciones de cancelación de esta propuesta, incluido que el anticipo no se devuelve.</p>
+      </div>
+      <div class="sign-grid">
+        <form class="sign glass rv" id="sign-form" novalidate>
+          <div class="sign-head"><b>Por Fan Wheels</b><span class="st c-60" id="sign-state">Pendiente de firma</span></div>
+          <div class="f-row">
+            <label class="fld2" for="s-name">Nombre y apellido<input id="s-name" type="text" autocomplete="name" placeholder="Como figura en el DNI"></label>
+            <label class="fld2" for="s-role">Cargo<input id="s-role" type="text" placeholder="Titular"></label>
+          </div>
+          <div class="f-row">
+            <label class="fld2" for="s-doc">DNI o CUIT<input id="s-doc" type="text" inputmode="numeric" placeholder="Sin puntos ni guiones"></label>
+            <label class="fld2" for="s-date">Fecha<input id="s-date" type="text" inputmode="numeric" placeholder="dd/mm/aaaa"></label>
+          </div>
+          <div class="pad-wrap">
+            <div class="pad-top"><span>Firma</span><button type="button" class="linkbtn" id="s-clear">Borrar</button></div>
+            <canvas id="s-pad" aria-label="Espacio para firmar con el dedo o el mouse"></canvas>
+            <span class="pad-hint" id="s-hint">Firmá acá con el dedo o el mouse</span>
+          </div>
+          <label class="check" for="s-ok"><input id="s-ok" type="checkbox"><span>Leí y acepto la propuesta: alcance, precio, hitos de pago, mantenimiento, costo de las tiendas, pautas de trabajo y condiciones de cancelación.</span></label>
+          <p class="err" id="s-err" hidden></p>
+          <button type="submit" class="btn big" id="s-submit">Aceptar presupuesto</button>
+          <div class="done" id="s-done" hidden>
+            <span class="stamp">Aceptado</span>
+            <p id="s-summary"></p>
+            <p class="small">Último paso: tocá el botón para mandarle la aceptación a Lucas por WhatsApp. El mensaje ya está escrito.</p>
+            <a class="btn wa-btn" id="s-wa" href="https://wa.me/5491152400334" target="_blank" rel="noopener">Avisar a Lucas por WhatsApp</a>
+          </div>
+        </form>
+        <div class="sign glass rv hako-sign">
+          <div class="sign-head"><b>Por Hako Studio</b><span class="st c-ok">Firmado</span></div>
+          <div class="sig-hako">Lucas Benítez</div>
+          <dl class="sig-data">
+            <div><dt>Aclaración</dt><dd>Lucas Benítez</dd></div>
+            <div><dt>Cargo</dt><dd>Fundador, Hako Studio</dd></div>
+            <div><dt>Fecha</dt><dd>30/09/2026</dd></div>
+          </dl>
+          <div class="sum-list">
+            <div><span>Proyecto</span><b>US$ 2.600</b></div>
+            <div><span>Anticipo al firmar</span><b>US$ 1.040</b></div>
+            <div><span>Mantenimiento</span><b>US$ 50 / mes</b></div>
+            <div><span>Tiendas</span><b>US$ 99 / año + US$ 25</b></div>
+            <div><span>Publicación</span><b>18/12/2026</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>App Fan Wheels · octubre de 2026 · Una propuesta de Hako Studio</span>
+      <a class="foot-cal" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener">Agendar una llamada · 30 min por Meet</a>
+      <span class="hako">Desarrollado por <a href="https://instagram.com/hako.std">箱.</a></span>
+    </footer>
+  </div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
-(() => {
-  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (quieto) return;
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var G = window.gsap;
+  var anim = !!G && !reduce;
 
-  /* El trío sigue al puntero, apenas. */
-  const escenario = document.querySelector(".escenario");
-  const trio = document.querySelector(".trio");
-  if (escenario && trio && matchMedia("(pointer: fine)").matches) {
-    escenario.addEventListener("pointermove", (e) => {
-      const r = escenario.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      trio.style.setProperty("--ry", (x * 8).toFixed(2) + "deg");
-      trio.style.setProperty("--rx", (-y * 5).toFixed(2) + "deg");
-    });
-    escenario.addEventListener("pointerleave", () => {
-      trio.style.setProperty("--ry", "0deg");
-      trio.style.setProperty("--rx", "0deg");
-    });
+  function fmt(v){ return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }
+  function count(el){
+    if(!anim || el.dataset.done) return;
+    el.dataset.done = 1;
+    var o = {v:0}, to = parseFloat(el.dataset.to);
+    G.to(o,{v:to,duration:1.4,ease:'power3.out',onUpdate:function(){ el.textContent = fmt(o.v); }});
   }
 
-  /* Solo se mueve lo que está a la vista. */
+  /* Control segmentado estilo iOS */
+  function segment(root, onPick){
+    var thumb = root.querySelector('.thumb'), btns = root.querySelectorAll('button');
+    function place(b){ thumb.style.width = b.offsetWidth+'px'; thumb.style.transform = 'translateX('+(b.offsetLeft-4)+'px)'; }
+    btns.forEach(function(b){
+      b.addEventListener('click',function(){
+        btns.forEach(function(o){ o.setAttribute('aria-selected', o===b ? 'true' : 'false'); });
+        place(b); onPick(b);
+      });
+    });
+    function current(){ return root.querySelector('[aria-selected="true"]'); }
+    place(current());
+    window.addEventListener('resize',function(){ place(current()); });
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ place(current()); });
+  }
+  segment(document.getElementById('seg-main'), function(b){
+    ['t-tienda','t-pedido'].forEach(function(id){
+      var t = document.getElementById(id);
+      document.getElementById(t.getAttribute('aria-controls')).hidden = (t !== b);
+    });
+    if(anim){
+      var panel = document.getElementById(b.getAttribute('aria-controls'));
+      G.fromTo(panel.querySelectorAll('figure'),{y:28,opacity:0},{y:0,opacity:1,duration:.7,stagger:.09,ease:'power3.out'});
+    }
+  });
+
+  /* Firma */
+  (function(){
+    var form = document.getElementById('sign-form'); if(!form) return;
+    var pad = document.getElementById('s-pad'), ctx = pad.getContext('2d'), hint = document.getElementById('s-hint');
+    var drawing = false, drawn = false, strokes = [], cur = null;
+    var dateIn = document.getElementById('s-date');
+    function dd(n){ return String(n).padStart(2,'0'); }
+    try{ var d = new Date(); dateIn.value = dd(d.getDate())+'/'+dd(d.getMonth()+1)+'/'+d.getFullYear(); }catch(e){}
+    function ink(){ return getComputedStyle(document.documentElement).getPropertyValue('--fg').trim() || '#000'; }
+    function redraw(){
+      ctx.clearRect(0,0,pad.width,pad.height);
+      ctx.strokeStyle = ink(); ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      strokes.forEach(function(s){ ctx.beginPath(); s.forEach(function(p,i){ i ? ctx.lineTo(p[0],p[1]) : ctx.moveTo(p[0],p[1]); }); ctx.stroke(); });
+    }
+    function size(){
+      var r = pad.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+      pad.width = Math.max(1, Math.round(r.width*dpr)); pad.height = Math.max(1, Math.round(r.height*dpr));
+      ctx.setTransform(dpr,0,0,dpr,0,0); redraw();
+    }
+    function pos(e){ var r = pad.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; }
+    pad.addEventListener('pointerdown',function(e){ if(form.dataset.locked) return; drawing = true; cur = [pos(e)]; strokes.push(cur); pad.setPointerCapture(e.pointerId); hint.hidden = true; });
+    pad.addEventListener('pointermove',function(e){ if(!drawing) return; cur.push(pos(e)); drawn = true; redraw(); });
+    ['pointerup','pointercancel','pointerleave'].forEach(function(ev){ pad.addEventListener(ev,function(){ drawing = false; }); });
+    document.getElementById('s-clear').addEventListener('click',function(){ if(form.dataset.locked) return; strokes = []; drawn = false; hint.hidden = false; redraw(); });
+    window.addEventListener('resize', size);
+    if(window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw);
+    size();
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var name = document.getElementById('s-name').value.trim(), ok = document.getElementById('s-ok').checked, err = document.getElementById('s-err');
+      var miss = [];
+      if(!name) miss.push('tu nombre y apellido');
+      if(!drawn) miss.push('la firma');
+      if(!ok) miss.push('marcar la aceptación');
+      if(miss.length){ err.textContent = 'Falta completar ' + miss.join(', ') + '.'; err.hidden = false; return; }
+      err.hidden = true;
+      var role = document.getElementById('s-role').value.trim(), doc = document.getElementById('s-doc').value.trim(), fecha = dateIn.value;
+      var now = new Date(), hora = dd(now.getHours())+':'+dd(now.getMinutes());
+      document.getElementById('s-summary').textContent = name + (role ? ' ('+role+')' : '') + (doc ? ' · DNI/CUIT ' + doc : '') + ' aceptó la propuesta de US$ 2.600 el ' + fecha + ' a las ' + hora + '.';
+      form.dataset.locked = '1';
+      form.querySelectorAll('input').forEach(function(i){ i.disabled = true; });
+      document.getElementById('s-submit').hidden = true;
+      var st = document.getElementById('sign-state'); st.textContent = 'Firmado'; st.className = 'st c-ok';
+      var done = document.getElementById('s-done'); done.hidden = false;
+      if(anim) G.fromTo(done,{y:12,opacity:0,scale:.98},{y:0,opacity:1,scale:1,duration:.6,ease:'back.out(1.6)'});
+      var txt = 'Hola Lucas, acepto la propuesta de la app de Fan Wheels (US$ 2.600).\n'
+        + 'Nombre: ' + name + (role ? ' · ' + role : '') + '\n'
+        + (doc ? 'DNI/CUIT: ' + doc + '\n' : '')
+        + 'Firmado el ' + fecha + ' a las ' + hora + '.';
+      document.getElementById('s-wa').href = 'https://wa.me/5491152400334?text=' + encodeURIComponent(txt);
+    });
+  })();
+
+  if(!anim) return;
+  if(window.ScrollTrigger) G.registerPlugin(ScrollTrigger);
+
+  /* Luz de fondo */
+  G.to('.b1',{x:'8vw',y:'6vh',duration:18,ease:'sine.inOut',yoyo:true,repeat:-1});
+  G.to('.b2',{x:'-10vw',y:'-8vh',duration:22,ease:'sine.inOut',yoyo:true,repeat:-1});
+  G.to('.b3',{x:'6vw',y:'-6vh',duration:20,ease:'sine.inOut',yoyo:true,repeat:-1});
+  G.to('.b4',{x:'-5vw',y:'5vh',scale:1.2,duration:14,ease:'sine.inOut',yoyo:true,repeat:-1});
+
+  /* Entrada */
+  var tl = G.timeline({defaults:{ease:'power4.out'}});
+  tl.from('.nav',{y:-30,opacity:0,duration:.9})
+    .from('.hero h1 .line > span',{yPercent:110,duration:1.1,stagger:.1},'-=.6')
+    .from('.h-in',{y:20,opacity:0,duration:.8,stagger:.08},'-=.85')
+    .from('.lock',{y:40,opacity:0,scale:.96,duration:1.1},'-=1')
+    .from('.n-in',{y:-26,opacity:0,scale:.94,duration:.8,stagger:.14,ease:'back.out(1.6)'},'-=.6');
+
+  if(!window.ScrollTrigger) return;
+
+  var fold = window.innerHeight*0.92;
+  document.querySelectorAll('.rv').forEach(function(el){
+    if(el.getBoundingClientRect().top > fold) G.set(el,{y:34,opacity:0});
+  });
+  document.querySelectorAll('.shots figure, .escena-inicio > .iphone').forEach(function(el){
+    if(el.getBoundingClientRect().top > fold) G.set(el,{y:40,opacity:0});
+  });
+  document.querySelectorAll('.deal .cnt').forEach(function(el){
+    if(el.getBoundingClientRect().top > fold) el.textContent = '0';
+  });
+  ScrollTrigger.batch('.rv',{
+    start:'top 92%', once:true,
+    onEnter:function(b){ G.to(b,{y:0,opacity:1,duration:.9,stagger:.07,ease:'power3.out',overwrite:true}); }
+  });
+  ScrollTrigger.batch('.shots figure, .escena-inicio > .iphone',{
+    start:'top 90%', once:true,
+    onEnter:function(b){ G.to(b,{y:0,opacity:1,duration:1,stagger:.12,ease:'power3.out',overwrite:true}); }
+  });
+  G.from('.gantt .gb',{scaleX:0,duration:.9,stagger:.07,ease:'power3.out',scrollTrigger:{trigger:'.gantt',start:'top 82%',once:true}});
+  document.querySelectorAll('.deal .cnt').forEach(function(el){
+    ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:function(){ count(el); }});
+  });
+  G.to('.lock',{y:-40,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+})();
+</script>
+<script>
+/* Pantallas de la app: solo se mueve lo que está a la vista. */
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const visibles = new Set();
   const mirar = new IntersectionObserver((entradas) => {
     for (const e of entradas) {
-      if (e.isIntersecting) {
-        visibles.add(e.target);
-        e.target.dispatchEvent(new Event("aparece"));
-      } else visibles.delete(e.target);
+      if (e.isIntersecting) { visibles.add(e.target); e.target.dispatchEvent(new Event("aparece")); }
+      else visibles.delete(e.target);
     }
   }, { threshold: 0.35 });
   const aLaVista = (el) => visibles.has(el) && !document.hidden;
 
-  /* Catálogo: se toca un "+" y el contador salta. */
-  const telCatalogo = document.querySelector(".trio .iphone:nth-child(3)");
+  const telCatalogo = document.getElementById("tel-catalogo");
   if (telCatalogo) {
     mirar.observe(telCatalogo);
     const botones = telCatalogo.querySelectorAll(".agregar-mini");
@@ -1385,43 +1692,21 @@
         b.classList.remove("toca");
         n = n >= 5 ? 2 : n + 1;
         contador.textContent = n;
-        contador.classList.remove("salta");
-        void contador.offsetWidth;
-        contador.classList.add("salta");
+        contador.classList.remove("salta"); void contador.offsetWidth; contador.classList.add("salta");
       }, 260);
     }, 2600);
   }
 
-  /* Cuenta: la barra del nivel se llena al llegar. */
   document.querySelectorAll(".barra-nivel i").forEach((barra) => {
     mirar.observe(barra);
-    barra.addEventListener("aparece", () => {
-      barra.classList.remove("llena");
-      void barra.offsetWidth;
-      barra.classList.add("llena");
-    });
+    barra.addEventListener("aparece", () => { barra.classList.remove("llena"); void barra.offsetWidth; barra.classList.add("llena"); });
   });
 
-  /* Plan: las barras crecen una vez. */
-  const plan = document.querySelector(".plan");
-  if (plan) {
-    mirar.observe(plan);
-    plan.addEventListener("aparece", () => plan.classList.add("visto"), { once: true });
-  }
-
-  /* Escena: se instala, llega el aviso, se toca y abre la ficha. */
   const escena = document.getElementById("escena");
   const pasos = document.querySelectorAll(".pasos-escena li");
   if (escena) {
     mirar.observe(escena);
-    const guion = [
-      ["instalando", 2700, 1],
-      ["instalada", 1300, 1],
-      ["aviso", 2800, 2],
-      ["toque", 650, 2],
-      ["abierta", 3400, 3],
-      ["vuelta", 1100, 1],
-    ];
+    const guion = [["instalando", 2700, 1], ["instalada", 1300, 1], ["aviso", 2800, 2], ["toque", 650, 2], ["abierta", 3400, 3], ["vuelta", 1100, 1]];
     let i = 0, corriendo = false;
     const paso = () => {
       if (!aLaVista(escena)) { corriendo = false; return; }
@@ -1432,69 +1717,8 @@
       setTimeout(paso, dura);
     };
     escena.addEventListener("aparece", () => { if (!corriendo) { corriendo = true; paso(); } });
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && visibles.has(escena) && !corriendo) { corriendo = true; paso(); }
-    });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && visibles.has(escena) && !corriendo) { corriendo = true; paso(); } });
   }
-})();
-</script>
-<script>
-/* Firma: funciona aunque el dispositivo pida menos movimiento. */
-(() => {
-  const form = document.getElementById("sign-form"); if (!form) return;
-  const pad = document.getElementById("s-pad"), ctx = pad.getContext("2d"), hint = document.getElementById("s-hint");
-  const dateIn = document.getElementById("s-date");
-  let drawing = false, drawn = false, strokes = [], cur = null;
-  const dd = (n) => String(n).padStart(2, "0");
-  const hoy = new Date();
-  dateIn.value = dd(hoy.getDate()) + "/" + dd(hoy.getMonth() + 1) + "/" + hoy.getFullYear();
-  const ink = () => getComputedStyle(document.documentElement).getPropertyValue("--tinta").trim() || "#14161c";
-  const redraw = () => {
-    ctx.clearRect(0, 0, pad.width, pad.height);
-    ctx.strokeStyle = ink(); ctx.lineWidth = 2.4; ctx.lineCap = "round"; ctx.lineJoin = "round";
-    strokes.forEach((s) => { ctx.beginPath(); s.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); });
-  };
-  const size = () => {
-    const r = pad.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
-    pad.width = Math.max(1, Math.round(r.width * dpr)); pad.height = Math.max(1, Math.round(r.height * dpr));
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); redraw();
-  };
-  const pos = (e) => { const r = pad.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  pad.addEventListener("pointerdown", (e) => { if (form.dataset.locked) return; drawing = true; cur = [pos(e)]; strokes.push(cur); pad.setPointerCapture(e.pointerId); hint.hidden = true; });
-  pad.addEventListener("pointermove", (e) => { if (!drawing) return; cur.push(pos(e)); drawn = true; redraw(); });
-  ["pointerup", "pointercancel", "pointerleave"].forEach((ev) => pad.addEventListener(ev, () => { drawing = false; }));
-  document.getElementById("s-clear").addEventListener("click", () => { if (form.dataset.locked) return; strokes = []; drawn = false; hint.hidden = false; redraw(); });
-  addEventListener("resize", size);
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
-  size();
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = document.getElementById("s-name").value.trim();
-    const ok = document.getElementById("s-ok").checked;
-    const err = document.getElementById("s-err");
-    const miss = [];
-    if (!name) miss.push("tu nombre y apellido");
-    if (!drawn) miss.push("la firma");
-    if (!ok) miss.push("marcar la aceptación");
-    if (miss.length) { err.textContent = "Falta completar " + miss.join(", ") + "."; err.hidden = false; return; }
-    err.hidden = true;
-    const role = document.getElementById("s-role").value.trim();
-    const doc = document.getElementById("s-doc").value.trim();
-    const fecha = dateIn.value;
-    const now = new Date(), hora = dd(now.getHours()) + ":" + dd(now.getMinutes());
-    document.getElementById("s-summary").textContent = name + (role ? " (" + role + ")" : "") + (doc ? " · DNI/CUIT " + doc : "") + " aceptó la propuesta de US$ 2.600 el " + fecha + " a las " + hora + ".";
-    form.dataset.locked = "1";
-    form.querySelectorAll("input").forEach((i) => { i.disabled = true; });
-    document.getElementById("s-submit").hidden = true;
-    const st = document.getElementById("sign-state"); st.textContent = "Firmado"; st.className = "pildora ok";
-    document.getElementById("s-done").hidden = false;
-    const txt = "Hola Lucas, acepto la propuesta de la app de Fan Wheels (US$ 2.600).\n"
-      + "Nombre: " + name + (role ? " · " + role : "") + "\n"
-      + (doc ? "DNI/CUIT: " + doc + "\n" : "")
-      + "Firmado el " + fecha + " a las " + hora + ".";
-    document.getElementById("s-wa").href = "https://wa.me/5491152400334?text=" + encodeURIComponent(txt);
-  });
 })();
 </script>
 </body>
