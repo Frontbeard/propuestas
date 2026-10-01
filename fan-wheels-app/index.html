@@ -1202,6 +1202,30 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
 .dyn{transition:opacity .25s}
 .dyn.cambia{opacity:0}
 @media (max-width: 560px){ .seg-plan{width:100%} .seg-plan button{flex:1 1 0;padding:10px 6px;font-size:.8rem} }
+
+/* detalle de horas: tabla a todo el ancho, números alineados a la derecha */
+.detail .tbl-wrap{padding:6px 22px 18px}
+.detail .btable{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.9rem}
+.detail .btable col.c-et{width:auto}
+.detail .btable col.c-h{width:110px}
+.detail .btable col.c-us{width:130px}
+.detail .btable th,.detail .btable td{padding:14px 0;border-bottom:1px solid var(--line);vertical-align:middle;background:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.detail .btable th{font:600 .68rem/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:right;padding-top:16px}
+.detail .btable th.l,.detail .btable td.l{text-align:left;white-space:normal;padding-right:20px}
+.detail .btable td:not(.l){text-align:right;font-weight:600}
+.detail .btable td.l b{display:block;font-weight:600;font-size:.95rem}
+.detail .btable td.l small{display:block;margin-top:2px;color:var(--muted);font-size:.8rem;line-height:1.4}
+.detail .btable tr.sub td{font-weight:700;border-top:2px solid var(--fg);background:none}
+.detail .btable tr.sub td.l{font-size:.95rem}
+.detail .btable tr.disc td{color:var(--ok);font-weight:600;background:none}
+.detail .btable tr:last-child td{border-bottom:0;font-family:var(--titulo);font-weight:400;font-size:1.5rem;letter-spacing:.01em}
+.detail .btable tr:last-child td.l{font-family:var(--f-sans);font-weight:700;font-size:.95rem;letter-spacing:-.01em}
+@media (max-width: 560px){
+  .detail .tbl-wrap{padding:4px 16px 14px}
+  .detail .btable col.c-h{width:62px}
+  .detail .btable col.c-us{width:74px}
+  .detail .btable td.l{padding-right:12px}
+}
 /* carrusel de formas de pago */
 .formas-box .pb-head{align-items:center}
 .formas-box .pb-head #seg-pago{display:inline-flex;gap:2px}
@@ -1798,6 +1822,7 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
         <summary>Detalle de horas por etapa</summary>
         <div class="tbl-wrap">
           <table class="btable">
+<colgroup><col class="c-et"><col class="c-h"><col class="c-us"></colgroup>
 <thead><tr><th class="l">Etapa</th><th>Horas</th><th>US$</th></tr></thead>
 <tbody>
 <tr><td class="l"><b>Base</b><small>Proyecto, marca, ingreso y conexión con los datos</small></td><td>18</td><td>370</td></tr>
