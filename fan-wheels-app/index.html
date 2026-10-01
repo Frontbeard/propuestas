@@ -1152,6 +1152,32 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
 .addons-head h3{font-size:2rem}
 .talk-txt b{font-size:1.6rem;line-height:1.05}
 .sign-head b{font-size:1.35rem}
+
+/* dos formas de pago, del mismo alto */
+.formas-box{margin-top:20px;padding:26px;border-radius:28px;display:grid;gap:18px}
+.formas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.forma{display:grid;grid-template-rows:auto 1fr auto;gap:12px;padding:16px;border-radius:20px;background:var(--hi-soft);border:1px solid var(--line)}
+.forma-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.forma-top span{font:600 .68rem/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text)}
+.forma-top b{font:400 1.9rem/1 var(--titulo);letter-spacing:.01em}
+.forma-pagos{list-style:none;margin:0;padding:0;display:grid;align-content:start}
+.forma-pagos li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:.84rem;line-height:1.35}
+.forma-pagos li::before{display:none}
+.forma-pagos li span{color:var(--muted)}
+.forma-pagos li b{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--fg);font-weight:600}
+.forma-pagos li.vacio{visibility:hidden}
+.forma small{font-size:.76rem;color:var(--faint);line-height:1.4}
+.h-pay .alt{display:block;margin-top:4px;color:var(--accent-text);font-weight:600}
+.h-total .alt{font-family:var(--titulo);font-size:1.5rem;color:var(--muted);margin-left:12px}
+.pago-elige{display:grid;gap:8px}
+.pago-elige > span{font-size:.8rem;font-weight:500;color:var(--muted)}
+.pago-ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pago-op{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;border-radius:14px;background:var(--hi-soft);border:1px solid var(--line);cursor:pointer;font-size:.88rem;line-height:1.35}
+.pago-op input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--accent)}
+.pago-op b{display:block;font-weight:600;color:var(--fg)}
+.pago-op small{color:var(--muted);font-size:.78rem}
+.pago-op:has(input:checked){border-color:var(--fg);box-shadow:0 0 0 3px var(--yellow-soft)}
+@media (max-width: 560px){ .formas,.pago-ops{grid-template-columns:minmax(0,1fr)} .forma-pagos li.vacio{display:none} }
 /* ------------------------------------------------ portada en tarjeta oscura */
 .hero{padding-block:84px 40px}
 .hero h1{font-size:clamp(3.2rem,7.4vw,6.4rem);letter-spacing:.005em;line-height:.92}
@@ -1745,7 +1771,7 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
       <div class="sec-head rv">
         <p class="eyebrow">Presupuesto <span>· Precio cerrado</span></p>
         <h2>Un precio, <em>todo incluido</em></h2>
-        <p class="lead">Todo lo que se ve en esta propuesta por un precio cerrado. Si alguna etapa lleva más horas de las estimadas, no se cobran.</p>
+        <p class="lead">Todo lo que se ve en esta propuesta por un precio cerrado, en tres pagos por hitos o en cuatro cuotas iguales. Si alguna etapa lleva más horas de las estimadas, no se cobran.</p>
       </div>
       <div class="deal">
         <div class="plan plan-rec glass rv">
@@ -1769,7 +1795,7 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
             <li><span>Cuentas de Apple y Google para publicar, incluidas</span></li>
             <li><span>30 días de correcciones después de publicar</span></li>
           </ul>
-          <div class="pays"><div><b>40 %</b><span>US$ 1.040<br>al firmar la propuesta</span></div><div><b>30 %</b><span>US$ 780<br>app completa, vie 20/11</span></div><div><b>30 %</b><span>US$ 780<br>publicación, vie 18/12</span></div></div>
+          <div class="pays"><div><b>US$ 2.600</b><span>por hitos<br>3 pagos, hasta el 18/12</span></div><div><b>US$ 2.700</b><span>en 4 cuotas<br>de US$ 675, hasta enero</span></div><div><b>Al firmar</b><span>se elige<br>la forma de pago</span></div></div>
           <p class="pay-note">Se paga en efectivo, por transferencia o en USDT. Detalle abajo.</p>
         </div>
         <div class="side-col">
@@ -1789,9 +1815,35 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
               <div><span>Apple Developer<small>App Store · se renueva cada año</small></span><b><s>US$ 99 / año</s> Incluido</b></div>
               <div><span>Google Play Console<small>Google Play · un solo pago</small></span><b><s>US$ 25</s> Incluido</b></div>
             </div>
-            <p>Van dentro de los US$ 2.600 porque la app se publica a nombre de Hako Studio.</p>
+            <p>Van dentro del precio, por hitos o en cuotas, porque la app se publica a nombre de Hako Studio.</p>
           </div>
         </div>
+      </div>
+
+      <div class="formas-box glass rv">
+        <div class="pb-head"><div><small>Formas de pago</small><b>Por hitos o en 4 cuotas</b></div><p>Se elige al firmar. Las cuotas son iguales y en dólares; la última cae en enero, con la app ya publicada.</p></div>
+        <div class="formas">
+            <div class="forma">
+              <div class="forma-top"><span>Por hitos</span><b>US$ 2.600</b></div>
+              <ul class="forma-pagos">
+                <li><span>40 % · al firmar</span><b>US$ 1.040</b></li>
+                <li><span>30 % · app completa, 20/11</span><b>US$ 780</b></li>
+                <li><span>30 % · publicación, 18/12</span><b>US$ 780</b></li>
+                <li class="vacio"><span>&nbsp;</span><b>&nbsp;</b></li>
+              </ul>
+              <small>Se termina de pagar con la app publicada.</small>
+            </div>
+            <div class="forma">
+              <div class="forma-top"><span>En 4 cuotas</span><b>US$ 2.700</b></div>
+              <ul class="forma-pagos">
+                <li><span>Cuota 1 · al firmar</span><b>US$ 675</b></li>
+                <li><span>Cuota 2 · 20/11</span><b>US$ 675</b></li>
+                <li><span>Cuota 3 · publicación, 18/12</span><b>US$ 675</b></li>
+                <li><span>Cuota 4 · 20/01/2027</span><b>US$ 675</b></li>
+              </ul>
+              <small>Cuotas iguales en dólares, sin interés extra.</small>
+            </div>
+          </div>
       </div>
 
       <div class="publica glass rv">
@@ -1799,7 +1851,7 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
           <small>Publicación · a nombre de Hako Studio</small>
           <h3>La app se llama Fan Wheels, pero la publica Hako Studio</h3>
           <p>En el App Store y en Google Play aparece con el nombre, el logo y las fotos de Fan Wheels. Debajo del nombre, como desarrollador, figura Hako Studio, porque se sube desde sus propias cuentas.</p>
-          <p>Por eso Fan Wheels no abre ni paga ninguna cuenta: lo que cobran Apple y Google ya está dentro de los US$ 2.600, y la renovación anual de Apple la cubre Hako Studio mientras la app esté publicada desde su cuenta.</p>
+          <p>Por eso Fan Wheels no abre ni paga ninguna cuenta: lo que cobran Apple y Google ya está dentro del precio, por hitos o en cuotas, y la renovación anual de Apple la cubre Hako Studio mientras la app esté publicada desde su cuenta.</p>
         </div>
         <div class="ficha-tienda" aria-label="Así se ve la app en la tienda">
           <div class="ft-top">
@@ -1860,13 +1912,13 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
       <div class="sec-head rv">
         <p class="eyebrow">Hitos, tiempos y costos <span>· Pagos por entrega</span></p>
         <h2>Qué se entrega, <em>cuándo y cuánto</em></h2>
-        <p class="lead">Cada hito cierra con la app andando en un teléfono de prueba. Los pagos están atados a entregas concretas, no al paso del tiempo.</p>
+        <p class="lead">Cada hito cierra con la app andando en un teléfono de prueba. Por hitos, los pagos se atan a entregas concretas. En cuotas, son cuatro pagos iguales en las mismas fechas, más uno en enero.</p>
       </div>
       <ol class="hitos">
         <li class="hito glass rv">
           <div class="h-when"><span class="h-n">Hito 0</span><b>Hasta el 20/10</b><small>Firmando hasta el 20/10</small></div>
           <div class="h-what"><h3>Aprobación y datos</h3><p>Firma de esta propuesta, anticipo no reembolsable y envío del nombre, el logo, el mail y el WhatsApp de contacto para las tiendas.</p><p class="h-ok"><b>Aprueba Fan Wheels:</b> la propuesta.</p></div>
-          <div class="h-pay"><b>US$ 1.040</b><small>40 % · anticipo</small></div>
+          <div class="h-pay"><b>US$ 1.040</b><small>40 % · anticipo</small><small class="alt">En cuotas: US$ 675</small></div>
         </li>
         <li class="hito glass rv">
           <div class="h-when"><span class="h-n">Hito 1</span><b>19/10 al 6/11</b><small>3 semanas · 58 h</small></div>
@@ -1876,7 +1928,7 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
         <li class="hito glass rv hl">
           <div class="h-when"><span class="h-n">Hito 2</span><b>9/11 al 20/11</b><small>2 semanas · 48 h</small></div>
           <div class="h-what"><h3>Cuenta, avisos y favoritos</h3><p>Credencial, nivel y compras con seguimiento; avisos del pedido y de novedades; favoritos con aviso de stock y la pantalla de avisos en el panel.</p><p class="h-ok"><b>Aprueba Fan Wheels:</b> un aviso mandado desde el panel que llega al teléfono.</p></div>
-          <div class="h-pay"><b>US$ 780</b><small>30 % · app completa</small></div>
+          <div class="h-pay"><b>US$ 780</b><small>30 % · app completa</small><small class="alt">En cuotas: US$ 675</small></div>
         </li>
         <li class="hito glass rv">
           <div class="h-when"><span class="h-n">Hito 3</span><b>23/11 al 4/12</b><small>2 semanas · 20 h</small></div>
@@ -1886,7 +1938,12 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
         <li class="hito glass rv hl">
           <div class="h-when"><span class="h-n">Hito 4</span><b>7/12 al 18/12</b><small>2 semanas · 24 h</small></div>
           <div class="h-what"><h3>Tiendas y publicación</h3><p>Fichas, capturas, textos y política de privacidad, revisión de Apple y de Google, y publicación. Desde acá corren 30 días de correcciones sin cargo.</p><p class="h-ok"><b>Aprueba Fan Wheels:</b> las fichas antes de mandarlas a revisión.</p></div>
-          <div class="h-pay"><b>US$ 780</b><small>30 % · saldo</small></div>
+          <div class="h-pay"><b>US$ 780</b><small>30 % · saldo</small><small class="alt">En cuotas: US$ 675</small></div>
+        </li>
+        <li class="hito glass rv">
+          <div class="h-when"><span class="h-n">Cuota 4</span><b>20/01/2027</b><small>Solo en cuotas</small></div>
+          <div class="h-what"><h3>Última cuota</h3><p>Con la app ya publicada y andando. Con esta cuota la app pasa a ser de Fan Wheels. Por hitos no hay pago en esta fecha: el saldo ya se pagó el 18/12.</p></div>
+          <div class="h-pay"><b>US$ 675</b><small>cuota 4 de 4</small></div>
         </li>
         <li class="hito glass rv">
           <div class="h-when"><span class="h-n">Después</span><b>Desde enero 2027</b><small>Del 1 al 10 de cada mes</small></div>
@@ -1895,7 +1952,7 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
         </li>
       </ol>
       <p class="demo-note rv">El saldo se paga con la app publicada. Si la revisión de Apple o de Google se demora por su lado, se paga igual el viernes 18/12 con la app aprobada por Fan Wheels y enviada a revisión.</p>
-      <div class="h-total glass rv"><span>Total del proyecto</span><b>US$ 2.600</b><small>150 horas estimadas · 9 semanas · precio cerrado</small></div>
+      <div class="h-total glass rv"><span>Total del proyecto</span><b>US$ 2.600</b><small>Por hitos · o US$ 2.700 en 4 cuotas de US$ 675 · 150 horas estimadas · 9 semanas · precio cerrado</small></div>
     </section>
 
     <section id="pautas">
@@ -1923,14 +1980,14 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
         <p class="lead">El proyecto arranca el lunes 19 de octubre. Cualquiera de las dos partes puede cancelarlo avisando por escrito, por mail o por el grupo de WhatsApp. Esto es lo que pasa en cada caso.</p>
       </div>
       <div class="cancel">
-        <div class="glass rv"><small>Anticipo</small><b>No se devuelve</b><p>El 40 % (US$ 1.040) confirma el proyecto y cubre esta propuesta, las reuniones y la reserva de la agenda desde el 19/10.</p><span class="art">Arts. 1059 y 1060 CCyC · seña confirmatoria</span></div>
+        <div class="glass rv"><small>Anticipo</small><b>No se devuelve</b><p>El primer pago (US$ 1.040 por hitos o US$ 675 en cuotas) confirma el proyecto y cubre esta propuesta, las reuniones y la reserva de la agenda desde el 19/10.</p><span class="art">Arts. 1059 y 1060 CCyC · seña confirmatoria</span></div>
         <div class="glass rv"><small>Antes del 19/10</small><b>Se cancela sin otro costo</b><p>Si Fan Wheels cancela después de firmar y antes de arrancar, no debe nada más, pero el anticipo queda para Hako Studio.</p><span class="art">Arts. 958 y 959 CCyC · lo firmado obliga</span></div>
         <div class="glass rv"><small>Desde el 19/10</small><b>Se paga lo hecho</b><p>Se cobran los hitos terminados y las horas del hito en curso, a US$ 17 la hora, descontando lo ya pagado. El anticipo nunca se devuelve.</p><span class="art">Art. 1261 CCyC · desistimiento del comitente</span></div>
         <div class="glass rv"><small>Si cancela Hako Studio</small><b>Se devuelve lo no entregado</b><p>Se reintegra lo cobrado por trabajo no entregado, anticipo incluido, y se entrega todo lo avanzado con su código.</p><span class="art">Art. 1080 CCyC · restitución</span></div>
-        <div class="glass rv"><small>Pagos atrasados</small><b>Se frena el trabajo</b><p>Si un pago del proyecto se atrasa más de 7 días, o la cuota no se paga del 1 al 10 del mes, el trabajo se pausa hasta regularizarlo.</p><span class="art">Arts. 886 y 1031 CCyC · mora y suspensión</span></div>
+        <div class="glass rv"><small>Pagos atrasados</small><b>Se frena el trabajo</b><p>Si un pago o una cuota se atrasa más de 7 días, o el mantenimiento no se paga del 1 al 10 del mes, se pausan el trabajo y las actualizaciones de la app hasta regularizarlo.</p><span class="art">Arts. 886 y 1031 CCyC · mora y suspensión</span></div>
         <div class="glass rv"><small>Pausas</small><b>Hasta 30 días</b><p>El proyecto se puede pausar sin costo. Después de 30 días sin respuesta de Fan Wheels, las fechas se reprograman según la agenda.</p><span class="art">Arts. 961 y 1031 CCyC · buena fe</span></div>
         <div class="glass rv"><small>Mantenimiento</small><b>Se deja con 30 días de aviso</b><p>No tiene plazo mínimo. Si lo dejan, la app pasa de las cuentas de Hako Studio a cuentas propias de Fan Wheels en Apple y Google, que desde ahí paga Fan Wheels.</p><span class="art">Arts. 1011 y 1077 CCyC · preaviso</span></div>
-        <div class="glass rv"><small>Propiedad</small><b>Al pagar el total</b><p>Con el saldo pagado, la app es de Fan Wheels. Mientras tanto, el código queda en manos de Hako Studio.</p><span class="art">Leyes 11.723 y 25.036 · software</span></div>
+        <div class="glass rv"><small>Propiedad</small><b>Al pagar el total</b><p>Con el saldo o la cuarta cuota pagos, la app es de Fan Wheels. Mientras tanto, el código y la publicación quedan en manos de Hako Studio.</p><span class="art">Leyes 11.723 y 25.036 · software</span></div>
         <div class="glass rv"><small>Datos y terceros</small><b>Los datos siempre se entregan</b><p>Los datos de los clientes son de Fan Wheels y nunca quedan retenidos. Se entregan completos si la app cambia de manos.</p><span class="art">Ley 25.326 · datos personales</span></div>
       </div>
       <p class="law-note rv">Esta propuesta firmada es un contrato de obra regido por el Código Civil y Comercial de la Nación (arts. 1251 a 1261). Ante un incumplimiento, se intima por escrito con 15 días para cumplir (arts. 1087 a 1089). La firma de esta página es una firma electrónica (Ley 25.506). Jurisdicción: tribunales ordinarios de la Ciudad Autónoma de Buenos Aires.<br><span class="law-by">Asesoramiento legal: Estudio Renó.</span></p>
@@ -1961,7 +2018,7 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
       <div class="sec-head rv">
         <p class="eyebrow">Aceptación <span>· Firma</span></p>
         <h2>Firmá y <em>arrancamos</em></h2>
-        <p class="lead">Al firmar, Fan Wheels acepta el alcance, el precio de US$ 2.600, los hitos de pago, el mantenimiento, las pautas de trabajo y las condiciones de cancelación de esta propuesta, incluido que el anticipo no se devuelve.</p>
+        <p class="lead">Al firmar, Fan Wheels acepta el alcance, el precio y la forma de pago elegida (US$ 2.600 por hitos o US$ 2.700 en 4 cuotas), el mantenimiento, las pautas de trabajo y las condiciones de cancelación de esta propuesta, incluido que el anticipo no se devuelve.</p>
       </div>
       <div class="sign-grid">
         <form class="sign glass rv" id="sign-form" novalidate>
@@ -1979,7 +2036,14 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
             <canvas id="s-pad" aria-label="Espacio para firmar con el dedo o el mouse"></canvas>
             <span class="pad-hint" id="s-hint">Firmá acá con el dedo o el mouse</span>
           </div>
-          <label class="check" for="s-ok"><input id="s-ok" type="checkbox"><span>Leí y acepto la propuesta: alcance, precio, hitos de pago, mantenimiento, pautas de trabajo y condiciones de cancelación.</span></label>
+          <div class="pago-elige" role="radiogroup" aria-label="Forma de pago">
+            <span>Forma de pago</span>
+            <div class="pago-ops">
+              <label class="pago-op"><input type="radio" name="s-pago" value="hitos" checked><span><b>Por hitos · US$ 2.600</b><small>US$ 1.040 al firmar, 780 y 780</small></span></label>
+              <label class="pago-op"><input type="radio" name="s-pago" value="cuotas"><span><b>En 4 cuotas · US$ 2.700</b><small>4 × US$ 675, hasta enero</small></span></label>
+            </div>
+          </div>
+          <label class="check" for="s-ok"><input id="s-ok" type="checkbox"><span>Leí y acepto la propuesta: alcance, precio, forma de pago, mantenimiento, pautas de trabajo y condiciones de cancelación.</span></label>
           <p class="err" id="s-err" hidden></p>
           <button type="submit" class="btn big" id="s-submit">Aceptar presupuesto</button>
           <div class="done" id="s-done" hidden>
@@ -1998,8 +2062,9 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
             <div><dt>Fecha</dt><dd>30/09/2026</dd></div>
           </dl>
           <div class="sum-list">
-            <div><span>Proyecto</span><b>US$ 2.600</b></div>
-            <div><span>Anticipo al firmar</span><b>US$ 1.040</b></div>
+            <div><span>Por hitos</span><b>US$ 2.600 · 3 pagos</b></div>
+            <div><span>En cuotas</span><b>US$ 2.700 · 4 × 675</b></div>
+            <div><span>Al firmar</span><b>US$ 1.040 o US$ 675</b></div>
             <div><span>Mantenimiento</span><b>US$ 25 / mes hasta jun 2027</b></div>
             <div><span>Desde julio 2027</span><b>US$ 100 / mes</b></div>
             <div><span>Cuentas de las tiendas</span><b>Incluidas</b></div>
@@ -2095,16 +2160,17 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
       if(!ok) miss.push('marcar la aceptación');
       if(miss.length){ err.textContent = 'Falta completar ' + miss.join(', ') + '.'; err.hidden = false; return; }
       err.hidden = true;
+      var pg = form.querySelector('input[name="s-pago"]:checked'), plan = (pg && pg.value === 'cuotas') ? 'en 4 cuotas de US$ 675 (US$ 2.700)' : 'por hitos (US$ 2.600)';
       var role = document.getElementById('s-role').value.trim(), doc = document.getElementById('s-doc').value.trim(), fecha = dateIn.value;
       var now = new Date(), hora = dd(now.getHours())+':'+dd(now.getMinutes());
-      document.getElementById('s-summary').textContent = name + (role ? ' ('+role+')' : '') + (doc ? ' · DNI/CUIT ' + doc : '') + ' aceptó la propuesta de US$ 2.600 el ' + fecha + ' a las ' + hora + '.';
+      document.getElementById('s-summary').textContent = name + (role ? ' ('+role+')' : '') + (doc ? ' · DNI/CUIT ' + doc : '') + ' aceptó la propuesta ' + plan + ' el ' + fecha + ' a las ' + hora + '.';
       form.dataset.locked = '1';
       form.querySelectorAll('input').forEach(function(i){ i.disabled = true; });
       document.getElementById('s-submit').hidden = true;
       var st = document.getElementById('sign-state'); st.textContent = 'Firmado'; st.className = 'st c-ok';
       var done = document.getElementById('s-done'); done.hidden = false;
       if(anim) G.fromTo(done,{y:12,opacity:0,scale:.98},{y:0,opacity:1,scale:1,duration:.6,ease:'back.out(1.6)'});
-      var txt = 'Hola Lucas, acepto la propuesta de la app de Fan Wheels (US$ 2.600).\n'
+      var txt = 'Hola Lucas, acepto la propuesta de la app de Fan Wheels ' + plan + '.\n'
         + 'Nombre: ' + name + (role ? ' · ' + role : '') + '\n'
         + (doc ? 'DNI/CUIT: ' + doc + '\n' : '')
         + 'Firmado el ' + fecha + ' a las ' + hora + '.';
