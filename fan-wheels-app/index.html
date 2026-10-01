@@ -1154,6 +1154,12 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
 .sign-head b{font-size:1.35rem}
 
 
+/* control de forma de pago en los hitos */
+.seg-plan{display:inline-flex;justify-self:start;margin-top:4px}
+.seg-plan button{padding:9px 16px;font-size:.86rem}
+.dyn{transition:opacity .25s}
+.dyn.cambia{opacity:0}
+@media (max-width: 560px){ .seg-plan{width:100%} .seg-plan button{flex:1 1 0;padding:10px 6px;font-size:.8rem} }
 /* carrusel de formas de pago */
 .formas-box .pb-head{align-items:center}
 .formas-box .pb-head #seg-pago{display:inline-flex;gap:2px}
@@ -1803,8 +1809,8 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
         <div class="plan plan-rec glass rv">
           <div class="plan-top">
             <div class="plan-name"><span>App Fan Wheels · iOS y Android</span><span class="rec y">Precio por el catálogo</span></div>
-            <div class="price"><b>US$ <span class="cnt" data-to="2600">2.600</span></b><s>US$ 3.100</s></div>
-            <span class="save">Descuento de US$ 500 por haber hecho el catálogo con Hako Studio</span>
+            <div class="price"><b>US$ <span class="cnt dyn-num" data-to="2600" data-h="2.600" data-c="2.700">2.600</span></b><s>US$ 3.100</s></div>
+            <span class="dyn save" data-h="Descuento de US$ 500 por haber hecho el catálogo con Hako Studio" data-c="En 4 cuotas de US$ 675 · precio por haber hecho el catálogo con Hako Studio">Descuento de US$ 500 por haber hecho el catálogo con Hako Studio</span>
             <small>9 semanas · 150 horas estimadas · del 19/10 al 18/12</small>
           </div>
           <ul class="cols">
@@ -1933,13 +1939,18 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
       <div class="sec-head rv">
         <p class="eyebrow">Hitos, tiempos y costos <span>· Pagos por entrega</span></p>
         <h2>Qué se entrega, <em>cuándo y cuánto</em></h2>
-        <p class="lead">Cada hito cierra con la app andando en un teléfono de prueba. Por hitos, los pagos se atan a entregas concretas. En cuotas, son cuatro pagos iguales en las mismas fechas, más uno en enero.</p>
+        <p class="dyn lead" data-h="Cada hito cierra con la app andando en un teléfono de prueba. Por hitos, los pagos se atan a entregas concretas: 40 % al firmar, 30 % con la app completa y 30 % con la publicación." data-c="Cada hito cierra con la app andando en un teléfono de prueba. En cuotas, son cuatro pagos iguales de US$ 675: al firmar, con la app completa, con la publicación y uno más en enero.">Cada hito cierra con la app andando en un teléfono de prueba. Por hitos, los pagos se atan a entregas concretas: 40 % al firmar, 30 % con la app completa y 30 % con la publicación.</p>
+        <div class="seg glass soft seg-plan" id="seg-hitos" role="tablist" aria-label="Ver pagos">
+          <span class="thumb" aria-hidden="true"></span>
+          <button role="tab" aria-selected="true" data-p="hitos">Por hitos · US$ 2.600</button>
+          <button role="tab" aria-selected="false" data-p="cuotas">En 4 cuotas · US$ 2.700</button>
+        </div>
       </div>
       <ol class="hitos">
         <li class="hito glass rv">
           <div class="h-when"><span class="h-n">Hito 0</span><b>Hasta el 20/10</b><small>Firmando hasta el 20/10</small></div>
           <div class="h-what"><h3>Aprobación y datos</h3><p>Firma de esta propuesta, anticipo no reembolsable y envío del nombre, el logo, el mail y el WhatsApp de contacto para las tiendas.</p><p class="h-ok"><b>Aprueba Fan Wheels:</b> la propuesta.</p></div>
-          <div class="h-pay"><b>US$ 1.040</b><small>40 % · anticipo</small><small class="alt">En cuotas: US$ 675</small></div>
+          <div class="dyn h-pay" data-h="<b>US$ 1.040</b><small>40 % · anticipo</small>" data-c="<b>US$ 675</b><small>cuota 1 de 4 · anticipo</small>"><b>US$ 1.040</b><small>40 % · anticipo</small></div>
         </li>
         <li class="hito glass rv">
           <div class="h-when"><span class="h-n">Hito 1</span><b>19/10 al 6/11</b><small>3 semanas · 58 h</small></div>
@@ -1949,7 +1960,7 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
         <li class="hito glass rv hl">
           <div class="h-when"><span class="h-n">Hito 2</span><b>9/11 al 20/11</b><small>2 semanas · 48 h</small></div>
           <div class="h-what"><h3>Cuenta, avisos y favoritos</h3><p>Credencial, nivel y compras con seguimiento; avisos del pedido y de novedades; favoritos con aviso de stock y la pantalla de avisos en el panel.</p><p class="h-ok"><b>Aprueba Fan Wheels:</b> un aviso mandado desde el panel que llega al teléfono.</p></div>
-          <div class="h-pay"><b>US$ 780</b><small>30 % · app completa</small><small class="alt">En cuotas: US$ 675</small></div>
+          <div class="dyn h-pay" data-h="<b>US$ 780</b><small>30 % · app completa</small>" data-c="<b>US$ 675</b><small>cuota 2 de 4</small>"><b>US$ 780</b><small>30 % · app completa</small></div>
         </li>
         <li class="hito glass rv">
           <div class="h-when"><span class="h-n">Hito 3</span><b>23/11 al 4/12</b><small>2 semanas · 20 h</small></div>
@@ -1959,11 +1970,11 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
         <li class="hito glass rv hl">
           <div class="h-when"><span class="h-n">Hito 4</span><b>7/12 al 18/12</b><small>2 semanas · 24 h</small></div>
           <div class="h-what"><h3>Tiendas y publicación</h3><p>Fichas, capturas, textos y política de privacidad, revisión de Apple y de Google, y publicación. Desde acá corren 30 días de correcciones sin cargo.</p><p class="h-ok"><b>Aprueba Fan Wheels:</b> las fichas antes de mandarlas a revisión.</p></div>
-          <div class="h-pay"><b>US$ 780</b><small>30 % · saldo</small><small class="alt">En cuotas: US$ 675</small></div>
+          <div class="dyn h-pay" data-h="<b>US$ 780</b><small>30 % · saldo</small>" data-c="<b>US$ 675</b><small>cuota 3 de 4</small>"><b>US$ 780</b><small>30 % · saldo</small></div>
         </li>
-        <li class="hito glass rv">
-          <div class="h-when"><span class="h-n">Cuota 4</span><b>20/01/2027</b><small>Solo en cuotas</small></div>
-          <div class="h-what"><h3>Última cuota</h3><p>Con la app ya publicada y andando. Con esta cuota la app pasa a ser de Fan Wheels. Por hitos no hay pago en esta fecha: el saldo ya se pagó el 18/12.</p></div>
+        <li class="hito glass rv solo-cuotas" hidden>
+          <div class="h-when"><span class="h-n">Cuota 4</span><b>20/01/2027</b><small>Un mes después de publicar</small></div>
+          <div class="h-what"><h3>Última cuota</h3><p>Con la app ya publicada y andando. Con esta cuota la app pasa a ser de Fan Wheels.</p></div>
           <div class="h-pay"><b>US$ 675</b><small>cuota 4 de 4</small></div>
         </li>
         <li class="hito glass rv">
@@ -1972,8 +1983,8 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
           <div class="h-pay"><b>US$ 25</b><small>por mes hasta junio · luego US$ 100</small></div>
         </li>
       </ol>
-      <p class="demo-note rv">El saldo se paga con la app publicada. Si la revisión de Apple o de Google se demora por su lado, se paga igual el viernes 18/12 con la app aprobada por Fan Wheels y enviada a revisión.</p>
-      <div class="h-total glass rv"><span>Total del proyecto</span><b>US$ 2.600</b><small>Por hitos · o US$ 2.700 en 4 cuotas de US$ 675 · 150 horas estimadas · 9 semanas · precio cerrado</small></div>
+      <p class="dyn demo-note rv" data-h="El saldo se paga con la app publicada. Si la revisión de Apple o de Google se demora por su lado, se paga igual el viernes 18/12 con la app aprobada por Fan Wheels y enviada a revisión." data-c="La tercera cuota se paga con la app publicada y la cuarta el 20/01/2027. Si la revisión de Apple o de Google se demora por su lado, la tercera se paga igual el viernes 18/12 con la app aprobada por Fan Wheels y enviada a revisión.">El saldo se paga con la app publicada. Si la revisión de Apple o de Google se demora por su lado, se paga igual el viernes 18/12 con la app aprobada por Fan Wheels y enviada a revisión.</p>
+      <div class="h-total glass rv"><span>Total del proyecto</span><b class="dyn" data-h="US$ 2.600" data-c="US$ 2.700">US$ 2.600</b><small class="dyn" data-h="Por hitos, en 3 pagos · 150 horas estimadas · 9 semanas · precio cerrado" data-c="En 4 cuotas de US$ 675 · 150 horas estimadas · 9 semanas · precio cerrado">Por hitos, en 3 pagos · 150 horas estimadas · 9 semanas · precio cerrado</small></div>
     </section>
 
     <section id="pautas">
@@ -2001,7 +2012,7 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
         <p class="lead">El proyecto arranca el lunes 19 de octubre. Cualquiera de las dos partes puede cancelarlo avisando por escrito, por mail o por el grupo de WhatsApp. Esto es lo que pasa en cada caso.</p>
       </div>
       <div class="cancel">
-        <div class="glass rv"><small>Anticipo</small><b>No se devuelve</b><p>El primer pago (US$ 1.040 por hitos o US$ 675 en cuotas) confirma el proyecto y cubre esta propuesta, las reuniones y la reserva de la agenda desde el 19/10.</p><span class="art">Arts. 1059 y 1060 CCyC · seña confirmatoria</span></div>
+        <div class="glass rv"><small>Anticipo</small><b>No se devuelve</b><p class="dyn" data-h="El primer pago (US$ 1.040) confirma el proyecto y cubre esta propuesta, las reuniones y la reserva de la agenda desde el 19/10." data-c="La primera cuota (US$ 675) confirma el proyecto y cubre esta propuesta, las reuniones y la reserva de la agenda desde el 19/10.">El primer pago (US$ 1.040) confirma el proyecto y cubre esta propuesta, las reuniones y la reserva de la agenda desde el 19/10.</p><span class="art">Arts. 1059 y 1060 CCyC · seña confirmatoria</span></div>
         <div class="glass rv"><small>Antes del 19/10</small><b>Se cancela sin otro costo</b><p>Si Fan Wheels cancela después de firmar y antes de arrancar, no debe nada más, pero el anticipo queda para Hako Studio.</p><span class="art">Arts. 958 y 959 CCyC · lo firmado obliga</span></div>
         <div class="glass rv"><small>Desde el 19/10</small><b>Se paga lo hecho</b><p>Se cobran los hitos terminados y las horas del hito en curso, a US$ 17 la hora, descontando lo ya pagado. El anticipo nunca se devuelve.</p><span class="art">Art. 1261 CCyC · desistimiento del comitente</span></div>
         <div class="glass rv"><small>Si cancela Hako Studio</small><b>Se devuelve lo no entregado</b><p>Se reintegra lo cobrado por trabajo no entregado, anticipo incluido, y se entrega todo lo avanzado con su código.</p><span class="art">Art. 1080 CCyC · restitución</span></div>
@@ -2083,9 +2094,9 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
             <div><dt>Fecha</dt><dd>30/09/2026</dd></div>
           </dl>
           <div class="sum-list">
-            <div><span>Por hitos</span><b>US$ 2.600 · 3 pagos</b></div>
-            <div><span>En cuotas</span><b>US$ 2.700 · 4 × 675</b></div>
-            <div><span>Al firmar</span><b>US$ 1.040 o US$ 675</b></div>
+            <div><span>Proyecto</span><b class="dyn" data-h="US$ 2.600 · por hitos" data-c="US$ 2.700 · 4 cuotas">US$ 2.600 · por hitos</b></div>
+            <div><span>Al firmar</span><b class="dyn" data-h="US$ 1.040" data-c="US$ 675">US$ 1.040</b></div>
+            <div><span>Último pago</span><b class="dyn" data-h="US$ 780 · 18/12/2026" data-c="US$ 675 · 20/01/2027">US$ 780 · 18/12/2026</b></div>
             <div><span>Mantenimiento</span><b>US$ 25 / mes hasta jun 2027</b></div>
             <div><span>Desde julio 2027</span><b>US$ 100 / mes</b></div>
             <div><span>Cuentas de las tiendas</span><b>Incluidas</b></div>
@@ -2116,7 +2127,7 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
     if(!anim || el.dataset.done) return;
     el.dataset.done = 1;
     var o = {v:0}, to = parseFloat(el.dataset.to);
-    G.to(o,{v:to,duration:1.4,ease:'power3.out',onUpdate:function(){ el.textContent = fmt(o.v); }});
+    G.to(o,{v:to,duration:1.4,ease:'power3.out',onUpdate:function(){ if(el.dataset.fijo) return; el.textContent = fmt(o.v); }});
   }
 
   /* Control segmentado estilo iOS */
@@ -2323,28 +2334,50 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
 })();
 </script>
 <script>
-/* Carrusel de formas de pago, sincronizado con la firma */
+/* Forma de pago: el carrusel, el control de los hitos y la firma cambian juntos todos los montos */
 (function(){
-  var car = document.getElementById('car-pago'), seg = document.getElementById('seg-pago'); if(!car || !seg) return;
-  var btns = seg.querySelectorAll('button'), thumb = seg.querySelector('.thumb'), dots = document.querySelectorAll('.dots-pago i');
-  var radios = document.querySelectorAll('input[name="s-pago"]');
-  var cur = 0;
-  function place(){ var b = btns[cur]; thumb.style.width = b.offsetWidth+'px'; thumb.style.transform = 'translateX('+(b.offsetLeft-4)+'px)'; }
-  function mark(i){
-    cur = i;
-    btns.forEach(function(b,k){ b.setAttribute('aria-selected', k===i ? 'true' : 'false'); });
-    dots.forEach(function(d,k){ d.classList.toggle('on', k===i); });
-    if(radios[i]) radios[i].checked = true;
-    place();
+  var car = document.getElementById('car-pago'), segPago = document.getElementById('seg-pago'), segHitos = document.getElementById('seg-hitos');
+  var dots = document.querySelectorAll('.dots-pago i'), radios = document.querySelectorAll('input[name="s-pago"]');
+  var plan = 'hitos', primera = true, auto = false, autoT;
+  function thumb(seg){
+    if(!seg) return; var b = seg.querySelector('[aria-selected="true"]'), th = seg.querySelector('.thumb'); if(!b || !th) return;
+    th.style.width = b.offsetWidth+'px'; th.style.transform = 'translateX('+(b.offsetLeft-4)+'px)';
   }
-  function go(i){ car.scrollTo({left: i * car.clientWidth, behavior: 'smooth'}); mark(i); }
-  btns.forEach(function(b){ b.addEventListener('click', function(){ go(+b.dataset.i); }); });
-  radios.forEach(function(r,k){ r.addEventListener('change', function(){ if(r.checked) go(k); }); });
-  var tmr; car.addEventListener('scroll', function(){ clearTimeout(tmr); tmr = setTimeout(function(){ var i = Math.round(car.scrollLeft / car.clientWidth); if(i!==cur) mark(i); }, 80); });
-  car.addEventListener('keydown', function(e){ if(e.key==='ArrowRight'){ go(1); e.preventDefault(); } if(e.key==='ArrowLeft'){ go(0); e.preventDefault(); } });
-  window.addEventListener('resize', function(){ car.scrollLeft = cur * car.clientWidth; place(); });
-  if(document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-  mark(0);
+  function pintar(){
+    document.querySelectorAll('.dyn').forEach(function(el){
+      var v = el.getAttribute(plan === 'cuotas' ? 'data-c' : 'data-h');
+      if(el.innerHTML === v) return;
+      if(primera){ el.innerHTML = v; return; }
+      el.classList.add('cambia');
+      setTimeout(function(){ el.innerHTML = v; el.classList.remove('cambia'); }, 180);
+    });
+    document.querySelectorAll('.dyn-num').forEach(function(el){
+      var v = el.getAttribute(plan === 'cuotas' ? 'data-c' : 'data-h'); el.dataset.to = v.replace('.',''); if(!primera){ el.dataset.fijo = '1'; el.dataset.done = '1'; } if(!primera || !el.dataset.done) el.textContent = v;
+    });
+    document.querySelectorAll('.solo-cuotas').forEach(function(el){ el.hidden = plan !== 'cuotas'; if(plan === 'cuotas'){ el.style.opacity = 1; el.style.transform = 'none'; } });
+  }
+  function setPlan(p, desde){
+    plan = p; var i = p === 'cuotas' ? 1 : 0;
+    document.documentElement.dataset.plan = p;
+    if(segPago) segPago.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-selected', +b.dataset.i === i ? 'true' : 'false'); });
+    if(segHitos) segHitos.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-selected', b.dataset.p === p ? 'true' : 'false'); });
+    dots.forEach(function(d,k){ d.classList.toggle('on', k === i); });
+    if(radios[i]) radios[i].checked = true;
+    if(car && desde !== 'car'){ auto = true; clearTimeout(autoT); autoT = setTimeout(function(){ auto = false; }, 900); car.scrollTo({left: i * car.clientWidth, behavior: primera ? 'auto' : 'smooth'}); }
+    thumb(segPago); thumb(segHitos);
+    pintar(); primera = false;
+  }
+  window.fwSetPlan = setPlan;
+  if(segPago) segPago.querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(){ setPlan(+b.dataset.i ? 'cuotas' : 'hitos'); }); });
+  if(segHitos) segHitos.querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(){ setPlan(b.dataset.p); }); });
+  radios.forEach(function(r){ r.addEventListener('change', function(){ if(r.checked) setPlan(r.value); }); });
+  if(car){
+    var tmr; car.addEventListener('scroll', function(){ if(auto) return; clearTimeout(tmr); tmr = setTimeout(function(){ var p = Math.round(car.scrollLeft / car.clientWidth) ? 'cuotas' : 'hitos'; if(p !== plan) setPlan(p, 'car'); }, 90); });
+    car.addEventListener('keydown', function(e){ if(e.key === 'ArrowRight'){ setPlan('cuotas'); e.preventDefault(); } if(e.key === 'ArrowLeft'){ setPlan('hitos'); e.preventDefault(); } });
+  }
+  window.addEventListener('resize', function(){ if(car) car.scrollLeft = (plan === 'cuotas' ? 1 : 0) * car.clientWidth; thumb(segPago); thumb(segHitos); });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ thumb(segPago); thumb(segHitos); });
+  setPlan('hitos');
 })();
 </script>
 </body>
