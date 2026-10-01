@@ -1153,6 +1153,32 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
 .talk-txt b{font-size:1.6rem;line-height:1.05}
 .sign-head b{font-size:1.35rem}
 
+
+/* carrusel de formas de pago */
+.formas-box .pb-head{align-items:center}
+.formas-box .pb-head #seg-pago{display:inline-flex;gap:2px}
+.carrusel-pago{display:grid;grid-auto-flow:column;grid-auto-columns:100%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;border-radius:22px;overscroll-behavior-x:contain}
+.carrusel-pago::-webkit-scrollbar{display:none}
+.carrusel-pago:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.slide-pago{scroll-snap-align:start;display:grid;gap:22px;padding:24px;border-radius:22px;background:var(--hi-soft);border:1px solid var(--line);min-width:0}
+.sp-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 28px;flex-wrap:wrap}
+.sp-top > div{display:grid;gap:6px}
+.sp-tag{font:600 .68rem/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text)}
+.sp-precio{font:400 clamp(2.8rem,6vw,4rem)/.9 var(--titulo);letter-spacing:.01em}
+.sp-top p{font-size:.92rem;color:var(--muted);max-width:42ch;line-height:1.5}
+.sp-pasos{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:none}
+.sp-pasos.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sp-pasos.cuatro{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sp-pasos li{position:relative;display:grid;gap:4px;align-content:start;padding:16px;border-radius:18px;background:var(--glass-1);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi)}
+.sp-pasos li::before{display:none}
+.sp-pasos .pn{justify-self:start;font:600 .66rem/1 var(--f-mono);letter-spacing:.1em;padding:5px 8px;border-radius:8px;background:var(--yellow);color:var(--on-yellow)}
+.sp-pasos b{font:400 1.8rem/1 var(--titulo);letter-spacing:.01em;margin-top:6px}
+.sp-pasos small{font-size:.8rem;color:var(--muted);line-height:1.4}
+.dots-pago{display:flex;justify-content:center;gap:8px}
+.dots-pago i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .35s,background .35s}
+.dots-pago i.on{width:26px;background:var(--fg)}
+@media (max-width: 760px){ .sp-pasos.tres,.sp-pasos.cuatro{grid-template-columns:repeat(2,minmax(0,1fr))} .sp-pasos.tres li:last-child{grid-column:1/-1} }
+@media (max-width: 560px){ .slide-pago{padding:18px} #seg-pago{width:100%} #seg-pago button{flex:1 1 0;padding:10px 6px} .formas-box{padding:20px} }
 /* dos formas de pago, del mismo alto */
 .formas-box{margin-top:20px;padding:26px;border-radius:28px;display:grid;gap:18px}
 .formas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -1795,7 +1821,7 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
             <li><span>Cuentas de Apple y Google para publicar, incluidas</span></li>
             <li><span>30 días de correcciones después de publicar</span></li>
           </ul>
-          <div class="pays"><div><b>US$ 2.600</b><span>por hitos<br>3 pagos, hasta el 18/12</span></div><div><b>US$ 2.700</b><span>en 4 cuotas<br>de US$ 675, hasta enero</span></div><div><b>Al firmar</b><span>se elige<br>la forma de pago</span></div></div>
+          <div class="pays"><div><b>US$ 2.600</b><span>por hitos<br>3 pagos, hasta el 18/12</span></div><div><b>US$ 2.700</b><span>en 4 cuotas<br>de US$ 675, hasta enero</span></div><div><b>2 formas</b><span>se elige al firmar<br>en el carrusel de abajo</span></div></div>
           <p class="pay-note">Se paga en efectivo, por transferencia o en USDT. Detalle abajo.</p>
         </div>
         <div class="side-col">
@@ -1820,30 +1846,25 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
         </div>
       </div>
 
-      <div class="formas-box glass rv">
-        <div class="pb-head"><div><small>Formas de pago</small><b>Por hitos o en 4 cuotas</b></div><p>Se elige al firmar. Las cuotas son iguales y en dólares; la última cae en enero, con la app ya publicada.</p></div>
-        <div class="formas">
-            <div class="forma">
-              <div class="forma-top"><span>Por hitos</span><b>US$ 2.600</b></div>
-              <ul class="forma-pagos">
-                <li><span>40 % · al firmar</span><b>US$ 1.040</b></li>
-                <li><span>30 % · app completa, 20/11</span><b>US$ 780</b></li>
-                <li><span>30 % · publicación, 18/12</span><b>US$ 780</b></li>
-                <li class="vacio"><span>&nbsp;</span><b>&nbsp;</b></li>
-              </ul>
-              <small>Se termina de pagar con la app publicada.</small>
-            </div>
-            <div class="forma">
-              <div class="forma-top"><span>En 4 cuotas</span><b>US$ 2.700</b></div>
-              <ul class="forma-pagos">
-                <li><span>Cuota 1 · al firmar</span><b>US$ 675</b></li>
-                <li><span>Cuota 2 · 20/11</span><b>US$ 675</b></li>
-                <li><span>Cuota 3 · publicación, 18/12</span><b>US$ 675</b></li>
-                <li><span>Cuota 4 · 20/01/2027</span><b>US$ 675</b></li>
-              </ul>
-              <small>Cuotas iguales en dólares, sin interés extra.</small>
-            </div>
+      <div class="formas-box glass rv" id="formas">
+        <div class="pb-head"><div><small>Formas de pago</small><b>Elegí cómo pagar</b></div>
+          <div class="seg glass soft" id="seg-pago" role="tablist" aria-label="Forma de pago">
+            <span class="thumb" aria-hidden="true"></span>
+            <button role="tab" aria-selected="true" data-i="0">Por hitos</button>
+            <button role="tab" aria-selected="false" data-i="1">En 4 cuotas</button>
           </div>
+        </div>
+        <div class="carrusel-pago" id="car-pago" tabindex="0" aria-label="Formas de pago, deslizá para ver la otra">
+          <div class="slide-pago" data-i="0">
+            <div class="sp-top"><div><span class="sp-tag">Por hitos</span><b class="sp-precio">US$ 2.600</b></div><p>Tres pagos atados a entregas: se termina de pagar con la app publicada.</p></div>
+            <ol class="sp-pasos tres"><li><span class="pn">40 %</span><b>US$ 1.040</b><small>Al firmar, hasta el 20/10</small></li><li><span class="pn">30 %</span><b>US$ 780</b><small>App completa · vie 20/11</small></li><li><span class="pn">30 %</span><b>US$ 780</b><small>Publicación · vie 18/12</small></li></ol>
+          </div>
+          <div class="slide-pago" data-i="1">
+            <div class="sp-top"><div><span class="sp-tag">En 4 cuotas</span><b class="sp-precio">US$ 2.700</b></div><p>Cuatro cuotas iguales en dólares. La última cae en enero, con la app ya publicada.</p></div>
+            <ol class="sp-pasos cuatro"><li><span class="pn">1</span><b>US$ 675</b><small>Al firmar, hasta el 20/10</small></li><li><span class="pn">2</span><b>US$ 675</b><small>vie 20/11</small></li><li><span class="pn">3</span><b>US$ 675</b><small>Publicación · vie 18/12</small></li><li><span class="pn">4</span><b>US$ 675</b><small>mié 20/01/2027</small></li></ol>
+          </div>
+        </div>
+        <div class="dots-pago" aria-hidden="true"><i class="on"></i><i></i></div>
       </div>
 
       <div class="publica glass rv">
@@ -2299,6 +2320,31 @@ h2 em,.answer em{font-family:inherit;font-style:normal;letter-spacing:inherit;co
     el.m.textContent = dd(Math.floor(s%3600/60)); el.s.textContent = dd(s%60);
   }
   tick(); setInterval(tick,1000);
+})();
+</script>
+<script>
+/* Carrusel de formas de pago, sincronizado con la firma */
+(function(){
+  var car = document.getElementById('car-pago'), seg = document.getElementById('seg-pago'); if(!car || !seg) return;
+  var btns = seg.querySelectorAll('button'), thumb = seg.querySelector('.thumb'), dots = document.querySelectorAll('.dots-pago i');
+  var radios = document.querySelectorAll('input[name="s-pago"]');
+  var cur = 0;
+  function place(){ var b = btns[cur]; thumb.style.width = b.offsetWidth+'px'; thumb.style.transform = 'translateX('+(b.offsetLeft-4)+'px)'; }
+  function mark(i){
+    cur = i;
+    btns.forEach(function(b,k){ b.setAttribute('aria-selected', k===i ? 'true' : 'false'); });
+    dots.forEach(function(d,k){ d.classList.toggle('on', k===i); });
+    if(radios[i]) radios[i].checked = true;
+    place();
+  }
+  function go(i){ car.scrollTo({left: i * car.clientWidth, behavior: 'smooth'}); mark(i); }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ go(+b.dataset.i); }); });
+  radios.forEach(function(r,k){ r.addEventListener('change', function(){ if(r.checked) go(k); }); });
+  var tmr; car.addEventListener('scroll', function(){ clearTimeout(tmr); tmr = setTimeout(function(){ var i = Math.round(car.scrollLeft / car.clientWidth); if(i!==cur) mark(i); }, 80); });
+  car.addEventListener('keydown', function(e){ if(e.key==='ArrowRight'){ go(1); e.preventDefault(); } if(e.key==='ArrowLeft'){ go(0); e.preventDefault(); } });
+  window.addEventListener('resize', function(){ car.scrollLeft = cur * car.clientWidth; place(); });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  mark(0);
 })();
 </script>
 </body>
