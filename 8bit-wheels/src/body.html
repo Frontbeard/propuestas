@@ -1,0 +1,1293 @@
+<title>Catálogo 8bit Wheels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&family=Chakra+Petch:wght@400;500;600;700&family=VT323&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&text=%E7%AE%B1&display=swap">
+<style>
+/* Layout: una columna de 1120 px sobre grilla de 8 px. Arcade de noche: paneles planos con sombra dura de 4 px, pixel art dibujado en canvas, HUD de vidrio arriba. */
+:root{
+  color-scheme:dark;
+  --bg:#0C0B16; --panel:#15132C; --panel-2:#1D1A3B; --line:#34306A; --line-2:#4A4590;
+  --ink:#F4F1E6; --dim:#ADA8D0; --faint:#77729F;
+  --red:#FF4F6E; --cyan:#46DDF7; --gold:#FFC83D; --green:#5DE08E; --wa:#25D366;
+  --on-accent:#0C0B16;
+  --f-px:"Pixelify Sans","Courier New",monospace;
+  --f-ui:"Chakra Petch","Trebuchet MS",system-ui,sans-serif;
+  --f-num:"VT323","Courier New",monospace;
+  --f-sig:"Pinyon Script","Snell Roundhand","Apple Chancery",cursive;
+  --f-kanji:"Noto Sans JP","Noto Sans CJK JP","Hiragino Sans","Yu Gothic",sans-serif;
+  --u:8px; --max:1120px; --gut:24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 var(--f-ui);overflow-x:hidden;font-variant-ligatures:none}
+::selection{background:var(--gold);color:var(--on-accent)}
+a{color:inherit}
+img,canvas{max-width:100%}
+canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* Fondo: estrellas fijas muy tenues */
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
+
+/* HUD */
+.hud{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(12,11,22,.72);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-bottom:2px solid var(--line)}
+.hud-in{max-width:calc(var(--max) + var(--gut)*2);margin:0 auto;padding:0 var(--gut);height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.kanji{font:900 24px/1 var(--f-kanji);text-decoration:none;width:40px;height:40px;display:grid;place-items:center;background:var(--ink);color:var(--bg)}
+.hud-stage{font:600 12px/1 var(--f-px);letter-spacing:.08em;color:var(--dim);display:flex;align-items:center;gap:16px}
+.hud-stage b{color:var(--gold);font-weight:400}
+.hud-go{font:600 12px/1 var(--f-px);text-decoration:none;background:var(--gold);color:var(--on-accent);padding:12px 16px;box-shadow:4px 4px 0 var(--red)}
+.hud-bar{height:4px;background:var(--panel);position:relative}
+.hud-bar i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--red),var(--gold),var(--green),var(--cyan))}
+
+.wrap{position:relative;z-index:1;max-width:calc(var(--max) + var(--gut)*2);margin:0 auto;padding-inline:var(--gut);padding-block:0 64px}
+section{padding-block:96px 0;scroll-margin-top:64px}
+
+/* Tipografía */
+.eyebrow{font:600 12px/1 var(--f-px);letter-spacing:.12em;color:var(--cyan);margin:0 0 24px;display:flex;align-items:center;gap:8px;text-transform:uppercase}
+.eyebrow::before{content:"";width:8px;height:8px;background:currentColor}
+h1,h2,h3{text-wrap:balance;margin:0}
+h1{font:700 56px/1.15 var(--f-px);letter-spacing:-.01em}
+h2{font:700 40px/1.2 var(--f-px)}
+h1 em,h2 em{font-style:normal;color:var(--gold)}
+h3{font:700 18px/1.3 var(--f-ui)}
+.lead{font-size:18px;line-height:1.6;color:var(--dim);max-width:62ch;margin:24px 0 0}
+.sec-head{margin-bottom:40px}
+small,.lbl{font:600 12px/1.4 var(--f-px);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+
+/* Bloques */
+.card{background:var(--panel);border:2px solid var(--line);box-shadow:4px 4px 0 #000}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:0;cursor:pointer;text-decoration:none;font:600 14px/1 var(--f-px);letter-spacing:.06em;background:var(--gold);color:var(--on-accent);box-shadow:4px 4px 0 var(--red);transition:transform .08s steps(2),box-shadow .08s steps(2)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--red)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line-2);box-shadow:4px 4px 0 #000}
+.btn.wa{background:var(--wa);color:#052b14;box-shadow:4px 4px 0 #0d6b35}
+
+/* Hero */
+.hero{padding-block:72px 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.tag{font:600 12px/1 var(--f-px);letter-spacing:.08em;padding:8px 12px;border:2px solid var(--line-2);color:var(--dim)}
+.tag b{color:var(--ink);font-weight:400}
+.stage{position:relative;border:2px solid var(--line);box-shadow:8px 8px 0 #000;background:#08070F;overflow:hidden}
+.stage canvas{width:100%;height:auto}
+.stage .scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px);mix-blend-mode:multiply}
+.stage-hud{position:absolute;left:16px;right:16px;top:16px;display:flex;justify-content:space-between;font:600 12px/1 var(--f-px);letter-spacing:.08em;color:var(--ink);text-shadow:2px 2px 0 #000}
+.stage-hud span:nth-child(2){color:var(--gold)}
+.stage-title{position:absolute;left:0;right:0;top:34%;text-align:center;pointer-events:none}
+.stage-title b{display:block;font:700 40px/1.2 var(--f-px);color:var(--ink);text-shadow:4px 4px 0 var(--red)}
+.stage-title span{display:inline-block;margin-top:16px;font:600 12px/1 var(--f-px);letter-spacing:.14em;color:var(--gold)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.fact{padding:16px;display:grid;gap:8px;align-content:start}
+.fact .num{font-size:32px;line-height:1;color:var(--ink)}
+.fact p{margin:0;font-size:14px;color:var(--dim);line-height:1.4}
+
+/* Escalador de maquetas */
+.scaler{position:relative;width:100%;overflow:hidden}
+.scaler>.inner{position:absolute;left:0;top:0;transform-origin:0 0}
+
+/* Ventana de navegador */
+.win{border:2px solid var(--line);box-shadow:8px 8px 0 #000;background:var(--panel)}
+.win-bar{height:40px;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:2px solid var(--line)}
+.win-bar i{width:8px;height:8px;background:var(--line-2)}
+.win-bar i:nth-child(1){background:var(--red)}.win-bar i:nth-child(2){background:var(--gold)}.win-bar i:nth-child(3){background:var(--green)}
+.win-url{margin-left:16px;flex:1;max-width:360px;height:24px;display:flex;align-items:center;padding:0 12px;background:var(--bg);font:500 12px/1 var(--f-ui);color:var(--dim)}
+.cap{display:flex;justify-content:space-between;gap:16px;align-items:baseline;margin:16px 0 0;font-size:14px;color:var(--dim)}
+.cap b{font:600 12px/1.4 var(--f-px);letter-spacing:.08em;color:var(--ink);text-transform:uppercase}
+
+/* === Sitio de 8bit Wheels (maqueta) === */
+.site{width:960px;height:560px;background:#0A0914;color:var(--ink);font:500 13px/1.4 var(--f-ui);display:grid;grid-template-rows:48px 312px 152px 48px;overflow:hidden}
+.s-nav{display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:2px solid var(--line)}
+.s-logo{font:600 16px/1 var(--f-px);letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.s-logo i{width:16px;height:16px;background:var(--red);box-shadow:inset -4px -4px 0 #b3203c}
+.s-links{display:flex;gap:24px;font-weight:600;font-size:13px;color:var(--dim)}
+.s-links span:first-child{color:var(--ink)}
+.s-cart{display:flex;align-items:center;gap:8px;font:600 12px/1 var(--f-px);padding:8px 12px;border:2px solid var(--line-2)}
+.s-hero{position:relative;overflow:hidden;border-bottom:2px solid var(--line)}
+.s-hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.s-hero-txt{position:absolute;left:40px;top:48px;width:440px}
+.s-hero-txt small{color:var(--gold)}
+.s-hero-txt h4{margin:16px 0 0;font:700 40px/1.1 var(--f-px);text-shadow:4px 4px 0 var(--red)}
+.s-hero-txt p{margin:16px 0 0;font-size:15px;color:var(--dim);max-width:360px;text-shadow:0 2px 8px #000}
+.s-hero-btns{display:flex;gap:16px;margin-top:24px}
+.s-hero-btns .btn{min-height:40px;padding:0 16px;font-size:13px}
+.s-cats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;padding:24px}
+.cart{position:relative;background:var(--panel);border:2px solid var(--line);display:grid;grid-template-rows:56px auto;padding:8px;gap:8px;transition:transform .12s steps(2)}
+.cart:hover{transform:translateY(-4px)}
+.cart canvas{width:100%;height:56px;background:var(--panel-2)}
+.cart b{font:600 12px/1.4 var(--f-px);letter-spacing:.04em}
+.cart span{font-size:11px;color:var(--faint)}
+.cart-top{position:absolute;top:-2px;left:16px;right:16px;height:6px;background:var(--line-2)}
+.s-tick{display:flex;align-items:center;overflow:hidden;background:var(--gold);color:var(--on-accent);white-space:nowrap}
+.s-tick div{display:flex;gap:40px;padding-left:40px;font:600 14px/1 var(--f-px);letter-spacing:.06em}
+
+/* Teléfonos */
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:56px}
+.phone-col{display:grid;gap:16px;align-content:start;min-width:0}
+.phone-hold{max-width:320px;width:100%;margin:0 auto}
+.phone{width:320px;height:664px;background:#05040B;border:8px solid #26233F;border-radius:40px;box-shadow:8px 8px 0 #000;position:relative;overflow:hidden}
+.phone::before{content:"";position:absolute;top:8px;left:50%;width:96px;height:24px;margin-left:-48px;background:#05040B;border-radius:16px;z-index:5}
+.scr{position:absolute;inset:0;background:#0A0914;display:flex;flex-direction:column;font:500 13px/1.4 var(--f-ui);color:var(--ink)}
+.p-status{height:40px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font:600 12px/1 var(--f-ui)}
+.p-top{height:48px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:2px solid var(--line)}
+.p-top .s-logo{font-size:9px}
+.p-cart{position:relative;width:40px;height:40px;display:grid;place-items:center;border:2px solid var(--line-2);cursor:pointer;background:transparent;padding:0}
+.p-cart svg{width:18px;height:18px}
+.p-cart em{position:absolute;top:-8px;right:-8px;min-width:20px;height:20px;padding:0 4px;background:var(--red);font:600 12px/20px var(--f-px);font-style:normal;text-align:center}
+.p-body{flex:1;overflow:hidden;padding:16px;display:flex;flex-direction:column;gap:16px}
+.p-search{height:40px;display:flex;align-items:center;gap:8px;padding:0 12px;background:var(--panel);border:2px solid var(--line);color:var(--faint);font-size:13px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:600 11px/1 var(--f-px);letter-spacing:.06em;padding:8px 10px;border:2px solid var(--line-2);color:var(--dim);background:transparent;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--cyan);border-color:var(--cyan);color:var(--on-accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pc{background:var(--panel);border:2px solid var(--line);padding:8px;display:grid;gap:8px}
+.pc canvas{width:100%;aspect-ratio:1;background:var(--panel-2)}
+.pc b{font:600 12px/1.25 var(--f-ui);display:block;min-height:30px}
+.pc .num{font-size:20px;line-height:1;color:var(--gold)}
+.pc .row{display:flex;justify-content:space-between;align-items:center}
+.pc .add{width:24px;height:24px;background:var(--gold);color:var(--on-accent);display:grid;place-items:center;font:600 14px/1 var(--f-px)}
+.pager{display:flex;gap:8px;justify-content:center;margin-top:auto}
+.pager span{width:32px;height:32px;display:grid;place-items:center;border:2px solid var(--line);font:600 12px/1 var(--f-px);color:var(--dim)}
+.pager span:first-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.f-photo{position:relative;background:var(--panel-2);border:2px solid var(--line)}
+.f-photo canvas{width:100%;aspect-ratio:4/3}
+.f-dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:8px}
+.f-dots i{width:8px;height:8px;background:var(--line-2)}.f-dots i:first-child{background:var(--ink)}
+.f-name{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.f-name h5{margin:0;font:600 16px/1.4 var(--f-px)}
+.ok{font:600 11px/1 var(--f-px);padding:6px 8px;background:rgba(93,224,142,.14);color:var(--green);white-space:nowrap}
+.f-desc{margin:0;color:var(--dim);font-size:13px}
+.sizes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.size{height:40px;border:2px solid var(--line-2);background:transparent;cursor:pointer;font:600 12px/1 var(--f-ui);color:var(--dim)}
+.size[aria-pressed="true"]{border-color:var(--gold);color:var(--ink);box-shadow:inset 0 0 0 2px var(--gold)}
+.f-price{display:flex;justify-content:space-between;align-items:baseline}
+.f-price .num{font-size:40px;line-height:1;color:var(--gold)}
+.f-buy{margin-top:auto}
+.f-buy .btn{width:100%}
+.coin{position:absolute;width:16px;height:16px;z-index:20;pointer-events:none;background:var(--gold);box-shadow:inset -4px -4px 0 #c9901a,0 0 0 2px #000}
+.plus{position:absolute;z-index:21;pointer-events:none;font:600 12px/1 var(--f-px);color:var(--gold);text-shadow:2px 2px 0 #000}
+
+.o-item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px;background:var(--panel);border:2px solid var(--line)}
+.o-item canvas{width:56px;height:56px;background:var(--panel-2)}
+.o-item b{font:600 13px/1.25 var(--f-ui);display:block}
+.o-item span{font-size:11px;color:var(--faint)}
+.o-item .num{font-size:20px;color:var(--ink)}
+.ship{display:grid;gap:8px}
+.ship label{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border:2px solid var(--line);font-size:13px;cursor:pointer}
+.ship input{appearance:none;width:16px;height:16px;border:2px solid var(--line-2);margin:0;flex:none}
+.ship input:checked{background:var(--cyan);border-color:var(--cyan);box-shadow:inset 0 0 0 3px #0A0914}
+.ship label span{margin-left:auto;color:var(--faint);font-size:12px}
+.o-tot{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed var(--line-2);padding-top:12px}
+.o-tot .num{font-size:32px;line-height:1;color:var(--gold)}
+.o-note{margin:0;font-size:11px;color:var(--faint);text-align:center}
+.o-buy{margin-top:auto;display:grid;gap:8px}
+.o-buy .btn{width:100%;font-size:13px}
+
+/* Panel (maqueta) */
+.adm{width:960px;height:560px;background:#0A0914;display:grid;grid-template-columns:200px 1fr;font:500 13px/1.4 var(--f-ui);color:var(--ink);overflow:hidden}
+.adm-side{border-right:2px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:8px}
+.adm-side .s-logo{font-size:9px;margin-bottom:24px}
+.adm-side button{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 12px;border:0;background:transparent;text-align:left;cursor:pointer;color:var(--dim);font:600 13px/1 var(--f-ui)}
+.adm-side button[aria-selected="true"]{background:var(--panel-2);color:var(--ink);box-shadow:inset 4px 0 0 var(--gold)}
+.adm-side button em{font:600 11px/1 var(--f-px);font-style:normal;padding:4px 6px;background:var(--red);color:var(--ink)}
+.adm-side .who{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim)}
+.adm-side .who i{width:32px;height:32px;background:var(--cyan);display:grid;place-items:center;font:600 12px/1 var(--f-px);font-style:normal;color:var(--on-accent)}
+.adm-main{padding:24px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.adm-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.adm-head h5{margin:0;font:600 18px/1 var(--f-px)}
+.adm-head .btn{min-height:40px;font-size:13px;padding:0 16px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi{background:var(--panel);border:2px solid var(--line);padding:12px 16px;display:grid;gap:4px}
+.kpi .num{font-size:32px;line-height:1}
+.tbl{background:var(--panel);border:2px solid var(--line);display:grid}
+.tr{display:grid;grid-template-columns:48px minmax(0,1.6fr) 1fr 96px 88px 88px;gap:16px;align-items:center;padding:8px 16px;border-top:2px solid var(--line)}
+.tr:first-child{border-top:0;font:600 11px/1 var(--f-px);letter-spacing:.06em;color:var(--faint);padding-block:14px}
+.tr canvas{width:40px;height:40px;background:var(--panel-2)}
+.tr b{font-weight:600}
+.tr .num{font-size:20px}
+.pill{font:600 11px/1 var(--f-px);padding:6px 8px;justify-self:start;white-space:nowrap}
+.pill.g{background:rgba(93,224,142,.14);color:var(--green)}
+.pill.y{background:rgba(255,200,61,.14);color:var(--gold)}
+.pill.r{background:rgba(255,79,110,.16);color:var(--red)}
+.pill.c{background:rgba(70,221,247,.14);color:var(--cyan)}
+.sw{width:40px;height:20px;background:var(--green);position:relative}
+.sw::after{content:"";position:absolute;right:4px;top:4px;width:12px;height:12px;background:#0A0914}
+.sw.off{background:var(--line-2)}.sw.off::after{right:auto;left:4px}
+
+/* GSAP demos */
+.fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.fx-card{display:grid;grid-template-rows:auto auto 1fr auto;gap:16px;padding:16px}
+.fx-stage{position:relative;height:160px;background:#08070F;border:2px solid var(--line);overflow:hidden;display:grid;place-items:center}
+.fx-card h3{font-size:17px}
+.fx-card p{margin:0;font-size:14px;color:var(--dim)}
+.fx-card .btn{min-height:40px;font-size:13px;justify-self:start}
+.boot{font:600 14px/2 var(--f-px);color:var(--green);text-align:left;width:100%;padding:16px}
+.boot .cur{display:inline-block;width:8px;height:10px;background:var(--green);vertical-align:-1px}
+.blocks{display:grid;grid-template-columns:repeat(4,40px);gap:8px}
+.blocks i{width:40px;height:40px;background:var(--cyan)}
+.blocks i:nth-child(3n){background:var(--gold)}.blocks i:nth-child(4n+1){background:var(--red)}
+.scram{font:600 18px/1.4 var(--f-px);color:var(--gold);text-align:center;padding:0 16px}
+.curtain{position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(5,1fr)}
+.curtain i{background:var(--red)}
+.page-a{font:600 14px/1.6 var(--f-px);text-align:center}
+.mini-cart{position:absolute;right:16px;top:16px;width:40px;height:40px;border:2px solid var(--line-2);display:grid;place-items:center}
+.mini-cart svg{width:18px;height:18px}
+.mini-cart em{position:absolute;top:-8px;right:-8px;min-width:20px;height:20px;padding:0 4px;background:var(--red);font:600 12px/20px var(--f-px);font-style:normal;text-align:center}
+.mini-prod{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:12px}
+.mini-prod canvas{width:48px;height:48px;background:var(--panel-2)}
+.mini-prod b{font:600 12px/1.6 var(--f-px)}
+
+/* Identidad */
+.idgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:24px}
+.swatch{display:grid;gap:8px}
+.swatch i{height:72px;border:2px solid #000}
+.swatch b{font:600 13px/1 var(--f-ui)}
+.swatch span{font:400 16px/1 var(--f-num);color:var(--faint)}
+.types{padding:24px;display:grid;gap:24px}
+.type-row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:baseline;border-top:2px solid var(--line);padding-top:16px}
+.type-row:first-child{border-top:0;padding-top:0}
+.t1{font:700 20px/1.5 var(--f-px)}
+.t2{font:600 18px/1.4 var(--f-ui)}
+.t3{font:400 32px/1 var(--f-num);color:var(--gold)}
+.idnote{grid-column:1/-1;padding:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.idnote div{display:grid;gap:8px;align-content:start}
+.idnote p{margin:0;font-size:14px;color:var(--dim)}
+
+/* Alcance */
+.scope{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.scope-col{padding:24px;display:grid;gap:16px;align-content:start}
+.scope-col h3{display:flex;align-items:center;gap:12px;font:600 16px/1.4 var(--f-px)}
+.scope-col h3 i{width:16px;height:16px;flex:none}
+.li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;border-top:2px solid var(--line);padding-top:16px}
+.li::before{content:"";width:8px;height:8px;margin:8px 0 0 8px;background:var(--gold)}
+.li b{display:block;font-weight:700}
+.li p{margin:4px 0 0;font-size:14px;color:var(--dim)}
+.scope-extra{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:24px}
+.scope-extra div{display:grid;gap:8px;align-content:start}
+.scope-extra p{margin:0;font-size:14px;color:var(--dim)}
+
+/* Presupuesto */
+.price-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.price{padding:32px;display:grid;gap:24px}
+.price-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.price-big{font:400 88px/.9 var(--f-num);color:var(--gold);letter-spacing:-.01em;margin-top:8px;white-space:nowrap}
+.price-big small{font:400 40px/1 var(--f-num);color:var(--ink);letter-spacing:0;text-transform:none;margin-right:8px}
+.price-sub{font-size:14px;color:var(--dim);margin:0}
+.incl{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.incl li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:12px;font-size:15px}
+.incl li::before{content:"";width:8px;height:8px;margin-top:8px;background:var(--green)}
+.pays{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pay{border:2px solid var(--line-2);padding:16px;display:grid;gap:8px}
+.pay .num{font-size:40px;line-height:1}
+.pay span{font-size:13px;color:var(--dim)}
+.pay small{color:var(--cyan)}
+.side-stack{display:grid;gap:24px}
+.maint{padding:24px;display:grid;gap:16px}
+.maint-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.maint-h .num{font-size:48px;line-height:1;color:var(--ink)}
+.maint-h .num span{font-size:24px;color:var(--faint)}
+.mrow{display:flex;justify-content:space-between;gap:16px;border-top:2px solid var(--line);padding-top:12px;font-size:14px}
+.mrow span{color:var(--dim)}
+.mrow .num{font-size:22px}
+.fine{margin:0;font-size:13px;color:var(--faint);line-height:1.5}
+.methods{padding:24px;display:grid;gap:16px}
+.meth{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;border-top:2px solid var(--line);padding-top:16px}
+.meth:first-of-type{border-top:0;padding-top:0}
+.meth i{width:40px;height:40px;display:grid;place-items:center;font:600 12px/1 var(--f-px);font-style:normal;background:var(--panel-2);border:2px solid var(--line-2)}
+.meth b{display:block}
+.meth p{margin:4px 0 0;font-size:13px;color:var(--dim)}
+
+.extras{margin-top:24px;padding:24px;display:grid;gap:16px}
+.extras-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.ex-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ex{border:2px solid var(--line);padding:16px;display:grid;grid-template-rows:auto 1fr auto auto;gap:8px}
+.ex b{font-weight:700}
+.ex p{margin:0;font-size:13px;color:var(--dim)}
+.ex .num{font-size:28px;line-height:1;color:var(--cyan)}
+.ex span{font-size:12px;color:var(--faint)}
+
+.hours{margin-top:24px;padding:24px}
+.hours-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{text-align:left;padding:12px 8px;border-top:2px solid var(--line);vertical-align:top}
+th{font:600 12px/1 var(--f-px);letter-spacing:.08em;color:var(--faint);border-top:0;padding-top:0}
+td b{display:block}
+td span{font-size:13px;color:var(--dim)}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.n{font:400 22px/1 var(--f-num);font-variant-numeric:tabular-nums;padding-top:14px}
+tr.tot td{border-top:2px solid var(--line-2);font-weight:700}
+tr.tot td.n{color:var(--gold);font-size:28px}
+
+/* Hitos */
+.road{position:relative;display:grid;gap:24px}
+.road::before{content:"";position:absolute;left:23px;top:24px;bottom:24px;width:2px;background:repeating-linear-gradient(180deg,var(--line-2) 0 8px,transparent 8px 16px)}
+.ms{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:24px}
+.ms-dot{width:48px;height:48px;display:grid;place-items:center;font:600 14px/1 var(--f-px);background:var(--panel-2);border:2px solid var(--line-2);position:relative;z-index:1}
+.ms.ms-pay .ms-dot{background:var(--gold);border-color:var(--gold);color:var(--on-accent)}
+.ms-card{padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 176px;gap:24px}
+.ms-when{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:12px}
+.ms-when .lbl{color:var(--cyan)}
+.ms-card h3{margin-bottom:8px}
+.ms-card p{margin:0;font-size:15px;color:var(--dim)}
+.ms-card .appr{margin-top:12px;font-size:14px;color:var(--ink)}
+.ms-card .appr b{color:var(--gold);font-weight:600}
+.ms-amt{border-left:2px solid var(--line);padding-left:24px;display:grid;align-content:center;gap:8px}
+.ms-amt .num{font-size:36px;line-height:1}
+.ms-amt span{font-size:13px;color:var(--faint)}
+.ms.ms-pay .ms-amt .num{color:var(--gold)}
+.total-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:24px;margin-top:24px;background:var(--gold);color:var(--on-accent);box-shadow:4px 4px 0 var(--red)}
+.total-bar b{font:600 16px/1.4 var(--f-px)}
+.total-bar .num{font-size:48px;line-height:1}
+.total-bar span{font-weight:600;font-size:14px}
+
+/* Pautas y cancelación */
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.rule{padding:24px;display:grid;grid-template-rows:auto auto 1fr auto;gap:8px}
+.rule .k{display:flex;align-items:center;gap:12px}
+.rule .k i{font:600 12px/1 var(--f-px);font-style:normal;width:32px;height:32px;display:grid;place-items:center;background:var(--panel-2);border:2px solid var(--line-2);color:var(--cyan)}
+.rule b{font-size:17px;line-height:1.3}
+.rule p{margin:0;font-size:14px;color:var(--dim)}
+.rule .art{margin-top:8px;font:600 11px/1.6 var(--f-px);letter-spacing:.06em;color:var(--gold);border-top:2px solid var(--line);padding-top:12px}
+.law-note{margin:32px 0 0;font-size:13px;line-height:1.6;color:var(--faint);max-width:90ch}
+.law-by{display:inline-block;margin-top:8px;color:var(--dim)}
+
+.needs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.need{padding:24px;display:grid;gap:12px;align-content:start}
+.need i{width:48px;height:48px;display:grid;place-items:center;font:600 12px/1 var(--f-px);font-style:normal;background:var(--cyan);color:var(--on-accent)}
+.need p{margin:0;font-size:14px;color:var(--dim)}
+
+.talk{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:24px;align-items:center;padding:24px}
+.talk>i{width:56px;height:56px;display:grid;place-items:center;background:var(--gold);color:var(--on-accent)}
+.talk>i svg{width:24px;height:24px}
+.talk b{display:block;font-size:18px;margin-top:8px}
+.talk p{margin:4px 0 0;font-size:14px;color:var(--dim)}
+
+/* Firma */
+.sign-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+.sign{padding:24px;display:grid;gap:16px}
+.sign-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.sign-head b{font:600 14px/1.4 var(--f-px)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fld{display:grid;gap:8px;font:600 11px/1 var(--f-px);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.fld input{height:48px;padding:0 12px;background:var(--bg);border:2px solid var(--line-2);color:var(--ink);font:500 16px/1 var(--f-ui);letter-spacing:0;text-transform:none;border-radius:0;width:100%;min-width:0}
+.fld input:focus{outline:0;border-color:var(--gold)}
+.pad-wrap{position:relative;border:2px dashed var(--line-2);background:var(--bg)}
+.pad-top{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:2px dashed var(--line);font:600 11px/1 var(--f-px);letter-spacing:.08em;color:var(--faint)}
+.linkbtn{background:none;border:0;cursor:pointer;font:600 11px/1 var(--f-px);color:var(--cyan);padding:8px 0;min-height:32px}
+#s-pad{width:100%;height:168px;touch-action:none;cursor:crosshair}
+.pad-hint{position:absolute;left:0;right:0;top:50%;text-align:center;font-size:14px;color:var(--faint);pointer-events:none}
+.check{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;font-size:14px;color:var(--dim);cursor:pointer;align-items:start}
+.check input{appearance:none;width:24px;height:24px;border:2px solid var(--line-2);margin:0;background:var(--bg);cursor:pointer}
+.check input:checked{background:var(--gold);border-color:var(--gold);box-shadow:inset 0 0 0 4px var(--bg)}
+.err{margin:0;color:var(--red);font-size:14px}
+.st{font:600 11px/1 var(--f-px);padding:8px 10px;background:rgba(255,200,61,.14);color:var(--gold)}
+.st.okk{background:rgba(93,224,142,.14);color:var(--green)}
+.done{display:grid;gap:12px;padding-top:16px;border-top:2px dashed var(--line-2)}
+.stamp{justify-self:start;font:600 16px/1 var(--f-px);color:var(--green);border:2px solid var(--green);padding:12px 16px;transform:rotate(-3deg)}
+.done p{margin:0;font-size:14px;color:var(--dim)}
+.sig-hako{font:400 52px/1.1 var(--f-sig);height:168px;display:grid;place-items:center;background:var(--bg);border:2px dashed var(--line-2);color:var(--ink)}
+.sig-data{margin:0;display:grid;gap:8px}
+.sig-data div,.sum-list div{display:flex;justify-content:space-between;gap:16px;font-size:14px;border-top:2px solid var(--line);padding-top:8px}
+.sig-data dt,.sum-list span{color:var(--dim)}
+.sig-data dd{margin:0;font-weight:600;text-align:right}
+.sum-list{display:grid;gap:8px}
+.sum-list b{text-align:right}
+
+footer{margin-top:96px;padding-top:24px;border-top:2px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--faint)}
+footer a{color:var(--dim)}
+.hako a{font:900 15px/1 var(--f-kanji);text-decoration:none;color:var(--ink)}
+
+/* Responsive */
+@media (max-width:960px){
+  .phones{grid-template-columns:minmax(0,1fr);gap:48px}
+  .fx{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .price-grid,.sign-grid,.idgrid,.scope{grid-template-columns:minmax(0,1fr)}
+  .ex-grid,.needs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rules{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .idnote,.scope-extra{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  :root{--gut:16px}
+  section{padding-block:72px 0}
+  h1{font-size:32px;line-height:1.3}
+  h2{font-size:24px;line-height:1.4}
+  .lead{font-size:16px}
+  .hud-stage span:first-child{display:none}
+  .stage-hud{font-size:9px;left:8px;right:8px;top:8px}
+  .stage-hud span:nth-child(2){display:none}
+  .stage-title b{font-size:24px}
+  .stage-title span{font-size:11px}
+  .fx,.rules,.ex-grid,.needs{grid-template-columns:minmax(0,1fr)}
+  .facts{gap:8px}
+  .fact .num{font-size:28px}
+  .swatches{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .type-row{grid-template-columns:minmax(0,1fr);gap:8px}
+  .price{padding:24px}
+  .price-big{font-size:64px}
+  .price-big small{font-size:32px}
+  .pays,.f-row{grid-template-columns:minmax(0,1fr)}
+  .ms{grid-template-columns:32px minmax(0,1fr);gap:16px}
+  .ms-dot{width:32px;height:32px;font-size:12px}
+  .road::before{left:15px}
+  .ms-card{grid-template-columns:minmax(0,1fr);padding:16px;gap:16px}
+  .ms-amt{border-left:0;border-top:2px solid var(--line);padding:16px 0 0;display:flex;justify-content:space-between;align-items:baseline}
+  .talk{grid-template-columns:minmax(0,1fr)}
+  .talk>i{display:none}
+  .cap{flex-direction:column;gap:8px}
+  .sig-hako{font-size:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+
+<canvas class="sky" id="sky" aria-hidden="true"></canvas>
+
+<header class="hud">
+  <div class="hud-in">
+    <a class="kanji" href="#top" aria-label="Hako Studio">箱</a>
+    <div class="hud-stage" aria-hidden="true"><span>STAGE <b id="hud-n">1</b>/8</span><span id="hud-name">INICIO</span></div>
+    <a class="hud-go" href="#aceptacion">Firmar</a>
+  </div>
+  <div class="hud-bar"><i id="hud-bar"></i></div>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" data-stage="INICIO">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Propuesta para Santiago Meza · 8bit Wheels</p>
+        <h1>Catálogo y panel <em>8bit Wheels</em></h1>
+        <p class="lead">Un sitio propio para dejar Kyte: calcos, Bitpads, Bitcards y acrílicos en un catálogo con pedido por WhatsApp, y un panel para que Santi cargue y edite todo desde el celular. Pixel art que trae la nostalgia de los 8 bits, con animaciones modernas hechas en GSAP.</p>
+        <div class="hero-meta">
+          <span class="tag">Entrega <b>sáb 31/10</b></span>
+          <span class="tag">3 semanas</span>
+          <span class="tag">Precio cerrado</span>
+          <span class="tag">2 pagos</span>
+        </div>
+      </div>
+      <div class="stage" id="hero-stage">
+        <canvas id="hero-cv" width="560" height="240" aria-label="Escena en pixel art: un auto rojo cruza una ciudad de noche"></canvas>
+        <div class="scan"></div>
+        <div class="stage-hud"><span>1UP 008</span><span>HI-SCORE 13.200</span><span>WORLD 10-26</span></div>
+        <div class="stage-title"><b id="hero-word">8-BIT WHEELS</b><span id="press">PRESS START</span></div>
+      </div>
+    </div>
+    <div class="facts">
+      <div class="fact card"><small>Precio total</small><span class="num" data-to="350000" data-pre="$ ">$ 350.000</span><p>En pesos, todo incluido</p></div>
+      <div class="fact card"><small>Pagos</small><span class="num">2 × 50 %</span><p>Al firmar y al entregar</p></div>
+      <div class="fact card"><small>Arranque</small><span class="num">13/10</span><p>Martes, después del feriado</p></div>
+      <div class="fact card"><small>Online</small><span class="num">31/10</span><p>Sitio y panel andando</p></div>
+    </div>
+  </section>
+
+  <!-- ============ PREVIEW ============ -->
+  <section id="preview" data-stage="PREVIEW">
+    <div class="sec-head rv">
+      <p class="eyebrow">Así se vería</p>
+      <h2>Su tienda, <em>en modo 8 bits</em></h2>
+      <p class="lead">Las maquetas de abajo están vivas: se pueden tocar los filtros, elegir la medida del Bitpad y agregar al pedido. Los productos y precios son de su catálogo actual, como ejemplo. El diseño final se ajusta con Santi en el primer hito.</p>
+    </div>
+
+    <div class="rv">
+      <div class="win">
+        <div class="win-bar"><i></i><i></i><i></i><span class="win-url">8bitwheels.com.ar</span></div>
+        <div class="scaler" data-w="960" data-h="560">
+          <div class="inner">
+            <div class="site">
+              <div class="s-nav">
+                <span class="s-logo"><i></i>8-BIT WHEELS</span>
+                <span class="s-links"><span>Catálogo</span><span>Calcos a medida</span><span>Novedades</span><span>Nosotros</span></span>
+                <span class="s-cart">PEDIDO · 2</span>
+              </div>
+              <div class="s-hero">
+                <canvas id="site-cv" width="480" height="156" aria-hidden="true"></canvas>
+                <div class="s-hero-txt">
+                  <small>Diecast · Argentina</small>
+                  <h4>TU COLECCIÓN,<br>OTRO NIVEL</h4>
+                  <p>Calcos, Bitpads y accesorios para exhibir y jugar con tus autos a escala. Envíos a todo el país.</p>
+                  <div class="s-hero-btns"><span class="btn">VER CATÁLOGO</span><span class="btn ghost">CALCOS A MEDIDA</span></div>
+                </div>
+              </div>
+              <div class="s-cats">
+                <div class="cart"><i class="cart-top"></i><canvas data-thumb="calco" width="32" height="14"></canvas><b>CALCOS</b><span>161 diseños</span></div>
+                <div class="cart"><i class="cart-top"></i><canvas data-thumb="bitpad" width="32" height="14"></canvas><b>BITPADS</b><span>4 medidas</span></div>
+                <div class="cart"><i class="cart-top"></i><canvas data-thumb="bitcard" width="32" height="14"></canvas><b>BITCARDS</b><span>Normal y Pro</span></div>
+                <div class="cart"><i class="cart-top"></i><canvas data-thumb="acrilex" width="32" height="14"></canvas><b>ACRILEX</b><span>Vitrinas</span></div>
+                <div class="cart"><i class="cart-top"></i><canvas data-thumb="logo" width="32" height="14"></canvas><b>DISEÑO</b><span>Logo profesional</span></div>
+              </div>
+              <div class="s-tick"><div id="tick">
+                <span>NUEVO · LEAKS DE LA SEMANA</span><span>★ LEGENDS TOUR 2026</span><span>★ ENVÍOS A TODO EL PAÍS</span><span>★ SNEAK PEEKS</span><span>★ CALCOS SUPREMAS</span>
+                <span>NUEVO · LEAKS DE LA SEMANA</span><span>★ LEGENDS TOUR 2026</span><span>★ ENVÍOS A TODO EL PAÍS</span><span>★ SNEAK PEEKS</span><span>★ CALCOS SUPREMAS</span>
+              </div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="cap"><b>Portada · computadora</b><span>Escena animada con GSAP, categorías como cartuchos y cinta de novedades.</span></p>
+    </div>
+
+    <div class="phones">
+      <!-- Catálogo -->
+      <div class="phone-col rv">
+        <div class="phone-hold"><div class="scaler" data-w="320" data-h="664"><div class="inner"><div class="phone"><div class="scr">
+          <div class="p-status"><span>9:41</span><span>●●●</span></div>
+          <div class="p-top"><span class="s-logo"><i></i>8-BIT WHEELS</span><button class="p-cart" type="button" aria-label="Pedido"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 3h4l1 3h15l-3 9H8L5 5H2zM8 17h2v2H8zm8 0h2v2h-2z"/></svg><em class="cart-n">2</em></button></div>
+          <div class="p-body">
+            <div class="p-search"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2h8v2H4v6h6v2H2zm8 2h2v6h-2zm2 6h2v2h-2zm2 2h2v2h-2z"/></svg>Buscar calcos, bitpads…</div>
+            <div class="chips" id="cat-chips">
+              <button class="chip" type="button" aria-pressed="true" data-f="all">TODO</button>
+              <button class="chip" type="button" aria-pressed="false" data-f="calco">CALCOS</button>
+              <button class="chip" type="button" aria-pressed="false" data-f="bitpad">BITPADS</button>
+              <button class="chip" type="button" aria-pressed="false" data-f="bitcard">BITCARDS</button>
+            </div>
+            <div class="grid2" id="cat-grid">
+              <div class="pc" data-c="calco"><canvas data-thumb="calco" width="24" height="24"></canvas><b>Calcos Batman #1</b><div class="row"><span class="num">$ 2.000</span><span class="add">+</span></div></div>
+              <div class="pc" data-c="bitpad"><canvas data-thumb="bitpad" width="24" height="24"></canvas><b>Bitpad Pro 30×23</b><div class="row"><span class="num">$ 15.000</span><span class="add">+</span></div></div>
+              <div class="pc" data-c="bitcard"><canvas data-thumb="bitcard" width="24" height="24"></canvas><b>Bit-Card</b><div class="row"><span class="num">$ 15.000</span><span class="add">+</span></div></div>
+              <div class="pc" data-c="calco"><canvas data-thumb="calco2" width="24" height="24"></canvas><b>Calcos 4×4 a medida</b><div class="row"><span class="num">$ 2.000</span><span class="add">+</span></div></div>
+              <div class="pc" data-c="bitpad" hidden><canvas data-thumb="bitpad" width="24" height="24"></canvas><b>Bitpad Pro 64×48,5</b><div class="row"><span class="num">$ 45.000</span><span class="add">+</span></div></div>
+              <div class="pc" data-c="calco" hidden><canvas data-thumb="calco" width="24" height="24"></canvas><b>Calcos Avengers #1</b><div class="row"><span class="num">$ 1.000</span><span class="add">+</span></div></div>
+            </div>
+            <div class="pager"><span>1</span><span>2</span><span>3</span><span>›</span></div>
+          </div>
+        </div></div></div></div></div>
+        <p class="cap"><b>Catálogo · celular</b><span>Filtros, búsqueda y páginas. Probá las categorías.</span></p>
+      </div>
+
+      <!-- Ficha -->
+      <div class="phone-col rv">
+        <div class="phone-hold"><div class="scaler" data-w="320" data-h="664"><div class="inner"><div class="phone"><div class="scr" id="ficha">
+          <div class="p-status"><span>9:41</span><span>●●●</span></div>
+          <div class="p-top"><span class="s-logo"><i></i>8-BIT WHEELS</span><button class="p-cart" type="button" aria-label="Pedido" id="ficha-cart"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 3h4l1 3h15l-3 9H8L5 5H2zM8 17h2v2H8zm8 0h2v2h-2z"/></svg><em class="cart-n">2</em></button></div>
+          <div class="p-body">
+            <div class="f-photo"><canvas data-thumb="bitpad" width="32" height="24"></canvas><div class="f-dots"><i></i><i></i><i></i></div></div>
+            <div class="f-name"><h5>BITPAD PRO</h5><span class="ok">EN STOCK</span></div>
+            <p class="f-desc">Pista impresa para exhibir y jugar con autos 1:64. Elegí la medida.</p>
+            <div class="sizes" id="sizes">
+              <button class="size" type="button" aria-pressed="true" data-p="15000">30 × 23 cm</button>
+              <button class="size" type="button" aria-pressed="false" data-p="25000">48,5 × 30 cm</button>
+              <button class="size" type="button" aria-pressed="false" data-p="45000">64 × 48,5 cm</button>
+              <button class="size" type="button" aria-pressed="false" data-p="70000">100 × 47 cm</button>
+            </div>
+            <div class="f-price"><small>Precio</small><span class="num" id="f-price">$ 15.000</span></div>
+            <div class="f-buy"><button class="btn" type="button" id="f-add">AGREGAR AL PEDIDO</button></div>
+          </div>
+        </div></div></div></div></div>
+        <p class="cap"><b>Producto · celular</b><span>Elegí una medida y agregalo: la moneda vuela al pedido.</span></p>
+      </div>
+
+      <!-- Pedido -->
+      <div class="phone-col rv">
+        <div class="phone-hold"><div class="scaler" data-w="320" data-h="664"><div class="inner"><div class="phone"><div class="scr">
+          <div class="p-status"><span>9:41</span><span>●●●</span></div>
+          <div class="p-top"><span class="s-logo"><i></i>TU PEDIDO</span><span class="lbl" id="o-count">3 PRODUCTOS</span></div>
+          <div class="p-body">
+            <div class="o-item"><canvas data-thumb="bitpad" width="24" height="24"></canvas><div><b>Bitpad Pro</b><span>30 × 23 cm · x1</span></div><span class="num">$ 15.000</span></div>
+            <div class="o-item"><canvas data-thumb="calco" width="24" height="24"></canvas><div><b>Calcos Batman #1</b><span>x2</span></div><span class="num">$ 4.000</span></div>
+            <div class="ship" role="radiogroup" aria-label="Entrega">
+              <label><input type="radio" name="ship" id="sh-1" checked>Correo Argentino<span>Según peso</span></label>
+              <label><input type="radio" name="ship" id="sh-2">Moto mensajería<span>Según zona</span></label>
+              <label><input type="radio" name="ship" id="sh-3">Retiro en persona<span>Sin costo</span></label>
+            </div>
+            <div class="o-tot"><small>Total</small><span class="num">$ 19.000</span></div>
+            <div class="o-buy"><span class="btn wa">ENVIAR POR WHATSAPP</span><p class="o-note">El pedido llega escrito al WhatsApp de 8bit Wheels.<br>No hay pago online: se cierra en la charla.</p></div>
+          </div>
+        </div></div></div></div></div>
+        <p class="cap"><b>Pedido · celular</b><span>Carrito con envío y pedido armado por WhatsApp.</span></p>
+      </div>
+    </div>
+
+    <div class="rv" style="margin-top:56px">
+      <div class="win">
+        <div class="win-bar"><i></i><i></i><i></i><span class="win-url">8bitwheels.com.ar/panel</span></div>
+        <div class="scaler" data-w="960" data-h="560">
+          <div class="inner">
+            <div class="adm">
+              <div class="adm-side" role="tablist" aria-label="Secciones del panel">
+                <span class="s-logo"><i></i>PANEL</span>
+                <button type="button" role="tab" aria-selected="true" data-v="v-prod">Productos</button>
+                <button type="button" role="tab" aria-selected="false" data-v="v-ped">Pedidos <em>3</em></button>
+                <button type="button" role="tab" aria-selected="false" data-v="v-port">Portada</button>
+                <button type="button" role="tab" aria-selected="false" data-v="v-prod">Categorías</button>
+                <button type="button" role="tab" aria-selected="false" data-v="v-prod">Ajustes</button>
+                <span class="who"><i>SM</i>Santiago Meza</span>
+              </div>
+              <div class="adm-main" id="v-prod">
+                <div class="adm-head"><h5>PRODUCTOS</h5><span class="btn">+ NUEVO PRODUCTO</span></div>
+                <div class="kpis">
+                  <div class="kpi"><small>Publicados</small><span class="num">172</span></div>
+                  <div class="kpi"><small>Sin stock</small><span class="num" style="color:var(--red)">9</span></div>
+                  <div class="kpi"><small>Pedidos semana</small><span class="num" style="color:var(--gold)">14</span></div>
+                  <div class="kpi"><small>Más visto</small><span class="num" style="color:var(--cyan)">BITPAD</span></div>
+                </div>
+                <div class="tbl">
+                  <div class="tr"><span></span><span>PRODUCTO</span><span>CATEGORÍA</span><span>PRECIO</span><span>STOCK</span><span>VISIBLE</span></div>
+                  <div class="tr"><canvas data-thumb="bitpad" width="20" height="20"></canvas><b>Bitpad Pro 30×23</b><span>Bitpads</span><span class="num">$ 15.000</span><span class="pill g">12 U.</span><span class="sw"></span></div>
+                  <div class="tr"><canvas data-thumb="calco" width="20" height="20"></canvas><b>Calcos Batman #1</b><span>Calcos estándar</span><span class="num">$ 2.000</span><span class="pill y">3 U.</span><span class="sw"></span></div>
+                  <div class="tr"><canvas data-thumb="bitcard" width="20" height="20"></canvas><b>Bit-Card Pro</b><span>Bitcards</span><span class="num">$ 15.000</span><span class="pill r">SIN STOCK</span><span class="sw off"></span></div>
+                  <div class="tr"><canvas data-thumb="acrilex" width="20" height="20"></canvas><b>Acrilex 1:64</b><span>Acrilex</span><span class="num">$ 9.000</span><span class="pill g">20 U.</span><span class="sw"></span></div>
+                </div>
+              </div>
+              <div class="adm-main" id="v-ped" hidden>
+                <div class="adm-head"><h5>PEDIDOS</h5><span class="btn">EXPORTAR</span></div>
+                <div class="tbl">
+                  <div class="tr"><span></span><span>CLIENTE</span><span>ENTREGA</span><span>TOTAL</span><span>ESTADO</span><span>FECHA</span></div>
+                  <div class="tr"><canvas data-thumb="bitpad" width="20" height="20"></canvas><b>Martín R.</b><span>Correo Argentino</span><span class="num">$ 19.000</span><span class="pill c">NUEVO</span><span>06/10</span></div>
+                  <div class="tr"><canvas data-thumb="calco2" width="20" height="20"></canvas><b>Lucía F.</b><span>Retiro</span><span class="num">$ 6.000</span><span class="pill y">RESPONDIDO</span><span>05/10</span></div>
+                  <div class="tr"><canvas data-thumb="acrilex" width="20" height="20"></canvas><b>Diego P.</b><span>Moto</span><span class="num">$ 45.000</span><span class="pill g">PAGADO</span><span>04/10</span></div>
+                  <div class="tr"><canvas data-thumb="logo" width="20" height="20"></canvas><b>Garage Sur</b><span>Logo a medida</span><span class="num">$ 150.000</span><span class="pill g">PAGADO</span><span>02/10</span></div>
+                </div>
+                <p class="fine">Nombres de ejemplo. Cada pedido que sale del carrito queda guardado acá, con su estado.</p>
+              </div>
+              <div class="adm-main" id="v-port" hidden>
+                <div class="adm-head"><h5>PORTADA</h5><span class="btn">GUARDAR</span></div>
+                <div class="tbl">
+                  <div class="tr"><span></span><span>BLOQUE</span><span>TIPO</span><span>ORDEN</span><span>ESTADO</span><span>VISIBLE</span></div>
+                  <div class="tr"><canvas data-thumb="logo" width="20" height="20"></canvas><b>Escena y título</b><span>Portada</span><span class="num">1</span><span class="pill g">ACTIVO</span><span class="sw"></span></div>
+                  <div class="tr"><canvas data-thumb="calco2" width="20" height="20"></canvas><b>Leaks de la semana</b><span>Novedades</span><span class="num">2</span><span class="pill c">NUEVO</span><span class="sw"></span></div>
+                  <div class="tr"><canvas data-thumb="bitpad" width="20" height="20"></canvas><b>Destacados</b><span>Productos</span><span class="num">3</span><span class="pill g">ACTIVO</span><span class="sw"></span></div>
+                  <div class="tr"><canvas data-thumb="bitcard" width="20" height="20"></canvas><b>Legends Tour 2026</b><span>Evento</span><span class="num">4</span><span class="pill y">BORRADOR</span><span class="sw off"></span></div>
+                </div>
+                <p class="fine">La cinta de novedades y los bloques de la portada se editan sin tocar código.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="cap"><b>Panel · computadora y celular</b><span>Tocá Productos, Pedidos o Portada en la barra lateral.</span></p>
+    </div>
+  </section>
+
+  <!-- ============ GSAP ============ -->
+  <section id="animaciones" data-stage="ANIMACIÓN">
+    <div class="sec-head rv">
+      <p class="eyebrow">Movimiento con GSAP</p>
+      <h2>Nostalgia que <em>se mueve fluido</em></h2>
+      <p class="lead">El truco es mezclar dos ritmos: pasos cortados, como en una consola de 8 bits, para lo que es decoración; y movimiento suave a 60 cuadros para todo lo que se toca. Estas son las seis animaciones del sitio. Cada una se puede repetir.</p>
+    </div>
+    <div class="fx">
+      <div class="fx-card card rv"><div class="fx-stage"><div class="boot" id="fx-boot"></div></div><h3>Pantalla de arranque</h3><p>La primera visita abre como una consola que enciende. Dura menos de un segundo y no vuelve a aparecer.</p><button class="btn" type="button" data-fx="boot">REPETIR</button></div>
+      <div class="fx-card card rv"><div class="fx-stage"><canvas id="fx-car" width="200" height="80" style="width:100%;height:100%" aria-hidden="true"></canvas></div><h3>Auto en la portada</h3><p>Un auto cruza la ciudad con fondo en capas. Más rápido cuando se baja con el scroll.</p><button class="btn" type="button" data-fx="car">ACELERAR</button></div>
+      <div class="fx-card card rv"><div class="fx-stage"><div class="blocks" id="fx-blocks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><h3>Productos por pasos</h3><p>Las tarjetas del catálogo aparecen en escalera, cortadas en cuadros como un sprite.</p><button class="btn" type="button" data-fx="blocks">REPETIR</button></div>
+      <div class="fx-card card rv"><div class="fx-stage" id="fx-coin-stage"><div class="mini-prod"><canvas data-thumb="calco" width="16" height="16"></canvas><b>CALCOS<br>$ 2.000</b></div><span class="mini-cart"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 3h4l1 3h15l-3 9H8L5 5H2zM8 17h2v2H8zm8 0h2v2h-2z"/></svg><em id="fx-coin-n">0</em></span></div><h3>Moneda al pedido</h3><p>Al agregar un producto, una moneda salta al carrito y suma +1, como en los juegos de plataforma.</p><button class="btn" type="button" data-fx="coin">AGREGAR</button></div>
+      <div class="fx-card card rv"><div class="fx-stage"><div class="page-a" id="fx-page">CATÁLOGO</div><div class="curtain" id="fx-curtain"></div></div><h3>Cambio de página</h3><p>Entre secciones, una cortina de bloques tapa y destapa la pantalla. Rápida, para no hacer esperar.</p><button class="btn" type="button" data-fx="curtain">CAMBIAR</button></div>
+      <div class="fx-card card rv"><div class="fx-stage"><div class="scram" id="fx-scram">CALCOS SUPREMAS</div></div><h3>Títulos que se arman</h3><p>Los títulos se arman letra por letra con caracteres al azar, como un código que se descifra.</p><button class="btn" type="button" data-fx="scram">REPETIR</button></div>
+    </div>
+  </section>
+
+  <!-- ============ IDENTIDAD ============ -->
+  <section id="identidad" data-stage="IDENTIDAD">
+    <div class="sec-head rv">
+      <p class="eyebrow">Sistema visual</p>
+      <h2>Pixel por fuera, <em>moderno por dentro</em></h2>
+      <p class="lead">El pixel art va donde suma personalidad: la marca, las categorías, los íconos y la escena de portada. Las fotos de producto, los precios y los botones quedan limpios y grandes, para comprar rápido desde el celular.</p>
+    </div>
+    <div class="idgrid">
+      <div class="card rv">
+        <div class="swatches">
+          <div class="swatch"><i style="background:var(--bg)"></i><b>Noche</b><span>#0C0B16</span></div>
+          <div class="swatch"><i style="background:var(--red)"></i><b>Rojo 1UP</b><span>#FF4F6E</span></div>
+          <div class="swatch"><i style="background:var(--gold)"></i><b>Moneda</b><span>#FFC83D</span></div>
+          <div class="swatch"><i style="background:var(--cyan)"></i><b>Cian CRT</b><span>#46DDF7</span></div>
+        </div>
+      </div>
+      <div class="card rv">
+        <div class="types">
+          <div class="type-row"><small>Títulos</small><span class="t1">PRESS START</span></div>
+          <div class="type-row"><small>Interfaz</small><span class="t2">Bitpad Pro · 48,5 × 30 cm</span></div>
+          <div class="type-row"><small>Precios</small><span class="t3">$ 25.000</span></div>
+        </div>
+      </div>
+      <div class="card idnote rv">
+        <div><small>Grilla de 8 px</small><p>Todo mide múltiplos de 8, como los sprites de una consola. Por eso los bordes, márgenes y textos quedan alineados al pixel.</p></div>
+        <div><small>La marca de Santi</small><p>Se respeta su logo actual. Lo que se suma es el universo alrededor: escena, cartuchos de categoría e íconos propios.</p></div>
+        <div><small>Rápido en el celular</small><p>El pixel art se dibuja con código, sin imágenes pesadas. La portada carga liviana aunque llegue desde Instagram.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ALCANCE ============ -->
+  <section id="alcance" data-stage="ALCANCE">
+    <div class="sec-head rv">
+      <p class="eyebrow">Alcance</p>
+      <h2>Qué incluye <em>el sitio</em></h2>
+      <p class="lead">La misma base que funciona en Fan Wheels, adaptada a lo que vende 8bit Wheels y más liviana: sin cuentas de clientes ni red social, con todo lo que hace falta para vender por WhatsApp.</p>
+    </div>
+    <div class="scope">
+      <div class="card scope-col rv">
+        <h3><i style="background:var(--red)"></i>Sitio público</h3>
+        <div class="li"><div><b>Portada animada</b><p>Escena de pixel art con GSAP, destacados y cinta de leaks y sneak peeks.</p></div></div>
+        <div class="li"><div><b>Catálogo</b><p>Calcos estándar, calcos supremas, Bitpads, Bitcards, Acrilex, diseño y otros. Búsqueda, filtros y páginas.</p></div></div>
+        <div class="li"><div><b>Ficha de producto</b><p>Hasta seis fotos, medidas o variantes con su precio, stock y productos relacionados.</p></div></div>
+        <div class="li"><div><b>Pedido por WhatsApp</b><p>Carrito con forma de entrega: Correo Argentino, moto o retiro. El mensaje llega armado.</p></div></div>
+        <div class="li"><div><b>Pedidos a medida</b><p>Formulario para calcos personalizadas y logos, con una imagen de referencia.</p></div></div>
+        <div class="li"><div><b>Nosotros y contacto</b><p>Quién es Santi, eventos como el Legends Tour, Instagram y WhatsApp.</p></div></div>
+      </div>
+      <div class="card scope-col rv">
+        <h3><i style="background:var(--cyan)"></i>Panel privado</h3>
+        <div class="li"><div><b>Ingreso con usuario y contraseña</b><p>En una dirección aparte. El sitio público no enlaza nunca al panel.</p></div></div>
+        <div class="li"><div><b>Productos</b><p>Alta y edición desde el celular: fotos, precio, stock, medidas, destacado y ocultar.</p></div></div>
+        <div class="li"><div><b>Categorías</b><p>Crear, renombrar y ordenar. El orden del panel es el orden del catálogo.</p></div></div>
+        <div class="li"><div><b>Pedidos</b><p>Cada pedido del carrito queda guardado con su estado: nuevo, respondido, pagado, enviado.</p></div></div>
+        <div class="li"><div><b>Portada y novedades</b><p>Cambiar destacados, textos y la cinta de novedades sin tocar código.</p></div></div>
+        <div class="li"><div><b>Ajustes</b><p>Número de WhatsApp, formas de entrega y textos generales.</p></div></div>
+      </div>
+      <div class="card scope-extra rv">
+        <div><small>Migración</small><p>Se pasan los productos de Kyte con sus fotos, precios y categorías. Santi no tiene que volver a cargar nada.</p></div>
+        <div><small>Compartir</small><p>Vista previa con imagen al pegar el link en WhatsApp o Instagram, y SEO básico para Google.</p></div>
+        <div><small>Celular primero</small><p>Pensado para el tráfico que llega desde Instagram: botones de 44 px o más y fotos livianas.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRESUPUESTO ============ -->
+  <section id="presupuesto" data-stage="PRESUPUESTO">
+    <div class="sec-head rv">
+      <p class="eyebrow">Presupuesto</p>
+      <h2>Un precio, <em>dos pagos</em></h2>
+      <p class="lead">Todo lo de esta propuesta por un precio cerrado en pesos. Si alguna etapa lleva más horas de las estimadas, no se cobran.</p>
+    </div>
+    <div class="price-grid">
+      <div class="card price rv">
+        <div class="price-top"><div><small>Catálogo y panel</small><div class="price-big num"><small>$</small><span data-to="350000">350.000</span></div></div><span class="st okk">PRECIO CERRADO</span></div>
+        <p class="price-sub">3 semanas · 35 horas estimadas · del 13/10 al 31/10</p>
+        <ul class="incl">
+          <li>Diseño 8-bit y pixel art propio de la marca</li>
+          <li>Portada con animaciones GSAP</li>
+          <li>Catálogo con búsqueda, filtros y páginas</li>
+          <li>Ficha con medidas, carrito y pedido por WhatsApp</li>
+          <li>Pedidos a medida de calcos y logos</li>
+          <li>Panel para productos, pedidos, portada y ajustes</li>
+          <li>Migración del catálogo de Kyte y puesta online</li>
+          <li>30 días de correcciones sin cargo después de la entrega</li>
+        </ul>
+        <div class="pays">
+          <div class="pay"><small>50 % · anticipo</small><span class="num">$ 175.000</span><span>Al firmar, hasta el lun 12/10</span></div>
+          <div class="pay"><small>50 % · saldo</small><span class="num">$ 175.000</span><span>Entrega final, sáb 31/10</span></div>
+        </div>
+      </div>
+      <div class="side-stack">
+        <div class="card maint rv">
+          <div class="maint-h"><div><small>Servidor y mantenimiento</small><h3 style="margin-top:8px">Por mes</h3></div><span class="num">$ 40.000<span> /mes</span></span></div>
+          <div class="mrow"><span>Servidor, base de datos y fotos</span><span class="num">$ 25.000</span></div>
+          <div class="mrow"><span>Soporte y ajustes de Hako Studio</span><span class="num">$ 15.000</span></div>
+          <div class="mrow"><span>Copia de seguridad diaria</span><b>Incluida</b></div>
+          <div class="mrow"><span>Noviembre</span><b style="color:var(--green)">Bonificado</b></div>
+          <p class="fine">Se cobra desde diciembre de 2026, del 1 al 10 de cada mes. La parte de servidor cubre servicios de terceros, como Vercel y Supabase. Si su costo sube, se avisa antes de ajustar.</p>
+        </div>
+        <div class="card methods rv">
+          <small>Medios de pago</small>
+          <div class="meth"><i>$</i><div><b>Efectivo</b><p>En mano, en pesos. Se entrega recibo firmado en el momento.</p></div></div>
+          <div class="meth"><i>CBU</i><div><b>Transferencia bancaria</b><p>En pesos. El CBU y el alias se mandan por WhatsApp con cada cobro.</p></div></div>
+          <div class="meth"><i>USDT</i><div><b>USDT por Lemon</b><p>Al dólar blue venta de DolarHoy del día del pago. La red se indica en cada cobro.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card extras rv">
+      <div class="extras-h"><small>Para sumar después</small><span class="fine">Precios estimados. Se confirman al momento de pedirlos.</span></div>
+      <div class="ex-grid">
+        <div class="ex"><b>Pago online</b><p>Cobrar con Mercado Pago dentro del sitio, sin pasar por WhatsApp.</p><span class="num">$ 90.000</span><span>Más la comisión de Mercado Pago</span></div>
+        <div class="ex"><b>Cotizador de calcos</b><p>El cliente elige medida y cantidad, sube su diseño y ve el precio al instante.</p><span class="num">$ 70.000</span><span>Con las tarifas que defina Santi</span></div>
+        <div class="ex"><b>Cuentas de clientes</b><p>Ingreso para compradores, historial de pedidos y lista de deseos.</p><span class="num">$ 120.000</span><span>Como en Fan Wheels</span></div>
+        <div class="ex"><b>Fotos con IA</b><p>Fotos de producto en escenas para el catálogo y las redes, hechas por Hako.</p><span class="num">A cotizar</span><span>Según cantidad de productos</span></div>
+      </div>
+    </div>
+
+    <div class="card hours rv">
+      <small>Detalle de horas por etapa</small>
+      <div class="hours-scroll" style="margin-top:16px">
+        <table>
+          <thead><tr><th>Etapa</th><th class="n">Horas</th><th class="n">Pesos</th></tr></thead>
+          <tbody>
+            <tr><td><b>Diseño 8-bit</b><span>Sistema visual, pixel art de la marca y de las categorías</span></td><td class="n">6</td><td class="n">60.000</td></tr>
+            <tr><td><b>Portada animada</b><span>Escena con GSAP, arranque, destacados y novedades</span></td><td class="n">6</td><td class="n">60.000</td></tr>
+            <tr><td><b>Catálogo</b><span>Categorías, búsqueda, filtros y páginas</span></td><td class="n">5</td><td class="n">50.000</td></tr>
+            <tr><td><b>Ficha y pedido</b><span>Fotos, medidas, carrito y pedido por WhatsApp</span></td><td class="n">4</td><td class="n">40.000</td></tr>
+            <tr><td><b>Pedidos a medida</b><span>Calcos personalizadas y logos, con imagen de referencia</span></td><td class="n">2</td><td class="n">20.000</td></tr>
+            <tr><td><b>Panel de productos</b><span>Alta, fotos, precios, stock, medidas y categorías</span></td><td class="n">6</td><td class="n">60.000</td></tr>
+            <tr><td><b>Panel de pedidos y portada</b><span>Estados de pedidos, novedades y ajustes</span></td><td class="n">3</td><td class="n">30.000</td></tr>
+            <tr><td><b>Migración y puesta online</b><span>Catálogo de Kyte, prueba en celulares y publicación</span></td><td class="n">3</td><td class="n">30.000</td></tr>
+            <tr class="tot"><td><b>Total</b><span>A $ 10.000 la hora</span></td><td class="n">35</td><td class="n">350.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HITOS ============ -->
+  <section id="hitos" data-stage="HITOS">
+    <div class="sec-head rv">
+      <p class="eyebrow">Hitos, tiempos y costos</p>
+      <h2>Qué se entrega, <em>cuándo y cuánto</em></h2>
+      <p class="lead">Tres niveles de una semana cada uno. Cada viernes hay demo con un link para probar lo hecho. Los pagos están atados a entregas concretas.</p>
+    </div>
+    <div class="road">
+      <div class="ms ms-pay rv"><span class="ms-dot">0</span><div class="card ms-card">
+        <div><div class="ms-when"><span class="lbl">Hito 0</span><span class="lbl">Hasta el lun 12/10</span></div><h3>Aprobación y material</h3><p>Firma de esta propuesta, anticipo no reembolsable, logo en alta y acceso al catálogo de Kyte para migrarlo.</p><p class="appr"><b>Aprueba Santi:</b> la propuesta.</p></div>
+        <div class="ms-amt"><span class="num">$ 175.000</span><span>50 % · anticipo</span></div>
+      </div></div>
+      <div class="ms rv"><span class="ms-dot">1</span><div class="card ms-card">
+        <div><div class="ms-when"><span class="lbl">Hito 1 · Nivel 1</span><span class="lbl">13/10 al 17/10 · 12 h</span></div><h3>Diseño 8-bit y portada</h3><p>Sistema visual, pixel art de la marca y de las categorías, portada animada con GSAP y pantalla de arranque. Demo el viernes 16/10.</p><p class="appr"><b>Aprueba Santi:</b> el diseño y la portada en el celular.</p></div>
+        <div class="ms-amt"><span class="num">—</span><span>Sin pago</span></div>
+      </div></div>
+      <div class="ms rv"><span class="ms-dot">2</span><div class="card ms-card">
+        <div><div class="ms-when"><span class="lbl">Hito 2 · Nivel 2</span><span class="lbl">19/10 al 24/10 · 17 h</span></div><h3>Catálogo, pedido y panel</h3><p>Catálogo con filtros, ficha con medidas, carrito y pedido por WhatsApp, pedidos a medida y panel de productos. Demo el viernes 23/10.</p><p class="appr"><b>Aprueba Santi:</b> un pedido de prueba de punta a punta.</p></div>
+        <div class="ms-amt"><span class="num">—</span><span>Sin pago</span></div>
+      </div></div>
+      <div class="ms ms-pay rv"><span class="ms-dot">3</span><div class="card ms-card">
+        <div><div class="ms-when"><span class="lbl">Hito 3 · Nivel final</span><span class="lbl">26/10 al sáb 31/10 · 6 h</span></div><h3>Migración y sitio online</h3><p>Panel de pedidos y portada, catálogo de Kyte cargado, prueba en celulares, capacitación por videollamada y sitio publicado. Desde ese día, 30 días de correcciones sin cargo.</p><p class="appr"><b>Aprueba Santi:</b> la entrega final.</p></div>
+        <div class="ms-amt"><span class="num">$ 175.000</span><span>50 % · saldo</span></div>
+      </div></div>
+      <div class="ms rv"><span class="ms-dot">+</span><div class="card ms-card">
+        <div><div class="ms-when"><span class="lbl">Después</span><span class="lbl">Desde diciembre, del 1 al 10</span></div><h3>Mantenimiento</h3><p>$ 25.000 de servidor, base de datos y fotos, y $ 15.000 de soporte y ajustes de Hako Studio. Noviembre bonificado.</p></div>
+        <div class="ms-amt"><span class="num">$ 40.000</span><span>por mes</span></div>
+      </div></div>
+    </div>
+    <div class="total-bar rv"><div><b>TOTAL DEL PROYECTO</b><br><span>35 horas estimadas · 3 semanas · precio cerrado</span></div><span class="num">$ 350.000</span></div>
+  </section>
+
+  <!-- ============ PAUTAS ============ -->
+  <section id="pautas" data-stage="REGLAS">
+    <div class="sec-head rv">
+      <p class="eyebrow">Pautas de trabajo</p>
+      <h2>Cómo <em>trabajamos</em></h2>
+    </div>
+    <div class="rules">
+      <div class="card rule rv"><span class="k"><i>01</i><small>Comunicación</small></span><b>Un grupo de WhatsApp</b><p>Con Santiago Meza como referente de 8bit Wheels. Respondemos dentro de las 24 h hábiles.</p></div>
+      <div class="card rule rv"><span class="k"><i>02</i><small>Avance</small></span><b>Demo todos los viernes</b><p>Un link al sitio de prueba para ver y probar lo hecho en la semana.</p></div>
+      <div class="card rule rv"><span class="k"><i>03</i><small>Revisiones</small></span><b>Dos rondas por hito</b><p>Incluidas en el precio. Los pedidos se juntan en una lista y se resuelven juntos.</p></div>
+      <div class="card rule rv"><span class="k"><i>04</i><small>Aprobaciones</small></span><b>3 días hábiles</b><p>Para aprobar cada hito. Sin comentarios en ese plazo, el hito se da por aprobado.</p></div>
+      <div class="card rule rv"><span class="k"><i>05</i><small>Cambios</small></span><b>Se cotizan antes</b><p>Lo que no está en la propuesta se presupuesta aparte y se hace solo con el visto bueno de 8bit Wheels.</p></div>
+      <div class="card rule rv"><span class="k"><i>06</i><small>Fechas</small></span><b>Dependen de los datos</b><p>Si el logo, el acceso a Kyte o las respuestas llegan tarde, las fechas se corren lo mismo.</p></div>
+      <div class="card rule rv"><span class="k"><i>07</i><small>Datos</small></span><b>Son de 8bit Wheels</b><p>Productos y pedidos se pueden exportar en cualquier momento, con acceso restringido y copia diaria.</p></div>
+      <div class="card rule rv"><span class="k"><i>08</i><small>No incluye</small></span><b>Otros costos de terceros</b><p>APIs externas, mensajes de WhatsApp, dominio propio y la producción de fotos. Los servicios de terceros del sitio van en el mantenimiento.</p></div>
+      <div class="card rule rv"><span class="k"><i>09</i><small>Validez</small></span><b>Hasta el 12/10/2026</b><p>El precio y la entrega del 31/10 se mantienen arrancando el martes 13 de octubre.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ CANCELACIÓN ============ -->
+  <section id="cancelacion" data-stage="REGLAS">
+    <div class="sec-head rv">
+      <p class="eyebrow">Cancelación</p>
+      <h2>Si hay que frenar, <em>reglas claras</em></h2>
+      <p class="lead">El proyecto arranca el martes 13 de octubre. Cualquiera de las dos partes puede cancelarlo avisando por escrito, por mail o por el grupo de WhatsApp. Esto es lo que pasa en cada caso.</p>
+    </div>
+    <div class="rules">
+      <div class="card rule rv"><small>Anticipo</small><b>Es una seña</b><p>El 50 % ($ 175.000) se paga al firmar como seña y se toma a cuenta del precio. Si 8bit Wheels cancela, la seña queda para Hako Studio.</p><span class="art">Arts. 1059 y 1060 CCyC · seña</span></div>
+      <div class="card rule rv"><small>Antes del 13/10</small><b>Se pierde la seña</b><p>Si 8bit Wheels cancela después de firmar y antes de arrancar, no debe nada más, pero pierde la seña a favor de Hako Studio.</p><span class="art">Art. 1059 CCyC · quien entregó la seña la pierde</span></div>
+      <div class="card rule rv"><small>Desde el 13/10</small><b>Se paga lo hecho</b><p>Se cobran los hitos terminados y las horas del hito en curso, a $ 10.000 la hora, descontando lo ya pagado. El anticipo nunca se devuelve.</p><span class="art">Art. 1261 CCyC · desistimiento del comitente</span></div>
+      <div class="card rule rv"><small>Si cancela Hako Studio</small><b>8bit Wheels no pierde nada</b><p>Si Hako Studio deja el proyecto, devuelve la plata de todo lo que no llegó a entregar, anticipo incluido. Y 8bit Wheels se queda con todo lo hecho hasta ese día: código, diseños y datos.</p><span class="art">Art. 1080 CCyC · restitución</span></div>
+      <div class="card rule rv"><small>Pagos atrasados</small><b>Se frena el trabajo</b><p>Si un pago del proyecto se atrasa más de 7 días, o la cuota no se paga del 1 al 10 del mes, el trabajo se pausa hasta regularizarlo.</p><span class="art">Arts. 886 y 1031 CCyC · mora y suspensión</span></div>
+      <div class="card rule rv"><small>Pausas</small><b>Hasta 30 días</b><p>El proyecto se puede pausar sin costo. Después de 30 días sin respuesta, las fechas se reprograman según la agenda.</p><span class="art">Arts. 961 y 1031 CCyC · buena fe</span></div>
+      <div class="card rule rv"><small>Mantenimiento</small><b>Se deja con 30 días de aviso</b><p>Sin plazo mínimo. Se entrega toda la información en Excel; si quieren seguir usando el sitio, pasa a una cuenta propia de 8bit Wheels y pagan ellos el servidor.</p><span class="art">Arts. 1011 y 1077 CCyC · preaviso</span></div>
+      <div class="card rule rv"><small>Propiedad</small><b>Al pagar el total</b><p>Con el saldo pagado, el sitio es de 8bit Wheels. Mientras tanto, el código queda en manos de Hako Studio.</p><span class="art">Leyes 11.723 y 25.036 · software</span></div>
+      <div class="card rule rv"><small>Datos y terceros</small><b>Los datos siempre se entregan</b><p>La información cargada nunca queda retenida. Lo pagado a servicios de terceros por meses ya usados no se devuelve.</p><span class="art">Ley 25.326 · datos personales</span></div>
+    </div>
+    <p class="law-note rv">Esta propuesta firmada es un contrato de obra regido por el Código Civil y Comercial de la Nación (arts. 1251 a 1261). El anticipo es una seña (arts. 1059 y 1060). Ante un incumplimiento, se intima por escrito con 15 días para cumplir (arts. 1087 a 1089). La firma de esta página es una firma electrónica (Ley 25.506). Jurisdicción: tribunales ordinarios de la Ciudad Autónoma de Buenos Aires.<br><span class="law-by">Asesoramiento legal: Estudio Renó.</span></p>
+  </section>
+
+  <!-- ============ NECESIDADES ============ -->
+  <section data-stage="ARRANQUE">
+    <div class="sec-head rv">
+      <p class="eyebrow">De parte de 8bit Wheels</p>
+      <h2>Lo que hace falta <em>para arrancar</em></h2>
+    </div>
+    <div class="needs">
+      <div class="card need rv"><i>LOGO</i><b>Logo en alta</b><p>En vector (AI, SVG o PDF) o en PNG grande con fondo transparente.</p></div>
+      <div class="card need rv"><i>KYTE</i><b>Catálogo actual</b><p>Acceso o exportación de Kyte para pasar productos, fotos y precios.</p></div>
+      <div class="card need rv"><i>FOTO</i><b>Fotos propias</b><p>De productos destacados, del local y de eventos como el Legends Tour.</p></div>
+      <div class="card need rv"><i>WA</i><b>WhatsApp y envíos</b><p>El número que recibe los pedidos y cómo se cobra cada forma de entrega.</p></div>
+    </div>
+  </section>
+
+  <section id="hablemos" data-stage="ARRANQUE">
+    <div class="card talk rv">
+      <i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5h16v15H4zm2 6v7h12v-7zM7 2h2v4H7zm8 0h2v4h-2z"/></svg></i>
+      <div><small>¿Dudas antes de firmar?</small><b>Hablemos 30 minutos por Google Meet</b><p>Elegí el día y la hora que te queden cómodos. Revisamos la propuesta juntos y respondemos todo antes de arrancar.</p></div>
+      <a class="btn" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener">ELEGIR HORARIO</a>
+    </div>
+  </section>
+
+  <!-- ============ FIRMA ============ -->
+  <section id="aceptacion" data-stage="FIRMA">
+    <div class="sec-head rv">
+      <p class="eyebrow">Aceptación</p>
+      <h2>Firmá y <em>arrancamos</em></h2>
+      <p class="lead">Al firmar, 8bit Wheels acepta el alcance, el precio de $ 350.000, los dos pagos, el mantenimiento, las pautas de trabajo y las condiciones de cancelación de esta propuesta, incluido que el anticipo no se devuelve.</p>
+    </div>
+    <div class="sign-grid">
+      <form class="card sign rv" id="sign-form" novalidate>
+        <div class="sign-head"><b>Por 8bit Wheels</b><span class="st" id="sign-state">PENDIENTE</span></div>
+        <div class="f-row">
+          <label class="fld" for="s-name">Nombre y apellido<input id="s-name" type="text" autocomplete="name" placeholder="Santiago Meza"></label>
+          <label class="fld" for="s-role">Cargo<input id="s-role" type="text" placeholder="Titular"></label>
+        </div>
+        <div class="f-row">
+          <label class="fld" for="s-doc">DNI o CUIT<input id="s-doc" type="text" inputmode="numeric" placeholder="Sin puntos ni guiones"></label>
+          <label class="fld" for="s-date">Fecha<input id="s-date" type="text" inputmode="numeric" placeholder="dd/mm/aaaa"></label>
+        </div>
+        <div class="pad-wrap">
+          <div class="pad-top"><span>FIRMA</span><button type="button" class="linkbtn" id="s-clear">BORRAR</button></div>
+          <canvas id="s-pad" aria-label="Espacio para firmar con el dedo o el mouse"></canvas>
+          <span class="pad-hint" id="s-hint">Firmá acá con el dedo o el mouse</span>
+        </div>
+        <label class="check" for="s-ok"><input id="s-ok" type="checkbox"><span>Leí y acepto la propuesta: alcance, precio, pagos, mantenimiento, pautas de trabajo y condiciones de cancelación.</span></label>
+        <p class="err" id="s-err" hidden></p>
+        <button type="submit" class="btn" id="s-submit">ACEPTAR PRESUPUESTO</button>
+        <div class="done" id="s-done" hidden>
+          <span class="stamp">ACEPTADO</span>
+          <p id="s-summary"></p>
+          <p>Último paso: tocá el botón para mandarle la aceptación a Lucas por WhatsApp. El mensaje ya está escrito.</p>
+          <a class="btn wa" id="s-wa" href="https://wa.me/5491152400334" target="_blank" rel="noopener">AVISAR A LUCAS POR WHATSAPP</a>
+        </div>
+      </form>
+      <div class="card sign rv">
+        <div class="sign-head"><b>Por Hako Studio</b><span class="st okk">FIRMADO</span></div>
+        <div class="sig-hako">Lucas Benítez</div>
+        <dl class="sig-data">
+          <div><dt>Aclaración</dt><dd>Lucas Benítez</dd></div>
+          <div><dt>Cargo</dt><dd>Fundador, Hako Studio</dd></div>
+          <div><dt>Fecha</dt><dd>07/10/2026</dd></div>
+        </dl>
+        <div class="sum-list">
+          <div><span>Proyecto</span><b class="num" style="font-size:22px">$ 350.000</b></div>
+          <div><span>Anticipo al firmar</span><b class="num" style="font-size:22px">$ 175.000</b></div>
+          <div><span>Saldo a la entrega</span><b class="num" style="font-size:22px">$ 175.000</b></div>
+          <div><span>Mantenimiento</span><b class="num" style="font-size:22px">$ 40.000 / mes</b></div>
+          <div><span>Primera cuota</span><b>Diciembre 2026, del 1 al 10</b></div>
+          <div><span>Entrega final</span><b>31/10/2026</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Catálogo 8bit Wheels · octubre de 2026 · Una propuesta de Hako Studio</span>
+    <a href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener">Agendar una llamada · 30 min por Meet</a>
+    <span class="hako">Desarrollado por <a href="https://instagram.com/hako.std" target="_blank" rel="noopener">箱.</a></span>
+  </footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var G = window.gsap, anim = !!G && !reduce;
+  var C = {bg:'#0C0B16',night:'#08070F',panel:'#15132C',p2:'#1D1A3B',line:'#34306A',l2:'#4A4590',ink:'#F4F1E6',dim:'#ADA8D0',red:'#FF4F6E',redd:'#B3203C',cyan:'#46DDF7',gold:'#FFC83D',goldd:'#C9901A',green:'#5DE08E',k:'#05040B',grey:'#8E8AAE',road:'#24213F'};
+  function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }
+
+  /* ---------- Sprites ---------- */
+  var CAR = [
+    '..........RRRRRRRRRR..........',
+    '........RRCCCCRRCCCCRR........',
+    '.......RRCCCCCRRCCCCCRR.......',
+    '..RRRRRRRRRRRRRRRRRRRRRRRRRR..',
+    '.RRRRRRRRRRRRRRRRRRRRRRRRRRRR.',
+    'DRRRRRRRRRRRRRRRRRRRRRRRRRRRRY',
+    'RRRRRRRRRRRRRRRRRRRRRRRRRRRRRR',
+    'RRRRKKKKRRRRRRRRRRRRRRKKKKRRRR',
+    '.RRKKWWKKRRRRRRRRRRRRKKWWKKRR.',
+    '...KKWWKK............KKWWKK...',
+    '....KKKK..............KKKK....'
+  ];
+  var CARPAL = {R:C.red,C:C.cyan,K:C.k,W:C.grey,Y:C.gold,D:C.redd};
+  function sprite(ctx, rows, pal, x, y, s){
+    for(var r=0;r<rows.length;r++) for(var c=0;c<rows[r].length;c++){
+      var ch = rows[r][c]; if(ch==='.'||!pal[ch]) continue;
+      ctx.fillStyle = pal[ch]; ctx.fillRect(Math.round(x+c*s), Math.round(y+r*s), s, s);
+    }
+  }
+  function rnd(seed){ return function(){ seed = (seed*16807)%2147483647; return (seed-1)/2147483646; }; }
+
+  /* ---------- Escena: ciudad, ruta y auto ---------- */
+  function Scene(cv, opt){
+    opt = opt || {};
+    var ctx = cv.getContext('2d'), W = cv.width, H = cv.height, R = rnd(opt.seed||7);
+    var stars = [], far = [], near = [];
+    for(var i=0;i<60;i++) stars.push([Math.floor(R()*W), Math.floor(R()*H*.55), R()]);
+    function city(arr, n, minH, maxH, wMin, wMax){
+      var x = 0; while(x < W*2){ var w = wMin + Math.floor(R()*(wMax-wMin)), h = minH + Math.floor(R()*(maxH-minH)); var win=[]; for(var j=0;j<Math.floor(w*h/40);j++) win.push([Math.floor(R()*(w/4-1))*4+2, Math.floor(R()*(h/4-2))*4+4, R()<.6]); arr.push({x:x,w:w,h:h,win:win}); x += w + (R()<.3?4:0); }
+    }
+    var ground = Math.round(H*(opt.ground||.78));
+    city(far, 0, Math.round(H*.18), Math.round(H*.42), 16, 36);
+    city(near, 0, Math.round(H*.12), Math.round(H*.3), 20, 44);
+    var st = {t:0, speed:opt.speed||40, carX: opt.carX!=null?opt.carX:W*.42, bob:0};
+    function drawCity(arr, off, base, col, wcol){
+      var span = W*2;
+      arr.forEach(function(b){
+        var x = Math.round(((b.x - off) % span + span) % span) - W*0.0;
+        [x, x-span].forEach(function(xx){
+          if(xx > W || xx + b.w < 0) return;
+          ctx.fillStyle = col; ctx.fillRect(xx, base-b.h, b.w, b.h);
+          ctx.fillStyle = wcol; b.win.forEach(function(w){ if(w[2]) ctx.fillRect(xx+w[0], base-b.h+w[1], 2, 2); });
+        });
+      });
+    }
+    function draw(){
+      var t = st.t;
+      ctx.fillStyle = C.night; ctx.fillRect(0,0,W,H);
+      // luna
+      ctx.fillStyle = C.gold; ctx.fillRect(Math.round(W*.82), Math.round(H*.12), 16, 16); ctx.fillStyle = C.night; ctx.fillRect(Math.round(W*.82)+8, Math.round(H*.12)-2, 12, 12);
+      stars.forEach(function(s){ var on = (Math.sin(t*2 + s[2]*20) > -.2); if(!on) return; ctx.fillStyle = s[2]>.8 ? C.cyan : C.dim; ctx.fillRect(s[0], s[1], s[2]>.9?2:1, s[2]>.9?2:1); });
+      drawCity(far, t*st.speed*.2, ground-8, '#151330', '#3A3570');
+      drawCity(near, t*st.speed*.5, ground, '#1F1C40', C.gold);
+      // ruta
+      ctx.fillStyle = C.road; ctx.fillRect(0, ground, W, H-ground);
+      ctx.fillStyle = C.line; ctx.fillRect(0, ground, W, 2);
+      var dash = 24, off = Math.floor((t*st.speed*1.4) % (dash*2));
+      ctx.fillStyle = C.gold; var my = ground + Math.round((H-ground)/2);
+      for(var x=-off; x<W; x+=dash*2) ctx.fillRect(x, my, dash, 2);
+      // auto
+      var s = opt.carScale||2, cw = CAR[0].length*s, ch = CAR.length*s;
+      var cy = ground + Math.round((H-ground)*.3) - ch + Math.round((H-ground)*.25) + (Math.floor(t*8)%2);
+      sprite(ctx, CAR, CARPAL, Math.round(st.carX), cy, s);
+      // estela
+      ctx.fillStyle = 'rgba(255,79,110,.5)';
+      for(var k=1;k<4;k++){ if((Math.floor(t*12)+k)%2) ctx.fillRect(Math.round(st.carX)-k*6*s/2-4, cy+ch-6*s/2, 4, 2); }
+    }
+    draw();
+    return {st:st, draw:draw, W:W};
+  }
+
+  /* ---------- Miniaturas pixel ---------- */
+  function thumb(cv){
+    var t = cv.dataset.thumb, ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    ctx.clearRect(0,0,W,H);
+    function r(x,y,w,h,c){ ctx.fillStyle=c; ctx.fillRect(x,y,w,h); }
+    var cx = Math.floor(W/2), cy = Math.floor(H/2);
+    if(t==='calco' || t==='calco2'){
+      var bw = Math.min(W-4, 16), bh = Math.min(H-2, 14), x0 = cx-bw/2, y0 = cy-bh/2;
+      r(x0,y0,bw,bh,C.ink);
+      r(x0+2,y0+2,4,4, t==='calco'?C.k:C.red); r(x0+3,y0+3,2,2,C.gold);
+      r(x0+8,y0+2,bw-10,2,C.red); r(x0+8,y0+5,bw-12,1,C.l2);
+      r(x0+2,y0+8,bw-4,2,t==='calco'?C.cyan:C.gold); r(x0+2,y0+11,6,1,C.l2); r(x0+bw-5,y0+bh-4,3,3,C.green);
+    } else if(t==='bitpad'){
+      var bw2 = W-4, bh2 = Math.min(H-4, Math.round(W*.66)), x1 = 2, y1 = cy-Math.floor(bh2/2);
+      r(x1,y1,bw2,bh2,'#3B3766'); r(x1,y1+Math.floor(bh2/2)-3,bw2,6,'#2A2750');
+      for(var x=x1+1;x<x1+bw2-2;x+=4) r(x,y1+Math.floor(bh2/2),2,1,C.gold);
+      r(x1+2,y1+2,3,3,C.green); r(x1+bw2-5,y1+bh2-5,3,3,C.green);
+      r(x1+4,y1+Math.floor(bh2/2)-2,5,3,C.red); r(x1+5,y1+Math.floor(bh2/2)-3,3,1,C.cyan);
+    } else if(t==='bitcard'){
+      var w3 = Math.min(W-6,12), h3 = Math.min(H-2,16), x3 = cx-w3/2, y3 = cy-h3/2;
+      r(x3,y3,w3,h3,C.cyan); r(x3+1,y3+1,w3-2,h3-2,C.p2);
+      r(x3+2,y3+2,w3-4,Math.round(h3*.45),'#2A2750');
+      r(x3+3,y3+Math.round(h3*.3),w3-6,2,C.red); r(x3+3,y3+Math.round(h3*.3)+2,1,1,C.k); r(x3+w3-4,y3+Math.round(h3*.3)+2,1,1,C.k);
+      r(x3+2,y3+h3-5,w3-4,1,C.ink); r(x3+2,y3+h3-3,w3-6,1,C.l2);
+    } else if(t==='acrilex'){
+      var w4 = Math.min(W-4,18), h4 = Math.min(H-2,12), x4 = cx-w4/2, y4 = cy-h4/2;
+      r(x4,y4,w4,h4,'rgba(70,221,247,.18)'); r(x4,y4,w4,1,C.cyan); r(x4,y4,1,h4,C.cyan); r(x4+w4-1,y4,1,h4,C.cyan); r(x4,y4+h4-1,w4,1,C.cyan);
+      r(x4+3,y4+h4-5,w4-6,3,C.red); r(x4+5,y4+h4-6,w4-10,1,C.red); r(x4+4,y4+h4-2,2,1,C.k); r(x4+w4-6,y4+h4-2,2,1,C.k);
+      r(x4+2,y4+2,2,1,C.ink);
+    } else if(t==='logo'){
+      var x5 = cx-7, y5 = cy-5;
+      var L = ['.XXX..X...','X...X.X...','.XXX..XXX.','X...X.X..X','.XXX..XXX.'];
+      for(var i=0;i<L.length;i++) for(var j=0;j<L[i].length;j++) if(L[i][j]==='X') r(x5+j*1.5|0,y5+i*2,2,2, i<2?C.gold:C.red);
+    }
+  }
+  document.querySelectorAll('canvas[data-thumb]').forEach(thumb);
+
+  /* ---------- Escaladores ---------- */
+  var scalers = [].slice.call(document.querySelectorAll('.scaler'));
+  function fit(){
+    scalers.forEach(function(s){
+      var w = +s.dataset.w, h = +s.dataset.h, cw = s.clientWidth, k = cw/w;
+      s.style.height = Math.round(h*k)+'px';
+      s.firstElementChild.style.transform = 'scale('+k+')';
+      s.firstElementChild.style.width = w+'px';
+    });
+  }
+  fit(); window.addEventListener('resize', fit);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+  /* ---------- Cielo de fondo ---------- */
+  (function(){
+    var cv = document.getElementById('sky'), ctx = cv.getContext('2d'), R = rnd(3), pts = [];
+    function size(){ cv.width = Math.ceil(innerWidth/2); cv.height = Math.ceil(innerHeight/2); cv.style.width = '100%'; cv.style.height = '100%'; pts = []; for(var i=0;i<90;i++) pts.push([Math.floor(R()*cv.width), Math.floor(R()*cv.height), R()]); paint(0); }
+    function paint(t){ ctx.clearRect(0,0,cv.width,cv.height); pts.forEach(function(p){ var a = .25 + .35*(Math.sin(t*1.5 + p[2]*30)*.5+.5); ctx.fillStyle = p[2]>.92?'rgba(255,200,61,'+a+')':'rgba(173,168,208,'+a+')'; ctx.fillRect(p[0],p[1],1,1); }); }
+    size(); window.addEventListener('resize', size);
+    if(anim) G.ticker.add(function(time){ if(Math.floor(time*6)%2===0) paint(time); });
+  })();
+
+  /* ---------- Escenas ---------- */
+  var hero = Scene(document.getElementById('hero-cv'), {seed:11, ground:.8, carScale:2, speed:42});
+  var site = Scene(document.getElementById('site-cv'), {seed:5, ground:.8, carScale:2, speed:36, carX:300});
+  var mini = Scene(document.getElementById('fx-car'), {seed:9, ground:.72, carScale:1, speed:30, carX:60});
+  var scenes = [hero, site, mini];
+
+  /* ---------- Catálogo: filtros ---------- */
+  var chips = document.querySelectorAll('#cat-chips .chip'), cards = document.querySelectorAll('#cat-grid .pc');
+  chips.forEach(function(b){ b.addEventListener('click', function(){
+    chips.forEach(function(o){ o.setAttribute('aria-pressed', o===b?'true':'false'); });
+    var f = b.dataset.f, shown = [], n = 0;
+    cards.forEach(function(c){ var on = (f==='all' && n<4 && c.dataset.c && !c.dataset.extra) || c.dataset.c===f; if(f==='all'){ on = [].indexOf.call(cards,c) < 4; } c.hidden = !on; if(on) shown.push(c); });
+    if(anim) G.fromTo(shown,{y:16,opacity:0},{y:0,opacity:1,duration:.4,stagger:.06,ease:'steps(4)'});
+  }); });
+
+  /* ---------- Ficha: medidas y moneda ---------- */
+  var sizes = document.querySelectorAll('#sizes .size'), fp = document.getElementById('f-price'), cartN = 2;
+  sizes.forEach(function(b){ b.addEventListener('click', function(){
+    sizes.forEach(function(o){ o.setAttribute('aria-pressed', o===b?'true':'false'); });
+    var to = +b.dataset.p, from = +fp.textContent.replace(/\D/g,'');
+    if(anim){ var o = {v:from}; G.to(o,{v:to,duration:.5,ease:'steps(8)',onUpdate:function(){ fp.textContent = '$ '+fmt(o.v); }}); } else fp.textContent = '$ '+fmt(to);
+  }); });
+  function coinTo(stage, fromEl, toEl, onDone){
+    var sr = stage.getBoundingClientRect(), a = fromEl.getBoundingClientRect(), b = toEl.getBoundingClientRect();
+    var k = sr.width / stage.offsetWidth || 1;
+    var x0 = (a.left + a.width/2 - sr.left)/k - 8, y0 = (a.top - sr.top)/k - 8, x1 = (b.left + b.width/2 - sr.left)/k - 8, y1 = (b.top + b.height/2 - sr.top)/k - 8;
+    var c = document.createElement('i'); c.className = 'coin'; stage.appendChild(c);
+    if(!anim){ c.remove(); onDone(); return; }
+    var o = {p:0};
+    G.set(c,{x:x0,y:y0});
+    G.to(o,{p:1,duration:.7,ease:'power1.inOut',onUpdate:function(){ var p = o.p, x = x0+(x1-x0)*p, y = y0+(y1-y0)*p - Math.sin(p*Math.PI)*120; G.set(c,{x:x,y:y,rotation:Math.floor(p*8)*45}); },onComplete:function(){
+      c.remove(); onDone();
+      var pl = document.createElement('span'); pl.className = 'plus'; pl.textContent = '+1'; stage.appendChild(pl);
+      G.fromTo(pl,{x:x1,y:y1},{y:y1-32,opacity:0,duration:.6,ease:'steps(6)',onComplete:function(){ pl.remove(); }});
+      G.fromTo(toEl,{scale:1.25},{scale:1,duration:.3,ease:'steps(3)'});
+    }});
+  }
+  document.getElementById('f-add').addEventListener('click', function(){
+    var stage = document.getElementById('ficha');
+    coinTo(stage, this, document.getElementById('ficha-cart'), function(){ cartN++; document.querySelectorAll('.cart-n').forEach(function(e){ e.textContent = cartN; }); document.getElementById('o-count').textContent = (cartN+1)+' PRODUCTOS'; });
+  });
+
+  /* ---------- Panel: barra lateral ---------- */
+  var tabs = document.querySelectorAll('.adm-side button');
+  tabs.forEach(function(b){ b.addEventListener('click', function(){
+    tabs.forEach(function(o){ o.setAttribute('aria-selected', o===b?'true':'false'); });
+    ['v-prod','v-ped','v-port'].forEach(function(id){ document.getElementById(id).hidden = id!==b.dataset.v; });
+    if(anim) G.fromTo('#'+b.dataset.v+' .tr, #'+b.dataset.v+' .kpi',{x:-16,opacity:0},{x:0,opacity:1,duration:.35,stagger:.04,ease:'steps(4)'});
+  }); });
+
+  /* ---------- Demos GSAP ---------- */
+  var FX = {};
+  FX.boot = function(){
+    var el = document.getElementById('fx-boot'), lines = ['HAKO STUDIO','LOADING ████████ 100%','8-BIT WHEELS v1.0','PRESS START'], out = '';
+    if(!anim){ el.innerHTML = lines.join('<br>'); return; }
+    var tl = G.timeline(); el.innerHTML = '';
+    lines.forEach(function(L,i){ var o = {n:0}; tl.to(o,{n:L.length,duration:L.length*.025,ease:'steps('+L.length+')',onUpdate:function(){ var done = lines.slice(0,i).join('<br>'); el.innerHTML = (done?done+'<br>':'') + L.slice(0,Math.round(o.n)) + '<span class="cur"></span>'; }}, '+=.12'); });
+  };
+  FX.car = function(){ if(!anim) return; G.fromTo(mini.st,{speed:180},{speed:30,duration:2.4,ease:'power2.out'}); G.fromTo(mini.st,{carX:-40},{carX:60,duration:.8,ease:'power3.out'}); };
+  FX.blocks = function(){ if(!anim) return; G.fromTo('#fx-blocks i',{scale:0,opacity:0},{scale:1,opacity:1,duration:.3,stagger:.08,ease:'steps(3)'}); };
+  var coinN = 0;
+  FX.coin = function(){ var st = document.getElementById('fx-coin-stage'); coinTo(st, st.querySelector('.mini-prod canvas'), st.querySelector('.mini-cart'), function(){ coinN++; document.getElementById('fx-coin-n').textContent = coinN; }); };
+  (function(){ var cu = document.getElementById('fx-curtain'); for(var i=0;i<60;i++) cu.appendChild(document.createElement('i')); G && G.set && G.set('#fx-curtain i',{opacity:0}); })();
+  var pages = ['CATÁLOGO','CALCOS','BITPADS','NOVEDADES'], pi = 0;
+  FX.curtain = function(){
+    var bl = document.querySelectorAll('#fx-curtain i'), pg = document.getElementById('fx-page');
+    pi = (pi+1)%pages.length;
+    if(!anim){ pg.textContent = pages[pi]; return; }
+    var tl = G.timeline();
+    tl.to(bl,{opacity:1,duration:.01,stagger:{each:.006,from:'random'}})
+      .add(function(){ pg.textContent = pages[pi]; })
+      .to(bl,{opacity:0,duration:.01,stagger:{each:.006,from:'random'}},'+=.08');
+  };
+  FX.scram = function(){
+    var el = document.getElementById('fx-scram'), words = ['CALCOS SUPREMAS','BITPAD PRO','LEGENDS TOUR','SNEAK PEEKS'], target = words[(words.indexOf(el.dataset.w||words[0])+1)%words.length];
+    el.dataset.w = target;
+    if(!anim){ el.textContent = target; return; }
+    var chars = '█▓▒░#$%&@*+=?', o = {p:0};
+    G.to(o,{p:1,duration:.9,ease:'steps(18)',onUpdate:function(){ var n = Math.floor(o.p*target.length), s = target.slice(0,n); for(var i=n;i<target.length;i++) s += target[i]===' ' ? ' ' : chars[Math.floor(Math.random()*chars.length)]; el.textContent = s; },onComplete:function(){ el.textContent = target; }});
+  };
+  document.querySelectorAll('[data-fx]').forEach(function(b){ b.addEventListener('click', function(){ FX[b.dataset.fx](); }); });
+  if(!anim){ FX.boot(); }
+
+  /* ---------- Firma ---------- */
+  (function(){
+    var form = document.getElementById('sign-form'); if(!form) return;
+    var pad = document.getElementById('s-pad'), ctx = pad.getContext('2d'), hint = document.getElementById('s-hint');
+    var drawing = false, drawn = false, strokes = [], cur = null, dateIn = document.getElementById('s-date');
+    try{ var d = new Date(); dateIn.value = String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear(); }catch(e){}
+    function size(){ var r = pad.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; pad.width = Math.max(1, Math.round(r.width*dpr)); pad.height = Math.max(1, Math.round(r.height*dpr)); ctx.setTransform(dpr,0,0,dpr,0,0); redraw(); }
+    function redraw(){ ctx.clearRect(0,0,pad.width,pad.height); ctx.strokeStyle = C.ink; ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; strokes.forEach(function(s){ ctx.beginPath(); s.forEach(function(p,i){ i ? ctx.lineTo(p[0],p[1]) : ctx.moveTo(p[0],p[1]); }); ctx.stroke(); }); }
+    function pos(e){ var r = pad.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; }
+    pad.addEventListener('pointerdown',function(e){ if(form.dataset.locked) return; drawing = true; cur = [pos(e)]; strokes.push(cur); pad.setPointerCapture(e.pointerId); hint.hidden = true; });
+    pad.addEventListener('pointermove',function(e){ if(!drawing) return; cur.push(pos(e)); drawn = true; redraw(); });
+    ['pointerup','pointercancel','pointerleave'].forEach(function(ev){ pad.addEventListener(ev,function(){ drawing = false; }); });
+    document.getElementById('s-clear').addEventListener('click',function(){ if(form.dataset.locked) return; strokes = []; drawn = false; hint.hidden = false; redraw(); });
+    window.addEventListener('resize', size); size();
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var name = document.getElementById('s-name').value.trim(), ok = document.getElementById('s-ok').checked, err = document.getElementById('s-err'), miss = [];
+      if(!name) miss.push('tu nombre y apellido'); if(!drawn) miss.push('la firma'); if(!ok) miss.push('marcar la aceptación');
+      if(miss.length){ err.textContent = 'Falta completar ' + miss.join(', ') + '.'; err.hidden = false; return; }
+      err.hidden = true;
+      var role = document.getElementById('s-role').value.trim(), doc = document.getElementById('s-doc').value.trim(), fecha = dateIn.value || '';
+      var now = new Date(), hora = String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+      document.getElementById('s-summary').textContent = name + (role ? ' ('+role+')' : '') + (doc ? ' · DNI/CUIT ' + doc : '') + ' aceptó la propuesta de $ 350.000 el ' + fecha + ' a las ' + hora + '.';
+      form.dataset.locked = '1';
+      form.querySelectorAll('input').forEach(function(i){ i.disabled = true; });
+      document.getElementById('s-submit').hidden = true;
+      var st = document.getElementById('sign-state'); st.textContent = 'FIRMADO'; st.className = 'st okk';
+      var done = document.getElementById('s-done'); done.hidden = false;
+      if(anim) G.fromTo(done,{y:16,opacity:0},{y:0,opacity:1,duration:.5,ease:'steps(5)'});
+      var txt = 'Hola Lucas, acepto la propuesta del catálogo y panel de 8bit Wheels ($ 350.000 en dos pagos).\n'
+        + 'Nombre: ' + name + (role ? ' · ' + role : '') + '\n'
+        + (doc ? 'DNI/CUIT: ' + doc + '\n' : '')
+        + 'Firmado el ' + fecha + ' a las ' + hora + '.';
+      document.getElementById('s-wa').href = 'https://wa.me/5491152400334?text=' + encodeURIComponent(txt);
+    });
+  })();
+
+  /* ---------- HUD de progreso ---------- */
+  var secs = [].slice.call(document.querySelectorAll('section[data-stage]')), names = [], hudN = document.getElementById('hud-n'), hudName = document.getElementById('hud-name'), bar = document.getElementById('hud-bar');
+  secs.forEach(function(s){ if(names.indexOf(s.dataset.stage)<0) names.push(s.dataset.stage); });
+  document.querySelector('.hud-stage span').lastChild.nodeValue = '/'+names.length;
+  function hud(){
+    var y = window.scrollY + innerHeight*.35, cur = secs[0];
+    secs.forEach(function(s){ if(s.offsetTop <= y) cur = s; });
+    var i = names.indexOf(cur.dataset.stage);
+    if(hudName.textContent !== cur.dataset.stage){ hudName.textContent = cur.dataset.stage; hudN.textContent = i+1; }
+    var max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (max>0 ? Math.min(100, Math.round(window.scrollY/max*100/2.5)*2.5) : 0) + '%';
+  }
+  hud(); window.addEventListener('scroll', hud, {passive:true}); window.addEventListener('resize', hud);
+
+  if(!anim){ scenes.forEach(function(s){ s.draw(); }); return; }
+
+  /* ---------- Animación continua ---------- */
+  var last = 0;
+  G.ticker.add(function(time){
+    var dt = Math.min(.05, time-last); last = time;
+    scenes.forEach(function(s){ s.st.t += dt * (s.st.speed/40); s.draw(); });
+  });
+  G.to('#tick',{xPercent:-50,duration:22,ease:'none',repeat:-1});
+  G.to('#press',{opacity:0,duration:.5,ease:'steps(1)',repeat:-1,yoyo:true});
+
+  /* Arranque del hero */
+  G.from('#hero-word',{duration:.9,ease:'steps(9)',clipPath:'inset(0 100% 0 0)'});
+  G.from(hero.st,{carX:-80,duration:1.4,ease:'power3.out'});
+  var nums = document.querySelectorAll('.fact [data-to], .price-big [data-to]');
+
+  if(window.ScrollTrigger){
+    G.registerPlugin(ScrollTrigger);
+    ScrollTrigger.create({trigger:'#hero-stage',start:'top top',end:'bottom top',onUpdate:function(self){ hero.st.speed = 42 + self.getVelocity()/40; }});
+    G.utils.toArray('.rv').forEach(function(el){
+      if(el.getBoundingClientRect().top < innerHeight) return;
+      G.from(el,{y:24,opacity:0,duration:.5,ease:'steps(5)',scrollTrigger:{trigger:el,start:'top 94%',once:true}});
+    });
+    nums.forEach(function(el){
+      var to = +el.dataset.to, pre = el.dataset.pre||'';
+      ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:function(){ var o={v:0}; G.to(o,{v:to,duration:1,ease:'steps(20)',onUpdate:function(){ el.textContent = pre+fmt(o.v); },onComplete:function(){ el.textContent = pre+fmt(to); }}); }});
+    });
+    var fxDone = {};
+    [['#fx-boot','boot'],['#fx-car','car'],['#fx-blocks','blocks'],['#fx-coin-stage','coin'],['#fx-curtain','curtain'],['#fx-scram','scram']].forEach(function(p){
+      ScrollTrigger.create({trigger:p[0],start:'top 85%',once:true,onEnter:function(){ if(!fxDone[p[1]]){ fxDone[p[1]] = 1; FX[p[1]](); } }});
+    });
+    function refresh(){ fit(); ScrollTrigger.refresh(); }
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+    window.addEventListener('load', refresh);
+  } else {
+    FX.boot();
+  }
+})();
+</script>
