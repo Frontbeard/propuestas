@@ -350,6 +350,8 @@ td.flag{color:var(--bad);font-weight:700}
 .wn-ic svg{width:24px;height:24px}
 .webnote b{display:block;font-size:1rem;letter-spacing:-.02em;margin-bottom:4px;line-height:1.3}
 .webnote p{font-size:.9rem;color:var(--muted);line-height:1.55}
+.wn-push{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.wn-push-h{display:block;font-size:.9rem;font-weight:600;color:var(--fg);letter-spacing:-.01em;margin-bottom:2px}
 
 /* Alerts */
 .al-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}
@@ -1100,7 +1102,7 @@ footer .hako a{color:var(--fg);font-weight:800}
       <div id="p-driver" role="tabpanel" aria-labelledby="t-driver" hidden>
         <div class="webnote glass soft">
           <span class="wn-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
-          <div><b>Es una página web, no una app de Google Play o App Store</b><p>El chofer entra desde el navegador del celular, con la patente y su contraseña. Se puede agregar a la pantalla de inicio para abrirla como un ícono más, pero no hay que descargar nada de ninguna tienda ni actualizarla.</p></div>
+          <div><b>Es una página web, no una app de Google Play o App Store</b><p>El chofer entra desde el navegador del celular, con la patente y su contraseña. Se puede agregar a la pantalla de inicio para abrirla como un ícono más, pero no hay que descargar nada de ninguna tienda ni actualizarla.</p><div class="wn-push"><span class="wn-push-h">Avisos en el celular</span><p>Los avisos, como «¿Cargaste combustible?», llegan como los de cualquier app: en la pantalla bloqueada y con sonido. En Android alcanza con tocar «Permitir notificaciones» la primera vez. En iPhone hay que agregar la página a la pantalla de inicio y abrirla desde ese ícono; se deja hecho en la capacitación. Si no hay señal en la ruta, el aviso llega cuando vuelve la cobertura.</p></div></div>
         </div>
         <div class="phones">
           <div class="phone-col">
