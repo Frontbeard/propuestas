@@ -632,6 +632,117 @@ footer{padding-block:30px 48px;display:flex;flex-wrap:wrap;justify-content:space
 footer .hako{color:var(--fg);font-weight:600}
 footer .hako a{color:var(--fg);font-weight:800}
 
+/* Viajes: control de la oficina */
+.vj-new::before{content:"+";font-weight:700;margin-right:6px}
+.ctrl{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:18px;background:var(--accent-soft);font-size:.86rem;line-height:1.5;color:var(--muted)}
+.ctrl svg{width:22px;height:22px;flex:none;color:var(--accent-text);margin-top:1px}
+.ctrl b{display:block;color:var(--fg);font-weight:600;margin-bottom:2px}
+.vform{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px;padding:16px}
+.vf{display:grid;gap:6px;align-content:start;font-size:.76rem;color:var(--muted);font-weight:500;min-width:0}
+.vf input,.vf select{font:500 .9rem var(--f-sans);letter-spacing:-.01em;color:var(--fg);background:var(--glass-solid);border:1px solid var(--line);border-radius:12px;padding:0 12px;height:42px;width:100%;min-width:0;outline:0;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.vf select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 17px) 18px,calc(100% - 12px) 18px;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
+.vf input:focus,.vf select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.vf input[type=number]{font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.vf input::-webkit-outer-spin-button,.vf input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.vf input.err{border-color:var(--bad);box-shadow:0 0 0 3px var(--bad-bg)}
+.vf-in{position:relative;display:block}
+.vf-in input{padding-right:40px}
+.vf-in i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:.78rem;color:var(--faint);pointer-events:none}
+.vf-tot{padding:10px 12px;border-radius:12px;background:var(--accent-soft);gap:2px}
+.vf-tot b{font-size:1.25rem;font-weight:700;letter-spacing:-.03em;color:var(--fg);font-variant-numeric:tabular-nums;line-height:1.2}
+.vf-tot small{font-size:.72rem;color:var(--muted);line-height:1.35}
+.vf-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line);font-size:.78rem;color:var(--faint)}
+.vf-foot .mini{padding:9px 16px}
+.trips{display:grid}
+.vtrip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 136px;gap:16px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.vtrip:last-child{border-bottom:0}
+.vtrip.flash{animation:tflash 1.6s ease-out}
+@keyframes tflash{0%{background:var(--accent-soft)}100%{background:transparent}}
+.tr-a{display:grid;gap:3px;min-width:0}
+.tr-a .tr-t{display:flex;align-items:baseline;gap:8px;min-width:0}
+.tr-a .tr-id{font:700 .74rem var(--f-mono);color:var(--accent-text);letter-spacing:0;flex:none}
+.tr-a b{font-size:.92rem;font-weight:600;line-height:1.3}
+.tr-a small{font-size:.76rem;color:var(--faint);line-height:1.35}
+.tr-a .tr-warn{color:var(--w30)}
+.tr-b{display:grid;gap:8px;min-width:0}
+.tr-d{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tr-d span{display:grid;gap:1px;min-width:0}
+.tr-d small{font-size:.68rem;color:var(--faint)}
+.tr-d b{font-size:.8rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tr-f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.tr-f .track{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.tr-f .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent-2),var(--accent));transition:width .6s ease}
+.tr-f .fill.warn{background:linear-gradient(90deg,var(--w60),var(--w30))}
+.tr-f .fill.over{background:linear-gradient(90deg,var(--w30),var(--bad))}
+.tr-c{display:grid;gap:8px;justify-items:stretch}
+.tr-c .chip{justify-content:center}
+.c-prog{color:var(--muted);background:var(--hi-soft);border:1px solid var(--line)}
+.c-run{color:var(--accent-text);background:var(--accent-soft)}
+.tr-c .mini{width:100%}
+.mini.end{background:var(--fg);color:var(--bg);border-color:transparent}
+.sheet-wrap{padding:16px;background:var(--map-bg)}
+.sheet{background:#ffffff;color:#1b2333;border-radius:6px;box-shadow:0 14px 34px rgba(0,0,0,.28);padding:26px 26px 20px;max-width:620px;margin:0 auto;font-size:.74rem;line-height:1.45;letter-spacing:0}
+.sh-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:12px;border-bottom:2px solid #0a84ff}
+.sh-brand{display:flex;gap:9px;align-items:center}
+.sh-brand svg{width:30px;height:30px;flex:none}
+.sh-brand b{display:block;font-size:.95rem;font-weight:700;color:#0a0f18;line-height:1.1}
+.sh-brand small{font-size:.66rem;color:#6b7486}
+.sh-title{text-align:right}
+.sh-title b{display:block;font-size:1rem;font-weight:700;color:#0a0f18;line-height:1.15}
+.sh-title small{font-size:.66rem;color:#6b7486}
+.sh-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px;padding:12px 0;border-bottom:1px solid #e3e7ee}
+.sh-meta span{display:grid;gap:1px;min-width:0}
+.sh-meta small{font-size:.6rem;color:#6b7486;text-transform:uppercase;letter-spacing:.05em}
+.sh-meta b{font-size:.74rem;font-weight:600;color:#1b2333}
+.sheet table{font-size:.74rem;width:100%;border-collapse:collapse;margin:12px 0 4px;font-variant-numeric:tabular-nums}
+.sheet th{font-size:.6rem;text-transform:uppercase;letter-spacing:.05em;color:#6b7486;font-weight:600;text-align:right;padding:6px 6px;border-bottom:1px solid #e3e7ee}
+.sheet td{text-align:right;padding:6px 6px;border-bottom:1px solid #f0f2f6;white-space:nowrap}
+.sheet th:first-child,.sheet td:first-child,.sheet th:nth-child(2),.sheet td:nth-child(2){text-align:left}
+.sheet td:nth-child(2){white-space:normal}
+.sheet tfoot td{font-weight:700;color:#0a0f18;border-bottom:0;border-top:1.5px solid #1b2333}
+.sheet .sh-empty{text-align:center;color:#6b7486;padding:16px}
+.sh-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.sh-sum span{display:grid;gap:1px;padding:8px 10px;border-radius:6px;background:#f2f5fa}
+.sh-sum small{font-size:.6rem;color:#6b7486;text-transform:uppercase;letter-spacing:.05em}
+.sh-sum b{font-size:.86rem;font-weight:700;color:#0a0f18;font-variant-numeric:tabular-nums}
+.sh-sum .ok b{color:#1f9d48}.sh-sum .warn b{color:#c46a00}.sh-sum .over b{color:#d62d23}
+.sh-foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:8px;border-top:1px solid #e3e7ee;font-size:.6rem;color:#8a92a3}
+.sheet.pending{opacity:.55}
+/* Recordatorio en el celular */
+.ph-notif{display:grid;grid-template-columns:28px minmax(0,1fr);gap:9px;padding:9px 10px;border-radius:16px;background:var(--glass-1);border:1px solid var(--edge);box-shadow:0 8px 22px rgba(0,0,0,.22),inset 0 1px 0 var(--hi);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+.ph-notif .appicon{width:28px;height:28px;border-radius:8px}
+.ph-notif .top{display:flex;justify-content:space-between;gap:6px;font-size:.62rem;color:var(--muted)}
+.ph-notif .top b{color:var(--fg);font-weight:600}
+.ph-notif p{font-size:.74rem;line-height:1.3}
+.ph-notif p b{font-weight:600}
+.photo.sm{height:92px;flex:none}
+.ph-notif p,.ph-notif p b{font-size:.74rem;line-height:1.3;margin:0;display:inline;letter-spacing:-.01em}
+.ph-notif p{display:block}
+.photo.sm .ticket{transform:rotate(-4deg) scale(.8)}
+@media (max-width: 1100px){
+  .vtrip{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);}
+  .tr-c{grid-column:1/-1;grid-template-columns:auto minmax(0,1fr);align-items:center}
+  .tr-c .mini{width:auto;justify-self:end;min-width:140px}
+}
+@media (max-width: 760px){
+  .vform{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vf-tot{grid-column:1/-1}
+  .vtrip{grid-template-columns:1fr;gap:10px}
+  .sh-meta,.sh-sum{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sheet{padding:18px 14px 14px}
+  .sheet .sh-hide{display:none}
+}
+@media (max-width: 560px){
+  .vform{grid-template-columns:1fr}
+  .vf-foot{flex-direction:column;align-items:stretch}
+  .vf-foot .mini{width:100%}
+  .sheet-wrap{padding:10px}
+  .side{gap:4px}
+  .side button{padding:7px 10px;font-size:.84rem}
+  .sh-top{flex-direction:column}
+  .sh-title{text-align:left}
+  .tr-c .mini{min-width:0}
+}
 @media (max-width: 1100px){
   .phones{grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:28px}
 }
@@ -794,6 +905,7 @@ footer .hako a{color:var(--fg);font-weight:800}
             <nav class="side" role="tablist" aria-label="Secciones del panel">
               <div class="logo"><span class="wlogo"><svg aria-hidden="true"><use href="#i-weber"/></svg></span><span class="brand-t"><b>Weber</b><small>Transporte</small></span></div>
               <button role="tab" aria-selected="true" data-view="v-resumen">Resumen</button>
+              <button role="tab" aria-selected="false" data-view="v-viajes">Viajes</button>
               <button role="tab" aria-selected="false" data-view="v-chof">Choferes</button>
               <button role="tab" aria-selected="false" data-view="v-mapa">Mapa en vivo</button>
               <button role="tab" aria-selected="false" data-view="v-venc">Vencimientos <span class="badge">3</span></button>
@@ -850,6 +962,45 @@ footer .hako a{color:var(--fg);font-weight:800}
                 </div>
               </div>
 
+
+              <div class="view" id="v-viajes" hidden>
+                <div class="main-head"><h4>Viajes</h4><button type="button" class="mini pri vj-new" id="vj-toggle" aria-expanded="true" aria-controls="vj-form">Nuevo viaje</button></div>
+                <div class="ctrl">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 8.2-7 9.5-4-1.3-7-5.1-7-9.5V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <div><b>Cada viaje lo arma, lo inicia y lo cierra la oficina</b>Nada arranca ni termina solo. Los tickets que carga el chofer cuentan para el viaje únicamente entre «Iniciar viaje» y «Finalizar viaje».</div>
+                </div>
+                <form class="panel" id="vj-form" novalidate>
+                  <div class="panel-h">Nuevo viaje <span>Lo carga la oficina</span></div>
+                  <div class="vform">
+                    <label class="vf">Chofer y unidad
+                      <select id="vf-chof">
+                        <option value="mauro">Mauro · AC 774 JN</option>
+                        <option value="gonzalo">Gonzalo · AE 482 KT</option>
+                        <option value="cristian">Cristian · AC 316 WE</option>
+                        <option value="sebastian">Sebastián · AD 917 LM</option>
+                        <option value="nahuel">Nahuel · AF 205 RS</option>
+                      </select></label>
+                    <label class="vf">Destino<input id="vf-dest" type="text" value="Ushuaia · puerto" autocomplete="off"></label>
+                    <label class="vf">Salida<input id="vf-out" type="date" value="2026-10-05"></label>
+                    <label class="vf">Límite de llegada<input id="vf-arr" type="date" value="2026-10-09"></label>
+                    <label class="vf">Límite de regreso<input id="vf-ret" type="date" value="2026-10-15"></label>
+                    <label class="vf">Límite de combustible<span class="vf-in"><input id="vf-lim" type="number" inputmode="numeric" min="0" step="50" value="2300"><i>L</i></span></label>
+                    <label class="vf">Km de ida<span class="vf-in"><input id="vf-kmi" type="number" inputmode="numeric" min="0" step="10" value="3100"><i>km</i></span></label>
+                    <label class="vf">Km de vuelta<span class="vf-in"><input id="vf-kmv" type="number" inputmode="numeric" min="0" step="10" value="3100"><i>km</i></span></label>
+                    <div class="vf vf-tot">Km totales<b><output id="vf-tot" for="vf-kmi vf-kmv">6.200</output> km</b><small id="vf-est">Con el promedio de la flota serían unos 2.150 L</small></div>
+                  </div>
+                  <div class="vf-foot"><span>Queda como «Programado» hasta que la oficina toque «Iniciar viaje».</span><button type="submit" class="mini pri">Guardar viaje</button></div>
+                </form>
+                <div class="panel">
+                  <div class="panel-h">Viajes de septiembre <span id="vj-count">1 programado · 4 en curso · 1 finalizado</span></div>
+                  <div class="trips" id="vj-list"></div>
+                </div>
+                <div class="panel" id="vj-pdf">
+                  <div class="panel-h">Resumen del viaje en PDF <button type="button" class="mini pri" id="vj-dl">Descargar PDF</button></div>
+                  <div class="sheet-wrap"><div class="sheet" id="vj-sheet"></div></div>
+                </div>
+                <p style="font-size:.88rem;color:var(--muted);line-height:1.55">El PDF junta todas las cargas de combustible entre el inicio y el fin que marcó la oficina, con litros, importes y consumo contra el límite del viaje. Se descarga cuando el viaje se finaliza.</p>
+              </div>
 
               <div class="view" id="v-chof" hidden>
                 <div class="main-head"><h4>Perfil del chofer</h4><span class="select">5 choferes</span></div>
@@ -978,7 +1129,7 @@ footer .hako a{color:var(--fg);font-weight:800}
                   <span style="font-size:.76rem;color:var(--muted);line-height:1.4">Entregar en el puerto de Ushuaia hasta el miércoles 30/09 a las 18:00</span>
                 </div>
                 <ol class="tl">
-                  <li><div>Carga y salida<small>Sáb 26/09 · 09:10</small></div></li>
+                  <li><div>Viaje iniciado por la oficina<small>Sáb 26/09 · 09:10</small></div></li>
                   <li><div>Paso por Bahía Blanca<small>Dom 27/09 · 03:20</small></div></li>
                   <li><div>Paso por Trelew<small>Lun 28/09 · 15:40</small></div></li>
                   <li class="now"><div>En ruta a Río Gallegos<small>Faltan 870 km a Ushuaia</small></div></li>
@@ -995,7 +1146,8 @@ footer .hako a{color:var(--fg);font-weight:800}
               <div class="island"></div><div class="ph-status"><span>17:56</span><span>5G</span></div>
               <div class="ph-body">
                 <div class="ph-title">Cargar ticket</div>
-                <div class="photo"><div class="ticket">YPF · CALETA OLIVIA<hr>FACTURA A 0004-00008812<br>29/09/26 11:42<hr>GASOIL GRADO 3<br>380,00 L x 1.650,00<hr>TOTAL $ 627.000,00</div></div>
+                <div class="ph-notif"><span class="appicon"><svg aria-hidden="true"><use href="#i-weber"/></svg></span><div><div class="top"><b>Weber Transporte</b><span>ahora</span></div><p><b>¿Cargaste combustible?</b> No te olvides de subir el ticket.</p></div></div>
+                <div class="photo sm"><div class="ticket">YPF · CALETA OLIVIA<hr>FACTURA A 0004-00008812<br>29/09/26 11:42<hr>GASOIL GRADO 3<br>380,00 L x 1.650,00<hr>TOTAL $ 627.000,00</div></div>
                 <div class="grid2">
                   <div class="fld">Litros<div class="in num">380</div></div>
                   <div class="fld">Importe<div class="in num">$ 627.000</div></div>
@@ -1005,7 +1157,7 @@ footer .hako a{color:var(--fg);font-weight:800}
               </div>
               <div class="tabbar glass soft"><span>Viaje</span><span class="on">Tickets</span><span>Papeles</span><span>Cuenta</span></div>
             </div></div>
-            <p><b>Tickets</b>Foto con la cámara del celular y tres datos. Llega a la oficina en el momento.</p>
+            <p><b>Tickets</b>Foto con la cámara y tres datos. Si pasan 12 horas de viaje sin un ticket nuevo, le llega este recordatorio.</p>
           </div>
 
           <div class="phone-col">
@@ -1137,6 +1289,30 @@ footer .hako a{color:var(--fg);font-weight:800}
           <p>A AC 316 WE le faltan 700 km para el cambio de aceite. Conviene hacerlo al volver de Ushuaia.</p>
           <div class="al-foot"><span>Oficina</span><span>hoy 08:00</span></div>
         </article>
+        <article class="alert glass rv" data-src="panel">
+          <div class="al-top"><span class="al-ic b"><svg><use href="#i-receipt"/></svg></span><span class="src">Del panel</span></div>
+          <h3>¿Cargaste combustible?</h3>
+          <p>Si pasan 12 horas de viaje sin un ticket nuevo, el chofer recibe: «¿Cargaste combustible? No te olvides de subir el ticket».</p>
+          <div class="al-foot"><span>Chofer</span><span>automático</span></div>
+        </article>
+        <article class="alert glass rv" data-src="panel">
+          <div class="al-top"><span class="al-ic y"><svg><use href="#i-fuel"/></svg></span><span class="src">Del panel</span></div>
+          <h3>Cerca del límite de combustible</h3>
+          <p>El viaje 0413 lleva 1.920 L de los 2.200 L que marcó la oficina, y todavía falta llegar a Ushuaia.</p>
+          <div class="al-foot"><span>Oficina</span><span>hace 1 h</span></div>
+        </article>
+        <article class="alert glass rv" data-src="panel">
+          <div class="al-top"><span class="al-ic o"><svg><use href="#i-clock"/></svg></span><span class="src">Del panel</span></div>
+          <h3>Viaje sin iniciar</h3>
+          <p>El viaje 0416 de Mauro sale hoy a las 15:00. Sigue en «Programado» hasta que la oficina lo inicie.</p>
+          <div class="al-foot"><span>Oficina</span><span>hoy 14:00</span></div>
+        </article>
+        <article class="alert glass rv" data-src="panel">
+          <div class="al-top"><span class="al-ic b"><svg><use href="#i-doc"/></svg></span><span class="src">Del panel</span></div>
+          <h3>Resumen del viaje listo</h3>
+          <p>Se finalizó el viaje 0405: 2.140 L de 2.300 L, 34,5 L cada 100 km. El PDF con las seis cargas ya se puede descargar.</p>
+          <div class="al-foot"><span>Oficina</span><span>24/09 19:30</span></div>
+        </article>
       </div>
     </section>
 
@@ -1202,16 +1378,18 @@ footer .hako a{color:var(--fg);font-weight:800}
       <div class="scope">
         <div class="glass rv"><span class="tag">Operación</span><h3>Viajes y cargas</h3>
           <ul>
-            <li>Fecha, chofer, origen, destino, carga y cliente</li>
+            <li>La oficina arma cada viaje: destino, plazos de llegada y regreso, límite de combustible y km de ida y vuelta <span class="new">NUEVO</span></li>
             <li>Km, ingreso, peajes, combustible y otros gastos</li>
             <li>Gasto total, resultado y margen de cada viaje, calculados solos</li>
             <li>Plazo en días, tramo en barco y línea de tiempo para el chofer <span class="new">NUEVO</span></li>
+            <li>Iniciar y finalizar cada viaje desde la oficina, con resumen de combustible en PDF <span class="new">NUEVO</span></li>
           </ul></div>
         <div class="glass rv"><span class="tag">Costos</span><h3>Combustible y gastos</h3>
           <ul>
             <li>Tickets con estación, número, litros, importe y km</li>
             <li>Precio por litro, $/km y L/100 km por chofer</li>
             <li>Carga del ticket con foto desde el celular <span class="new">NUEVO</span></li>
+            <li>Recordatorio al chofer para subir el ticket <span class="new">NUEVO</span></li>
             <li>Reparaciones, mantenimiento, peajes y otros gastos</li>
           </ul></div>
         <div class="glass rv"><span class="tag">Unidades</span><h3>Papeles y mantenimiento</h3>
@@ -1261,7 +1439,7 @@ footer .hako a{color:var(--fg);font-weight:800}
           <div class="wk" style="text-align:left;border-left:0">Semana del</div><div class="wk">2 nov</div><div class="wk">9 nov</div><div class="wk">16 nov</div><div class="wk">23 nov</div><div class="wk">30 nov</div><div class="wk">7 dic</div><div class="wk">14 dic</div><div class="wk">21 dic</div>
           <div class="lbl"><b>Base</b><small>Ingresos, unidades y choferes</small></div><div class="bar-c" style="grid-column:span 1"><div class="gb "></div></div><div class="bar-c" style="grid-column:span 7"></div>
           <div class="lbl"><b>Papeles</b><small>Vencimientos y documentos</small></div><div class="bar-c" style="grid-column:span 1"></div><div class="bar-c" style="grid-column:span 1"><div class="gb "></div></div><div class="bar-c" style="grid-column:span 6"></div>
-          <div class="lbl"><b>Viajes</b><small>Cargas, plazo, barco y línea de tiempo</small></div><div class="bar-c" style="grid-column:span 2"></div><div class="bar-c" style="grid-column:span 2"><div class="gb "></div></div><div class="bar-c" style="grid-column:span 4"></div>
+          <div class="lbl"><b>Viajes</b><small>Alta, inicio y fin, plazos y PDF</small></div><div class="bar-c" style="grid-column:span 2"></div><div class="bar-c" style="grid-column:span 2"><div class="gb "></div></div><div class="bar-c" style="grid-column:span 4"></div>
           <div class="lbl"><b>Tickets</b><small>Combustible con foto y control</small></div><div class="bar-c" style="grid-column:span 3"></div><div class="bar-c" style="grid-column:span 2"><div class="gb "></div></div><div class="bar-c" style="grid-column:span 3"></div>
           <div class="lbl"><b>Resumen del mes</b><small>Indicadores principales</small></div><div class="bar-c" style="grid-column:span 4"></div><div class="bar-c" style="grid-column:span 1"><div class="gb "></div></div><div class="bar-c" style="grid-column:span 3"></div>
           <div class="lbl"><b>Puesta en marcha</b><small>Carga inicial, prueba y capacitación</small></div><div class="bar-c" style="grid-column:span 5"></div><div class="bar-c" style="grid-column:span 1"><div class="gb test"></div></div><div class="bar-c" style="grid-column:span 2"></div>
@@ -1352,9 +1530,9 @@ footer .hako a{color:var(--fg);font-weight:800}
 <tbody>
 <tr><td class="l" data-l="Etapa"><b>Base</b><small>Proyecto, ingresos, unidades y choferes</small></td><td data-l="Horas">16</td><td data-l="US$">270</td></tr>
 <tr><td class="l" data-l="Etapa"><b>Papeles</b><small>Vencimientos, estados y documentos descargables</small></td><td data-l="Horas">12</td><td data-l="US$">205</td></tr>
-<tr><td class="l" data-l="Etapa"><b>Viajes</b><small>Registro, resultado, plazo y línea de tiempo</small></td><td data-l="Horas">20</td><td data-l="US$">340</td></tr>
+<tr><td class="l" data-l="Etapa"><b>Viajes</b><small>Alta por la oficina, inicio y fin, límites, plazo, línea de tiempo y resumen en PDF</small></td><td data-l="Horas">20</td><td data-l="US$">340</td></tr>
 <tr><td class="l" data-l="Etapa"><b>Tramo en barco y papeles para Chile</b><small>Etapas del viaje, seguro y documentación del cruce</small></td><td data-l="Horas">12</td><td data-l="US$">200</td></tr>
-<tr><td class="l" data-l="Etapa"><b>Tickets</b><small>Carga con foto y control de originales</small></td><td data-l="Horas">16</td><td data-l="US$">275</td></tr>
+<tr><td class="l" data-l="Etapa"><b>Tickets</b><small>Carga con foto, recordatorio al chofer y control de originales</small></td><td data-l="Horas">16</td><td data-l="US$">275</td></tr>
 <tr><td class="l" data-l="Etapa"><b>Resumen del mes</b><small>Indicadores principales</small></td><td data-l="Horas">10</td><td data-l="US$">170</td></tr>
 <tr><td class="l" data-l="Etapa"><b>Gastos y mantenimiento</b><small>Otros gastos y service por kilómetros</small></td><td data-l="Horas">12</td><td data-l="US$">215</td></tr>
 <tr><td class="l" data-l="Etapa"><b>Comparación y avisos</b><small>Por chofer, entre meses, Excel, alertas y mails</small></td><td data-l="Horas">16</td><td data-l="US$">285</td></tr>
@@ -1387,7 +1565,7 @@ footer .hako a{color:var(--fg);font-weight:800}
         </li>
         <li class="hito glass rv">
           <div class="h-when"><span class="h-n">Hito 2</span><b>16/11 al 4/12</b><small>3 semanas · 58 h</small></div>
-          <div class="h-what"><h3>Viajes, tickets y resumen</h3><p>Viajes con plazo, tramo en barco y línea de tiempo; carga de tickets con foto; papeles para Chile; resumen del mes.</p><p class="h-ok"><b>Aprueba la empresa:</b> un viaje de prueba completo, de la carga al barco.</p></div>
+          <div class="h-what"><h3>Viajes, tickets y resumen</h3><p>Viajes que arma, inicia y finaliza la oficina, con plazos, límite de combustible, km de ida y vuelta y resumen en PDF; tramo en barco y línea de tiempo; tickets con foto y recordatorio al chofer; papeles para Chile; resumen del mes.</p><p class="h-ok"><b>Aprueba la empresa:</b> un viaje de prueba completo, de la carga al barco.</p></div>
           <div class="h-pay muted"><b>—</b><small>Sin pago</small></div>
         </li>
         <li class="hito glass rv hl">
@@ -1606,6 +1784,133 @@ footer .hako a{color:var(--fg);font-weight:800}
 
 
 
+  /* Viajes: la oficina arma, inicia y cierra cada viaje */
+  (function(){
+    var root = document.getElementById('v-viajes'); if(!root) return;
+    var CH = {mauro:['Mauro','AC 774 JN'],gonzalo:['Gonzalo','AE 482 KT'],cristian:['Cristian','AC 316 WE'],sebastian:['Sebastián','AD 917 LM'],nahuel:['Nahuel','AF 205 RS']};
+    function T(f,e,n,l,p,k){ return {f:f,e:e,n:n,l:l,p:p,k:k}; }
+    var trips = [
+      {id:'0416',c:'mauro',to:'Ushuaia · puerto',out:'Hoy 15:00',arr:'03/10',ret:'09/10',lim:2300,ki:3100,kv:3100,st:'prog',warn:'La unidad tiene el permiso de carga vencido',tk:[]},
+      {id:'0415',c:'sebastian',to:'Ushuaia · puerto',start:'28/09 06:30',arr:'02/10',ret:'08/10',lim:2300,ki:3100,kv:3100,st:'run',tk:[
+        T('28/09 06:40','YPF Avellaneda','0018-2241',400,1650,'253.470'),T('28/09 14:50','YPF Bahía Blanca','0021-7765',340,1650,'254.118')]},
+      {id:'0413',c:'cristian',to:'Ushuaia · puerto',start:'25/09 07:40',arr:'30/09',ret:'05/10',lim:2200,ki:3100,kv:3100,st:'run',tk:[
+        T('25/09 07:50','YPF Avellaneda','0018-2207',400,1650,'298.790'),T('25/09 21:10','YPF Bahía Blanca','0021-7702',380,1650,'299.440'),T('26/09 13:30','Axion Trelew','0009-5510',450,1660,'300.065'),T('27/09 09:05','YPF Comodoro Rivadavia','0031-0448',380,1650,'300.445'),T('29/09 08:15','Shell Río Gallegos','0012-3390',310,1660,'301.225')]},
+      {id:'0412',c:'gonzalo',to:'Ushuaia · puerto',start:'26/09 09:10',arr:'30/09',ret:'06/10',lim:2300,ki:3100,kv:3100,st:'run',tk:[
+        T('26/09 09:20','YPF Avellaneda','0018-2219',420,1650,'216.640'),T('27/09 03:20','YPF Bahía Blanca','0021-7731',220,1650,'217.290'),T('28/09 15:40','Axion Trelew','0009-5536',230,1660,'217.970'),T('29/09 11:42','YPF Caleta Olivia','0004-8812',380,1650,'218.440')]},
+      {id:'0409',c:'nahuel',to:'Ushuaia + barco a Chile',start:'22/09 08:00',arr:'28/09',ret:'08/10',lim:2600,ki:3100,kv:3100,st:'run',tk:[
+        T('22/09 08:10','YPF Avellaneda','0018-2180',410,1650,'185.000'),T('22/09 18:30','YPF Bahía Blanca','0021-7660',220,1650,'185.650'),T('24/09 10:15','YPF Comodoro Rivadavia','0031-0412',345,1650,'186.650'),T('26/09 12:40','Shell Río Gallegos','0012-3351',340,1660,'187.530'),T('28/09 19:03','Axion Río Grande','0007-1204',295,1670,'187.902')]},
+      {id:'0405',c:'sebastian',to:'Ushuaia · puerto',start:'16/09 06:10',end:'24/09 19:30',arr:'20/09',ret:'25/09',lim:2300,ki:3100,kv:3100,st:'done',tk:[
+        T('16/09 06:20','YPF Avellaneda','0018-2104',410,1640,'247.140'),T('17/09 01:30','YPF Bahía Blanca','0021-7598',350,1640,'247.790'),T('17/09 16:45','Axion Trelew','0009-5470',370,1650,'248.470'),T('19/09 09:10','YPF Río Gallegos','0026-1187',330,1650,'249.700'),T('21/09 20:05','Shell Comodoro Rivadavia','0012-3302',340,1650,'251.620'),T('23/09 15:30','YPF Bahía Blanca','0021-7633',340,1650,'252.620')]}
+    ];
+    var list = document.getElementById('vj-list'), sheet = document.getElementById('vj-sheet'), dl = document.getElementById('vj-dl');
+    var cur = trips[trips.length-1];
+    function fmt(n){ return Math.round(n).toLocaleString('es-AR'); }
+    function used(t){ return t.tk.reduce(function(a,x){ return a+x.l; },0); }
+    function money(t){ return t.tk.reduce(function(a,x){ return a+x.l*x.p; },0); }
+    function now(){ var d=new Date(), z=function(n){ return String(n).padStart(2,'0'); }; return z(d.getDate())+'/'+z(d.getMonth()+1)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+    function lvl(u,lim){ var r=u/lim; return r>1?'over':(r>=.85?'warn':''); }
+    var ST = {prog:['c-prog','Programado'],run:['c-run','En curso'],done:['c-ok','Finalizado']};
+    function card(t){
+      var c=CH[t.c], u=used(t), pct=Math.min(100,u/t.lim*100), L=lvl(u,t.lim);
+      var log = t.st==='prog' ? 'Sale '+t.out+' · todavía no se inició' : (t.st==='run' ? 'Iniciado por Camila · '+t.start : 'Finalizado por Camila · '+t.end);
+      var btn = t.st==='prog' ? '<button type="button" class="mini pri" data-act="start">Iniciar viaje</button>'
+              : t.st==='run' ? '<button type="button" class="mini end" data-act="end">Finalizar viaje</button>'
+              : '<button type="button" class="mini" data-act="pdf">Ver resumen PDF</button>';
+      return '<article class="vtrip" data-id="'+t.id+'">'
+        +'<div class="tr-a"><div class="tr-t"><span class="tr-id">'+t.id+'</span><b>Buenos Aires → '+t.to+'</b></div><small>'+c[0]+' · '+c[1]+'</small><small'+(t.warn&&t.st==='prog'?' class="tr-warn"':'')+'>'+(t.warn&&t.st==='prog'?'⚠ '+t.warn:log)+'</small></div>'
+        +'<div class="tr-b"><div class="tr-d"><span><small>Llegada hasta</small><b>'+t.arr+'</b></span><span><small>Regreso hasta</small><b>'+t.ret+'</b></span><span><small>Km ida + vuelta</small><b>'+fmt(t.ki+t.kv)+'</b></span></div>'
+        +'<div class="tr-f"><div class="track"><div class="fill '+L+'" style="width:'+pct.toFixed(1)+'%"></div></div><span>'+fmt(u)+' / '+fmt(t.lim)+' L</span></div></div>'
+        +'<div class="tr-c"><span class="chip '+ST[t.st][0]+'">'+ST[t.st][1]+'</span>'+btn+'</div></article>';
+    }
+    function count(){
+      var n={prog:0,run:0,done:0}; trips.forEach(function(t){ n[t.st]++; });
+      document.getElementById('vj-count').textContent = n.prog+(n.prog===1?' programado':' programados')+' · '+n.run+' en curso · '+n.done+(n.done===1?' finalizado':' finalizados');
+    }
+    function render(){ list.innerHTML = trips.map(card).join(''); count(); }
+    function renderSheet(t){
+      cur=t; var c=CH[t.c], u=used(t), m=money(t), km=t.ki+t.kv, L=lvl(u,t.lim), done=t.st==='done';
+      var rows = t.tk.length ? t.tk.map(function(x){ return '<tr><td>'+x.f+'</td><td>'+x.e+'</td><td class="sh-hide">'+x.n+'</td><td>'+fmt(x.l)+'</td><td>$ '+fmt(x.l*x.p)+'</td><td class="sh-hide">'+x.k+'</td></tr>'; }).join('')
+        : '<tr><td colspan="6" class="sh-empty">No se cargaron tickets entre el inicio y el fin del viaje.</td></tr>';
+      sheet.className = 'sheet'+(done?'':' pending');
+      sheet.innerHTML = '<div class="sh-top"><div class="sh-brand"><svg aria-hidden="true"><use href="#i-weber"/></svg><span><b>Weber Transporte</b><small>Resumen de combustible por viaje</small></span></div>'
+        +'<div class="sh-title"><b>Viaje '+t.id+'</b><small>'+(done?'Generado al finalizar · '+t.end:'Se genera cuando la oficina finaliza el viaje')+'</small></div></div>'
+        +'<div class="sh-meta"><span><small>Chofer</small><b>'+c[0]+'</b></span><span><small>Unidad</small><b>'+c[1]+'</b></span><span><small>Destino</small><b>'+t.to+'</b></span><span><small>Km ida + vuelta</small><b>'+fmt(t.ki)+' + '+fmt(t.kv)+' = '+fmt(km)+'</b></span>'
+        +'<span><small>Inicio</small><b>'+(t.start||'—')+'</b></span><span><small>Fin</small><b>'+(t.end||'—')+'</b></span><span><small>Llegada hasta</small><b>'+t.arr+'</b></span><span><small>Regreso hasta</small><b>'+t.ret+'</b></span></div>'
+        +'<table><thead><tr><th>Fecha</th><th>Estación</th><th class="sh-hide">Ticket</th><th>Litros</th><th>Importe</th><th class="sh-hide">Km tablero</th></tr></thead><tbody>'+rows+'</tbody>'
+        +'<tfoot><tr><td>Total</td><td>'+t.tk.length+(t.tk.length===1?' carga':' cargas')+'</td><td class="sh-hide"></td><td>'+fmt(u)+'</td><td>$ '+fmt(m)+'</td><td class="sh-hide"></td></tr></tfoot></table>'
+        +'<div class="sh-sum"><span class="'+(L||'ok')+'"><small>Litros / límite</small><b>'+fmt(u)+' / '+fmt(t.lim)+'</b></span><span><small>Consumo</small><b>'+(u/km*100).toFixed(1).replace('.',',')+' L/100 km</b></span><span><small>Costo por km</small><b>$ '+fmt(m/km)+'</b></span><span class="'+(L||'ok')+'"><small>'+(u>t.lim?'Pasado por':'Margen')+'</small><b>'+fmt(Math.abs(t.lim-u))+' L</b></span></div>'
+        +'<div class="sh-foot"><span>Solo cuenta los tickets entre «Iniciar» y «Finalizar».</span><span>Camila Weber · Logística</span></div>';
+      dl.disabled = !done; dl.textContent = done ? 'Descargar PDF' : 'Al finalizar';
+      document.querySelector('#vj-pdf .panel-h').firstChild.nodeValue = 'Resumen del viaje '+t.id+' ';
+    }
+    list.addEventListener('click',function(e){
+      var b=e.target.closest('button[data-act]'); if(!b) return;
+      var id=b.closest('.vtrip').dataset.id, t=trips.filter(function(x){ return x.id===id; })[0];
+      var a=b.dataset.act;
+      if(a==='start'){ t.st='run'; t.start=now(); }
+      else if(a==='end'){ t.st='done'; t.end=now(); }
+      render();
+      var el=list.querySelector('[data-id="'+id+'"]'); el.classList.add('flash');
+      if(a==='end'||a==='pdf'){ renderSheet(t); var pdf=document.getElementById('vj-pdf'), mainEl=root.closest('.main'); if(mainEl) mainEl.scrollTo({top:pdf.offsetTop-12,behavior:'smooth'}); }
+      else if(cur.id===id) renderSheet(t);
+    });
+    /* Formulario */
+    var f=document.getElementById('vj-form'), ki=document.getElementById('vf-kmi'), kv=document.getElementById('vf-kmv');
+    function tot(){ var s=(+ki.value||0)+(+kv.value||0); document.getElementById('vf-tot').textContent=fmt(s); document.getElementById('vf-est').textContent = s ? 'Con el promedio de la flota serían unos '+fmt(Math.round(s*0.347/50)*50)+' L' : 'Cargá los km de ida y de vuelta'; }
+    ki.addEventListener('input',tot); kv.addEventListener('input',tot);
+    function dm(v){ if(!v) return '—'; var p=v.split('-'); return p[2]+'/'+p[1]; }
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var dest=document.getElementById('vf-dest'); dest.classList.toggle('err',!dest.value.trim());
+      if(!dest.value.trim()){ dest.focus(); return; }
+      var next=String(Math.max.apply(null,trips.map(function(x){ return +x.id; }))+1).padStart(4,'0');
+      var out=document.getElementById('vf-out').value;
+      trips.unshift({id:next,c:document.getElementById('vf-chof').value,to:dest.value.trim(),out:dm(out),arr:dm(document.getElementById('vf-arr').value),ret:dm(document.getElementById('vf-ret').value),lim:+document.getElementById('vf-lim').value||0,ki:+ki.value||0,kv:+kv.value||0,st:'prog',tk:[]});
+      if(!trips[0].lim) trips[0].lim=1;
+      render(); var el=list.firstElementChild; el.classList.add('flash');
+      var mainEl=root.closest('.main'); if(mainEl) mainEl.scrollTo({top:list.closest('.panel').offsetTop-12,behavior:'smooth'});
+    });
+    document.getElementById('vf-dest').addEventListener('input',function(){ this.classList.remove('err'); });
+    var tg=document.getElementById('vj-toggle');
+    tg.addEventListener('click',function(){ var open=f.hidden; f.hidden=!open; tg.setAttribute('aria-expanded',open?'true':'false'); if(open) document.getElementById('vf-dest').focus(); });
+    /* PDF descargable */
+    function loadPDF(cb){
+      if(window.jspdf) return cb();
+      var s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+      s.onload=cb; s.onerror=function(){ dl.textContent='No se pudo descargar'; dl.disabled=false; }; document.head.appendChild(s);
+    }
+    function makePDF(t){
+      var J=new window.jspdf.jsPDF({unit:'mm',format:'a4'}), c=CH[t.c], u=used(t), m=money(t), km=t.ki+t.kv, y=20;
+      J.setFillColor(10,132,255); J.roundedRect(18,14,10,10,2.5,2.5,'F'); J.setTextColor(255,255,255); J.setFont('helvetica','bold'); J.setFontSize(11); J.text('W',23,20.9,{align:'center'});
+      J.setTextColor(10,15,24); J.setFontSize(13); J.text('Weber Transporte',31,18.6); J.setFont('helvetica','normal'); J.setFontSize(8.5); J.setTextColor(107,116,134); J.text('Resumen de combustible por viaje',31,23);
+      J.setFont('helvetica','bold'); J.setFontSize(15); J.setTextColor(10,15,24); J.text('Viaje '+t.id,192,19,{align:'right'});
+      J.setFont('helvetica','normal'); J.setFontSize(8.5); J.setTextColor(107,116,134); J.text('Generado al finalizar · '+t.end,192,23.5,{align:'right'});
+      J.setDrawColor(10,132,255); J.setLineWidth(.7); J.line(18,28,192,28); y=36;
+      var meta=[['Chofer',c[0]],['Unidad',c[1]],['Destino',t.to],['Km ida + vuelta',fmt(t.ki)+' + '+fmt(t.kv)+' = '+fmt(km)],['Inicio',t.start],['Fin',t.end],['Llegada hasta',t.arr],['Regreso hasta',t.ret]];
+      meta.forEach(function(x,i){ var cx=18+(i%4)*43.5, cy=y+Math.floor(i/4)*11; J.setFontSize(7); J.setTextColor(107,116,134); J.text(x[0].toUpperCase(),cx,cy); J.setFontSize(9.5); J.setTextColor(27,35,51); J.setFont('helvetica','bold'); J.text(String(x[1]),cx,cy+4.6); J.setFont('helvetica','normal'); });
+      y+=22; J.setDrawColor(227,231,238); J.setLineWidth(.3); J.line(18,y,192,y); y+=8;
+      var H=['Fecha','Estación','Ticket','Litros','Importe','Km tablero'];
+      var HX=[[18,'left'],[46,'left'],[104,'left'],[132,'right'],[160,'right'],[192,'right']];
+      J.setFontSize(7); J.setTextColor(107,116,134); H.forEach(function(h,i){ J.text(h.toUpperCase(),HX[i][0],y,{align:HX[i][1]}); });
+      y+=2.5; J.line(18,y,192,y); y+=5.5; J.setFontSize(9); J.setTextColor(27,35,51);
+      t.tk.forEach(function(x){ J.text(x.f,18,y); J.text(x.e,46,y); J.text(x.n,104,y); J.text(fmt(x.l),132,y,{align:'right'}); J.text('$ '+fmt(x.l*x.p),160,y,{align:'right'}); J.text(x.k,192,y,{align:'right'}); y+=2.5; J.setDrawColor(240,242,246); J.line(18,y,192,y); y+=5.5; });
+      if(!t.tk.length){ J.setTextColor(107,116,134); J.text('No se cargaron tickets entre el inicio y el fin del viaje.',105,y,{align:'center'}); y+=8; }
+      J.setDrawColor(27,35,51); J.setLineWidth(.5); J.line(18,y-3,192,y-3); y+=2; J.setFont('helvetica','bold'); J.setTextColor(10,15,24);
+      J.text('Total',18,y); J.text(t.tk.length+(t.tk.length===1?' carga':' cargas'),46,y); J.text(fmt(u),132,y,{align:'right'}); J.text('$ '+fmt(m),160,y,{align:'right'}); y+=10;
+      var L=lvl(u,t.lim), col=L==='over'?[214,45,35]:(L==='warn'?[196,106,0]:[31,157,72]);
+      var sums=[['Litros / límite',fmt(u)+' / '+fmt(t.lim),col],['Consumo',(u/km*100).toFixed(1).replace('.',',')+' L/100 km'],['Costo por km','$ '+fmt(m/km)],[u>t.lim?'Pasado por':'Margen',fmt(Math.abs(t.lim-u))+' L',col]];
+      sums.forEach(function(s,i){ var cx=18+i*44; J.setFillColor(242,245,250); J.roundedRect(cx,y,41,15,1.5,1.5,'F'); J.setFont('helvetica','normal'); J.setFontSize(6.8); J.setTextColor(107,116,134); J.text(s[0].toUpperCase(),cx+3.5,y+5.5); J.setFont('helvetica','bold'); J.setFontSize(10.5); var k=s[2]||[10,15,24]; J.setTextColor(k[0],k[1],k[2]); J.text(s[1],cx+3.5,y+11.5); });
+      y+=24; J.setFont('helvetica','normal'); J.setFontSize(7.5); J.setTextColor(138,146,163); J.setDrawColor(227,231,238); J.setLineWidth(.3); J.line(18,y,192,y); y+=5;
+      J.text('Solo cuenta los tickets cargados entre "Iniciar viaje" y "Finalizar viaje".',18,y); J.text('Camila Weber · Logística',192,y,{align:'right'});
+      J.save('Weber-viaje-'+t.id+'.pdf');
+    }
+    dl.addEventListener('click',function(){
+      if(cur.st!=='done') return; var t=cur; dl.disabled=true; dl.textContent='Preparando…';
+      loadPDF(function(){ try{ makePDF(t); }catch(err){} dl.disabled=false; dl.textContent='Descargar PDF'; });
+    });
+    render(); tot(); renderSheet(cur);
+  })();
+
   /* Perfil de chofer */
   (function(){
     var D = {
@@ -1806,5 +2111,6 @@ footer .hako a{color:var(--fg);font-weight:800}
   G.to('.lock',{y:-40,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 })();
 </script>
+
 </body>
 </html>
