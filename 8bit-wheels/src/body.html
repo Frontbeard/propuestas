@@ -140,6 +140,15 @@ h3{font-size:1.35rem;letter-spacing:-.03em;line-height:1.15}
 .dev{width:320px;height:664px;border-radius:50px;padding:8px}
 .dev-scr{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:var(--x-bg)}
 .island{position:absolute;top:10px;left:50%;width:96px;height:26px;margin-left:-48px;border-radius:99px;background:#000;z-index:6}
+.shot{display:block;width:100%;height:auto}
+.dev2{width:100%;max-width:300px;margin:0 auto;padding:8px;border-radius:48px}
+.dev2 img{display:block;width:100%;height:auto;border-radius:40px}
+.seg-row{display:flex;justify-content:center;margin-bottom:20px}
+.seg{display:inline-flex;padding:4px;gap:2px;border-radius:999px;position:relative;max-width:100%}
+.seg button{position:relative;z-index:1;font:600 .9rem var(--f-sans);letter-spacing:-.01em;border:0;background:transparent;color:var(--muted);padding:10px 20px;border-radius:999px;cursor:pointer;transition:color .3s;white-space:nowrap;min-height:44px}
+.seg button[aria-selected="true"]{color:var(--fg)}
+.seg .thumb{position:absolute;top:4px;bottom:4px;left:4px;width:0;border-radius:999px;background:var(--glass-1);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),0 6px 18px rgba(0,0,0,.18);transition:transform .45s cubic-bezier(.3,1.4,.5,1),width .45s cubic-bezier(.3,1.4,.5,1)}
+@media (max-width:420px){.seg button{padding:10px 14px;font-size:.84rem}}
 .desk-row{margin-top:40px}
 
 /* ======== Sitio 8bit Wheels (maquetas) ======== */
@@ -630,195 +639,52 @@ footer .hako a{color:var(--fg);font-weight:900;font-family:var(--f-kanji)}
     <!-- EL SITIO -->
     <section id="sitio">
       <div class="sec-head rv">
-        <p class="eyebrow">Así se vería</p>
-        <h2>Su tienda, <em>en modo 8 bits</em></h2>
-        <p class="lead">Las maquetas están vivas: se puede cambiar de vista en calcos, armar una calco a medida, elegir la medida del Bitpad y agregar al pedido. Productos y precios salen de su Kyte y su Instagram, como ejemplo. El diseño final se ajusta con Santi en el primer hito.</p>
+        <p class="eyebrow">Así va quedando</p>
+        <h2>El sitio, <em>en desarrollo</em></h2>
+        <p class="lead">Capturas del sitio real que estamos armando, con el diseño aprobado. Las fotos, nombres y precios se cargan desde el panel: hasta entonces se ven los recuadros punteados y los productos de ejemplo.</p>
       </div>
 
       <div class="rv">
         <div class="win glass">
           <div class="win-bar"><i></i><i></i><i></i><span class="win-url">8bitwheels.com.ar</span></div>
-          <div class="scaler" data-w="1040" data-h="600"><div class="inner">
-            <div class="site bx">
-              <div class="s-nav">
-                <span class="bx-logo"><i></i>8-BIT WHEELS</span>
-                <span class="s-links"><span>Calcos</span><span>Imanes</span><span>Bitpads</span><span>Bitcards</span><span>Logotipos</span><span class="fw">Autos ↗</span></span>
-                <span class="s-cart">PEDIDO · 2</span>
-              </div>
-              <div class="s-hero">
-                <canvas id="site-cv" width="520" height="164" aria-hidden="true"></canvas>
-                <div class="s-hero-txt">
-                  <small>DIECAST · ARGENTINA</small>
-                  <h4>TU COLECCIÓN,<br>OTRO NIVEL</h4>
-                  <p>Calcos supremas, imanes, Bitpads y Bitcards para exhibir tus autos a escala. Envíos a todo el país.</p>
-                  <div class="s-hero-btns"><span class="bx-btn">VER CATÁLOGO</span><span class="bx-btn ghost">CREÁ TU CALCO</span></div>
-                </div>
-              </div>
-              <div class="s-cats">
-                <div class="cart"><i class="cart-top"></i><canvas data-thumb="calco" width="32" height="14"></canvas><b>CALCOS SUPREMAS</b><span>Stock y a medida</span></div>
-                <div class="cart"><i class="cart-top"></i><canvas data-thumb="iman" width="32" height="14"></canvas><b>IMANES SUPREMOS</b><span>Para exteriores</span></div>
-                <div class="cart"><i class="cart-top"></i><canvas data-thumb="bitpad" width="32" height="14"></canvas><b>BITPAD PRO</b><span>Cuatro medidas</span></div>
-                <div class="cart"><i class="cart-top"></i><canvas data-thumb="deluxe" width="32" height="14"></canvas><b>BITPAD DELUXE</b><span>Con packaging</span></div>
-                <div class="cart"><i class="cart-top"></i><canvas data-thumb="bitcard" width="32" height="14"></canvas><b>BITCARDS</b><span>DTG y acrílico</span></div>
-                <div class="cart"><i class="cart-top"></i><canvas data-thumb="logo" width="32" height="14"></canvas><b>LOGOTIPO</b><span>Diseño profesional</span></div>
-              </div>
-              <div class="s-tick"><div id="tick">
-                <span>★ ENVÍOS A TODO EL PAÍS</span><span>★ DOBLE LACA PROTECTORA</span><span>★ VINILO 3M</span><span>★ PEDIDOS POR MAYOR</span><span>★ CREÁ TU CALCO</span><span>★ LEAKS DE LA SEMANA</span>
-                <span>★ ENVÍOS A TODO EL PAÍS</span><span>★ DOBLE LACA PROTECTORA</span><span>★ VINILO 3M</span><span>★ PEDIDOS POR MAYOR</span><span>★ CREÁ TU CALCO</span><span>★ LEAKS DE LA SEMANA</span>
-              </div></div>
-            </div>
-          </div></div>
+          <img class="shot" src="capturas/home.webp" width="2080" height="1200" alt="Portada del sitio de 8-Bit Wheels con el lanzamiento del Bitpad Deluxe" loading="lazy">
         </div>
-        <p class="cap"><b>Portada</b><span>Escena animada con GSAP, las seis pestañas como cartuchos de consola y una cinta con lo que hace distinto a 8bit Wheels.</span></p>
+        <p class="cap"><b>Portada</b><span>El lanzamiento del Bitpad Deluxe con cuenta regresiva, la barra "Cargando Deluxe" y el acceso a los Bitpads.</span></p>
       </div>
 
       <div class="phones">
-        <!-- Calcos supremas -->
         <div class="phone-col rv">
-          <div class="scaler" data-w="320" data-h="664"><div class="inner"><div class="dev glass"><div class="dev-scr bx"><span class="island"></span><div class="scr">
-            <div class="p-status"><span>9:41</span><span>●●●</span></div>
-            <div class="p-top"><span class="bx-logo"><i></i>CALCOS</span><button class="p-cart" type="button" aria-label="Pedido"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 3h4l1 3h15l-3 9H8L5 5H2zM8 17h2v2H8zm8 0h2v2h-2z"/></svg><em class="cart-n">2</em></button></div>
-            <div class="p-body">
-              <div class="p-h">CALCOS SUPREMAS</div>
-              <div class="p-sub">Doble laca protectora · estilo tarjeta · vinilo 3M</div>
-              <div class="qual"><span><canvas data-ico="sol" width="10" height="10"></canvas>ANTI SOL</span><span><canvas data-ico="roce" width="10" height="10"></canvas>ANTI ROCE</span><span><canvas data-ico="golpe" width="10" height="10"></canvas>ANTI GOLPES</span><span><canvas data-ico="agua" width="10" height="10"></canvas>ANTI AGUA</span></div>
-              <div class="bseg" id="calc-seg"><button type="button" aria-pressed="true" data-v="c-stock">EN STOCK</button><button type="button" aria-pressed="false" data-v="c-mayor">POR MAYOR</button><button type="button" aria-pressed="false" data-v="c-crea">A MEDIDA</button></div>
-              <div id="c-stock" class="grid2">
-                <div class="pc"><span class="bx-tag g">QUEDAN 4</span><canvas data-thumb="calco" width="24" height="24"></canvas><b>Skyline R34 #1</b><div class="row"><span class="vt">$ 2.000</span><span class="add">+</span></div></div>
-                <div class="pc"><span class="bx-tag y">QUEDA 1</span><canvas data-thumb="calco2" width="24" height="24"></canvas><b>Batman #1</b><div class="row"><span class="vt">$ 2.000</span><span class="add">+</span></div></div>
-                <div class="pc"><span class="bx-tag g">QUEDAN 7</span><canvas data-thumb="calco3" width="24" height="24"></canvas><b>Supra MK4</b><div class="row"><span class="vt">$ 2.000</span><span class="add">+</span></div></div>
-                <div class="pc"><span class="bx-tag r">AGOTADA</span><canvas data-thumb="calco" width="24" height="24"></canvas><b>Avengers #2</b><div class="row"><span class="vt">$ 2.000</span><span class="add" style="opacity:.3">+</span></div></div>
-              </div>
-              <div id="c-mayor" class="mayor" hidden>
-                <div class="mayor-card"><b>TERMINACIONES ESPECIALES</b><p>Solo por mayor. Para marcas, tiendas y eventos.</p><div class="fin"><span class="oro">ORO</span><span class="bri">BRILLO</span><span class="tor">TORNASOL</span></div></div>
-                <div class="mayor-card"><b>PEDÍ PRESUPUESTO</b><p>Elegís diseño, medida, terminación y cantidad. La cotización llega por WhatsApp.</p><span class="bx-btn full">ARMAR PRESUPUESTO</span></div>
-              </div>
-              <div id="c-crea" class="mayor" hidden>
-                <div class="mayor-card"><b>CREÁ TU CALCO</b><p>Subí la foto de tu auto, tu logo o lo que quieras. Santi la arma con la misma calidad suprema.</p><span class="bx-btn full">EMPEZAR</span></div>
-                <div class="mayor-card"><b>IMANES TAMBIÉN</b><p>El mismo armador sirve para imanes supremos.</p></div>
-              </div>
-            </div>
-          </div></div></div></div></div>
-          <p class="cap"><b>Calcos supremas</b><span>Stock una por una, pedido por mayor y armado a medida, en una sola pestaña.</span></p>
+          <div class="dev2 glass"><img src="capturas/cel-calcos.webp" width="640" height="1385" alt="Página de Calcos Supremas en el celular" loading="lazy"></div>
+          <p class="cap"><b>Calcos Supremas</b><span>Presupuesto por mayor, creá tu calco y terminaciones oro, brillo y tornasolado.</span></p>
         </div>
-
-        <!-- Creá tu calco -->
         <div class="phone-col rv">
-          <div class="scaler" data-w="320" data-h="664"><div class="inner"><div class="dev glass"><div class="dev-scr bx"><span class="island"></span><div class="scr">
-            <div class="p-status"><span>9:41</span><span>●●●</span></div>
-            <div class="p-top"><span class="bx-logo"><i></i>CREÁ TU CALCO</span><span class="bx-tag c">4 PASOS</span></div>
-            <div class="p-body steps" id="crea">
-              <div class="step"><small>1 · QUÉ QUERÉS</small><div class="opts c2" data-g="tipo"><button class="opt" type="button" aria-pressed="true">Calco</button><button class="opt" type="button" aria-pressed="false">Imán</button></div></div>
-              <div class="step"><small>2 · TAMAÑO</small><div class="opts c4" data-g="tam"><button class="opt" type="button" aria-pressed="false">4 cm</button><button class="opt" type="button" aria-pressed="true">6 cm</button><button class="opt" type="button" aria-pressed="false">8 cm</button><button class="opt" type="button" aria-pressed="false">10 cm</button></div></div>
-              <div class="step"><small>3 · TERMINACIÓN</small><div class="opts c2" data-g="fin"><button class="opt" type="button" aria-pressed="true">Clásica</button><button class="opt" type="button" aria-pressed="false" data-m="1">Oro <em>MAYOR</em></button><button class="opt" type="button" aria-pressed="false" data-m="1">Brillo <em>MAYOR</em></button><button class="opt" type="button" aria-pressed="false" data-m="1">Tornasol <em>MAYOR</em></button></div><span class="mnote" id="mnote"></span></div>
-              <div class="step"><small>4 · TU IMAGEN</small><div class="drop"><canvas data-thumb="calco3" width="16" height="16"></canvas>skyline-r34.png · lista</div></div>
-              <div class="qty"><small>CANTIDAD</small><div><button type="button" id="q-m" aria-label="Menos">−</button><span class="vt" id="q-n">10</span><button type="button" id="q-p" aria-label="Más">+</button></div></div>
-              <span class="bx-btn wa full" style="margin-top:auto">PEDIR POR WHATSAPP</span>
-            </div>
-          </div></div></div></div></div>
-          <p class="cap"><b>Creá tu calco</b><span>Paso a paso, como en Tema Calcos. Oro, brillo y tornasol quedan marcadas como solo por mayor.</span></p>
+          <div class="dev2 glass"><img src="capturas/cel-crea.webp" width="640" height="1385" alt="Armador Creá el tuyo en el celular" loading="lazy"></div>
+          <p class="cap"><b>Creá el tuyo</b><span>Calco, pad o imán con tu foto, escena, texto, tamaño y borde, con vista previa.</span></p>
         </div>
-
-        <!-- Bitpad Pro -->
         <div class="phone-col rv">
-          <div class="scaler" data-w="320" data-h="664"><div class="inner"><div class="dev glass"><div class="dev-scr bx" id="ficha"><span class="island"></span><div class="scr">
-            <div class="p-status"><span>9:41</span><span>●●●</span></div>
-            <div class="p-top"><span class="bx-logo"><i></i>BITPADS</span><button class="p-cart" type="button" aria-label="Pedido" id="ficha-cart"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 3h4l1 3h15l-3 9H8L5 5H2zM8 17h2v2H8zm8 0h2v2h-2z"/></svg><em class="cart-n">2</em></button></div>
-            <div class="p-body">
-              <div class="f-photo"><canvas data-thumb="bitpad" width="32" height="20"></canvas><div class="f-dots"><i></i><i></i><i></i></div></div>
-              <div class="f-name"><span class="p-h" style="font-size:18px">BITPAD PRO</span><span class="bx-tag g">EN STOCK</span></div>
-              <p class="f-desc">Pista impresa para exhibir y jugar con autos 1:64.</p>
-              <div class="spec"><span>Base antideslizante</span><span>Impresión HD</span><span>Se enrolla</span><span>Lavable</span></div>
-              <div class="sizes" id="sizes">
-                <button class="opt" type="button" aria-pressed="true" data-p="15000">30 × 23 cm</button>
-                <button class="opt" type="button" aria-pressed="false" data-p="25000">48,5 × 30 cm</button>
-                <button class="opt" type="button" aria-pressed="false" data-p="45000">64 × 48,5 cm</button>
-                <button class="opt" type="button" aria-pressed="false" data-p="70000">100 × 47 cm</button>
-              </div>
-              <div class="f-price"><small>PRECIO</small><span class="vt" id="f-price">$ 15.000</span></div>
-              <button class="bx-btn full" type="button" id="f-add" style="margin-top:auto">AGREGAR AL PEDIDO</button>
-            </div>
-          </div></div></div></div></div>
-          <p class="cap"><b>Bitpad Pro</b><span>Medidas con su precio y las calidades. Tocá agregar: la moneda vuela al pedido.</span></p>
+          <div class="dev2 glass"><img src="capturas/cel-bitpads.webp" width="640" height="1385" alt="Página de Bitpads en el celular" loading="lazy"></div>
+          <p class="cap"><b>Bitpads</b><span>El Bitpad Pro con su ficha y el Deluxe con cuenta regresiva al 31/10.</span></p>
         </div>
-
-        <!-- Pedido -->
         <div class="phone-col rv">
-          <div class="scaler" data-w="320" data-h="664"><div class="inner"><div class="dev glass"><div class="dev-scr bx"><span class="island"></span><div class="scr">
-            <div class="p-status"><span>9:41</span><span>●●●</span></div>
-            <div class="p-top"><span class="bx-logo"><i></i>TU PEDIDO</span><span class="bx-tag c" id="o-count">3 PRODUCTOS</span></div>
-            <div class="p-body">
-              <div class="o-item"><canvas data-thumb="bitpad" width="24" height="24"></canvas><div><b>Bitpad Pro</b><span>30 × 23 cm · x1</span></div><span class="vt">$ 15.000</span></div>
-              <div class="o-item"><canvas data-thumb="calco" width="24" height="24"></canvas><div><b>Calco Skyline R34</b><span>Suprema · x2</span></div><span class="vt">$ 4.000</span></div>
-              <div class="ship" role="radiogroup" aria-label="Entrega">
-                <label><input type="radio" name="ship" id="sh-1" checked>Envío a todo el país<span>Correo</span></label>
-                <label><input type="radio" name="ship" id="sh-2">Moto mensajería<span>Según zona</span></label>
-                <label><input type="radio" name="ship" id="sh-3">Retiro en persona<span>Ver mapa</span></label>
-              </div>
-              <div class="o-tot"><small>TOTAL</small><span class="vt">$ 19.000</span></div>
-              <span class="bx-btn wa full">ENVIAR POR WHATSAPP</span>
-              <p class="o-note">El pedido llega escrito al WhatsApp de Santi.</p>
-              <div class="o-links"><span><i></i>Ubicación</span><span><i></i>Autos en Fan Wheels</span></div>
-            </div>
-          </div></div></div></div></div>
-          <p class="cap"><b>Pedido por WhatsApp</b><span>Envíos a todo el país, ubicación para retirar y el catálogo de Fan Wheels para pedir autos.</span></p>
+          <div class="dev2 glass"><img src="capturas/cel-contacto.webp" width="640" height="1385" alt="Envíos y contacto en el celular" loading="lazy"></div>
+          <p class="cap"><b>Envíos y contacto</b><span>Correo Argentino, moto o retiro, el catálogo de Fan Wheels y preguntas frecuentes.</span></p>
         </div>
       </div>
 
       <div class="rv desk-row">
-        <div class="win glass">
-          <div class="win-bar"><i></i><i></i><i></i><span class="win-url">8bitwheels.com.ar/panel</span></div>
-          <div class="scaler" data-w="1040" data-h="600"><div class="inner">
-            <div class="adm bx">
-              <div class="adm-side" role="tablist" aria-label="Secciones del panel">
-                <span class="bx-logo"><i></i>PANEL</span>
-                <button type="button" role="tab" aria-selected="true" data-v="v-prod">Productos</button>
-                <button type="button" role="tab" aria-selected="false" data-v="v-ped">Pedidos <em>4</em></button>
-                <button type="button" role="tab" aria-selected="false" data-v="v-port">Portada y ajustes</button>
-                <span class="who"><i>SM</i>Santiago Meza</span>
-              </div>
-              <div class="adm-main" id="v-prod">
-                <div class="adm-head"><h5>PRODUCTOS</h5><span class="bx-btn">+ NUEVO PRODUCTO</span></div>
-                <div class="kpis">
-                  <div class="kpi"><small>PUBLICADOS</small><span class="vt">168</span></div>
-                  <div class="kpi"><small>SIN STOCK</small><span class="vt" style="color:var(--x-red)">9</span></div>
-                  <div class="kpi"><small>PEDIDOS SEMANA</small><span class="vt" style="color:var(--x-gold)">14</span></div>
-                  <div class="kpi"><small>POR MAYOR</small><span class="vt" style="color:var(--x-cyan)">3</span></div>
-                </div>
-                <div class="tbl">
-                  <div class="tr"><span></span><span>PRODUCTO</span><span>PESTAÑA</span><span>PRECIO</span><span>STOCK</span><span>VISIBLE</span></div>
-                  <div class="tr"><canvas data-thumb="calco" width="20" height="20"></canvas><b>Calco Skyline R34 #1</b><span>Calcos supremas</span><span class="vt">$ 2.000</span><span class="bx-tag g">4 U.</span><span class="sw"></span></div>
-                  <div class="tr"><canvas data-thumb="iman" width="20" height="20"></canvas><b>Imán Supra MK4</b><span>Imanes supremos</span><span class="vt">Consultar</span><span class="bx-tag y">2 U.</span><span class="sw"></span></div>
-                  <div class="tr"><canvas data-thumb="bitpad" width="20" height="20"></canvas><b>Bitpad Pro 64 × 48,5</b><span>Bitpad Pro</span><span class="vt">$ 45.000</span><span class="bx-tag g">6 U.</span><span class="sw"></span></div>
-                  <div class="tr"><canvas data-thumb="bitcard" width="20" height="20"></canvas><b>Bit-Card Pro</b><span>Bitcards</span><span class="vt">Consultar</span><span class="bx-tag r">SIN STOCK</span><span class="sw off"></span></div>
-                </div>
-              </div>
-              <div class="adm-main" id="v-ped" hidden>
-                <div class="adm-head"><h5>PEDIDOS Y PRESUPUESTOS</h5><span class="bx-btn">EXPORTAR</span></div>
-                <div class="tbl">
-                  <div class="tr"><span></span><span>CLIENTE</span><span>TIPO</span><span>TOTAL</span><span>ESTADO</span><span>FECHA</span></div>
-                  <div class="tr"><canvas data-thumb="bitpad" width="20" height="20"></canvas><b>Martín R.</b><span>Pedido · envío</span><span class="vt">$ 19.000</span><span class="bx-tag c">NUEVO</span><span>06/10</span></div>
-                  <div class="tr"><canvas data-thumb="calco3" width="20" height="20"></canvas><b>Garage Sur</b><span>Por mayor · oro</span><span class="vt">A cotizar</span><span class="bx-tag y">COTIZAR</span><span>05/10</span></div>
-                  <div class="tr"><canvas data-thumb="calco2" width="20" height="20"></canvas><b>Lucía F.</b><span>Calco a medida</span><span class="vt">$ 20.000</span><span class="bx-tag g">PAGADO</span><span>04/10</span></div>
-                  <div class="tr"><canvas data-thumb="logo" width="20" height="20"></canvas><b>Diecast BA</b><span>Logotipo</span><span class="vt">$ 150.000</span><span class="bx-tag g">PAGADO</span><span>02/10</span></div>
-                </div>
-                <p class="adm-note">Nombres de ejemplo. Cada pedido, presupuesto por mayor y calco a medida queda guardado con la imagen que subió el cliente.</p>
-              </div>
-              <div class="adm-main" id="v-port" hidden>
-                <div class="adm-head"><h5>PORTADA Y AJUSTES</h5><span class="bx-btn">GUARDAR</span></div>
-                <div class="tbl">
-                  <div class="tr"><span></span><span>BLOQUE</span><span>DÓNDE</span><span>ORDEN</span><span>ESTADO</span><span>VISIBLE</span></div>
-                  <div class="tr"><canvas data-thumb="logo" width="20" height="20"></canvas><b>Escena y título</b><span>Portada</span><span class="vt">1</span><span class="bx-tag g">ACTIVO</span><span class="sw"></span></div>
-                  <div class="tr"><canvas data-thumb="calco" width="20" height="20"></canvas><b>Cinta de novedades</b><span>Portada</span><span class="vt">2</span><span class="bx-tag c">EDITADO</span><span class="sw"></span></div>
-                  <div class="tr"><canvas data-thumb="deluxe" width="20" height="20"></canvas><b>Bitpad Deluxe</b><span>Pestaña</span><span class="vt">4</span><span class="bx-tag y">BORRADOR</span><span class="sw off"></span></div>
-                  <div class="tr"><canvas data-thumb="bitcard" width="20" height="20"></canvas><b>WhatsApp y ubicación</b><span>Ajustes</span><span class="vt">—</span><span class="bx-tag g">ACTIVO</span><span class="sw"></span></div>
-                </div>
-                <p class="adm-note">Textos, cinta de novedades, orden de las pestañas y datos de contacto se cambian sin tocar código.</p>
-              </div>
-            </div>
-          </div></div>
+        <div class="seg-row">
+          <div class="seg glass" id="seg-panel" role="tablist" aria-label="Pantallas del panel">
+            <span class="thumb" aria-hidden="true"></span>
+            <button type="button" role="tab" aria-selected="true" data-src="capturas/admin.webp" data-cap="Resumen: stock por vidriera, productos sin foto o sin precio y la cuenta regresiva del Deluxe.">Resumen</button>
+            <button type="button" role="tab" aria-selected="false" data-src="capturas/productos.webp" data-cap="Productos: alta y edición de calcos e imanes, precio, stock y qué se ve en el sitio.">Productos</button>
+            <button type="button" role="tab" aria-selected="false" data-src="capturas/contenido.webp" data-cap="Fotos y textos: las fotos fijas de cada página, para llenar los recuadros punteados.">Fotos y textos</button>
+          </div>
         </div>
-        <p class="cap"><b>Panel de Santi</b><span>Tocá la barra lateral. Productos, stock, pedidos, presupuestos por mayor y portada, desde la compu o el celular.</span></p>
+        <div class="win glass">
+          <div class="win-bar"><i></i><i></i><i></i><span class="win-url">8bitwheels.com.ar/admin</span></div>
+          <img class="shot" id="panel-shot" src="capturas/admin.webp" width="2080" height="1200" alt="Panel de 8-Bit Wheels: resumen" loading="lazy">
+        </div>
+        <p class="cap"><b>Panel de Santi</b><span id="panel-cap">Resumen: stock por vidriera, productos sin foto o sin precio y la cuenta regresiva del Deluxe.</span></p>
       </div>
     </section>
 
@@ -1300,36 +1166,28 @@ footer .hako a{color:var(--fg);font-weight:900;font-family:var(--f-kanji)}
   function fit(){ scalers.forEach(function(s){ var w = +s.dataset.w, h = +s.dataset.h, k = Math.min(1.2, s.clientWidth/w); s.style.height = Math.round(h*k)+'px'; s.firstElementChild.style.width = w+'px'; s.firstElementChild.style.transform = 'scale('+k+')'; }); }
   fit(); window.addEventListener('resize', fit);
 
-  var site = Scene(document.getElementById('site-cv'), {seed:5, ground:.8, carScale:2, speed:36, carX:340});
   var mini = Scene(document.getElementById('fx-car'), {seed:9, ground:.72, carScale:1, speed:30, carX:60});
-  var scenes = [site, mini];
+  var scenes = [mini];
 
-  /* ---------- Calcos: vistas ---------- */
-  var cseg = document.querySelectorAll('#calc-seg button');
-  cseg.forEach(function(b){ b.addEventListener('click', function(){
-    cseg.forEach(function(o){ o.setAttribute('aria-pressed', o===b?'true':'false'); document.getElementById(o.dataset.v).hidden = o!==b; });
-    if(anim) G.fromTo('#'+b.dataset.v+' > *',{y:12,opacity:0},{y:0,opacity:1,duration:.35,stagger:.06,ease:'steps(4)'});
-  }); });
+  /* ---------- Panel: capturas por pestaña ---------- */
+  (function(){
+    var root = document.getElementById('seg-panel'), thumb = root.querySelector('.thumb'), btns = root.querySelectorAll('button');
+    var img = document.getElementById('panel-shot'), cap = document.getElementById('panel-cap');
+    function place(b){ thumb.style.width = b.offsetWidth+'px'; thumb.style.transform = 'translateX('+(b.offsetLeft-4)+'px)'; }
+    function cur(){ return root.querySelector('[aria-selected="true"]'); }
+    btns.forEach(function(b){
+      var pre = new Image(); pre.src = b.dataset.src;
+      b.addEventListener('click', function(){
+        btns.forEach(function(o){ o.setAttribute('aria-selected', o===b ? 'true' : 'false'); });
+        place(b);
+        img.src = b.dataset.src; img.alt = 'Panel de 8-Bit Wheels: ' + b.textContent.toLowerCase(); cap.textContent = b.dataset.cap;
+        if(anim) G.fromTo(img,{opacity:.4,y:8},{opacity:1,y:0,duration:.45,ease:'power3.out'});
+      });
+    });
+    place(cur()); window.addEventListener('resize', function(){ place(cur()); });
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ place(cur()); });
+  })();
 
-  /* ---------- Creá tu calco ---------- */
-  var qn = document.getElementById('q-n');
-  document.querySelectorAll('#crea .opts').forEach(function(g){
-    var bs = g.querySelectorAll('.opt');
-    bs.forEach(function(b){ b.addEventListener('click', function(){
-      bs.forEach(function(o){ o.setAttribute('aria-pressed', o===b?'true':'false'); });
-      if(g.dataset.g==='fin'){ document.getElementById('mnote').textContent = b.dataset.m ? 'Solo por mayor: se pide como presupuesto.' : ''; if(b.dataset.m && +qn.textContent < 50) qn.textContent = 50; }
-    }); });
-  });
-  document.getElementById('q-m').addEventListener('click', function(){ var n = +qn.textContent; qn.textContent = Math.max(1, n - (n>10?10:1)); });
-  document.getElementById('q-p').addEventListener('click', function(){ var n = +qn.textContent; qn.textContent = n + (n>=10?10:1); });
-
-  /* ---------- Bitpad: medidas y moneda ---------- */
-  var sizes = document.querySelectorAll('#sizes .opt'), fp = document.getElementById('f-price'), cartN = 2;
-  sizes.forEach(function(b){ b.addEventListener('click', function(){
-    sizes.forEach(function(o){ o.setAttribute('aria-pressed', o===b?'true':'false'); });
-    var to = +b.dataset.p, from = +fp.textContent.replace(/\D/g,'');
-    if(anim){ var o = {v:from}; G.to(o,{v:to,duration:.5,ease:'steps(8)',onUpdate:function(){ fp.textContent = '$ '+fmt(o.v); }}); } else fp.textContent = '$ '+fmt(to);
-  }); });
   function coinTo(stage, fromEl, toEl, onDone){
     if(!anim){ onDone(); return; }
     var sr = stage.getBoundingClientRect(), a = fromEl.getBoundingClientRect(), b = toEl.getBoundingClientRect(), k = sr.width/stage.offsetWidth || 1;
@@ -1343,17 +1201,6 @@ footer .hako a{color:var(--fg);font-weight:900;font-family:var(--f-kanji)}
       G.fromTo(toEl,{scale:1.25},{scale:1,duration:.3,ease:'steps(3)'});
     }});
   }
-  document.getElementById('f-add').addEventListener('click', function(){
-    coinTo(document.getElementById('ficha'), this, document.getElementById('ficha-cart'), function(){ cartN++; document.querySelectorAll('.cart-n').forEach(function(e){ e.textContent = cartN; }); document.getElementById('o-count').textContent = (cartN+1)+' PRODUCTOS'; });
-  });
-
-  /* ---------- Panel ---------- */
-  var tabs = document.querySelectorAll('.adm-side button');
-  tabs.forEach(function(b){ b.addEventListener('click', function(){
-    tabs.forEach(function(o){ o.setAttribute('aria-selected', o===b?'true':'false'); });
-    ['v-prod','v-ped','v-port'].forEach(function(id){ document.getElementById(id).hidden = id!==b.dataset.v; });
-    if(anim) G.fromTo('#'+b.dataset.v+' .tr, #'+b.dataset.v+' .kpi',{x:-16,opacity:0},{x:0,opacity:1,duration:.35,stagger:.04,ease:'steps(4)'});
-  }); });
 
   /* ---------- Demos ---------- */
   var FX = {};
@@ -1446,7 +1293,6 @@ footer .hako a{color:var(--fg);font-weight:900;font-family:var(--f-kanji)}
   G.from('.gantt .gb',{scaleX:0,duration:.9,stagger:.07,ease:'power3.out',scrollTrigger:{trigger:'.gantt',start:'top 82%',once:true}});
   var dealCnt = document.querySelector('.deal .cnt');
   if(dealCnt.getBoundingClientRect().top > fold){ dealCnt.textContent = '0'; ScrollTrigger.create({trigger:dealCnt,start:'top 92%',once:true,onEnter:function(){ count(dealCnt); }}); }
-  ScrollTrigger.create({trigger:'#sitio',start:'top bottom',end:'bottom top',onUpdate:function(self){ site.st.speed = 36 + Math.min(260, Math.abs(self.getVelocity())/12); }});
   var fxDone = {};
   [['#fx-boot','boot'],['#fx-car','car'],['#fx-blocks','blocks'],['#fx-coin-stage','coin'],['#fx-curtain','curtain'],['#fx-scram','scram']].forEach(function(p){
     ScrollTrigger.create({trigger:p[0],start:'top 85%',once:true,onEnter:function(){ if(!fxDone[p[1]]){ fxDone[p[1]] = 1; FX[p[1]](); } }});
