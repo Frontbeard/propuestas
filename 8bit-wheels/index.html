@@ -414,6 +414,13 @@ h3{font-size:1.35rem;letter-spacing:-.03em;line-height:1.15}
 .pays b{font-size:1.6rem;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
 .pays span{font-size:.82rem;color:var(--muted);line-height:1.4}
 .pay-note{font-size:.86rem;color:var(--muted);text-align:center}
+.arranque{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--hi-soft);border:1px dashed var(--edge)}
+.arranque-ic{width:44px;height:44px;border-radius:13px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center}
+.arranque-ic svg{width:22px;height:22px}
+.arranque b{display:block;font-size:.98rem;letter-spacing:-.02em}
+.arranque p{font-size:.82rem;color:var(--muted);line-height:1.45;margin-top:2px}
+.arranque-num{font-size:1.6rem;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
+@media (max-width:520px){.arranque{grid-template-columns:44px minmax(0,1fr)}.arranque-num{display:none}}
 .side-col{display:grid;gap:20px}
 .support{padding:26px;border-radius:28px;display:grid;gap:14px;align-content:start}
 .support small{font-size:.82rem;font-weight:600;color:var(--accent-text)}
@@ -511,7 +518,7 @@ h3{font-size:1.35rem;letter-spacing:-.03em;line-height:1.15}
 .law-note{margin-top:20px;font-size:.86rem;color:var(--muted);line-height:1.6;max-width:90ch}
 .law-by{display:inline-block;margin-top:8px;color:var(--fg);font-weight:600}
 
-.needs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.needs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .needs > div{padding:22px;border-radius:24px;display:grid;gap:10px;align-content:start}
 .needs .ico{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;font-weight:800;font-size:.7rem}
 .needs b{font-size:1.05rem;letter-spacing:-.02em}
@@ -574,7 +581,7 @@ footer .hako a{color:var(--fg);font-weight:900;font-family:var(--f-kanji)}
 @media (max-width:1100px){
   .phones{grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:32px 28px}
   .addons{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .needs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .needs{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:920px){
   .hero,.deal,.sign-grid,.ref,.faq{grid-template-columns:minmax(0,1fr)}
@@ -657,6 +664,7 @@ footer .hako a{color:var(--fg);font-weight:900;font-family:var(--f-kanji)}
           <div><span>Qué</span><b>Sitio 8 bits con seis pestañas de productos y panel</b></div>
           <div><span>Cuándo</span><b>Del mar 13/10 al sáb 31/10</b></div>
           <div><span>Después</span><b>US$ 30 por mes desde diciembre</b></div>
+          <div><span>Para arrancar</span><b>US$ 15 para el dominio y la base de datos</b></div>
           <div><span>Garantía</span><b>30 días de correcciones sin cargo</b></div>
         </div>
       </aside>
@@ -870,7 +878,8 @@ footer .hako a{color:var(--fg);font-weight:900;font-family:var(--f-kanji)}
             <div><small>Pago 1 · anticipo</small><b>$ 175.000</b><span>50 % al firmar, hasta el lun 12/10</span></div>
             <div><small>Pago 2 · saldo</small><b>$ 175.000</b><span>50 % el día de la entrega, sáb 31/10</span></div>
           </div>
-          <p class="pay-note">No hay más pagos por el proyecto. Se paga en efectivo, por transferencia o en USDT.</p>
+          <div class="arranque"><span class="arranque-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span><div><b>Para arrancar: US$ 15</b><p>Un pago único al firmar, junto con el anticipo, para comprar el dominio y el espacio en la base de datos. Quedan a nombre de 8bit Wheels.</p></div><span class="arranque-num">US$ 15</span></div>
+          <p class="pay-note">Fuera de esto, no hay más pagos por el proyecto. Se paga en efectivo, por transferencia o en USDT.</p>
         </div>
         <div class="side-col">
           <div class="support glass rv">
@@ -937,7 +946,7 @@ footer .hako a{color:var(--fg);font-weight:900;font-family:var(--f-kanji)}
         <h2>Para que no <em>quede ninguna duda</em></h2>
       </div>
       <div class="faq">
-        <details class="glass rv"><summary>¿Hay que pagar algo más además de los $ 350.000?</summary><p>Por el proyecto, no. Después de la entrega solo queda el mantenimiento de US$ 30 por mes, que se cobra desde diciembre y se puede pagar en pesos al dólar blue del día. El dominio propio, si lo quieren, se paga aparte en NIC Argentina.</p></details>
+        <details class="glass rv"><summary>¿Hay que pagar algo más además de los $ 350.000?</summary><p>Por el proyecto, no. Al firmar se suman US$ 15, una sola vez, para comprar el dominio y el espacio en la base de datos. Después de la entrega solo queda el mantenimiento de US$ 30 por mes, que se cobra desde diciembre y se puede pagar en pesos al dólar blue del día.</p></details>
         <details class="glass rv"><summary>¿Quién carga los productos?</summary><p>Hako carga todos los productos de Kyte antes de la entrega. Después Santi agrega, edita o pausa productos desde el panel, cuando quiera y sin costo extra.</p></details>
         <details class="glass rv"><summary>¿Qué pasa con el Bitpad Deluxe si falta información?</summary><p>La pestaña se arma con el diseño y el packaging. Las calidades se completan cuando Santi las pase. Si llegan después del 31/10, se suman dentro de los 30 días de correcciones, sin costo.</p></details>
         <details class="glass rv"><summary>¿Se cobra online?</summary><p>No. El pedido llega armado al WhatsApp de Santi y la venta se cierra en la charla, como hoy. Si más adelante quieren cobrar online, está el adicional de Mercado Pago.</p></details>
@@ -956,7 +965,7 @@ footer .hako a{color:var(--fg);font-weight:900;font-family:var(--f-kanji)}
       <ol class="hitos">
         <li class="hito glass rv hl">
           <div class="h-when"><span class="h-n">Hito 0</span><b>Hasta el lun 12/10</b><small>Antes de arrancar</small></div>
-          <div class="h-what"><h3>Aprobación y material</h3><p>Firma de esta propuesta, anticipo no reembolsable, logo en alta y acceso al catálogo de Kyte.</p><p class="h-ok"><b>Aprueba Santi:</b> la propuesta.</p></div>
+          <div class="h-what"><h3>Aprobación y material</h3><p>Firma de esta propuesta, anticipo no reembolsable, US$ 15 para el dominio y la base de datos, logo en alta y acceso al catálogo de Kyte.</p><p class="h-ok"><b>Aprueba Santi:</b> la propuesta.</p></div>
           <div class="h-pay"><b>$ 175.000</b><small>50 % · anticipo</small></div>
         </li>
         <li class="hito glass rv">
@@ -997,7 +1006,7 @@ footer .hako a{color:var(--fg);font-weight:900;font-family:var(--f-kanji)}
         <div class="glass rv"><small>Cambios</small><b>Se cotizan antes</b><p>Lo que no está en la propuesta se presupuesta aparte y se hace solo con el visto bueno de 8bit Wheels.</p></div>
         <div class="glass rv"><small>Fechas</small><b>Dependen de los datos</b><p>Si la información, los papeles o las respuestas llegan tarde, las fechas se corren lo mismo.</p></div>
         <div class="glass rv"><small>Datos</small><b>Son de 8bit Wheels</b><p>Se pueden exportar en cualquier momento, con acceso restringido y copia diaria.</p></div>
-        <div class="glass rv"><small>No incluye</small><b>Otros costos de terceros</b><p>APIs externas, mensajes de WhatsApp o dominio propio. Los servicios de terceros del proyecto van en el mantenimiento.</p></div>
+        <div class="glass rv"><small>No incluye</small><b>Otros costos de terceros</b><p>APIs externas o mensajes de WhatsApp. El dominio y la base de datos se cubren con los US$ 15 iniciales; los servicios de terceros del proyecto van en el mantenimiento.</p></div>
         <div class="glass rv"><small>Validez</small><b>Hasta el 12/10/2026</b><p>El precio y la entrega del 31/10 se mantienen arrancando el martes 13 de octubre.</p></div>
       </div>
     </section>
@@ -1034,6 +1043,7 @@ footer .hako a{color:var(--fg);font-weight:900;font-family:var(--f-kanji)}
         <div class="glass rv"><span class="ico">KYTE</span><b>Catálogo actual</b><p>Acceso o exportación de Kyte para pasar productos, fotos y precios.</p></div>
         <div class="glass rv"><span class="ico">STOCK</span><b>Calcos e imanes</b><p>Cuántas quedan de cada calco y los modelos de imanes predeterminados.</p></div>
         <div class="glass rv"><span class="ico">DLX</span><b>Bitpad Deluxe</b><p>Calidades, medidas, precio y fotos del packaging, cuando estén.</p></div>
+        <div class="glass rv"><span class="ico">US$</span><b>US$ 15 iniciales</b><p>Para comprar el dominio y el espacio en la base de datos, junto con el anticipo.</p></div>
         <div class="glass rv"><span class="ico">WA</span><b>Contacto</b><p>WhatsApp para pedidos, ubicación para retirar y formas de envío.</p></div>
       </div>
     </section>
@@ -1051,7 +1061,7 @@ footer .hako a{color:var(--fg);font-weight:900;font-family:var(--f-kanji)}
       <div class="sec-head rv">
         <p class="eyebrow">Aceptación</p>
         <h2>Firmá y <em>arrancamos</em></h2>
-        <p class="lead">Al firmar, 8bit Wheels acepta el alcance, el precio de $ 350.000 en dos pagos, el mantenimiento, las pautas de trabajo y las condiciones de cancelación de esta propuesta, incluido que el anticipo no se devuelve.</p>
+        <p class="lead">Al firmar, 8bit Wheels acepta el alcance, el precio de $ 350.000 en dos pagos, los US$ 15 iniciales para el dominio y la base de datos, el mantenimiento, las pautas de trabajo y las condiciones de cancelación de esta propuesta, incluido que el anticipo no se devuelve.</p>
       </div>
       <div class="sign-grid">
         <form class="sign glass rv" id="sign-form" novalidate>
@@ -1090,6 +1100,7 @@ footer .hako a{color:var(--fg);font-weight:900;font-family:var(--f-kanji)}
           <div class="sum-list">
             <div><span>Proyecto</span><b>$ 350.000</b></div>
             <div><span>Anticipo al firmar</span><b>$ 175.000</b></div>
+            <div><span>Dominio y base de datos</span><b>US$ 15, al firmar</b></div>
             <div><span>Saldo a la entrega</span><b>$ 175.000</b></div>
             <div><span>Mantenimiento</span><b>US$ 30 / mes</b></div>
             <div><span>Primera cuota</span><b>Diciembre 2026, del 1 al 10</b></div>
