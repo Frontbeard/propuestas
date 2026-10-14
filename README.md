@@ -7,5 +7,8 @@ Propuestas comerciales, una carpeta por cliente. Sitio estático, sin build.
 - `flota-weber/` — Panel de gestión de flota para la transportadora de Nahuel Weber, octubre 2026.
 - `8bit-wheels/` — Catálogo 8 bits con panel para 8bit Wheels (Santiago Meza), octubre 2026. `src/body.html` es la fuente; `index.html` se arma con el `<head>` de metadatos.
 
+Se sirve en propuestas.frontbeard.xyz y en propuestas.hakostudio.com.ar.
+
 La raíz no lista nada a propósito: cada propuesta se comparte por su URL y
 lleva `noindex`, así que un cliente no llega a la de otro.
+- `apart-matute/` — Migración, actualización y mantenimiento del WordPress de Apart Matute (Bariloche, contacto Matías), con contenido editable con WCK, octubre 2026. `src/` es la fuente: `python3 apart-matute/src/build.py og-v1` arma `index.html`.
