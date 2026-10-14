@@ -597,25 +597,6 @@ footer{padding-block:30px 48px;display:flex;flex-wrap:wrap;justify-content:space
 @media (max-width:560px){.pays.c4{grid-template-columns:1fr 1fr}}
 .rec{white-space:nowrap;flex:none}
 
-/* Ejemplo: Hoteles Terrado */
-.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding:32px;border-radius:32px}
-.case-txt{display:grid;gap:22px;align-content:start;justify-items:start}
-.case-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
-.case-facts div{display:grid;gap:4px;padding:14px 16px;border-radius:18px;background:var(--hi-soft);border:1px solid var(--line)}
-.case-facts b{font-size:2rem;font-weight:800;letter-spacing:-.05em;line-height:1}
-.case-facts small{font-size:.78rem;color:var(--muted);line-height:1.35}
-.case ul{padding:0;list-style:none;display:grid;gap:12px;color:var(--muted);font-size:.93rem;line-height:1.5}
-.case li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px}
-.case li::before{content:"✓";color:var(--accent-text);font-weight:700}
-.case li b{color:var(--fg);font-weight:600}
-.case-btn{padding:13px 22px}
-.case-phones{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:20px;justify-content:center}
-.cphone{margin:0;display:grid;gap:12px;justify-items:center;min-width:0}
-.cscreen{width:100%;aspect-ratio:316/717;border-radius:34px;overflow:hidden;border:7px solid #0b0f12;box-shadow:0 0 0 1px var(--edge),var(--shadow);background:#0b0f12}
-.cscreen img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.cphone figcaption{font-size:.82rem;color:var(--muted);font-weight:500}
-
-
 /* Opciones */
 .optbar{margin-bottom:20px}
 .cmp{border-radius:28px;overflow:hidden}
@@ -643,9 +624,6 @@ body[data-opt="o1"] .cmp-row > :nth-child(2), body[data-opt="o2"] .cmp-row > :nt
 .sel-opt{display:grid;gap:8px;font-size:.8rem;font-weight:500;color:var(--muted)}
 .sel-opt .seg{justify-self:start}
 .lead b{color:var(--fg);font-weight:600}
-@media (max-width:1040px){
-  .case{grid-template-columns:1fr}
-}
 @media (max-width:920px){
   .plans,.support.wide{grid-template-columns:1fr}
 }
@@ -657,12 +635,6 @@ body[data-opt="o1"] .cmp-row > :nth-child(2), body[data-opt="o2"] .cmp-row > :nt
   .cmp-h > span{display:none}
 }
 @media (max-width:560px){
-  .case{padding:20px;gap:24px}
-  .case-facts{gap:8px}
-  .case-facts div{padding:12px}
-  .case-facts b{font-size:1.6rem}
-  .case-phones{gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cscreen{border-width:5px;border-radius:26px}
 
   .cmp-row > *{padding:12px 14px;font-size:.86rem}
   .optbar .seg button{padding:10px 12px;font-size:.84rem}
@@ -851,34 +823,6 @@ body[data-opt="o1"] .cmp-row > :nth-child(2), body[data-opt="o2"] .cmp-row > :nt
       </div>
     </section>
 
-
-    <section id="ejemplo">
-      <div class="sec-head rv">
-        <p class="eyebrow">Un ejemplo</p>
-        <h2>Hoteles Terrado, <em>en Chile</em></h2>
-        <p class="lead">Un cliente de Hako Studio con el mismo modelo que les proponemos: WordPress con tema propio, reservas a la vista, promociones por hotel y dos idiomas.</p>
-      </div>
-      <div class="case glass rv">
-        <div class="case-txt">
-          <div class="case-facts">
-            <div><b>8</b><small>hoteles y apart hoteles</small></div>
-            <div><b>4</b><small>ciudades de Chile</small></div>
-            <div><b>2</b><small>idiomas, español e inglés</small></div>
-          </div>
-          <ul>
-            <li><span><b>Tema propio en WordPress.</b> Sin constructor de páginas: el diseño está hecho a medida y el contenido se carga en campos.</span></li>
-            <li><span><b>Reserva desde la portada.</b> El huésped elige hotel, fechas y personas sin buscar el botón.</span></li>
-            <li><span><b>Promociones por hotel.</b> Cada promoción lleva al hotel que corresponde.</span></li>
-            <li><span><b>Pensado para el celular.</b> La mayoría de las reservas de turismo empiezan en el teléfono.</span></li>
-          </ul>
-          <a class="btn case-btn" href="https://terrado.cl/" target="_blank" rel="noopener">Ver terrado.cl</a>
-        </div>
-        <div class="case-phones">
-          <figure class="cphone"><div class="cscreen"><img src="capturas/terrado-reserva.webp" alt="Portada de Hoteles Terrado en el celular, con el buscador de hotel, fechas y huéspedes" width="316" height="717" loading="lazy"></div><figcaption>Reserva en la portada</figcaption></figure>
-          <figure class="cphone"><div class="cscreen"><img src="capturas/terrado-nosotros.webp" alt="Sección Nosotros de Hoteles Terrado en el celular" width="316" height="717" loading="lazy"></div><figcaption>Nosotros y fotos</figcaption></figure>
-        </div>
-      </div>
-    </section>
 
     <section id="opciones">
       <div class="sec-head rv">

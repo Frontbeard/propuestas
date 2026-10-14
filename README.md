@@ -11,4 +11,4 @@ Se sirve en propuestas.frontbeard.xyz y en propuestas.hakostudio.com.ar.
 
 La raíz no lista nada a propósito: cada propuesta se comparte por su URL y
 lleva `noindex`, así que un cliente no llega a la de otro.
-- `apart-matute/` — Sitio WordPress de Apart Matute (Bariloche, contacto Matías), octubre 2026: dos opciones, actualizar The7 (US$ 750) o tema propio con WCK (US$ 1.100, recomendada), con Hoteles Terrado como ejemplo. `src/` es la fuente: `python3 apart-matute/src/build.py og-v1` arma `index.html`.
+- `apart-matute/` — Sitio WordPress de Apart Matute (Bariloche, contacto Matías), octubre 2026: dos opciones, actualizar The7 (US$ 750) o tema propio con WCK (US$ 1.100, recomendada). `src/` es la fuente: `python3 apart-matute/src/build.py og-v1` arma `index.html`.
