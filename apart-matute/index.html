@@ -668,6 +668,27 @@ body[data-opt="o1"] .cmp-row > :nth-child(2), body[data-opt="o2"] .cmp-row > :nt
   .optbar .seg button{padding:10px 12px;font-size:.84rem}
 }
 
+/* Detalle de horas */
+.tbl-wrap{overflow:hidden}
+.btable{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.92rem}
+.btable col.c-h{width:96px}.btable col.c-u{width:120px}
+.btable th,.btable td{padding:14px 22px;text-align:right;vertical-align:middle;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+.btable th{font-size:.74rem;font-weight:600;color:var(--muted);letter-spacing:.02em;padding-block:12px}
+.btable .l{text-align:left;white-space:normal}
+.btable td.l b{display:block;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.btable td.l small{display:block;color:var(--faint);font-size:.8rem;line-height:1.4;margin-top:2px}
+.btable tbody tr:last-child td{border-bottom:0}
+.btable tr.sub td{font-weight:700;background:var(--hi-soft)}
+.btable tr.disc td{color:var(--ok);font-weight:600}
+.btable tr.fin td{font-weight:800;font-size:1.05rem;background:var(--accent-soft)}
+.btable tr.fin td:last-child{color:var(--accent-text)}
+@media (max-width:560px){
+  .btable{font-size:.86rem}
+  .btable col.c-h{width:58px}.btable col.c-u{width:72px}
+  .btable th,.btable td{padding:12px 14px}
+  .btable th:not(.l),.btable td:not(.l){padding-inline:10px 14px}
+}
+
 </style>
 <div class="field" aria-hidden="true">
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
@@ -1059,9 +1080,10 @@ body[data-opt="o1"] .cmp-row > :nth-child(2), body[data-opt="o2"] .cmp-row > :nt
       </div>
 
       <details class="detail glass rv" data-when="o1">
-        <summary>Detalle de horas · Actualizar The7</summary>
+        <summary>Detalle de horas por etapa · Actualizar The7</summary>
         <div class="tbl-wrap">
           <table class="btable">
+<colgroup><col><col class="c-h"><col class="c-u"></colgroup>
 <thead><tr><th class="l">Etapa</th><th>Horas</th><th>US$</th></tr></thead>
 <tbody>
 <tr><td class="l"><b>Diagnóstico y copia completa</b><small>Archivos, base de datos y medición inicial</small></td><td>4</td><td>60</td></tr>
@@ -1076,15 +1098,16 @@ body[data-opt="o1"] .cmp-row > :nth-child(2), body[data-opt="o2"] .cmp-row > :nt
 <tr><td class="l"><b>Capacitación y guía</b><small>45 minutos por Meet y guía en PDF</small></td><td>3</td><td>45</td></tr>
 <tr class="sub"><td class="l">Total</td><td>60</td><td>900</td></tr>
 <tr class="disc"><td class="l">Precio especial</td><td></td><td class="pv" data-h="−150" data-c="−120">−150</td></tr>
-<tr class="sub"><td class="l">Total con descuento</td><td></td><td class="pv" data-h="750" data-c="780">750</td></tr>
+<tr class="sub fin"><td class="l">Total con descuento</td><td></td><td class="pv" data-h="750" data-c="780">750</td></tr>
 </tbody>
 </table>
         </div>
       </details>
       <details class="detail glass rv" data-when="o2">
-        <summary>Detalle de horas · Tema propio con WCK</summary>
+        <summary>Detalle de horas por etapa · Tema propio con WCK</summary>
         <div class="tbl-wrap">
           <table class="btable">
+<colgroup><col><col class="c-h"><col class="c-u"></colgroup>
 <thead><tr><th class="l">Etapa</th><th>Horas</th><th>US$</th></tr></thead>
 <tbody>
 <tr><td class="l"><b>Diagnóstico y copia completa</b><small>Archivos, base de datos y medición inicial</small></td><td>4</td><td>60</td></tr>
@@ -1099,7 +1122,7 @@ body[data-opt="o1"] .cmp-row > :nth-child(2), body[data-opt="o2"] .cmp-row > :nt
 <tr><td class="l"><b>Capacitación y guía</b><small>45 minutos por Meet y guía en PDF</small></td><td>3</td><td>45</td></tr>
 <tr class="sub"><td class="l">Total</td><td>100</td><td>1.500</td></tr>
 <tr class="disc"><td class="l">Precio especial</td><td></td><td class="pv" data-h="−400" data-c="−360">−400</td></tr>
-<tr class="sub"><td class="l">Total con descuento</td><td></td><td class="pv" data-h="1.100" data-c="1.140">1.100</td></tr>
+<tr class="sub fin"><td class="l">Total con descuento</td><td></td><td class="pv" data-h="1.100" data-c="1.140">1.100</td></tr>
 </tbody>
 </table>
         </div>
