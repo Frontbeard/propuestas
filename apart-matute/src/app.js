@@ -2,7 +2,6 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var G = window.gsap;
   var anim = !!G && !reduce;
-  var mode = 'h';
 
   /* Anillos del diagnóstico */
   var C = 2*Math.PI*27;
@@ -11,30 +10,50 @@
     if(anim) G.to(c,{strokeDashoffset:C*(1-v/100),duration:1.6,delay:.6,ease:'power3.out'});
   });
 
-  /* Segmented control */
-  function segment(root, onPick){
-    var thumb = root.querySelector('.thumb'), btns = root.querySelectorAll('button');
-    function place(b){ thumb.style.width = b.offsetWidth+'px'; thumb.style.transform = 'translateX('+(b.offsetLeft-4)+'px)'; }
-    btns.forEach(function(b){
-      b.addEventListener('click',function(){
-        btns.forEach(function(o){ o.setAttribute('aria-selected', o===b ? 'true' : 'false'); });
-        place(b); onPick(b);
-      });
-    });
-    function current(){ return root.querySelector('[aria-selected="true"]'); }
-    place(current());
-    window.addEventListener('resize',function(){ place(current()); });
-    if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ place(current()); });
+  /* Estado: opción (o1/o2) y forma de pago (h/c). Todo se actualiza solo. */
+  var state = {opt:'o2', pay:'h'};
+  function pick(el){
+    var d = el.dataset, o = state.opt, m = state.pay;
+    var v = d[o+m]; if(v === undefined) v = d[o]; if(v === undefined) v = d[m];
+    return v;
   }
-
-  /* Forma de pago: todos los montos se actualizan solos */
-  segment(document.getElementById('seg-pay'), function(b){
-    mode = b.dataset.m;
-    document.querySelectorAll('.pv').forEach(function(el){ el.textContent = el.dataset[mode]; });
-    document.querySelectorAll('.pv-html').forEach(function(el){ el.innerHTML = el.dataset[mode]; el.classList.toggle('c4', mode==='c'); });
-    document.querySelectorAll('.pv-row').forEach(function(el){ el.hidden = el.dataset.only !== mode; });
-    if(anim) G.fromTo('.pv, .pv-html > div, .pv-row:not([hidden])',{opacity:.25,y:4},{opacity:1,y:0,duration:.45,stagger:.01,ease:'power2.out'});
+  function when(spec){
+    var o = (spec.match(/o[12]/)||[])[0], m = spec.replace(/o[12]/,'');
+    return (!o || o === state.opt) && (!m || m === state.pay);
+  }
+  function placeThumb(seg){
+    var b = seg.querySelector('[aria-selected="true"]'), t = seg.querySelector('.thumb');
+    if(!b || !t) return; t.style.width = b.offsetWidth+'px'; t.style.transform = 'translateX('+(b.offsetLeft-4)+'px)';
+  }
+  function apply(first){
+    document.body.dataset.opt = state.opt;
+    document.querySelectorAll('.seg[data-g]').forEach(function(seg){
+      var key = seg.dataset.g === 'opt' ? state.opt : state.pay;
+      seg.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-selected', b.dataset.v === key ? 'true' : 'false'); });
+      placeThumb(seg);
+    });
+    document.querySelectorAll('.pv').forEach(function(el){ var v = pick(el); if(v !== undefined) el.textContent = v; });
+    document.querySelectorAll('.pv-html').forEach(function(el){ var v = pick(el); if(v !== undefined) el.innerHTML = v; el.classList.toggle('c4', state.pay==='c'); });
+    document.querySelectorAll('[data-when]').forEach(function(el){ el.hidden = !when(el.dataset.when); });
+    document.querySelectorAll('.plans .plan').forEach(function(pl){ var on = pl.dataset.plan === state.opt; pl.classList.toggle('sel', on); var b = pl.querySelector('.choose'); b.textContent = on ? 'Opción elegida' : 'Elegir esta opción'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    if(!first && anim){
+      G.fromTo('.pv, .pv-html > div',{opacity:.3},{opacity:1,duration:.45,ease:'power2.out'});
+      document.querySelectorAll('[data-when]:not([hidden]) .rv, [data-when]:not([hidden]).rv').forEach(function(el){ G.set(el,{opacity:1,y:0}); });
+      if(window.ScrollTrigger) ScrollTrigger.refresh();
+    }
+  }
+  document.querySelectorAll('.seg[data-g] button').forEach(function(b){
+    b.addEventListener('click',function(){
+      if(document.getElementById('sign-form').dataset.locked) return;
+      state[b.closest('.seg').dataset.g === 'opt' ? 'opt' : 'pay'] = b.dataset.v; apply();
+    });
   });
+  document.querySelectorAll('.choose').forEach(function(b){
+    b.addEventListener('click',function(){ if(document.getElementById('sign-form').dataset.locked) return; state.opt = b.dataset.choose; apply(); });
+  });
+  window.addEventListener('resize',function(){ document.querySelectorAll('.seg[data-g]').forEach(placeThumb); });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ document.querySelectorAll('.seg[data-g]').forEach(placeThumb); });
+  apply(true);
 
   /* Demo de WCK */
   (function(){
@@ -131,16 +150,17 @@
       err.hidden = true;
       var role = document.getElementById('s-role').value.trim(), doc = document.getElementById('s-doc').value.trim(), fecha = dateIn.value || '';
       var now = new Date(), hora = String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
-      var plan = mode === 'c' ? 'US$ 780 en 4 cuotas de US$ 195' : 'US$ 750 por hitos';
-      document.getElementById('s-summary').textContent = name + (role ? ' ('+role+')' : '') + (doc ? ' · DNI/CUIT ' + doc : '') + ' aceptó la propuesta de ' + plan + ' el ' + fecha + ' a las ' + hora + '.';
+      var PL = {o1h:'Actualizar The7, US$ 750 por hitos',o1c:'Actualizar The7, US$ 780 en 4 cuotas de US$ 195',o2h:'Tema propio con WCK, US$ 1.100 por hitos',o2c:'Tema propio con WCK, US$ 1.140 en 4 cuotas de US$ 285'};
+      var plan = PL[state.opt+state.pay];
+      document.getElementById('s-summary').textContent = name + (role ? ' ('+role+')' : '') + (doc ? ' · DNI/CUIT ' + doc : '') + ' aceptó la propuesta: ' + plan + ' el ' + fecha + ' a las ' + hora + '.';
       form.dataset.locked = '1';
       form.querySelectorAll('input').forEach(function(i){ i.disabled = true; });
-      document.querySelectorAll('#seg-pay button').forEach(function(b){ b.disabled = true; });
+      document.querySelectorAll('.seg[data-g] button, .choose').forEach(function(b){ b.disabled = true; });
       document.getElementById('s-submit').hidden = true;
       var st = document.getElementById('sign-state'); st.textContent = 'Firmado'; st.className = 'chip c-ok';
       var done = document.getElementById('s-done'); done.hidden = false;
       if(anim) G.fromTo(done,{y:12,opacity:0,scale:.98},{y:0,opacity:1,scale:1,duration:.6,ease:'back.out(1.6)'});
-      var txt = 'Hola Lucas, acepto la propuesta del sitio de Apart Matute (' + plan + ', mantenimiento US$ 60 por mes).\n'
+      var txt = 'Hola Lucas, acepto la propuesta del sitio de Apart Matute: ' + plan + ', con mantenimiento de US$ 60 por mes.\n'
         + 'Nombre: ' + name + (role ? ' · ' + role : '') + '\n'
         + (doc ? 'DNI/CUIT: ' + doc + '\n' : '')
         + 'Firmado el ' + fecha + ' a las ' + hora + '.';
