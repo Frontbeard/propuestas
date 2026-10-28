@@ -2,585 +2,939 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=DM+Serif+Display:ital@1&family=Chakra+Petch:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&text=%E7%AE%B1&display=swap">
 <style>
-/* Layout: una columna de lectura sobre negro de taller, con franjas de panal dorado. Las maquetas de la tienda se abren a un ancho mayor que el texto. Paleta tomada del logo de ByHornet: negro y miel. */
+/* Layout: una columna de vidrio líquido sobre luz de miel; títulos grandes estilo iOS y el serif itálico de Hako para los acentos. Las maquetas de la tienda van en el negro y dorado de ByHornet. */
 :root{
-  --bg:#0E0D0B;
-  --surface:#171512;
-  --surface-2:#1F1C17;
-  --line:#2E2A23;
-  --fg:#F3EEE4;
-  --fg-2:#C9C1B2;
-  --muted:#9A917F;
-  --honey:#F2B416;
-  --honey-deep:#C98A06;
-  --honey-ink:#1A1405;
-  --ok:#6FCF97;
-
-  --f-display:"Chakra Petch","Arial Narrow",system-ui,sans-serif;
-  --f-body:"Inter Tight","Helvetica Neue",Arial,sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-
-  --text:44rem;
-  --wide:64rem;
+  --bg:#07060a;
+  --blob-1:#f2a900; --blob-2:#7a4a00; --blob-3:#b88a3a; --blob-4:#ffd66b;
+  --fg:#f7f4ee; --muted:rgba(245,238,226,.66); --faint:rgba(245,238,226,.44); --line:rgba(255,255,255,.10);
+  --glass-1:rgba(255,255,255,.11); --glass-2:rgba(255,255,255,.035); --glass-solid:rgba(24,20,14,.66);
+  --edge:rgba(255,255,255,.16); --hi:rgba(255,255,255,.30); --hi-soft:rgba(255,255,255,.07);
+  --shadow:0 24px 60px rgba(0,0,0,.45);
+  --accent:#f2b416; --accent-text:#ffc94a; --on-accent:#1a1405; --accent-soft:rgba(242,180,22,.16); --accent-2:#ffe19a;
+  --ok:#30d158; --ok-bg:rgba(48,209,88,.16); --info:#64a8ff; --info-bg:rgba(100,168,255,.16); --pink:#ff7ab6; --pink-bg:rgba(255,122,182,.15);
+  --store-bg:#0e0d0b; --store-card:#17150f; --store-line:#2a261f; --store-fg:#f3eee4; --store-muted:#9a917f;
+  --f-sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+  --f-serif:"DM Serif Display",Georgia,serif;
+  --f-brand:"Chakra Petch","Arial Narrow",sans-serif;
+  --f-kanji:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
   color-scheme:dark;
+}
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
+  --bg:#f3eee4;
+  --blob-1:#ffc94a; --blob-2:#f5dfa6; --blob-3:#e2cfa8; --blob-4:#fff0c4;
+  --fg:#16120a; --muted:rgba(40,30,12,.68); --faint:rgba(40,30,12,.48); --line:rgba(60,40,10,.11);
+  --glass-1:rgba(255,255,255,.72); --glass-2:rgba(255,255,255,.42); --glass-solid:rgba(255,255,255,.7);
+  --edge:rgba(255,255,255,.85); --hi:rgba(255,255,255,.95); --hi-soft:rgba(255,255,255,.5);
+  --shadow:0 24px 60px rgba(90,60,10,.16);
+  --accent:#e0a100; --accent-text:#8a5c00; --on-accent:#1a1405; --accent-soft:rgba(224,161,0,.16); --accent-2:#b98400;
+  --ok:#1f9d48; --ok-bg:rgba(52,199,89,.16); --info:#0060d6; --info-bg:rgba(0,122,255,.12); --pink:#c2286e; --pink-bg:rgba(194,40,110,.1);
+  color-scheme:light; } }
+:root[data-theme="light"]{
+  --bg:#f3eee4;
+  --blob-1:#ffc94a; --blob-2:#f5dfa6; --blob-3:#e2cfa8; --blob-4:#fff0c4;
+  --fg:#16120a; --muted:rgba(40,30,12,.68); --faint:rgba(40,30,12,.48); --line:rgba(60,40,10,.11);
+  --glass-1:rgba(255,255,255,.72); --glass-2:rgba(255,255,255,.42); --glass-solid:rgba(255,255,255,.7);
+  --edge:rgba(255,255,255,.85); --hi:rgba(255,255,255,.95); --hi-soft:rgba(255,255,255,.5);
+  --shadow:0 24px 60px rgba(90,60,10,.16);
+  --accent:#e0a100; --accent-text:#8a5c00; --on-accent:#1a1405; --accent-soft:rgba(224,161,0,.16); --accent-2:#b98400;
+  --ok:#1f9d48; --ok-bg:rgba(52,199,89,.16); --info:#0060d6; --info-bg:rgba(0,122,255,.12); --pink:#c2286e; --pink-bg:rgba(194,40,110,.1);
+  color-scheme:light;
 }
 
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;overflow-x:hidden}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+ul,ol{margin:0}
+a{color:var(--accent-text);text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
 
-.wrap{max-width:var(--text);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap.ancho{max-width:var(--wide)}
+/* Luz ambiente */
+.field{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.b1{width:60vw;height:60vw;max-width:720px;max-height:720px;background:var(--blob-1);top:-18%;left:-14%;opacity:.42}
+.b2{width:54vw;height:54vw;max-width:640px;max-height:640px;background:var(--blob-2);top:34%;right:-16%}
+.b3{width:44vw;height:44vw;max-width:520px;max-height:520px;background:var(--blob-3);bottom:-14%;left:16%;opacity:.3}
+.b4{width:26vw;height:26vw;max-width:300px;max-height:300px;background:var(--blob-4);top:12%;right:20%;opacity:.22}
+.hexes{position:absolute;inset:0;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 56 16.2v32.4L28 64.8 0 48.6V16.2zM28 64.8 56 81v32.4M28 64.8 0 81v32.4' fill='none' stroke='%23F2B416' stroke-opacity='.07' stroke-width='1.2'/%3E%3C/svg%3E");background-size:56px 97px;-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 70%);mask-image:linear-gradient(180deg,#000 0%,transparent 70%)}
 
-/* Panal: el patrón del logo, usado solo en las franjas */
-.panal{
-  background-color:var(--surface);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 56 16.2v32.4L28 64.8 0 48.6V16.2zM28 64.8 56 81v32.4M28 64.8 0 81v32.4' fill='none' stroke='%23F2B416' stroke-opacity='.08' stroke-width='1.2'/%3E%3C/svg%3E");
-  background-size:56px 97px;
-}
+.page{position:relative;z-index:1}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 
-/* ── Cabecera ─────────────────────────────────────────────── */
-header.band{padding-block:clamp(3rem,9vw,5rem) clamp(2.25rem,6vw,3.25rem);border-bottom:3px solid var(--honey)}
-.marca{display:flex;align-items:center;gap:.75rem;margin-bottom:2rem}
-.marca svg{width:44px;height:44px;flex:none}
-.marca span{font-family:var(--f-display);font-weight:700;font-size:1.05rem;letter-spacing:.04em}
-.eyebrow{font-family:var(--f-mono);font-size:.6875rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 1rem}
-h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2.6rem,10vw,4.6rem);line-height:.95;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance;margin:0}
-h1 .miel{color:var(--honey);display:block}
-.dek{max-width:34rem;margin:1.5rem 0 0;font-size:1.0625rem;color:var(--fg-2)}
-.partes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem 2rem;margin:2.5rem 0 0;padding-top:1.5rem;border-top:1px solid var(--line)}
-.partes dt{font-family:var(--f-mono);font-size:.625rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:.375rem}
-.partes dd{margin:0;font-size:.9375rem;font-weight:600}
-@media (max-width:520px){.partes{grid-template-columns:1fr 1fr}.partes div:last-child{grid-column:1/-1}}
+/* Vidrio líquido */
+.glass{position:relative;background:linear-gradient(145deg,var(--glass-1),var(--glass-2));-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);border:1px solid var(--edge);border-radius:28px;box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--hi-soft),var(--shadow);isolation:isolate}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 60% at 12% 0%,var(--hi-soft),transparent 55%);pointer-events:none;z-index:-1}
+.glass.soft{box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--hi-soft)}
 
-/* ── Cuerpo ───────────────────────────────────────────────── */
-main{padding-block:clamp(2.75rem,7vw,4rem) 1rem}
-section{margin-bottom:clamp(3rem,8vw,4.5rem)}
-h2{font-family:var(--f-display);font-weight:700;font-size:clamp(1.6rem,5.2vw,2.2rem);line-height:1.05;text-transform:uppercase;text-wrap:balance;margin:0 0 1.125rem}
-h2 .num{display:block;font-family:var(--f-mono);font-size:.625rem;font-weight:600;letter-spacing:.16em;color:var(--honey);margin-bottom:.625rem}
-h3{font-family:var(--f-body);font-size:1rem;font-weight:700;margin:2rem 0 .625rem}
-p{margin:0 0 1.125rem;max-width:38rem;color:var(--fg-2)}
-p:last-child{margin-bottom:0}
-strong{color:var(--fg);font-weight:600}
-.lead{font-size:1.125rem;color:var(--fg)}
-a{color:var(--honey);text-underline-offset:3px}
-a:focus-visible{outline:2px solid var(--honey);outline-offset:3px}
+/* Nav */
+.nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:20;margin:14px auto 0;width:max-content;max-width:calc(100% - 32px);border-radius:999px;display:flex;align-items:center;gap:2px;padding:6px 6px 6px 16px}
+.nav .brand{font-family:var(--f-kanji);font-weight:900;font-size:1.15rem;line-height:1;margin-right:8px;padding-inline:2px}
+.nav a{color:var(--muted);font-size:.86rem;font-weight:500;padding:8px 12px;border-radius:999px;transition:background .25s,color .25s;white-space:nowrap}
+.nav a:hover{color:var(--fg);background:var(--hi-soft)}
+.nav a.cta{background:var(--accent);color:var(--on-accent);font-weight:600;margin-left:4px}
+@media (max-width:960px){.nav a:not(.cta){display:none}}
 
-.lista{list-style:none;margin:0 0 1.125rem;padding:0;max-width:38rem}
-.lista li{position:relative;padding:.6875rem 0 .6875rem 1.75rem;border-bottom:1px solid var(--line);color:var(--fg-2)}
-.lista li:first-child{border-top:1px solid var(--line)}
-.lista li::before{content:"";position:absolute;left:.25rem;top:1.3rem;width:.5rem;height:1px;background:var(--muted)}
-.lista.si li::before{left:.125rem;top:1.05rem;width:.5rem;height:.5rem;background:none;border-left:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(-45deg)}
-.lista.no li::before{left:.1875rem;top:1.28rem;width:.625rem;height:2px}
-.lista.hex li::before{left:.1rem;top:.98rem;width:.7rem;height:.8rem;background:var(--honey);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+/* Hero */
+.hero{padding-block:80px 64px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
+.hero-copy{display:grid;gap:26px;justify-items:start}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:600;color:var(--muted);padding:6px 14px 6px 6px;border-radius:999px;max-width:100%}
+.kicker b{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:4px 10px;font-size:.72rem;flex:none}
+.hero h1{font-size:clamp(3rem,8vw,6.2rem);font-weight:800;letter-spacing:-.05em;line-height:.98}
+.hero h1 .line{display:block;overflow:hidden;padding-block:.02em .1em}
+.hero h1 .line span{display:inline-block}
+.hero h1 em,h2 em{font-family:var(--f-serif);font-weight:400;font-style:italic;letter-spacing:-.015em;color:var(--accent-text);padding-right:.06em}
+.lead{color:var(--muted);font-size:1.1rem;line-height:1.62;max-width:60ch}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px}
+.pill{display:inline-flex;align-items:baseline;gap:7px;padding:10px 16px;border-radius:999px;font-size:.88rem;font-weight:600;line-height:1.2}
+.pill small{color:var(--muted);font-weight:500;font-size:.84rem}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.hero-cta span{font-size:.88rem;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:var(--on-accent);font-weight:600;border-radius:16px;padding:13px 20px;font-size:.94rem;box-shadow:0 8px 20px rgba(242,180,22,.3),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn svg{width:18px;height:18px}
+.btn.ghost{background:var(--hi-soft);color:var(--fg);box-shadow:inset 0 1px 0 var(--hi);border:1px solid var(--line)}
 
-.base{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem 1.25rem;align-items:center;margin-top:1.5rem;padding:1.25rem;border:1px solid var(--line);background:var(--surface)}
-.base .tag{font-family:var(--f-mono);font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--honey-ink);background:var(--honey);padding:.375rem .625rem;font-weight:600;white-space:nowrap}
-.base p{margin:0;font-size:.9375rem}
+/* Pantalla bloqueada */
+.lock{padding:30px 16px 16px;border-radius:44px;display:grid;gap:10px;width:100%;max-width:430px;justify-self:end}
+.lock-time{text-align:center;display:grid;gap:2px;margin-bottom:12px}
+.lock-time small{font-size:.92rem;color:var(--muted);font-weight:600}
+.lock-time b{font-size:4.4rem;font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.notif{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:13px 14px;border-radius:24px;align-items:start}
+.appicon{width:40px;height:40px;border-radius:11px;overflow:hidden;display:block;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.appicon svg{width:100%;height:100%;display:block}
+.notif .top{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--muted);margin-bottom:2px}
+.notif .top b{color:var(--fg);font-weight:600}
+.notif p{font-size:.88rem;line-height:1.4}
+.notif p b{font-weight:600}
 
-/* ── Maquetas ─────────────────────────────────────────────── */
-.vitrina{padding-block:clamp(3rem,8vw,4.5rem);border-block:1px solid var(--line);margin-bottom:clamp(3rem,8vw,4.5rem)}
-.vitrina .intro{max-width:var(--text);margin:0 auto 2.25rem;padding:0}
-.aviso{font-family:var(--f-mono);font-size:.6875rem;letter-spacing:.06em;color:var(--muted);margin-top:.5rem}
+/* Secciones */
+section{padding-block:96px}
+.sec-head{display:grid;gap:16px;margin-bottom:44px;max-width:800px}
+.eyebrow{font-size:.82rem;font-weight:600;color:var(--accent-text)}
+h2{font-size:clamp(2.2rem,5.2vw,3.8rem);font-weight:800;letter-spacing:-.045em;line-height:1.02}
+h3{font-size:1.25rem;letter-spacing:-.03em;line-height:1.15}
 
-figure{margin:0}
-figcaption{font-family:var(--f-mono);font-size:.6875rem;letter-spacing:.05em;color:var(--muted);padding-top:.75rem;line-height:1.5}
-figcaption b{color:var(--fg);font-weight:600}
+/* Control segmentado */
+.seg{display:inline-flex;padding:4px;gap:2px;border-radius:999px;position:relative;max-width:100%}
+.seg button{position:relative;z-index:1;font:600 .92rem var(--f-sans);letter-spacing:-.01em;border:0;background:transparent;color:var(--muted);padding:10px 22px;border-radius:999px;cursor:pointer;transition:color .3s;white-space:nowrap}
+.seg button[aria-selected="true"]{color:var(--fg)}
+.seg .thumb{position:absolute;top:4px;bottom:4px;left:4px;width:0;border-radius:999px;background:var(--glass-1);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),0 6px 18px rgba(0,0,0,.18);transition:transform .45s cubic-bezier(.3,1.4,.5,1),width .45s cubic-bezier(.3,1.4,.5,1)}
+.demo-note{font-size:.86rem;color:var(--faint);margin-top:16px;line-height:1.5}
 
-/* Navegador de escritorio: todo adentro escala con su ancho */
-.nav-mock{border:1px solid var(--line);background:#0B0A08;border-radius:10px;overflow:hidden;container-type:inline-size}
-.nav-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#1A1814;border-bottom:1px solid var(--line)}
-.nav-bar i{width:9px;height:9px;border-radius:50%;background:#3A352C;display:block}
-.nav-bar .url{margin-left:10px;flex:1;min-width:0;font-family:var(--f-mono);font-size:11px;color:var(--muted);background:#0E0D0B;border-radius:5px;padding:3px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Ventana de escritorio */
+.window{margin-top:26px;overflow:hidden;border-radius:26px}
+.win-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.win-bar .dots{display:flex;gap:7px}.win-bar .dots span{width:11px;height:11px;border-radius:50%}
+.win-bar .dots span:nth-child(1){background:#ff5f57}.win-bar .dots span:nth-child(2){background:#febc2e}.win-bar .dots span:nth-child(3){background:#28c840}
+.win-bar .url{margin-inline:auto;font-size:.76rem;color:var(--muted);background:var(--hi-soft);padding:4px 16px;border-radius:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 
-.sitio{font-family:var(--f-body);color:#F3EEE4;font-size:1.45cqi}
-.s-top{display:flex;align-items:center;justify-content:space-between;padding:2cqi 3.2cqi;border-bottom:1px solid #2A261F}
-.s-logo{display:flex;align-items:center;gap:1cqi;font-family:var(--f-display);font-weight:700;font-size:1.9cqi;letter-spacing:.03em}
-.s-logo svg{width:3.2cqi;height:3.2cqi}
-.s-menu{display:flex;gap:2.6cqi;color:#C9C1B2;font-size:1.35cqi}
-.s-cart{display:flex;align-items:center;gap:.8cqi;font-size:1.35cqi;border:1px solid #3A352C;padding:.7cqi 1.4cqi;border-radius:99px}
-.s-cart b{background:#F2B416;color:#1A1405;border-radius:99px;padding:0 .8cqi;font-size:1.1cqi}
-.s-hero{display:grid;grid-template-columns:1.05fr 1fr;gap:3cqi;align-items:center;padding:5cqi 3.2cqi 4cqi}
-.s-hero small{font-family:var(--f-mono);font-size:1.1cqi;letter-spacing:.16em;color:#F2B416;text-transform:uppercase}
-.s-hero h4{font-family:var(--f-display);font-weight:700;font-size:5.2cqi;line-height:.95;text-transform:uppercase;margin:1.4cqi 0 1.8cqi}
-.s-hero p{font-size:1.5cqi;color:#C9C1B2;margin:0 0 2.4cqi;max-width:none}
-.s-btns{display:flex;gap:1.2cqi}
-.s-btn{font-size:1.35cqi;font-weight:600;padding:1.1cqi 2cqi;border-radius:99px;background:#F2B416;color:#1A1405}
-.s-btn.alt{background:none;color:#F3EEE4;border:1px solid #3A352C}
-.s-hero .escena{aspect-ratio:4/3;border-radius:1.2cqi;background:radial-gradient(120% 90% at 50% 100%,#3A2A06 0%,#16130E 60%);display:grid;place-items:center;border:1px solid #2A261F}
-.s-hero .escena svg{width:86%;height:auto}
-.s-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqi;padding:0 3.2cqi 4cqi}
-.s-cat{background:#17150F;border:1px solid #2A261F;border-radius:1cqi;padding:1.4cqi}
-.s-cat .img{aspect-ratio:4/3;background:#0E0D0B;border-radius:.6cqi;display:grid;place-items:center;margin-bottom:1.2cqi}
-.s-cat .img svg{width:80%;height:auto}
-.s-cat b{display:block;font-size:1.45cqi}
-.s-cat span{font-size:1.15cqi;color:#9A917F}
+/* La tienda (colores propios de ByHornet, iguales en los dos temas) */
+.store{background:var(--store-bg);color:var(--store-fg);font-family:var(--f-sans)}
+.s-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 26px;border-bottom:1px solid var(--store-line)}
+.s-logo{display:flex;align-items:center;gap:10px;font-family:var(--f-brand);font-weight:700;font-size:1.05rem;letter-spacing:.03em;color:var(--store-fg)}
+.s-logo svg{width:30px;height:30px;flex:none}
+.s-menu{display:flex;gap:22px;color:#c9c1b2;font-size:.86rem}
+.s-cart{display:flex;align-items:center;gap:8px;font-size:.84rem;border:1px solid #3a352c;padding:6px 12px;border-radius:99px;white-space:nowrap}
+.s-cart b{background:#f2b416;color:#1a1405;border-radius:99px;padding:0 7px;font-size:.74rem;min-width:20px;text-align:center}
+.s-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center;padding:44px 26px 34px}
+.s-hero small{font-family:var(--f-brand);font-size:.78rem;letter-spacing:.16em;color:#f2b416;text-transform:uppercase;font-weight:600}
+.s-hero h4{font-family:var(--f-brand);font-weight:700;font-size:clamp(2rem,4.4vw,3.4rem);line-height:.95;text-transform:uppercase;letter-spacing:-.01em;margin:12px 0 14px}
+.s-hero p{font-size:.98rem;color:#c9c1b2;margin:0 0 20px;max-width:42ch}
+.s-btns{display:flex;flex-wrap:wrap;gap:10px}
+.s-btn{font-size:.86rem;font-weight:600;padding:10px 18px;border-radius:99px;background:#f2b416;color:#1a1405;white-space:nowrap}
+.s-btn.alt{background:none;color:#f3eee4;border:1px solid #3a352c}
+.escena{aspect-ratio:4/3;max-width:100%;border-radius:18px;background:radial-gradient(120% 90% at 50% 100%,#4a3405 0%,#16130e 62%);display:grid;place-items:center;border:1px solid var(--store-line);overflow:hidden}
+.escena svg{width:86%;height:auto}
+.s-cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:0 26px 30px}
+.s-cat{background:var(--store-card);border:1px solid var(--store-line);border-radius:14px;padding:12px;display:grid;gap:3px}
+.s-cat .img{aspect-ratio:4/3;background:#0b0a08;border-radius:10px;display:grid;place-items:center;margin-bottom:8px}
+.s-cat .img svg{width:82%;height:auto}
+.s-cat b{font-size:.92rem}
+.s-cat span{font-size:.78rem;color:var(--store-muted)}
 
 /* Celulares */
-.celus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin-top:3rem;align-items:start}
-@media (max-width:760px){.celus{grid-template-columns:minmax(0,1fr);max-width:20rem;margin-inline:auto}}
-.celu{border:1px solid #3A352C;background:#0B0A08;border-radius:34px;padding:9px;container-type:inline-size;max-width:100%}
-.pantalla{border-radius:26px;overflow:hidden;background:#0E0D0B;aspect-ratio:9/18.5;display:flex;flex-direction:column;font-family:var(--f-body);color:#F3EEE4;font-size:4.6cqi}
-.p-top{display:flex;align-items:center;justify-content:space-between;padding:7cqi 5.5cqi 3.5cqi;border-bottom:1px solid #2A261F}
-.p-top .s-logo{font-size:5cqi;gap:2cqi}
-.p-top .s-logo svg{width:8cqi;height:8cqi}
-.p-ico{width:7cqi;height:7cqi;color:#C9C1B2}
-.p-body{padding:4.5cqi 5.5cqi;display:flex;flex-direction:column;gap:3.5cqi;flex:1;min-height:0}
-.chips{display:flex;gap:2cqi;flex-wrap:wrap}
-.chip{font-size:3.6cqi;padding:1.4cqi 3cqi;border-radius:99px;border:1px solid #3A352C;color:#C9C1B2}
-.chip.on{background:#F2B416;border-color:#F2B416;color:#1A1405;font-weight:600}
-.grilla{display:grid;grid-template-columns:1fr 1fr;gap:3cqi}
-.prod{background:#17150F;border:1px solid #2A261F;border-radius:3cqi;padding:2.5cqi}
-.prod .img{aspect-ratio:1;background:#0B0A08;border-radius:2cqi;display:grid;place-items:center;margin-bottom:2cqi}
-.prod .img svg{width:84%;height:auto}
-.prod b{display:block;font-size:3.7cqi;line-height:1.2}
-.prod span{font-family:var(--f-mono);font-size:3cqi;color:#9A917F}
-.ficha-img{aspect-ratio:4/3;border-radius:3cqi;background:radial-gradient(120% 90% at 50% 100%,#3A2A06 0%,#16130E 60%);display:grid;place-items:center;border:1px solid #2A261F}
-.ficha-img svg{width:84%;height:auto}
-.p-tit{font-family:var(--f-display);font-weight:700;font-size:6.6cqi;line-height:1;text-transform:uppercase;margin:0}
-.p-sub{font-family:var(--f-mono);font-size:3.2cqi;color:#9A917F}
-.opc small{display:block;font-family:var(--f-mono);font-size:2.9cqi;letter-spacing:.14em;text-transform:uppercase;color:#9A917F;margin-bottom:1.6cqi}
-.swatches{display:flex;gap:2.2cqi}
-.sw{width:7cqi;height:7cqi;border-radius:50%;border:2px solid #0E0D0B;outline:1px solid #3A352C}
-.sw.on{outline:2px solid #F2B416}
-.toggle-row{display:flex;justify-content:space-between;align-items:center;font-size:3.9cqi;padding:2.4cqi 0;border-top:1px solid #2A261F}
-.sw-led{width:10cqi;height:5.6cqi;border-radius:99px;background:#F2B416;position:relative}
-.sw-led::after{content:"";position:absolute;right:.8cqi;top:.8cqi;width:4cqi;height:4cqi;border-radius:50%;background:#1A1405}
-.p-cta{margin-top:auto;text-align:center;font-weight:600;font-size:4.2cqi;padding:3.4cqi;border-radius:99px;background:#F2B416;color:#1A1405}
-.campo{border:1px solid #3A352C;border-radius:2.4cqi;padding:2.4cqi 3cqi}
-.campo small{display:block;font-family:var(--f-mono);font-size:2.8cqi;letter-spacing:.12em;text-transform:uppercase;color:#9A917F}
-.campo span{font-size:3.9cqi}
-.adjunto{border:1px dashed #5A5040;border-radius:2.4cqi;padding:3.4cqi;text-align:center;font-size:3.5cqi;color:#C9C1B2}
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:26px 0 0}
+.phone-col{display:grid;gap:16px;align-content:start;min-width:0}
+.phone-col > p{font-size:.88rem;color:var(--muted);line-height:1.5}
+.phone-col > p b{color:var(--fg);display:block;font-size:1rem;letter-spacing:-.02em;margin-bottom:2px}
+.phone{border-radius:46px;height:600px;overflow:hidden;display:flex;flex-direction:column;padding:8px}
+.screen{flex:1;border-radius:38px;background:var(--store-bg);color:var(--store-fg);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.island{width:92px;height:26px;border-radius:99px;background:#000000;margin:10px auto 0;position:relative;z-index:1}
+.ph-status{display:flex;justify-content:space-between;padding:0 24px;margin-top:-24px;font-size:.74rem;font-weight:700;font-variant-numeric:tabular-nums;height:22px;align-items:center}
+.ph-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 10px;border-bottom:1px solid var(--store-line)}
+.ph-head .s-logo{font-size:.92rem;gap:8px}.ph-head .s-logo svg{width:24px;height:24px}
+.ph-ico{width:22px;height:22px;color:#c9c1b2}
+.ph-body{flex:1;padding:14px 14px 16px;display:flex;flex-direction:column;gap:12px;overflow:hidden;min-height:0}
+.ph-title{font-family:var(--f-brand);font-weight:700;font-size:1.35rem;line-height:1;text-transform:uppercase}
+.ph-sub{font-size:.74rem;color:var(--store-muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:500 .74rem var(--f-sans);padding:6px 11px;border-radius:99px;border:1px solid #3a352c;color:#c9c1b2;background:none;letter-spacing:0;white-space:nowrap}
+button.chip{cursor:pointer}
+.chip[aria-pressed="true"],.chip.on{background:#f2b416;border-color:#f2b416;color:#1a1405;font-weight:600}
+.grilla{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.prod{background:var(--store-card);border:1px solid var(--store-line);border-radius:14px;padding:8px;display:grid;gap:2px}
+.prod .img{aspect-ratio:1;background:#0b0a08;border-radius:10px;display:grid;place-items:center;margin-bottom:5px}
+.prod .img svg{width:86%;height:auto}
+.prod b{font-size:.78rem;line-height:1.2}
+.prod span{font-size:.68rem;color:var(--store-muted)}
+.opc small{display:block;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--store-muted);margin-bottom:6px;font-weight:600}
+.swatches{display:flex;gap:9px}
+.sw{width:26px;height:26px;border-radius:50%;border:2px solid var(--store-bg);box-shadow:0 0 0 1px #3a352c;cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2px #f2b416}
+.trow{display:flex;justify-content:space-between;align-items:center;font-size:.84rem;padding-top:10px;border-top:1px solid var(--store-line)}
+.switch{width:44px;height:26px;border-radius:99px;background:#3a352c;position:relative;border:0;cursor:pointer;transition:background .25s;padding:0;flex:none}
+.switch::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#f3eee4;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.switch[aria-checked="true"]{background:#f2b416}
+.switch[aria-checked="true"]::after{transform:translateX(18px);background:#1a1405}
+.led-glow{transition:opacity .4s}
+.p-cta{margin-top:auto;text-align:center;font-weight:600;font-size:.9rem;padding:13px;border-radius:16px;background:#f2b416;color:#1a1405}
+.campo{border:1px solid #3a352c;border-radius:12px;padding:8px 11px;display:grid;gap:1px}
+.campo small{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--store-muted);font-weight:600}
+.campo span{font-size:.84rem}
+.adjunto{border:1px dashed #5a5040;border-radius:12px;padding:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.adjunto i{aspect-ratio:1;border-radius:8px;background:#1f1c15;display:block}
+.adjunto i:last-child{display:grid;place-items:center;color:var(--store-muted);font-style:normal;font-size:1.1rem}
+.cart-line{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--store-line)}
+.cart-line .img{aspect-ratio:1;background:#0b0a08;border-radius:10px;display:grid;place-items:center}
+.cart-line .img svg{width:88%}
+.cart-line b{font-size:.82rem;display:block}
+.cart-line span{font-size:.7rem;color:var(--store-muted)}
+.pay-opt{display:flex;align-items:center;gap:10px;border:1px solid #3a352c;border-radius:12px;padding:10px 12px;font-size:.82rem}
+.pay-opt i{width:16px;height:16px;border-radius:50%;border:2px solid #5a5040;flex:none}
+.pay-opt.on{border-color:#f2b416}
+.pay-opt.on i{border:5px solid #f2b416}
+.pay-opt small{display:block;font-size:.68rem;color:var(--store-muted)}
+.ship{display:flex;justify-content:space-between;font-size:.8rem;color:#c9c1b2}
 
 /* Panel */
-.panel{margin-top:3rem}
-.pn{display:grid;grid-template-columns:17cqi minmax(0,1fr);min-height:0}
-.pn-side{background:#121009;border-right:1px solid #2A261F;padding:2.4cqi 1.8cqi;display:flex;flex-direction:column;gap:.6cqi;font-size:1.3cqi;color:#C9C1B2}
-.pn-side .s-logo{margin-bottom:2cqi;font-size:1.6cqi}
-.pn-side span{padding:.8cqi 1.2cqi;border-radius:.6cqi}
-.pn-side span.on{background:#2A2210;color:#F2B416;font-weight:600}
-.pn-main{padding:2.4cqi 2.8cqi;font-size:1.3cqi}
-.pn-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:2cqi}
-.pn-head b{font-family:var(--f-display);font-size:2.2cqi;text-transform:uppercase}
-.pn-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2cqi;margin-bottom:2cqi}
-.pn-kpis div{border:1px solid #2A261F;border-radius:.8cqi;padding:1.2cqi 1.4cqi;background:#17150F}
-.pn-kpis small{display:block;font-family:var(--f-mono);font-size:1cqi;letter-spacing:.12em;text-transform:uppercase;color:#9A917F}
-.pn-kpis b{font-family:var(--f-display);font-size:2.6cqi;font-variant-numeric:tabular-nums}
-.pn-tabla{width:100%;border-collapse:collapse}
-.pn-tabla th{font-family:var(--f-mono);font-size:1cqi;letter-spacing:.12em;text-transform:uppercase;color:#9A917F;text-align:left;padding:.9cqi 1cqi;border-bottom:1px solid #2A261F;font-weight:500}
-.pn-tabla td{padding:1.1cqi 1cqi;border-bottom:1px solid #221F19;color:#E6DFD2}
-.pn-tabla td:first-child{font-family:var(--f-mono);color:#9A917F}
-.est{display:inline-block;font-size:1.05cqi;font-weight:600;padding:.3cqi .9cqi;border-radius:99px;border:1px solid}
-.est.imp{color:#F2B416;border-color:#6B5210}
-.est.env{color:#6FCF97;border-color:#24543A}
-.est.pag{color:#9DB8F2;border-color:#2C3D66}
-.est.med{color:#E7A0C6;border-color:#5A2C45}
-@media (max-width:640px){.nav-mock{border-radius:8px}}
+.app{display:grid;grid-template-columns:212px minmax(0,1fr);min-height:620px}
+.side{border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:3px}
+.side .logo{padding:2px 8px 18px;display:flex;gap:10px;align-items:center}
+.side .logo svg{width:34px;height:34px;flex:none}
+.brand-t{display:grid;line-height:1.1}
+.brand-t b{font-size:1rem;font-weight:800;letter-spacing:-.02em}
+.brand-t small{font-size:.72rem;color:var(--muted);font-weight:500}
+.side button{all:unset;cursor:pointer;padding:9px 12px;border-radius:12px;font-size:.9rem;font-weight:500;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px;transition:background .25s,color .25s}
+.side button:hover{background:var(--hi-soft);color:var(--fg)}
+.side button[aria-selected="true"]{background:var(--accent);color:var(--on-accent);font-weight:600}
+.side button:focus-visible{outline:2px solid var(--accent)}
+.side .badge{font-size:.7rem;background:#ff453a;color:#ffffff;border-radius:999px;padding:1px 7px;font-weight:700}
+.main{padding:24px;min-width:0}
+.view{display:grid;gap:18px}
+.main-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.main-head h4{font-size:1.7rem;font-weight:800;letter-spacing:-.04em}
+.mini{font:600 .8rem var(--f-sans);color:var(--on-accent);background:var(--accent);border-radius:10px;padding:8px 14px;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{padding:16px;border-radius:20px;display:grid;gap:6px;background:var(--hi-soft);border:1px solid var(--line);min-width:0}
+.kpi small{font-size:.76rem;color:var(--muted);font-weight:500}
+.kpi b{font-size:1.7rem;line-height:1.05;font-weight:700;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.panel{border-radius:20px;background:var(--hi-soft);border:1px solid var(--line);min-width:0;overflow:hidden}
+.panel-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line);font-weight:600;font-size:.92rem}
+.panel-h span{font-weight:400;color:var(--faint);font-size:.78rem}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+th,td{padding:11px 14px;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:.72rem;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:0}
+td.id{color:var(--faint);font-weight:600}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;min-width:110px;justify-content:center}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st.imp{color:var(--accent-text);background:var(--accent-soft)}
+.st.pag{color:var(--info);background:var(--info-bg)}
+.st.env{color:var(--ok);background:var(--ok-bg)}
+.st.med{color:var(--pink);background:var(--pink-bg)}
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px}
+.pcard{display:grid;gap:10px;padding:12px;border-radius:16px;background:var(--hi-soft);border:1px solid var(--line);min-width:0}
+.pcard .img{aspect-ratio:4/3;background:var(--store-bg);border-radius:12px;display:grid;place-items:center}
+.pcard .img svg{width:80%}
+.pcard b{font-size:.94rem;letter-spacing:-.02em}
+.pcard small{font-size:.76rem;color:var(--faint);display:block}
+.vers{display:flex;flex-wrap:wrap;gap:5px}
+.vers span{font-size:.7rem;font-weight:600;padding:3px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent-text)}
+.ped{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+.ref{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px}
+.ref div{aspect-ratio:1;border-radius:12px;background:var(--store-bg);display:grid;place-items:center}
+.ref svg{width:84%}
+.datos{display:grid;padding:4px 16px}
+.datos div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.86rem}
+.datos div:last-child{border-bottom:0}
+.datos span{color:var(--muted)}
 
-/* ── Pasos ────────────────────────────────────────────────── */
-.pasos{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;counter-reset:p}
-@media (max-width:640px){.pasos{grid-template-columns:minmax(0,1fr)}}
-.pasos li{counter-increment:p;border:1px solid var(--line);background:var(--surface);padding:1.25rem;display:flex;flex-direction:column;gap:.5rem}
-.pasos li::before{content:counter(p);font-family:var(--f-display);font-weight:700;font-size:1.6rem;line-height:1;color:var(--honey)}
-.pasos b{font-size:1rem}
-.pasos span{font-size:.9rem;color:var(--fg-2);line-height:1.5}
+/* Tarjetas de texto */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards > div{padding:24px;border-radius:24px;display:grid;gap:10px;align-content:start}
+.ic{width:44px;height:44px;border-radius:13px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center}
+.ic svg{width:24px;height:24px}
+.cards b{font-size:1.08rem;letter-spacing:-.02em;line-height:1.25}
+.cards p{font-size:.92rem;color:var(--muted);line-height:1.55}
+.base{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.base-card{padding:32px;display:grid;gap:18px;align-content:start}
+.answer{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:800;letter-spacing:-.05em;line-height:1.02}
+.answer em{font-family:var(--f-serif);font-weight:400;font-style:italic;color:var(--accent-text)}
+.base-card p{color:var(--muted);line-height:1.6}
+.base-card p.answer{color:var(--fg);line-height:1.02}
+.callout{padding:16px 18px;border-radius:18px;background:var(--accent-soft);display:grid;gap:4px}
+.callout b{font-size:.96rem}
+.callout p{font-size:.9rem}
+.flow{list-style:none;padding:10px 30px;margin:0;display:grid;grid-auto-rows:1fr;counter-reset:f}
+.flow li{counter-increment:f;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:20px 0;border-bottom:1px solid var(--line);align-items:center}
+.flow li:last-child{border-bottom:0}
+.flow li::before{content:counter(f);width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:700;font-size:.86rem}
+.flow li b{display:block;margin-bottom:4px;letter-spacing:-.02em}
+.flow li span{color:var(--muted);font-size:.93rem;line-height:1.55}
 
-.decidir{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.5rem}
-@media (max-width:640px){.decidir{grid-template-columns:minmax(0,1fr)}}
-.decidir div{border:1px solid var(--line);padding:1.25rem;background:var(--surface)}
-.decidir small{display:block;font-family:var(--f-mono);font-size:.625rem;letter-spacing:.16em;text-transform:uppercase;color:var(--honey);margin-bottom:.5rem}
-.decidir b{display:block;margin-bottom:.375rem}
-.decidir p{font-size:.9rem;margin:0}
+.scope{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.scope > div{padding:26px;display:grid;gap:12px;align-content:start;border-radius:24px}
+.scope ul{padding:0;list-style:none;display:grid;gap:9px;color:var(--muted);font-size:.93rem;line-height:1.5}
+.scope li,.support li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px}
+.scope li::before,.support li::before{content:"✓";color:var(--accent-text);font-weight:700}
+.scope .tag{font-size:.76rem;font-weight:600;color:var(--accent-text)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px}
+.notes div{display:grid;gap:6px;align-content:start;font-size:.93rem;color:var(--muted);line-height:1.55}
+.notes b{color:var(--fg);letter-spacing:-.02em}
 
-/* ── Cierre ───────────────────────────────────────────────── */
-footer.cierre{padding-block:clamp(2.75rem,7vw,3.75rem);border-top:3px solid var(--honey);margin-top:clamp(2rem,6vw,3rem)}
-.botones{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
-.boton{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;font-size:.95rem;padding:.8rem 1.25rem;border-radius:99px;text-decoration:none;background:var(--honey);color:var(--honey-ink)}
-.boton.alt{background:none;color:var(--fg);border:1px solid var(--line)}
-.boton:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
-.firma{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--line);font-family:var(--f-mono);font-size:.75rem;letter-spacing:.06em;color:var(--muted)}
-.firma b{color:var(--fg);font-weight:500;user-select:all}
+.decide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.dec{padding:28px;display:grid;gap:16px;align-content:start}
+.dec small{font-size:.8rem;font-weight:600;color:var(--accent-text)}
+.dec h3{font-size:1.4rem}
+.dec p{color:var(--muted);font-size:.93rem;line-height:1.55}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts div{padding:14px;border-radius:16px;background:var(--hi-soft);border:1px solid var(--line);display:grid;gap:4px;align-content:start}
+.opts b{font-size:.94rem}
+.opts span{font-size:.82rem;color:var(--muted);line-height:1.45}
 
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.support{padding:30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:30px;align-items:start}
+.support .lhs{display:grid;gap:14px}
+.support small{font-size:.82rem;font-weight:600;color:var(--accent-text)}
+.support .big{font-size:1.5rem;font-weight:800;letter-spacing:-.04em;line-height:1.15}
+.support p{color:var(--muted);font-size:.93rem;line-height:1.55}
+.support p.big{color:var(--fg);font-size:1.5rem;line-height:1.15}
+.support ul{padding:0;list-style:none;display:grid;gap:11px;color:var(--muted);font-size:.94rem;line-height:1.45}
+.support ul b{color:var(--fg);font-weight:600}
+
+.talk-sec{padding-block:0 24px}
+.talk{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:20px;align-items:center;padding:24px 26px;border-radius:28px}
+.talk-ic{width:56px;height:56px;border-radius:16px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center}
+.talk-ic svg{width:28px;height:28px}
+.talk-txt{display:grid;gap:4px}
+.talk-txt small{font-size:.8rem;font-weight:600;color:var(--accent-text)}
+.talk-txt b{font-size:1.3rem;letter-spacing:-.03em;line-height:1.2}
+.talk-txt p{font-size:.9rem;color:var(--muted);line-height:1.55;max-width:60ch}
+.talk-act{display:flex;flex-wrap:wrap;gap:10px}
+
+footer{padding-block:30px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.86rem;color:var(--faint);border-top:1px solid var(--line)}
+footer .hako{color:var(--fg);font-weight:600}
+footer .k{font-family:var(--f-kanji);font-weight:900}
+
+/* Responsive */
+@media (max-width:1080px){
+  .phones{grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px;margin-inline:auto}
+}
+@media (max-width:960px){
+  .hero{grid-template-columns:minmax(0,1fr);padding-block:56px 40px;gap:40px}
+  .lock{justify-self:center}
+  .cards,.scope,.notes{grid-template-columns:minmax(0,1fr)}
+  .base,.decide,.support{grid-template-columns:minmax(0,1fr)}
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line);padding:12px}
+  .side .logo{padding:2px 8px;width:100%}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prods{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ped{grid-template-columns:minmax(0,1fr)}
+  .s-menu{display:none}
+  .s-hero{grid-template-columns:minmax(0,1fr)}
+  .s-cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .talk{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:620px){
+  section{padding-block:64px}
+  .phones{grid-template-columns:minmax(0,1fr);max-width:340px}
+  .prods,.opts{grid-template-columns:minmax(0,1fr)}
+  .seg button{padding:10px 16px}
+  .main{padding:16px}
+  .flow{padding:6px 20px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 
-<!-- Ilustraciones de dioramas: maquetas, no fotos -->
+<div class="field" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+  <div class="hexes"></div>
+</div>
+
+<!-- Íconos y dioramas dibujados (maquetas, no fotos) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="hex-logo" viewBox="0 0 48 48">
-      <circle cx="24" cy="24" r="23" fill="#0E0D0B" stroke="#3A352C" stroke-width="1.5"/>
-      <path d="M13 21l4-2.3 4 2.3v4.6l-4 2.3-4-2.3z" fill="#F2B416"/>
-      <path d="M21.5 18.5l4-2.3 4 2.3v4.6l-4 2.3-4-2.3z" fill="#E0A410"/>
-      <path d="M30 21l4-2.3 4 2.3v4.6l-4 2.3-4-2.3z" fill="#F2B416"/>
-      <path d="M25.5 25.6l4-2.3 4 2.3v4.6l-4 2.3-4-2.3z" fill="#C98A06"/>
-    </symbol>
-    <symbol id="car" viewBox="0 0 40 16">
-      <path d="M3 11.5c0-2 1.2-3 3.4-3.4l5-.9 4.6-3.4c1-.7 2-1 3.2-1h7c1.6 0 2.8.6 3.8 1.8l2.6 3c2.2.3 4.4 1.2 4.4 3.2v1.7H3z" fill="currentColor"/>
-      <path d="M17.5 4.3h5.7v3.4h-9.5zM24.8 4.3h3c.9 0 1.6.4 2.1 1l1.8 2.4h-6.9z" fill="#0B0A08" opacity=".55"/>
-      <circle cx="11" cy="13.2" r="2.7" fill="#0B0A08"/><circle cx="31" cy="13.2" r="2.7" fill="#0B0A08"/>
-      <circle cx="11" cy="13.2" r="1.1" fill="#9A917F"/><circle cx="31" cy="13.2" r="1.1" fill="#9A917F"/>
-    </symbol>
-    <!-- Agencia: vidriera con cartel de marca -->
-    <symbol id="d-agencia" viewBox="0 0 160 110">
-      <path d="M8 96h144l-8 10H16z" fill="#2A261F"/>
-      <rect x="8" y="88" width="144" height="8" fill="#3A352C"/>
-      <rect x="18" y="30" width="124" height="58" fill="#E9E4DA"/>
-      <rect x="18" y="22" width="124" height="12" fill="var(--dc,#C0392B)"/>
-      <rect x="54" y="25" width="52" height="6" rx="1" fill="#F3EEE4" opacity=".9"/>
-      <rect x="26" y="42" width="108" height="40" fill="#2B3440"/>
-      <path d="M26 42h108v40H26z" fill="url(#vidrio)" opacity=".5"/>
-      <rect x="78" y="42" width="2" height="40" fill="#C9C1B2"/>
-      <use href="#car" x="32" y="64" width="40" height="16" style="color:var(--dc,#C0392B)"/>
-      <use href="#car" x="86" y="64" width="40" height="16" style="color:#E9E4DA"/>
-    </symbol>
-    <!-- Taller: portones y cartel -->
-    <symbol id="d-taller" viewBox="0 0 160 110">
-      <path d="M8 96h144l-8 10H16z" fill="#2A261F"/>
-      <rect x="8" y="88" width="144" height="8" fill="#3A352C"/>
-      <rect x="16" y="28" width="128" height="60" fill="#4A4F57"/>
-      <rect x="16" y="20" width="128" height="10" fill="#22252A"/>
-      <rect x="44" y="22" width="72" height="6" fill="var(--dc,#F2B416)"/>
-      <g fill="#2B2E33"><rect x="24" y="38" width="52" height="50"/><rect x="84" y="38" width="52" height="50"/></g>
-      <g stroke="#3A3E45" stroke-width="1.2"><path d="M24 44h52M24 50h52M24 56h52M84 44h52M84 50h52M84 56h52"/></g>
-      <use href="#car" x="30" y="70" width="40" height="16" style="color:var(--dc,#F2B416)"/>
-      <rect x="96" y="76" width="28" height="3" fill="#C9C1B2"/><rect x="98" y="79" width="3" height="9" fill="#C9C1B2"/><rect x="119" y="79" width="3" height="9" fill="#C9C1B2"/>
-    </symbol>
-    <!-- Estacionamiento con iluminación -->
-    <symbol id="d-parking" viewBox="0 0 160 110">
-      <path d="M8 96h144l-8 10H16z" fill="#2A261F"/>
-      <rect x="8" y="88" width="144" height="8" fill="#3A352C"/>
-      <rect x="14" y="54" width="132" height="5" fill="#6B6F76"/>
-      <rect x="14" y="24" width="132" height="5" fill="#6B6F76"/>
-      <rect x="14" y="29" width="132" height="2" fill="#FFE08A"/>
-      <rect x="14" y="59" width="132" height="2" fill="#FFE08A"/>
-      <path d="M14 31h132v23H14zM14 61h132v27H14z" fill="#FFE08A" opacity=".08"/>
-      <g fill="#6B6F76"><rect x="14" y="24" width="4" height="64"/><rect x="142" y="24" width="4" height="64"/><rect x="78" y="24" width="4" height="64"/></g>
-      <g stroke="#F3EEE4" stroke-width="1" opacity=".5"><path d="M46 54v-6M110 54v-6M46 88v-6M110 88v-6"/></g>
-      <use href="#car" x="22" y="38" width="40" height="16" style="color:var(--dc,#2E86DE)"/>
-      <use href="#car" x="88" y="38" width="40" height="16" style="color:#E9E4DA"/>
-      <use href="#car" x="88" y="72" width="40" height="16" style="color:#F2B416"/>
-    </symbol>
-    <!-- Local de comidas con toldo -->
-    <symbol id="d-local" viewBox="0 0 160 110">
-      <path d="M8 96h144l-8 10H16z" fill="#2A261F"/>
-      <rect x="8" y="88" width="144" height="8" fill="#3A352C"/>
-      <rect x="20" y="30" width="120" height="58" fill="#B9A58A"/>
-      <rect x="20" y="18" width="120" height="14" fill="#7A2A20"/>
-      <rect x="40" y="21" width="80" height="8" fill="#F3EEE4"/>
-      <path d="M20 40h120l-6 9H26z" fill="var(--dc,#C0392B)"/>
-      <g fill="#F3EEE4"><path d="M38 40h12l-1.5 9h-9zM62 40h12l-1.2 9h-9.6zM86 40h12l-.8 9h-10.4zM110 40h12l-.4 9H111z"/></g>
-      <rect x="30" y="54" width="44" height="28" fill="#2B3440"/>
-      <rect x="86" y="54" width="44" height="34" fill="#3A2E24"/>
-      <use href="#car" x="28" y="74" width="40" height="16" style="color:#E07A1F"/>
-    </symbol>
     <linearGradient id="vidrio" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="ledg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe08a" stop-opacity=".55"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>
   </defs>
+  <symbol id="i-hornet" viewBox="0 0 48 48">
+    <rect width="48" height="48" rx="13" fill="#0e0d0b"/><rect x=".5" y=".5" width="47" height="47" rx="12.5" fill="none" stroke="#ffffff" stroke-opacity=".14"/>
+    <path d="M10 22l4.4-2.5 4.4 2.5v5l-4.4 2.5-4.4-2.5z" fill="#f2b416"/>
+    <path d="M19.4 19.2l4.4-2.5 4.4 2.5v5l-4.4 2.5-4.4-2.5z" fill="#e0a410"/>
+    <path d="M28.8 22l4.4-2.5 4.4 2.5v5l-4.4 2.5-4.4-2.5z" fill="#f2b416"/>
+    <path d="M24 27.2l4.4-2.5 4.4 2.5v5l-4.4 2.5-4.4-2.5z" fill="#c98a06"/>
+  </symbol>
+  <symbol id="car" viewBox="0 0 40 16">
+    <path d="M3 11.5c0-2 1.2-3 3.4-3.4l5-.9 4.6-3.4c1-.7 2-1 3.2-1h7c1.6 0 2.8.6 3.8 1.8l2.6 3c2.2.3 4.4 1.2 4.4 3.2v1.7H3z" fill="currentColor"/>
+    <path d="M17.5 4.3h5.7v3.4h-9.5zM24.8 4.3h3c.9 0 1.6.4 2.1 1l1.8 2.4h-6.9z" fill="#0b0a08" opacity=".55"/>
+    <circle cx="11" cy="13.2" r="2.7" fill="#0b0a08"/><circle cx="31" cy="13.2" r="2.7" fill="#0b0a08"/>
+    <circle cx="11" cy="13.2" r="1.1" fill="#9a917f"/><circle cx="31" cy="13.2" r="1.1" fill="#9a917f"/>
+  </symbol>
+  <symbol id="d-agencia" viewBox="0 0 160 110">
+    <path d="M8 96h144l-8 10H16z" fill="#2a261f"/><rect x="8" y="88" width="144" height="8" fill="#3a352c"/>
+    <rect x="18" y="30" width="124" height="58" fill="#e9e4da"/>
+    <rect x="18" y="22" width="124" height="12" fill="var(--dc,#c0392b)"/>
+    <rect x="54" y="25" width="52" height="6" rx="1" fill="#f3eee4" opacity=".9"/>
+    <rect x="26" y="42" width="108" height="40" fill="#2b3440"/><path d="M26 42h108v40H26z" fill="url(#vidrio)" opacity=".5"/>
+    <rect x="78" y="42" width="2" height="40" fill="#c9c1b2"/>
+    <rect class="led-glow" x="26" y="42" width="108" height="5" fill="#ffe08a" style="opacity:var(--led,0)"/>
+    <ellipse class="led-glow" cx="80" cy="60" rx="60" ry="26" fill="url(#ledg)" style="opacity:var(--led,0)"/>
+    <use href="#car" x="32" y="64" width="40" height="16" style="color:var(--dc,#c0392b)"/>
+    <use href="#car" x="86" y="64" width="40" height="16" style="color:#e9e4da"/>
+  </symbol>
+  <symbol id="d-taller" viewBox="0 0 160 110">
+    <path d="M8 96h144l-8 10H16z" fill="#2a261f"/><rect x="8" y="88" width="144" height="8" fill="#3a352c"/>
+    <rect x="16" y="28" width="128" height="60" fill="#4a4f57"/><rect x="16" y="20" width="128" height="10" fill="#22252a"/>
+    <rect x="44" y="22" width="72" height="6" fill="var(--dc,#f2b416)"/>
+    <g fill="#2b2e33"><rect x="24" y="38" width="52" height="50"/><rect x="84" y="38" width="52" height="50"/></g>
+    <g stroke="#3a3e45" stroke-width="1.2"><path d="M24 44h52M24 50h52M24 56h52M84 44h52M84 50h52M84 56h52"/></g>
+    <use href="#car" x="30" y="70" width="40" height="16" style="color:var(--dc,#f2b416)"/>
+    <rect x="96" y="76" width="28" height="3" fill="#c9c1b2"/><rect x="98" y="79" width="3" height="9" fill="#c9c1b2"/><rect x="119" y="79" width="3" height="9" fill="#c9c1b2"/>
+  </symbol>
+  <symbol id="d-parking" viewBox="0 0 160 110">
+    <path d="M8 96h144l-8 10H16z" fill="#2a261f"/><rect x="8" y="88" width="144" height="8" fill="#3a352c"/>
+    <rect x="14" y="54" width="132" height="5" fill="#6b6f76"/><rect x="14" y="24" width="132" height="5" fill="#6b6f76"/>
+    <rect x="14" y="29" width="132" height="2" fill="#ffe08a"/><rect x="14" y="59" width="132" height="2" fill="#ffe08a"/>
+    <path d="M14 31h132v23H14zM14 61h132v27H14z" fill="#ffe08a" opacity=".08"/>
+    <g fill="#6b6f76"><rect x="14" y="24" width="4" height="64"/><rect x="142" y="24" width="4" height="64"/><rect x="78" y="24" width="4" height="64"/></g>
+    <use href="#car" x="22" y="38" width="40" height="16" style="color:var(--dc,#2e86de)"/>
+    <use href="#car" x="88" y="38" width="40" height="16" style="color:#e9e4da"/>
+    <use href="#car" x="88" y="72" width="40" height="16" style="color:#f2b416"/>
+  </symbol>
+  <symbol id="d-local" viewBox="0 0 160 110">
+    <path d="M8 96h144l-8 10H16z" fill="#2a261f"/><rect x="8" y="88" width="144" height="8" fill="#3a352c"/>
+    <rect x="20" y="30" width="120" height="58" fill="#b9a58a"/><rect x="20" y="18" width="120" height="14" fill="#7a2a20"/>
+    <rect x="40" y="21" width="80" height="8" fill="#f3eee4"/>
+    <path d="M20 40h120l-6 9H26z" fill="var(--dc,#c0392b)"/>
+    <g fill="#f3eee4"><path d="M38 40h12l-1.5 9h-9zM62 40h12l-1.2 9h-9.6zM86 40h12l-.8 9h-10.4zM110 40h12l-.4 9H111z"/></g>
+    <rect x="30" y="54" width="44" height="28" fill="#2b3440"/><rect x="86" y="54" width="44" height="34" fill="#3a2e24"/>
+    <use href="#car" x="28" y="74" width="40" height="16" style="color:#e07a1f"/>
+  </symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 18.5l1.2-3.6A7.5 7.5 0 1 1 9 18.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3.5 12.5l8.5 4.5 8.5-4.5M3.5 16.5l8.5 4.5 8.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-feed" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 1 1 9.5 4.5a6 6 0 0 0 10 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3.5l8 4v9l-8 4-8-4v-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 7.5l8 4 8-4M12 11.5v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
 </svg>
 
-<header class="band panal">
+<div class="page">
+  <nav class="nav glass" aria-label="Secciones">
+    <span class="brand" aria-label="Hako Studio">箱</span>
+    <a href="#preview">Vista previa</a>
+    <a href="#hoy">Hoy</a>
+    <a href="#base">La base</a>
+    <a href="#alcance">Alcance</a>
+    <a href="#mantenimiento">Mantenimiento</a>
+    <a href="#pasos">Cómo seguimos</a>
+    <a href="#hablemos" class="cta">Hablemos</a>
+  </nav>
+
   <div class="wrap">
-    <div class="marca"><svg aria-hidden="true"><use href="#hex-logo"/></svg><span>ByHornet</span></div>
-    <p class="eyebrow">Propuesta · 28 de octubre de 2026</p>
-    <h1>Tus dioramas,<span class="miel">con tienda propia</span></h1>
-    <p class="dek">
-      Una tienda online para ByHornet: el catálogo, la compra y los pedidos a
-      medida en un mismo lugar, con un panel para que lo manejes vos.
-    </p>
-    <dl class="partes">
-      <div><dt>Para</dt><dd>Gian · ByHornet</dd></div>
-      <div><dt>De</dt><dd>Lucas Benítez</dd></div>
-      <div><dt>Escalas</dt><dd>1:64 · 1:43</dd></div>
-    </dl>
-  </div>
-</header>
-
-<main>
-  <div class="wrap">
-
-    <section>
-      <h2><span class="num">Punto de partida</span>La misma base que Fan Wheels</h2>
-      <p class="lead">
-        No arrancamos de cero. La tienda sale del mismo sistema que ya funciona
-        en <a href="https://www.fanwheels.com.ar/" target="_blank" rel="noopener">fanwheels.com.ar</a>:
-        un catálogo hecho para el mundo del diecast, rápido en el celular y con
-        un panel donde se carga todo sin depender de nadie.
-      </p>
-      <p>
-        Lo que cambia es tu negocio. Fan Wheels revende piezas; vos
-        <strong>diseñás e imprimís</strong> lo que vendés. Por eso la base se
-        adapta a tres cosas tuyas: productos con muchas versiones, piezas que se
-        hacen a pedido y trabajos a medida.
-      </p>
-      <div class="base">
-        <span class="tag">Probado</span>
-        <p>Catálogo con filtros, ficha de producto, carrito, panel privado y registro de consultas. Todo eso ya está construido y en uso.</p>
-      </div>
-    </section>
-
-    <section>
-      <h2><span class="num">Hoy</span>El catálogo vive en el chat</h2>
-      <p>
-        Por lo que se ve en el perfil, hoy el catálogo está en WhatsApp y en las
-        historias destacadas. Funciona mientras el volumen es chico, pero tiene
-        un techo:
-      </p>
-      <ul class="lista">
-        <li>Cada venta arranca con «¿qué modelos tenés?» y una tanda de fotos por chat.</li>
-        <li>Las agencias salen en muchas marcas y colores, y mostrar cada combinación con fotos no escala.</li>
-        <li>Los pedidos a medida llegan por mensaje directo, cada uno con su formato, y hay que repreguntar medidas, escala y referencias.</li>
-        <li>En el feed, los productos se mezclan con colaboraciones y novedades, y lo que está disponible queda enterrado.</li>
-        <li>Quien llega a las 2 de la mañana no puede comprar hasta que le contestes.</li>
-      </ul>
-      <p>
-        La tienda resuelve eso con <strong>un lugar donde está todo lo que
-        hacés</strong>, que vende solo y que te deja el chat para lo que de
-        verdad necesita una charla.
-      </p>
-    </section>
-
-  </div>
-
-  <section class="vitrina panal" aria-labelledby="vitrina-tit">
-    <div class="wrap ancho">
-      <div class="intro">
-        <h2 id="vitrina-tit"><span class="num">Así se podría ver</span>La tienda, en tu negro y miel</h2>
-        <p>Una primera idea de cómo quedaría, con los colores y el panal de tu logo. En el sitio real van tus fotos y tus productos.</p>
-        <p class="aviso">Maquetas ilustrativas · los dioramas están dibujados, no son fotos</p>
+    <header class="hero">
+      <div class="hero-copy">
+        <span class="kicker glass soft h-in"><b>Propuesta</b>Tienda online para ByHornet · 28/10/2026</span>
+        <h1>
+          <span class="line"><span>Tus dioramas,</span></span>
+          <span class="line"><span><em>con tienda</em></span></span>
+          <span class="line"><span>propia.</span></span>
+        </h1>
+        <p class="lead h-in">Una tienda online donde está todo lo que diseñás e imprimís: dioramas, agencias por marca y color, estacionamientos con luz y pedidos a medida. El cliente elige, compra y te llega el pedido completo. Vos lo manejás todo desde un panel.</p>
+        <div class="hero-meta h-in">
+          <span class="pill glass soft">1:64 y 1:43 <small>tus escalas</small></span>
+          <span class="pill glass soft">Envíos <small>a todo el país</small></span>
+          <span class="pill glass soft">A medida <small>con fotos</small></span>
+        </div>
+        <div class="hero-cta h-in"><a class="btn" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Agendar una llamada</a><span>30 minutos por Google Meet para ver la propuesta</span></div>
       </div>
 
-      <figure>
-        <div class="nav-mock" role="img" aria-label="Maqueta de la portada de la tienda en una computadora: logo de ByHornet, menú, un diorama destacado y cuatro categorías">
-          <div class="nav-bar"><i></i><i></i><i></i><span class="url">byhornet.com.ar</span></div>
-          <div class="sitio">
+      <div class="lock glass" aria-label="Así te llegarían los avisos al celular">
+        <div class="lock-time"><small>miércoles 28 de octubre</small><b>02:14</b></div>
+        <div class="notif glass soft n-in">
+          <svg class="appicon" aria-hidden="true"><use href="#i-hornet"/></svg>
+          <div><div class="top"><b>ByHornet</b><span>ahora</span></div><p><b>Pedido nuevo · #0148</b><br>Agencia a escala · Nissan, azul, con LED. Envío a Rosario.</p></div>
+        </div>
+        <div class="notif glass soft n-in">
+          <svg class="appicon" aria-hidden="true"><use href="#i-hornet"/></svg>
+          <div><div class="top"><b>ByHornet</b><span>hace 2 h</span></div><p><b>Pedido a medida</b><br>Réplica de un taller en 1:64, para una vitrina de 60 × 30 cm. Con 3 fotos.</p></div>
+        </div>
+        <div class="notif glass soft n-in">
+          <svg class="appicon" aria-hidden="true"><use href="#i-hornet"/></svg>
+          <div><div class="top"><b>ByHornet</b><span>ayer</span></div><p><b>Pedido #0146 enviado</b><br>El cliente ya tiene el número de seguimiento.</p></div>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- Vista previa -->
+  <section id="preview">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">Cómo se vería</span>
+        <h2>La tienda y el panel, <em>con tu negro y miel.</em></h2>
+        <p class="lead">Una primera idea con los colores y el panal de tu logo. Tocá las pestañas, los colores y la luz LED: los dioramas están dibujados y en el sitio real van tus fotos.</p>
+      </div>
+
+      <div class="seg glass soft rv" id="seg-main" role="tablist" aria-label="Elegí qué ver">
+        <span class="thumb" aria-hidden="true"></span>
+        <button id="t-store" role="tab" aria-selected="true" aria-controls="p-store">Tienda</button>
+        <button id="t-panel" role="tab" aria-selected="false" aria-controls="p-panel">Tu panel</button>
+      </div>
+
+      <!-- Tienda -->
+      <div id="p-store" role="tabpanel" aria-labelledby="t-store">
+        <div class="window glass">
+          <div class="win-bar"><div class="dots"><span></span><span></span><span></span></div><span class="url">byhornet.com.ar</span></div>
+          <div class="store">
             <div class="s-top">
-              <span class="s-logo"><svg><use href="#hex-logo"/></svg>ByHornet</span>
+              <span class="s-logo"><svg aria-hidden="true"><use href="#i-hornet"/></svg>ByHornet</span>
               <span class="s-menu"><span>Dioramas</span><span>Agencias</span><span>1:43</span><span>A medida</span><span>Envíos</span></span>
               <span class="s-cart">Carrito <b>2</b></span>
             </div>
             <div class="s-hero">
               <div>
-                <small>Diseño e impresión 3D · 1:64</small>
+                <small>Diseño e impresión 3D</small>
                 <h4>Dale escena a tu colección</h4>
                 <p>Dioramas y agencias a escala, impresos en San Justo y enviados a todo el país.</p>
                 <div class="s-btns"><span class="s-btn">Ver dioramas</span><span class="s-btn alt">Pedir uno a medida</span></div>
               </div>
-              <div class="escena"><svg viewBox="0 0 160 110" style="--dc:#F2B416"><use href="#d-taller"/></svg></div>
+              <div class="escena"><svg viewBox="0 0 160 110" style="--dc:#f2b416" aria-hidden="true"><use href="#d-taller"/></svg></div>
             </div>
             <div class="s-cats">
-              <div class="s-cat"><div class="img"><svg viewBox="0 0 160 110" style="--dc:#C0392B"><use href="#d-agencia"/></svg></div><b>Agencias</b><span>Por marca y color</span></div>
-              <div class="s-cat"><div class="img"><svg viewBox="0 0 160 110"><use href="#d-taller"/></svg></div><b>Talleres</b><span>Custom XL y más</span></div>
-              <div class="s-cat"><div class="img"><svg viewBox="0 0 160 110"><use href="#d-parking"/></svg></div><b>Estacionamientos</b><span>Con luz LED</span></div>
-              <div class="s-cat"><div class="img"><svg viewBox="0 0 160 110"><use href="#d-local"/></svg></div><b>Locales</b><span>Toretto's, Tony's</span></div>
+              <div class="s-cat"><div class="img"><svg viewBox="0 0 160 110" style="--dc:#c0392b" aria-hidden="true"><use href="#d-agencia"/></svg></div><b>Agencias</b><span>Por marca y color</span></div>
+              <div class="s-cat"><div class="img"><svg viewBox="0 0 160 110" aria-hidden="true"><use href="#d-taller"/></svg></div><b>Talleres</b><span>Custom XL y más</span></div>
+              <div class="s-cat"><div class="img"><svg viewBox="0 0 160 110" aria-hidden="true"><use href="#d-parking"/></svg></div><b>Estacionamientos</b><span>Con luz LED</span></div>
+              <div class="s-cat"><div class="img"><svg viewBox="0 0 160 110" aria-hidden="true"><use href="#d-local"/></svg></div><b>Locales</b><span>Toretto's, Tony's Pizza</span></div>
             </div>
           </div>
         </div>
-        <figcaption><b>Portada en la compu.</b> Lo primero que se ve es lo que hacés y por dónde empezar a mirar.</figcaption>
-      </figure>
 
-      <div class="celus">
-        <figure>
-          <div class="celu" role="img" aria-label="Maqueta del catálogo en el celular, con filtros por categoría y una grilla de cuatro dioramas">
-            <div class="pantalla">
-              <div class="p-top">
-                <span class="s-logo"><svg><use href="#hex-logo"/></svg>ByHornet</span>
-                <svg class="p-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-              </div>
-              <div class="p-body">
-                <div class="chips"><span class="chip on">Todos</span><span class="chip">Agencias</span><span class="chip">Talleres</span><span class="chip">1:43</span></div>
+        <div class="phones">
+          <div class="phone-col rv">
+            <div class="phone glass"><div class="screen">
+              <div class="island"></div><div class="ph-status"><span>9:41</span><span>5G</span></div>
+              <div class="ph-head"><span class="s-logo"><svg aria-hidden="true"><use href="#i-hornet"/></svg>ByHornet</span><svg class="ph-ico" aria-hidden="true"><use href="#i-menu"/></svg></div>
+              <div class="ph-body">
+                <div class="chips"><span class="chip on">Todos</span><span class="chip">Agencias</span><span class="chip">1:43</span></div>
                 <div class="grilla">
-                  <div class="prod"><div class="img"><svg viewBox="0 0 160 110" style="--dc:#C0392B"><use href="#d-agencia"/></svg></div><b>Agencia a escala</b><span>1:64 · 8 marcas</span></div>
-                  <div class="prod"><div class="img"><svg viewBox="0 0 160 110"><use href="#d-taller"/></svg></div><b>Taller Custom XL</b><span>1:64</span></div>
-                  <div class="prod"><div class="img"><svg viewBox="0 0 160 110"><use href="#d-parking"/></svg></div><b>Estacionamiento</b><span>1:64 · con LED</span></div>
-                  <div class="prod"><div class="img"><svg viewBox="0 0 160 110"><use href="#d-local"/></svg></div><b>Toretto's</b><span>1:64</span></div>
+                  <div class="prod"><div class="img"><svg viewBox="0 0 160 110" style="--dc:#c0392b" aria-hidden="true"><use href="#d-agencia"/></svg></div><b>Agencia a escala</b><span>1:64 · 8 marcas</span></div>
+                  <div class="prod"><div class="img"><svg viewBox="0 0 160 110" aria-hidden="true"><use href="#d-taller"/></svg></div><b>Taller Custom XL</b><span>1:64</span></div>
+                  <div class="prod"><div class="img"><svg viewBox="0 0 160 110" aria-hidden="true"><use href="#d-parking"/></svg></div><b>Estacionamiento</b><span>1:64 · con LED</span></div>
+                  <div class="prod"><div class="img"><svg viewBox="0 0 160 110" aria-hidden="true"><use href="#d-local"/></svg></div><b>Toretto's</b><span>1:64</span></div>
+                </div>
+              </div>
+            </div></div>
+            <p><b>Catálogo</b>Filtros por tipo y escala, a una mano. Lo nuevo aparece arriba.</p>
+          </div>
+
+          <div class="phone-col rv">
+            <div class="phone glass"><div class="screen">
+              <div class="island"></div><div class="ph-status"><span>9:41</span><span>5G</span></div>
+              <div class="ph-head"><span class="s-logo"><svg aria-hidden="true"><use href="#i-hornet"/></svg>ByHornet</span><svg class="ph-ico" aria-hidden="true"><use href="#i-bag"/></svg></div>
+              <div class="ph-body" id="ficha">
+                <div class="escena"><svg id="ficha-img" viewBox="0 0 160 110" style="--dc:#1f6fd1;--led:1" aria-hidden="true"><use href="#d-agencia"/></svg></div>
+                <div><p class="ph-title">Agencia a escala</p><span class="ph-sub">1:64 · se imprime a pedido</span></div>
+                <div class="opc"><small>Marca</small><div class="chips" id="f-marca"><button class="chip" aria-pressed="false">Ford</button><button class="chip" aria-pressed="true">Nissan</button><button class="chip" aria-pressed="false">Toyota</button></div></div>
+                <div class="opc"><small>Color del cartel</small><div class="swatches" id="f-color">
+                  <button class="sw" style="background:#c0392b" data-c="#c0392b" aria-pressed="false" aria-label="Rojo"></button>
+                  <button class="sw" style="background:#1f6fd1" data-c="#1f6fd1" aria-pressed="true" aria-label="Azul"></button>
+                  <button class="sw" style="background:#f2b416" data-c="#f2b416" aria-pressed="false" aria-label="Amarillo"></button>
+                  <button class="sw" style="background:#e9e4da" data-c="#e9e4da" aria-pressed="false" aria-label="Blanco"></button>
+                </div></div>
+                <div class="trow"><span>Iluminación LED</span><button class="switch" id="f-led" role="switch" aria-checked="true" aria-label="Iluminación LED"></button></div>
+                <span class="p-cta">Agregar al carrito</span>
+              </div>
+            </div></div>
+            <p><b>Ficha con versiones</b>Una sola agencia con todas sus marcas, colores y la luz. Probala acá.</p>
+          </div>
+
+          <div class="phone-col rv">
+            <div class="phone glass"><div class="screen">
+              <div class="island"></div><div class="ph-status"><span>9:41</span><span>5G</span></div>
+              <div class="ph-head"><span class="s-logo"><svg aria-hidden="true"><use href="#i-hornet"/></svg>Carrito</span><svg class="ph-ico" aria-hidden="true"><use href="#i-bag"/></svg></div>
+              <div class="ph-body">
+                <div class="cart-line"><div class="img"><svg viewBox="0 0 160 110" style="--dc:#1f6fd1;--led:1" aria-hidden="true"><use href="#d-agencia"/></svg></div><div><b>Agencia a escala</b><span>Nissan · azul · con LED</span></div></div>
+                <div class="cart-line"><div class="img"><svg viewBox="0 0 160 110" aria-hidden="true"><use href="#d-parking"/></svg></div><div><b>Estacionamiento</b><span>1:64 · con LED</span></div></div>
+                <div class="ship"><span>Envío a Rosario</span><span>Correo · 3 a 5 días</span></div>
+                <div class="opc"><small>Cómo pagás</small></div>
+                <div class="pay-opt on"><i></i><div>Mercado Pago<small>Tarjeta, débito o dinero en cuenta</small></div></div>
+                <div class="pay-opt"><i></i><div>Coordinar por WhatsApp<small>Transferencia o efectivo</small></div></div>
+                <span class="p-cta">Confirmar pedido</span>
+              </div>
+            </div></div>
+            <p><b>Compra</b>Pago online o pedido por WhatsApp, como prefieras. Se define en la charla.</p>
+          </div>
+
+          <div class="phone-col rv">
+            <div class="phone glass"><div class="screen">
+              <div class="island"></div><div class="ph-status"><span>9:41</span><span>5G</span></div>
+              <div class="ph-head"><span class="s-logo"><svg aria-hidden="true"><use href="#i-hornet"/></svg>ByHornet</span><svg class="ph-ico" aria-hidden="true"><use href="#i-menu"/></svg></div>
+              <div class="ph-body">
+                <div><p class="ph-title">Tu diorama a medida</p><span class="ph-sub">Contanos la idea y te respondemos</span></div>
+                <div class="campo"><small>Qué querés replicar</small><span>Mi taller de barrio</span></div>
+                <div class="opc"><small>Escala</small><div class="chips"><span class="chip on">1:64</span><span class="chip">1:43</span><span class="chip">Otra</span></div></div>
+                <div class="campo"><small>Medidas de tu vitrina</small><span>60 × 30 cm</span></div>
+                <div class="adjunto"><i></i><i></i><i>+</i></div>
+                <span class="p-cta">Enviar pedido</span>
+              </div>
+            </div></div>
+            <p><b>A medida</b>El pedido llega ordenado, con escala, medidas y fotos de referencia.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel -->
+      <div id="p-panel" role="tabpanel" aria-labelledby="t-panel" hidden>
+        <div class="window glass">
+          <div class="win-bar"><div class="dots"><span></span><span></span><span></span></div><span class="url">byhornet.com.ar/panel</span></div>
+          <div class="app">
+            <div class="side" role="tablist" aria-label="Secciones del panel">
+              <div class="logo"><svg aria-hidden="true"><use href="#i-hornet"/></svg><span class="brand-t"><b>ByHornet</b><small>Panel</small></span></div>
+              <button role="tab" aria-selected="true" data-view="v-pedidos">Pedidos <span class="badge">4</span></button>
+              <button role="tab" aria-selected="false" data-view="v-productos">Productos</button>
+              <button role="tab" aria-selected="false" data-view="v-medida">A medida <span class="badge">2</span></button>
+            </div>
+            <div class="main">
+              <div class="view" id="v-pedidos">
+                <div class="main-head"><h4>Pedidos</h4><span class="mini">Exportar a Excel</span></div>
+                <div class="kpis">
+                  <div class="kpi"><small>Nuevos</small><b class="cnt" data-to="4">4</b></div>
+                  <div class="kpi"><small>En impresión</small><b class="cnt" data-to="6">6</b></div>
+                  <div class="kpi"><small>Para enviar</small><b class="cnt" data-to="3">3</b></div>
+                  <div class="kpi"><small>Enviados este mes</small><b class="cnt" data-to="27">27</b></div>
+                </div>
+                <div class="panel">
+                  <div class="panel-h">Últimos pedidos <span>Datos de ejemplo</span></div>
+                  <div class="tbl"><table>
+                    <thead><tr><th>Nº</th><th>Producto</th><th>Versión</th><th>Destino</th><th>Estado</th></tr></thead>
+                    <tbody>
+                      <tr><td class="id">0148</td><td>Agencia a escala</td><td>Nissan · azul · LED</td><td>Rosario</td><td><span class="st pag">Pagado</span></td></tr>
+                      <tr><td class="id">0147</td><td>Estacionamiento</td><td>Con LED</td><td>CABA</td><td><span class="st imp">En impresión</span></td></tr>
+                      <tr><td class="id">0146</td><td>Taller Custom XL</td><td>Cartel amarillo</td><td>Córdoba</td><td><span class="st env">Enviado</span></td></tr>
+                      <tr><td class="id">0145</td><td>Toretto's</td><td>1:64</td><td>Mendoza</td><td><span class="st env">Enviado</span></td></tr>
+                      <tr><td class="id">0144</td><td>Réplica de taller</td><td>A medida · 1:64</td><td>San Justo</td><td><span class="st med">Para cotizar</span></td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+              </div>
+
+              <div class="view" id="v-productos" hidden>
+                <div class="main-head"><h4>Productos</h4><span class="mini">+ Nuevo producto</span></div>
+                <div class="panel">
+                  <div class="panel-h">Catálogo <span>Cada producto con sus versiones</span></div>
+                  <div class="prods">
+                    <div class="pcard"><div class="img"><svg viewBox="0 0 160 110" style="--dc:#c0392b" aria-hidden="true"><use href="#d-agencia"/></svg></div><div><b>Agencia a escala</b><small>1:64 · a pedido</small></div><div class="vers"><span>8 marcas</span><span>4 colores</span><span>LED</span></div></div>
+                    <div class="pcard"><div class="img"><svg viewBox="0 0 160 110" aria-hidden="true"><use href="#d-parking"/></svg></div><div><b>Estacionamiento</b><small>1:64 · a pedido</small></div><div class="vers"><span>2 pisos</span><span>LED</span></div></div>
+                    <div class="pcard"><div class="img"><svg viewBox="0 0 160 110" aria-hidden="true"><use href="#d-taller"/></svg></div><div><b>Taller Custom XL</b><small>1:64 · en stock</small></div><div class="vers"><span>3 carteles</span></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="view" id="v-medida" hidden>
+                <div class="main-head"><h4>Pedido a medida</h4><span class="mini">Responder</span></div>
+                <div class="ped">
+                  <div class="panel">
+                    <div class="panel-h">Fotos de referencia <span>3 archivos</span></div>
+                    <div class="ref"><div><svg viewBox="0 0 160 110" aria-hidden="true"><use href="#d-taller"/></svg></div><div><svg viewBox="0 0 160 110" style="--dc:#c0392b" aria-hidden="true"><use href="#d-taller"/></svg></div><div><svg viewBox="0 0 160 110" aria-hidden="true"><use href="#d-local"/></svg></div></div>
+                  </div>
+                  <div class="panel">
+                    <div class="panel-h">Datos del pedido <span>Ejemplo</span></div>
+                    <div class="datos">
+                      <div><span>Qué replicar</span><b>Taller de barrio</b></div>
+                      <div><span>Escala</span><b>1:64</b></div>
+                      <div><span>Vitrina</span><b>60 × 30 cm</b></div>
+                      <div><span>Luz LED</span><b>Sí</b></div>
+                      <div><span>Estado</span><span class="st med">Para cotizar</span></div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-          <figcaption><b>Catálogo.</b> Filtros por tipo y escala, a una mano.</figcaption>
-        </figure>
-
-        <figure>
-          <div class="celu" role="img" aria-label="Maqueta de la ficha de una agencia a escala, con selector de marca, color y opción de iluminación LED">
-            <div class="pantalla">
-              <div class="p-top">
-                <span class="s-logo"><svg><use href="#hex-logo"/></svg>ByHornet</span>
-                <svg class="p-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
-              </div>
-              <div class="p-body">
-                <div class="ficha-img"><svg viewBox="0 0 160 110" style="--dc:#1F6FD1"><use href="#d-agencia"/></svg></div>
-                <div><p class="p-tit">Agencia a escala</p><span class="p-sub">1:64 · Se imprime a pedido</span></div>
-                <div class="opc"><small>Marca</small><div class="chips"><span class="chip">Ford</span><span class="chip on">Nissan</span><span class="chip">Toyota</span></div></div>
-                <div class="opc"><small>Color del cartel</small><div class="swatches"><span class="sw" style="background:#C0392B"></span><span class="sw on" style="background:#1F6FD1"></span><span class="sw" style="background:#E9E4DA"></span><span class="sw" style="background:#22252A"></span></div></div>
-                <div class="toggle-row"><span>Iluminación LED</span><span class="sw-led"></span></div>
-                <span class="p-cta">Agregar al carrito</span>
-              </div>
-            </div>
-          </div>
-          <figcaption><b>Ficha con versiones.</b> Una sola agencia, todas sus marcas y colores.</figcaption>
-        </figure>
-
-        <figure>
-          <div class="celu" role="img" aria-label="Maqueta del formulario para pedir un diorama a medida: tipo de escena, escala, referencias con fotos y botón de envío">
-            <div class="pantalla">
-              <div class="p-top">
-                <span class="s-logo"><svg><use href="#hex-logo"/></svg>ByHornet</span>
-                <svg class="p-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-              </div>
-              <div class="p-body">
-                <div><p class="p-tit">Tu diorama a medida</p><span class="p-sub">Contanos la idea y te respondemos</span></div>
-                <div class="campo"><small>Qué querés replicar</small><span>Mi taller de barrio</span></div>
-                <div class="opc"><small>Escala</small><div class="chips"><span class="chip on">1:64</span><span class="chip">1:43</span><span class="chip">Otra</span></div></div>
-                <div class="campo"><small>Medidas de tu vitrina</small><span>60 × 30 cm</span></div>
-                <div class="adjunto">Sumá fotos de referencia</div>
-                <span class="p-cta">Enviar pedido</span>
-              </div>
-            </div>
-          </div>
-          <figcaption><b>A medida.</b> El pedido te llega ordenado, con fotos.</figcaption>
-        </figure>
-      </div>
-
-      <figure class="panel">
-        <div class="nav-mock" role="img" aria-label="Maqueta del panel privado: menú lateral, resumen de pedidos y una tabla de pedidos con su estado">
-          <div class="nav-bar"><i></i><i></i><i></i><span class="url">byhornet.com.ar/panel</span></div>
-          <div class="sitio pn">
-            <div class="pn-side">
-              <span class="s-logo"><svg><use href="#hex-logo"/></svg>Panel</span>
-              <span class="on">Pedidos</span><span>Productos</span><span>A medida</span><span>Portada</span><span>Envíos</span>
-            </div>
-            <div class="pn-main">
-              <div class="pn-head"><b>Pedidos</b><span class="s-btn">Nuevo producto</span></div>
-              <div class="pn-kpis">
-                <div><small>Nuevos</small><b>4</b></div>
-                <div><small>En impresión</small><b>6</b></div>
-                <div><small>Para enviar</small><b>3</b></div>
-                <div><small>A medida</small><b>2</b></div>
-              </div>
-              <table class="pn-tabla">
-                <thead><tr><th>Nº</th><th>Producto</th><th>Versión</th><th>Destino</th><th>Estado</th></tr></thead>
-                <tbody>
-                  <tr><td>0148</td><td>Agencia a escala</td><td>Nissan · azul · LED</td><td>Rosario</td><td><span class="est imp">En impresión</span></td></tr>
-                  <tr><td>0147</td><td>Estacionamiento</td><td>Con LED</td><td>CABA</td><td><span class="est pag">Pagado</span></td></tr>
-                  <tr><td>0146</td><td>Taller Custom XL</td><td>Cartel amarillo</td><td>Córdoba</td><td><span class="est env">Enviado</span></td></tr>
-                  <tr><td>0145</td><td>Réplica de taller</td><td>A medida · 1:64</td><td>San Justo</td><td><span class="est med">Cotizar</span></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
         </div>
-        <figcaption><b>Tu panel.</b> Cargás productos y versiones, y seguís cada pedido de la impresión al envío. Los datos de la tabla son de ejemplo.</figcaption>
-      </figure>
+      </div>
+      <p class="demo-note rv">Maquetas ilustrativas. Los productos, pedidos y números son de ejemplo, no son datos de ByHornet.</p>
+    </div>
+  </section>
+
+  <!-- Hoy -->
+  <section id="hoy">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">Hoy</span>
+        <h2>El catálogo vive <em>en el chat.</em></h2>
+        <p class="lead">Por lo que se ve en el perfil, hoy el catálogo está en WhatsApp y en las historias destacadas. Funciona mientras el volumen es chico, pero tiene un techo.</p>
+      </div>
+      <div class="cards">
+        <div class="glass rv"><span class="ic"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><b>Cada venta arranca preguntando</b><p>«¿Qué modelos tenés?» y una tanda de fotos por chat, una y otra vez.</p></div>
+        <div class="glass rv"><span class="ic"><svg aria-hidden="true"><use href="#i-layers"/></svg></span><b>Las versiones no entran en fotos</b><p>Las agencias salen en muchas marcas y colores. Mostrar cada combinación por separado no escala.</p></div>
+        <div class="glass rv"><span class="ic"><svg aria-hidden="true"><use href="#i-ruler"/></svg></span><b>Los pedidos a medida llegan sueltos</b><p>Cada uno por mensaje directo, con su formato, y hay que repreguntar escala, medidas y referencias.</p></div>
+        <div class="glass rv"><span class="ic"><svg aria-hidden="true"><use href="#i-feed"/></svg></span><b>El feed entierra los productos</b><p>Lo que está a la venta se mezcla con colaboraciones y novedades, y queda abajo.</p></div>
+        <div class="glass rv"><span class="ic"><svg aria-hidden="true"><use href="#i-moon"/></svg></span><b>De noche no se vende</b><p>Quien entra a las 2 de la mañana no puede comprar hasta que le contestes.</p></div>
+        <div class="glass rv"><span class="ic"><svg aria-hidden="true"><use href="#i-box"/></svg></span><b>Seguir cada pedido es a mano</b><p>Qué se pagó, qué está imprimiendo y qué falta enviar vive en la memoria y en el chat.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Base -->
+  <section id="base">
+    <div class="wrap">
+      <div class="base">
+        <div class="base-card glass rv">
+          <span class="eyebrow">La base</span>
+          <p class="answer">No arrancamos de cero: <em>es la misma base que Fan Wheels.</em></p>
+          <p>La tienda sale del sistema que ya funciona en <a href="https://www.fanwheels.com.ar/" target="_blank" rel="noopener">fanwheels.com.ar</a>: un catálogo hecho para el mundo del diecast, rápido en el celular y con un panel donde se carga todo sin depender de nadie.</p>
+          <div class="callout"><b>Ya probado y en uso</b><p>Catálogo con filtros, ficha de producto, carrito, panel privado y registro de consultas.</p></div>
+        </div>
+        <ol class="flow glass rv">
+          <li><div><b>Productos con versiones</b><span>Fan Wheels revende piezas únicas. Vos tenés un modelo con muchas marcas, colores y luz.</span></div></li>
+          <li><div><b>Hechos a pedido</b><span>Cada producto muestra cuánto tarda en estar listo, así nadie compra esperando que salga mañana.</span></div></li>
+          <li><div><b>Trabajos a medida</b><span>Un formulario propio y una bandeja en el panel para cotizarlos.</span></div></li>
+          <li><div><b>Compra y envío</b><span>El pedido sale con pago y con el envío según el destino.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alcance -->
+  <section id="alcance">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">Alcance</span>
+        <h2>Qué incluiría <em>la tienda.</em></h2>
+      </div>
+      <div class="scope">
+        <div class="glass rv"><span class="tag">La tienda</span><h3>Lo que ve tu cliente</h3><ul>
+          <li>Catálogo con filtros por tipo y escala, y buscador.</li>
+          <li>Fichas con fotos ampliables y selector de versiones.</li>
+          <li>Carrito y compra, con el cobro que elijamos.</li>
+          <li>Envíos a todo el país, con el costo según el destino.</li>
+          <li>Formulario de pedidos a medida, con fotos.</li>
+          <li>Nosotros, preguntas frecuentes y cómo comprar.</li>
+        </ul></div>
+        <div class="glass rv"><span class="tag">Tu panel</span><h3>Lo que manejás vos</h3><ul>
+          <li>Productos, versiones, precios y stock.</li>
+          <li>Pedidos con su estado: pagado, en impresión, enviado.</li>
+          <li>Bandeja de pedidos a medida para cotizar.</li>
+          <li>Portada y banners que cambiás cuando sale algo nuevo.</li>
+          <li>Aviso al celular por cada pedido.</li>
+        </ul></div>
+        <div class="glass rv"><span class="tag">Puesta online</span><h3>Lo que dejamos listo</h3><ul>
+          <li>Hecha para el celular primero: tu público llega desde Instagram.</li>
+          <li>Carga inicial del catálogo, con tus fotos y datos.</li>
+          <li>Dominio propio, a nombre de ByHornet.</li>
+          <li>Capacitación grabada para revisarla después.</li>
+        </ul></div>
+      </div>
+      <div class="notes">
+        <div class="rv"><b>No incluye fotos de producto</b>Se usan las tuyas. Si hace falta producirlas, se cotiza aparte.</div>
+        <div class="rv"><b>No incluye facturación ni Mercado Libre</b>La facturación electrónica y la conexión con Mercado Libre son proyectos aparte.</div>
+        <div class="rv"><b>No incluye app nativa</b>La tienda se usa desde el navegador del celular, sin instalar nada.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Decisiones -->
+  <section id="decidir">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">Para definir juntos</span>
+        <h2>Dos decisiones <em>antes de arrancar.</em></h2>
+        <p class="lead">Cambian cómo se arma la tienda, así que conviene cerrarlas en la primera charla.</p>
+      </div>
+      <div class="decide">
+        <div class="dec glass rv"><small>Cobro</small><h3>¿Cómo se cierra la venta?</h3>
+          <div class="opts">
+            <div><b>Mercado Pago</b><span>El cliente paga en la tienda y el pedido entra ya cobrado.</span></div>
+            <div><b>WhatsApp</b><span>Como en Fan Wheels: el pedido llega armado y cerrás por chat.</span></div>
+          </div>
+          <p>Se pueden ofrecer las dos y que elija el cliente.</p>
+        </div>
+        <div class="dec glass rv"><small>Envíos</small><h3>¿Cómo se calcula el costo?</h3>
+          <div class="opts">
+            <div><b>Tabla por zonas</b><span>Un precio por zona que cargás vos. Más simple.</span></div>
+            <div><b>Cotizador</b><span>El costo exacto según el código postal, con un correo.</span></div>
+          </div>
+          <p>También se puede sumar retiro en San Justo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mantenimiento -->
+  <section id="mantenimiento">
+    <div class="wrap">
+      <div class="support glass rv">
+        <div class="lhs">
+          <small>Mantenimiento mensual</small>
+          <p class="big">La tienda no queda sola el día que sale online.</p>
+          <p>Con un abono por mes, alguien se ocupa de que todo siga funcionando y de los ajustes del día a día. Se puede dejar con 30 días de aviso, sin plazo mínimo, y los datos siempre son de ByHornet.</p>
+        </div>
+        <ul>
+          <li><span><b>Servidor y base de datos</b> funcionando, con las fotos de tus productos.</span></li>
+          <li><span><b>Copias de seguridad diarias</b> y actualizaciones de seguridad.</span></li>
+          <li><span><b>Soporte por WhatsApp</b> de lunes a viernes.</span></li>
+          <li><span><b>Si algo se rompe, se arregla</b> sin costo extra.</span></li>
+          <li><span><b>Ajustes chicos:</b> un texto, una sección, una versión nueva en un producto.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pasos -->
+  <section id="pasos">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">Cómo seguimos</span>
+        <h2>Tres pasos <em>y arrancamos.</em></h2>
+      </div>
+      <ol class="flow glass rv">
+        <li><div><b>Charla de 30 minutos</b><span>Me contás cómo vendés hoy y miramos juntos estas maquetas.</span></div></li>
+        <li><div><b>Cerramos el alcance</b><span>Definimos el cobro, los envíos y qué entra en la primera versión.</span></div></li>
+        <li><div><b>Números y fechas</b><span>Te paso el presupuesto, los plazos, los hitos y el mantenimiento por escrito.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="talk-sec" id="hablemos">
+    <div class="wrap">
+      <div class="talk glass rv">
+        <span class="talk-ic"><svg aria-hidden="true"><use href="#i-cal"/></svg></span>
+        <div class="talk-txt"><small>Próximo paso</small><b>Agendemos la charla</b><p>Si la idea te cierra, vemos la propuesta juntos y te armo los números a la medida de lo que necesitás. WhatsApp: 11 5240-0334.</p></div>
+        <div class="talk-act">
+          <a class="btn" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Agendar</a>
+          <a class="btn ghost" href="https://wa.me/5491152400334" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a>
+        </div>
+      </div>
     </div>
   </section>
 
   <div class="wrap">
-
-    <section>
-      <h2><span class="num">Cómo funciona</span>Un producto, todas sus versiones</h2>
-      <p>
-        Cargás cada diorama una vez, con sus fotos, la escala y sus opciones:
-        marca, color, iluminación LED o lo que sume. El cliente elige la
-        combinación en la ficha y la ve antes de comprar. Si una opción cambia el
-        precio, la tienda lo suma sola.
-      </p>
-      <p>
-        Como imprimís a pedido, cada producto puede mostrar <strong>cuánto tarda
-        en estar listo</strong>, así nadie compra esperando que salga mañana.
-      </p>
-      <p>
-        Cuando alguien compra, el pedido te entra al panel con la versión
-        exacta, los datos de envío y un estado que vas moviendo: pagado, en
-        impresión, enviado. Los pedidos a medida entran por su propio formulario,
-        con escala, medidas y fotos de referencia, y los cotizás desde ahí.
-      </p>
-    </section>
-
-    <section>
-      <h2><span class="num">Alcance</span>Qué incluiría</h2>
-      <ul class="lista si">
-        <li>Tienda con catálogo, filtros por tipo y escala, y buscador.</li>
-        <li>Fichas con fotos ampliables y selector de versiones (marca, color, LED).</li>
-        <li>Carrito y compra, con la forma de cobro que elijamos juntos.</li>
-        <li>Formulario de pedidos a medida, con fotos de referencia.</li>
-        <li>Envíos a todo el país, con el costo según el destino.</li>
-        <li>Panel privado: productos, versiones, stock, pedidos y estados.</li>
-        <li>Portada y banners que cambiás vos cuando sale un modelo nuevo.</li>
-        <li>Páginas de Nosotros, preguntas frecuentes y cómo comprar.</li>
-        <li>Hecha para el celular primero, porque tu público llega desde Instagram.</li>
-        <li>Carga inicial del catálogo, si me pasás fotos y datos de cada producto.</li>
-        <li>Puesta online con dominio propio y una capacitación grabada.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2><span class="num">Para definir juntos</span>Dos decisiones antes de arrancar</h2>
-      <p>Cambian cómo se arma la tienda, así que conviene cerrarlas en la primera charla.</p>
-      <div class="decidir">
-        <div>
-          <small>Cobro</small>
-          <b>Pago online, WhatsApp o los dos</b>
-          <p>La compra puede terminar en un pago con Mercado Pago o, como en Fan Wheels, en un pedido armado que te llega por WhatsApp. Se pueden ofrecer ambas.</p>
-        </div>
-        <div>
-          <small>Envíos</small>
-          <b>Tabla por zonas o cotizador</b>
-          <p>Una tabla de precios por zona que cargás vos, o una cotización automática con un correo. La primera es más simple; la segunda, más exacta.</p>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2><span class="num">Después de la entrega</span>Mantenimiento mensual</h2>
-      <p>La tienda no queda sola el día que sale online. Con un abono por mes:</p>
-      <ul class="lista si">
-        <li>Servidor, base de datos y fotos funcionando.</li>
-        <li>Copias de seguridad diarias y actualizaciones de seguridad.</li>
-        <li>Soporte por WhatsApp de lunes a viernes.</li>
-        <li>Si algo se rompe, se arregla sin costo extra.</li>
-        <li>Ajustes chicos: un texto, una sección, una opción nueva en un producto.</li>
-      </ul>
-      <p>Se puede dejar con 30 días de aviso, sin plazo mínimo. Los datos siempre son tuyos.</p>
-    </section>
-
-    <section>
-      <h2><span class="num">Límites</span>Qué no incluiría</h2>
-      <p>Para que no haya sorpresas después:</p>
-      <ul class="lista no">
-        <li>Fotos de producto: se usan las tuyas. Si hace falta, se cotizan aparte.</li>
-        <li>Facturación electrónica y conexión con Mercado Libre.</li>
-        <li>App para iPhone o Android. Es otro proyecto.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2><span class="num">Cómo seguimos</span>Tres pasos</h2>
-      <ol class="pasos">
-        <li><b>Charla de 30 minutos</b><span>Me contás cómo vendés hoy y miramos juntos estas maquetas.</span></li>
-        <li><b>Cerramos el alcance</b><span>Definimos el cobro, los envíos y qué entra en la primera versión.</span></li>
-        <li><b>Números y fechas</b><span>Te paso el presupuesto, los plazos y los hitos por escrito.</span></li>
-      </ol>
-    </section>
-
+    <footer>
+      <span>Propuesta para <b>ByHornet</b> · 28 de octubre de 2026</span>
+      <span class="hako"><span class="k">箱</span> Hako Studio · Lucas Benítez</span>
+    </footer>
   </div>
-</main>
+</div>
 
-<footer class="cierre panal">
-  <div class="wrap">
-    <h2>Próximo paso</h2>
-    <p>
-      Si la idea te cierra, <strong>agendemos la charla</strong> y con eso te
-      armo los números a la medida de lo que necesitás.
-    </p>
-    <p>
-      Y si querés cambiar algo del alcance, sacar una parte o sumar otra,
-      decímelo ahí. Prefiero acomodarlo ahora que descubrirlo a mitad de camino.
-    </p>
-    <div class="botones">
-      <a class="boton" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener">Agendar la charla</a>
-      <a class="boton alt" href="https://wa.me/5491152400334" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-    </div>
-    <p class="firma">Lucas Benítez · WhatsApp <b>11 5240-0334</b></p>
-  </div>
-</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var G = window.gsap;
+  var anim = !!G && !reduce;
+
+  /* Control segmentado: tienda o panel */
+  function segment(root, onPick){
+    var thumb = root.querySelector('.thumb'), btns = root.querySelectorAll('button');
+    function place(b){ thumb.style.width = b.offsetWidth+'px'; thumb.style.transform = 'translateX('+(b.offsetLeft-4)+'px)'; }
+    function current(){ return root.querySelector('[aria-selected="true"]'); }
+    btns.forEach(function(b){
+      b.addEventListener('click',function(){
+        btns.forEach(function(o){ o.setAttribute('aria-selected', o===b ? 'true' : 'false'); });
+        place(b); onPick(b);
+      });
+    });
+    place(current());
+    window.addEventListener('resize',function(){ place(current()); });
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ place(current()); });
+  }
+  segment(document.getElementById('seg-main'), function(b){
+    ['t-store','t-panel'].forEach(function(id){
+      var t = document.getElementById(id);
+      document.getElementById(t.getAttribute('aria-controls')).hidden = (t !== b);
+    });
+    var panel = document.getElementById(b.getAttribute('aria-controls'));
+    if(anim) G.fromTo(panel.querySelectorAll('.window, .phone-col'),{y:24,opacity:0},{y:0,opacity:1,duration:.7,stagger:.08,ease:'power3.out'});
+    if(b.id==='t-panel') counts(panel);
+  });
+
+  /* Menú del panel */
+  var side = document.querySelectorAll('.side button[data-view]');
+  side.forEach(function(b){
+    b.addEventListener('click',function(){
+      side.forEach(function(o){
+        var on = o===b; o.setAttribute('aria-selected', on ? 'true' : 'false');
+        document.getElementById(o.dataset.view).hidden = !on;
+      });
+      var v = document.getElementById(b.dataset.view);
+      if(anim) G.fromTo(v.children,{y:14,opacity:0},{y:0,opacity:1,duration:.5,stagger:.06,ease:'power2.out'});
+    });
+  });
+
+  /* Ficha: marca, color y luz */
+  var img = document.getElementById('ficha-img');
+  document.querySelectorAll('#f-marca .chip').forEach(function(c,_,all){
+    c.addEventListener('click',function(){ all.forEach(function(o){ o.setAttribute('aria-pressed', o===c ? 'true' : 'false'); }); });
+  });
+  var sws = document.querySelectorAll('#f-color .sw');
+  sws.forEach(function(s){
+    s.addEventListener('click',function(){
+      sws.forEach(function(o){ o.setAttribute('aria-pressed', o===s ? 'true' : 'false'); });
+      img.style.setProperty('--dc', s.dataset.c);
+      if(anim) G.fromTo(img,{scale:.94},{scale:1,duration:.5,ease:'back.out(2)'});
+    });
+  });
+  var led = document.getElementById('f-led');
+  led.addEventListener('click',function(){
+    var on = led.getAttribute('aria-checked') !== 'true';
+    led.setAttribute('aria-checked', on ? 'true' : 'false');
+    img.style.setProperty('--led', on ? '1' : '0');
+  });
+
+  function counts(scope){
+    if(!anim) return;
+    scope.querySelectorAll('.cnt').forEach(function(el){
+      var o = {v:0}, to = +el.dataset.to;
+      G.to(o,{v:to,duration:1.2,ease:'power3.out',onUpdate:function(){ el.textContent = Math.round(o.v); }});
+    });
+  }
+
+  if(!anim) return;
+  if(window.ScrollTrigger) G.registerPlugin(ScrollTrigger);
+
+  /* Luz ambiente */
+  G.to('.b1',{x:'8vw',y:'6vh',duration:18,ease:'sine.inOut',yoyo:true,repeat:-1});
+  G.to('.b2',{x:'-10vw',y:'-8vh',duration:22,ease:'sine.inOut',yoyo:true,repeat:-1});
+  G.to('.b3',{x:'6vw',y:'-6vh',duration:20,ease:'sine.inOut',yoyo:true,repeat:-1});
+  G.to('.b4',{x:'-5vw',y:'5vh',scale:1.2,duration:14,ease:'sine.inOut',yoyo:true,repeat:-1});
+
+  /* Entrada */
+  var tl = G.timeline({defaults:{ease:'power4.out'}});
+  tl.from('.nav',{y:-30,opacity:0,duration:.9})
+    .from('.hero h1 .line > span',{yPercent:110,duration:1.1,stagger:.1},'-=.6')
+    .from('.h-in',{y:20,opacity:0,duration:.8,stagger:.08},'-=.85')
+    .from('.lock',{y:40,opacity:0,scale:.96,duration:1.1},'-=1')
+    .from('.n-in',{y:-26,opacity:0,scale:.94,duration:.8,stagger:.14,ease:'back.out(1.6)'},'-=.6');
+
+  if(!window.ScrollTrigger) return;
+  var fold = window.innerHeight*0.92;
+  document.querySelectorAll('.rv').forEach(function(el){
+    if(el.getBoundingClientRect().top > fold) G.set(el,{y:34,opacity:0});
+  });
+  ScrollTrigger.batch('.rv',{
+    start:'top 92%', once:true,
+    onEnter:function(b){ G.to(b,{y:0,opacity:1,duration:.9,stagger:.07,ease:'power3.out',overwrite:true}); }
+  });
+  G.from('#p-store .window',{y:40,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#p-store',start:'top 85%',once:true}});
+  G.to('.lock',{y:-40,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+})();
+</script>
