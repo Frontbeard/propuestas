@@ -220,8 +220,29 @@ h3{font-size:1.35rem;letter-spacing:-.03em;line-height:1.15}
 .t-card .desde{font-size:1.15cqw;color:var(--v-ink2)}
 .t-card .desde strong{color:var(--v-ink)}
 
+/* Las dos vistas ocupan la misma celda: al cambiar de pestaña la ventana no salta */
+.views{display:grid}
+.views > .mock{grid-area:1/1}
+.views > .mock[hidden]{display:block!important;visibility:hidden}
+
 /* Panel */
-.panel{display:grid;grid-template-columns:19cqw 1fr;min-height:47cqw}
+.panel{display:grid;grid-template-columns:19cqw 1fr;height:100%}
+.extra{display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw;margin-top:2.4cqw}
+.box{background:#fff;border:1px solid var(--v-line);border-radius:1cqw;padding:1.8cqw 2cqw}
+.box-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1.4cqw}
+.box-h b{font-size:1.4cqw}
+.box-h span{font-size:1.05cqw;font-weight:700;color:var(--v-red)}
+.precio{display:grid;grid-template-columns:1fr auto auto;gap:1.6cqw;align-items:center;font-size:1.2cqw;padding:1cqw 0;border-top:1px solid var(--v-line);color:var(--v-ink2)}
+.precio b{color:var(--v-ink);font-weight:700}
+.precio small{font-family:var(--f-mono);font-size:.95cqw;color:var(--v-muted)}
+.revisa{display:grid;grid-template-columns:9cqw 1fr;gap:1.6cqw;align-items:center}
+.revisa .mini{width:9cqw;height:9cqw;border-radius:.8cqw;overflow:hidden}
+.revisa .mini svg{width:100%;height:100%;display:block}
+.revisa b{display:block;font-size:1.3cqw}
+.revisa small{display:block;font-size:1.05cqw;color:var(--v-muted);margin:.3cqw 0 1cqw}
+.revisa .acc{display:flex;gap:.8cqw}
+.revisa .acc span{height:2.8cqw;padding:0 1.4cqw;border-radius:99px;font-size:1.05cqw;font-weight:700;display:flex;align-items:center;border:1.5px solid var(--v-ink)}
+.revisa .acc span.si{background:var(--v-ok);border-color:var(--v-ok);color:#fff}
 .panel aside{background:var(--v-ink);color:var(--v-cream);padding:3cqw 2.4cqw;display:flex;flex-direction:column;gap:.6cqw}
 .panel aside .v-logo{margin-bottom:2.6cqw}
 .panel aside .v-logo b{color:var(--v-cream);font-size:1.9cqw}
@@ -545,9 +566,9 @@ footer .hako a{color:var(--fg);font-weight:800;font-family:"Noto Sans JP",sans-s
         </h1>
         <p class="lead h-in">Una tienda online con la marca Vefaro. El cliente elige el producto, configura medida, material y cantidad, ve el precio al instante, sube su archivo y hace el pedido sin esperar una respuesta por chat. El taller lo recibe todo ordenado en un panel.</p>
         <div class="hero-meta h-in">
-          <span class="pill glass soft">Precio al instante <small>sin cotizar a mano</small></span>
+          <span class="pill glass soft">Precio <small>al instante</small></span>
           <span class="pill glass soft">Pago online <small>Mercado Pago</small></span>
-          <span class="pill glass soft">6 semanas <small>de punta a punta</small></span>
+          <span class="pill glass soft">6 semanas <small>en total</small></span>
         </div>
         <div class="hero-cta h-in"><a class="btn" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12" rx="2.5"/><path d="M3 8.5h14M7 2.8v3.4M13 2.8v3.4"/></svg>Agendar una llamada</a><span>30 minutos por Google Meet</span></div>
       </div>
@@ -589,6 +610,7 @@ footer .hako a{color:var(--fg);font-weight:800;font-family:"Noto Sans JP",sans-s
       <div class="window glass rv">
         <div class="win-bar"><div class="dots"><span></span><span></span><span></span></div><div class="url" id="win-url">vefaro.com.ar</div><span></span></div>
 
+        <div class="views">
         <div class="mock" id="vista-tienda" role="tabpanel" aria-labelledby="tab-tienda">
           <div class="t-head">
             <div class="v-logo"><svg aria-hidden="true"><use href="#avion"/></svg><b>VEFARO</b></div>
@@ -668,8 +690,21 @@ footer .hako a{color:var(--fg);font-weight:800;font-family:"Noto Sans JP",sans-s
                   <tr><td>0124</td><td><b>Ferretería</b></td><td>Stickers × 500</td><td>Envío</td><td><span class="estado listo">Listo</span></td></tr>
                 </tbody>
               </table>
+              <div class="extra">
+                <div class="box">
+                  <div class="box-h"><b>Tabla de precios</b><span>Editar</span></div>
+                  <div class="precio"><span>Vinilo mate</span><small>por m²</small><b>$ 00.000</b></div>
+                  <div class="precio"><span>Lona con ojales</span><small>por m²</small><b>$ 00.000</b></div>
+                  <div class="precio"><span>Folletos A5</span><small>× 500</small><b>$ 00.000</b></div>
+                </div>
+                <div class="box">
+                  <div class="box-h"><b>Archivo para revisar</b><span>Pedido 0130</span></div>
+                  <div class="revisa"><div class="mini"><svg aria-hidden="true"><use href="#i-vinilo"/></svg></div><div><b>logo-estudio.pdf</b><small>Vinilo esmerilado · 120 × 60</small><div class="acc"><span class="si">Aprobar</span><span>Pedir cambios</span></div></div></div>
+                </div>
+              </div>
             </div>
           </div>
+        </div>
         </div>
       </div>
       <p class="demo-note">Tocá «El panel del taller» para ver lo que ve Vefaro del otro lado.</p>
@@ -951,7 +986,7 @@ footer .hako a{color:var(--fg);font-weight:800;font-family:"Noto Sans JP",sans-s
       if(anim){
         var p = document.getElementById(b.getAttribute('aria-controls'));
         if(p.id === 'vista-panel'){
-          G.fromTo(p.querySelectorAll('.kpi, .tabla tr'),{y:14,opacity:0},{y:0,opacity:1,duration:.5,stagger:.05,ease:'power2.out'});
+          G.fromTo(p.querySelectorAll('.kpi, .tabla tr, .box'),{y:14,opacity:0},{y:0,opacity:1,duration:.5,stagger:.05,ease:'power2.out'});
           p.querySelectorAll('.cnt').forEach(count);
         } else {
           G.fromTo(p.querySelectorAll('.t-hero > div, .t-card'),{y:18,opacity:0},{y:0,opacity:1,duration:.6,stagger:.06,ease:'power3.out'});
@@ -960,6 +995,8 @@ footer .hako a{color:var(--fg);font-weight:800;font-family:"Noto Sans JP",sans-s
     });
   });
   place(current());
+  if(window.ScrollTrigger && document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
+  window.addEventListener('load', function(){ if(window.ScrollTrigger) ScrollTrigger.refresh(); });
   window.addEventListener('resize', function(){ place(current()); });
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ place(current()); });
 
