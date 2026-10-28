@@ -1,0 +1,1562 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tienda online Vefaro</title>
+<meta name="description" content="Propuesta de tienda online para Vefaro: productos configurables, precio al instante, archivos, pagos y panel de pedidos.">
+<!-- Propuesta comercial: que no la indexe nadie. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1B1918">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tienda online Vefaro">
+<meta property="og:description" content="Propuesta: tu gráfica, abierta las 24 horas. Así se podría ver.">
+<meta property="og:locale" content="es_AR">
+<meta property="og:url" content="https://propuestas.hakostudio.com.ar/vefaro/">
+<meta property="og:image" content="https://propuestas.hakostudio.com.ar/vefaro/fotos/og-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Propuesta: tienda online Vefaro">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://propuestas.hakostudio.com.ar/vefaro/fotos/og-v1.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2216%22%20fill%3D%22%23F4ECDF%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2211.5%22%20fill%3D%22none%22%20stroke%3D%22%23D9452B%22%20stroke-width%3D%222.4%22/%3E%3Cpath%20d%3D%22M9.5%2016.5%2022%2010l-4%2012.5-3.2-4.6z%22%20fill%3D%22none%22%20stroke%3D%22%23D9452B%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Pinyon+Script&display=swap">
+<script>
+  try {
+    var t = localStorage.getItem("propuesta-tema");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+</head>
+<body>
+<style>
+  /* Paleta tomada de la marca Vefaro: papel crema, bermellón del avión y negro tinta. */
+  :root {
+    --ground: #F4ECDF;
+    --surface: #FBF7F0;
+    --band: #1B1918;
+    --band-ink: #F4ECDF;
+    --band-faint: #A39A8E;
+    --ink: #1B1918;
+    --ink-2: #45403B;
+    --muted: #6E675F;
+    --faint: #9A9187;
+    --line: #DDD1BE;
+    --line-soft: #E8DECE;
+    --accent: #B5361F;
+    --pop: #D9452B;
+    --pop-ink: #FFFFFF;
+    --ok: #2F7A4A;
+
+    --display: "Archivo Black", "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+    --wrap: 46rem;
+    --wide: 64rem;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #141211;
+      --surface: #1D1A18;
+      --band: #0B0A09;
+      --band-ink: #F2EADC;
+      --band-faint: #8C8379;
+      --ink: #F2EADC;
+      --ink-2: #CFC6B8;
+      --muted: #A0978C;
+      --faint: #7E766C;
+      --line: #322C27;
+      --line-soft: #26221F;
+      --accent: #FF7A5C;
+      --pop: #E5502F;
+      --ok: #5CC68A;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground: #141211;
+    --surface: #1D1A18;
+    --band: #0B0A09;
+    --band-ink: #F2EADC;
+    --band-faint: #8C8379;
+    --ink: #F2EADC;
+    --ink-2: #CFC6B8;
+    --muted: #A0978C;
+    --faint: #7E766C;
+    --line: #322C27;
+    --line-soft: #26221F;
+    --accent: #FF7A5C;
+    --pop: #E5502F;
+    --ok: #5CC68A;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: 1.5rem; }
+  .wide { max-width: var(--wide); margin-inline: auto; padding-inline: 1.5rem; }
+
+  /* ── Cabecera ───────────────────────────────────────────────────── */
+
+  .band {
+    background: var(--band);
+    color: var(--band-ink);
+    padding-block: clamp(2.5rem, 8vw, 4.25rem) clamp(2rem, 6vw, 3rem);
+    border-bottom: 4px solid var(--pop);
+  }
+
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-bottom: 2rem;
+  }
+
+  .marca svg { width: 2.25rem; height: 2.25rem; flex: none; }
+
+  .marca span {
+    font-family: var(--display);
+    font-size: 1.25rem;
+    letter-spacing: 0.02em;
+    color: var(--band-ink);
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--band-faint);
+    margin: 0 0 1rem;
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 8.5vw, 3.75rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  h1 .pop { display: block; color: var(--pop); }
+
+  .dek {
+    max-width: 34rem;
+    margin: 1.5rem 0 0;
+    font-size: 1.0625rem;
+    color: #C9BFB1;
+    line-height: 1.6;
+  }
+
+  .partes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem 2rem;
+    margin: 2.5rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.14);
+  }
+
+  .parte dt {
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--band-faint);
+    margin-bottom: 0.375rem;
+  }
+
+  .parte dd { margin: 0; font-size: 0.9375rem; font-weight: 600; color: var(--band-ink); }
+
+  @media (max-width: 30rem) {
+    .partes { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── Cuerpo ─────────────────────────────────────────────────────── */
+
+  main { padding-block: clamp(2.5rem, 7vw, 4rem) 1rem; }
+
+  section { margin-bottom: clamp(2.75rem, 7vw, 4rem); }
+
+  h2 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 5vw, 2.125rem);
+    line-height: 1.08;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+    margin: 0 0 1.125rem;
+    color: var(--ink);
+  }
+
+  h2 .num {
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 0.625rem;
+    text-transform: uppercase;
+  }
+
+  h3.sub {
+    font-family: var(--body);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 1.75rem 0 0.625rem;
+  }
+
+  p { margin: 0 0 1.125rem; max-width: 38rem; color: var(--ink-2); }
+  p:last-child { margin-bottom: 0; }
+
+  strong { color: var(--ink); font-weight: 600; }
+
+  .lead { font-size: 1.125rem; color: var(--ink); }
+
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .lista { list-style: none; margin: 0 0 1.125rem; padding: 0; max-width: 38rem; }
+
+  .lista li {
+    position: relative;
+    padding: 0.6875rem 0 0.6875rem 1.75rem;
+    border-bottom: 1px solid var(--line-soft);
+    color: var(--ink-2);
+  }
+
+  .lista li:first-child { border-top: 1px solid var(--line-soft); }
+
+  .lista li::before {
+    content: "";
+    position: absolute;
+    left: 0.25rem;
+    top: 1.3rem;
+    width: 0.5rem;
+    height: 1px;
+    background: var(--faint);
+  }
+
+  .lista.si li::before {
+    left: 0.125rem;
+    top: 1.05rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: none;
+    border-left: 2px solid var(--ok);
+    border-bottom: 2px solid var(--ok);
+    transform: rotate(-45deg);
+  }
+
+  .lista.no li::before { left: 0.1875rem; top: 1.28rem; width: 0.625rem; height: 2px; }
+
+  /* Pasos del pedido */
+
+  .pasos {
+    list-style: none;
+    margin: 1.5rem 0 1.125rem;
+    padding: 0;
+    display: grid;
+    gap: 0;
+    counter-reset: paso;
+  }
+
+  .pasos li {
+    counter-increment: paso;
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .pasos li:last-child { border-bottom: 1px solid var(--line-soft); }
+
+  .pasos li::before {
+    content: counter(paso, decimal-leading-zero);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent);
+    padding-top: 0.2rem;
+  }
+
+  .pasos b { display: block; color: var(--ink); font-weight: 600; }
+  .pasos span { color: var(--ink-2); font-size: 0.9375rem; }
+
+  /* Tabla de plazos */
+
+  .plazos { width: 100%; border-collapse: collapse; margin-bottom: 1.125rem; }
+
+  .plazos th, .plazos td {
+    text-align: left;
+    padding: 0.8125rem 0.75rem 0.8125rem 0;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: top;
+  }
+
+  .plazos th {
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom-color: var(--line);
+  }
+
+  .plazos th:last-child, .plazos td:last-child { text-align: right; padding-right: 0; }
+
+  .plazos td:last-child {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .plazos td:first-child { color: var(--ink-2); }
+
+  /* Pautas */
+
+  .pautas {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr));
+    gap: 0.75rem;
+  }
+
+  .pautas li {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 1rem 1.125rem;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+
+  .pautas b {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.375rem;
+  }
+
+  /* Ficha de inversión sin cifras */
+
+  .ficha {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--pop);
+    padding: clamp(1.5rem, 5vw, 2.25rem);
+  }
+
+  .ficha .renglon {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+    padding-block: 1.125rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ficha .renglon:first-child { padding-top: 0; }
+  .ficha .renglon:last-of-type { border-bottom: 0; padding-bottom: 0; }
+
+  .rotulo {
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .ficha .que { font-weight: 600; color: var(--ink); }
+  .ficha .detalle { font-size: 0.9375rem; color: var(--ink-2); }
+
+  /* Cierre */
+
+  .cierre {
+    background: var(--band);
+    color: var(--band-ink);
+    padding-block: clamp(2.5rem, 7vw, 3.5rem);
+    margin-top: clamp(2rem, 6vw, 3rem);
+  }
+
+  .cierre h2 { color: var(--band-ink); }
+  .cierre p { color: #C9BFB1; }
+  .cierre strong { color: var(--band-ink); }
+
+  .botones { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0 1.375rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    border: 2px solid var(--pop);
+  }
+
+  .boton.lleno { background: var(--pop); color: var(--pop-ink); }
+  .boton.borde { color: var(--band-ink); border-color: rgba(255,255,255,0.3); }
+
+  .firma {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.14);
+  }
+
+  .firma .nombre {
+    font-family: "Pinyon Script", "Snell Roundhand", cursive;
+    font-size: 2.25rem;
+    line-height: 1;
+    color: var(--band-ink);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .firma .datos {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--band-faint);
+  }
+
+  .firma a { color: var(--band-ink); }
+
+  .toggle {
+    position: fixed;
+    top: 0.875rem;
+    right: 0.875rem;
+    z-index: 10;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+  }
+
+  .toggle:hover { color: var(--ink); border-color: var(--faint); }
+
+  /* ── Maquetas ─────────────────────────────────────────────────────
+     Todo lo de adentro se mide en cqw, así la maqueta escala entera
+     y no se desarma en el celular. Usan siempre la paleta de Vefaro,
+     sin importar el tema de la propuesta. */
+
+  .maqueta-titulo {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    padding-top: 0.625rem;
+    line-height: 1.45;
+    margin: 0;
+  }
+
+  .maqueta-titulo b { color: var(--ink); font-weight: 600; }
+
+  .vista { margin: 1.75rem 0 0; }
+
+  .browser {
+    --v-cream: #F4ECDF;
+    --v-paper: #FBF7F0;
+    --v-ink: #1B1918;
+    --v-ink2: #4A443E;
+    --v-muted: #7A7268;
+    --v-line: #E2D7C6;
+    --v-red: #D9452B;
+    --v-redsoft: #F6D9CF;
+    --v-ok: #2F7A4A;
+    container-type: inline-size;
+    background: var(--v-paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px -24px rgba(27,25,24,0.35);
+    font-family: var(--body);
+    color: var(--v-ink);
+    line-height: 1.3;
+  }
+
+  .browser .barra {
+    display: flex;
+    align-items: center;
+    gap: 1.6cqw;
+    height: 4.2cqw;
+    padding: 0 1.6cqw;
+    background: #E9E0D1;
+    border-bottom: 1px solid var(--v-line);
+  }
+
+  .barra i { width: 1cqw; height: 1cqw; border-radius: 50%; background: #CBBFAE; display: block; }
+
+  .barra .url {
+    margin-left: 1.2cqw;
+    flex: 1;
+    max-width: 36cqw;
+    height: 2.5cqw;
+    border-radius: 99px;
+    background: var(--v-paper);
+    font-family: var(--mono);
+    font-size: 1.15cqw;
+    color: var(--v-muted);
+    display: flex;
+    align-items: center;
+    padding-left: 1.4cqw;
+  }
+
+  /* Encabezado de la tienda */
+  .t-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 7cqw;
+    padding: 0 4cqw;
+    border-bottom: 1px solid var(--v-line);
+    background: var(--v-cream);
+  }
+
+  .t-logo { display: flex; align-items: center; gap: 1cqw; }
+  .t-logo svg { width: 3.4cqw; height: 3.4cqw; }
+  .t-logo b { font-family: var(--display); font-weight: 400; font-size: 2.1cqw; letter-spacing: 0.02em; }
+
+  .t-nav { display: flex; gap: 3cqw; font-size: 1.3cqw; font-weight: 600; color: var(--v-ink2); }
+
+  .t-acc { display: flex; align-items: center; gap: 1.6cqw; }
+
+  .t-buscar {
+    width: 16cqw;
+    height: 3.2cqw;
+    border-radius: 99px;
+    border: 1px solid var(--v-line);
+    background: var(--v-paper);
+    font-size: 1.1cqw;
+    color: var(--v-muted);
+    display: flex;
+    align-items: center;
+    padding-left: 1.4cqw;
+  }
+
+  .t-carrito {
+    height: 3.2cqw;
+    padding: 0 1.6cqw;
+    border-radius: 99px;
+    background: var(--v-ink);
+    color: var(--v-cream);
+    font-size: 1.2cqw;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.8cqw;
+  }
+
+  .t-carrito em {
+    font-style: normal;
+    background: var(--v-red);
+    color: #fff;
+    border-radius: 99px;
+    min-width: 2cqw;
+    height: 2cqw;
+    display: grid;
+    place-items: center;
+    font-size: 1.05cqw;
+  }
+
+  /* Portada */
+  .t-hero {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 4cqw;
+    align-items: center;
+    padding: 5cqw 4cqw 4.5cqw;
+    background: var(--v-cream);
+  }
+
+  .t-hero .kicker {
+    font-family: var(--mono);
+    font-size: 1.1cqw;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--v-red);
+    margin: 0 0 1.4cqw;
+    max-width: none;
+  }
+
+  .t-hero h4 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 4.6cqw;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  .t-hero h4 span { color: var(--v-red); }
+
+  .t-hero .baj {
+    font-size: 1.55cqw;
+    line-height: 1.45;
+    color: var(--v-ink2);
+    margin: 1.8cqw 0 2.6cqw;
+    max-width: 40cqw;
+  }
+
+  .t-btns { display: flex; gap: 1.2cqw; }
+
+  .t-btn {
+    height: 4cqw;
+    padding: 0 2.2cqw;
+    border-radius: 99px;
+    font-size: 1.3cqw;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    border: 2px solid var(--v-ink);
+  }
+
+  .t-btn.rojo { background: var(--v-red); border-color: var(--v-red); color: #fff; }
+
+  .t-hero .ilus { aspect-ratio: 4 / 3; width: 100%; }
+  .t-hero .ilus svg { width: 100%; height: 100%; display: block; }
+
+  /* Beneficios */
+  .t-benef {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--v-line);
+    border-bottom: 1px solid var(--v-line);
+    background: var(--v-paper);
+  }
+
+  .t-benef div {
+    padding: 2cqw 2.4cqw;
+    display: flex;
+    align-items: center;
+    gap: 1.2cqw;
+    font-size: 1.25cqw;
+    font-weight: 700;
+  }
+
+  .t-benef div + div { border-left: 1px solid var(--v-line); }
+
+  .t-benef i {
+    width: 3.2cqw;
+    height: 3.2cqw;
+    border-radius: 50%;
+    background: var(--v-redsoft);
+    color: var(--v-red);
+    font-style: normal;
+    font-family: var(--mono);
+    font-size: 1.15cqw;
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+
+  /* Grilla de productos */
+  .t-prod { padding: 4cqw; }
+
+  .t-prod-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 2.4cqw;
+  }
+
+  .t-prod-head b { font-family: var(--display); font-weight: 400; font-size: 2.5cqw; }
+  .t-prod-head span { font-size: 1.2cqw; font-weight: 700; color: var(--v-red); }
+
+  .t-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2cqw; }
+
+  .t-card { border: 1px solid var(--v-line); border-radius: 1.2cqw; overflow: hidden; background: #fff; }
+  .t-card .img { aspect-ratio: 1 / 1; background: var(--v-cream); }
+  .t-card .img svg { width: 100%; height: 100%; display: block; }
+  .t-card .txt { padding: 1.4cqw 1.6cqw 1.8cqw; }
+  .t-card small { display: block; font-family: var(--mono); font-size: 0.95cqw; letter-spacing: 0.1em; text-transform: uppercase; color: var(--v-muted); }
+  .t-card b { display: block; font-size: 1.5cqw; margin: 0.5cqw 0 0.9cqw; }
+  .t-card .desde { font-size: 1.15cqw; color: var(--v-ink2); }
+  .t-card .desde strong { color: var(--v-ink); font-weight: 700; }
+
+  /* Teléfonos */
+  .telefonos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 3vw, 2rem);
+    margin-top: 1.75rem;
+  }
+
+  .telefonos figure { margin: 0; }
+
+  @media (max-width: 40rem) {
+    .telefonos { grid-template-columns: minmax(0, 17rem); justify-content: center; }
+  }
+
+  .phone {
+    --v-cream: #F4ECDF;
+    --v-paper: #FBF7F0;
+    --v-ink: #1B1918;
+    --v-ink2: #4A443E;
+    --v-muted: #7A7268;
+    --v-line: #E2D7C6;
+    --v-red: #D9452B;
+    --v-redsoft: #F6D9CF;
+    --v-ok: #2F7A4A;
+    --v-oksoft: #DCEBDF;
+    container-type: inline-size;
+    aspect-ratio: 9 / 19;
+    border-radius: 13cqw;
+    padding: 3.2cqw;
+    background: #1B1918;
+    box-shadow: 0 20px 45px -22px rgba(27,25,24,0.55);
+  }
+
+  .phone .pantalla {
+    height: 100%;
+    border-radius: 10cqw;
+    overflow: hidden;
+    background: var(--v-paper);
+    color: var(--v-ink);
+    font-family: var(--body);
+    line-height: 1.3;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .p-status {
+    height: 10cqw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5cqw 8cqw 0;
+    font-size: 3.4cqw;
+    font-weight: 700;
+    background: var(--v-cream);
+    flex: none;
+  }
+
+  .p-status .isla { width: 26cqw; height: 6.6cqw; border-radius: 99px; background: #1B1918; }
+  .p-status .bat { width: 6.5cqw; height: 3.2cqw; border: 1.5px solid var(--v-ink); border-radius: 1cqw; position: relative; }
+  .p-status .bat::after { content: ""; position: absolute; inset: 0.6cqw; right: 1.6cqw; background: var(--v-ink); border-radius: 0.4cqw; }
+
+  .p-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2cqw 5.5cqw 3.5cqw;
+    background: var(--v-cream);
+    border-bottom: 1px solid var(--v-line);
+    flex: none;
+  }
+
+  .p-top .t-logo svg { width: 7.5cqw; height: 7.5cqw; }
+  .p-top .t-logo b { font-size: 4.6cqw; }
+  .p-top .t-logo { gap: 2cqw; }
+
+  .p-bolsa {
+    height: 8cqw;
+    padding: 0 3cqw;
+    border-radius: 99px;
+    background: var(--v-ink);
+    color: var(--v-cream);
+    font-size: 3.4cqw;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 1.6cqw;
+  }
+
+  .p-bolsa em { font-style: normal; background: var(--v-red); color: #fff; border-radius: 99px; min-width: 5cqw; height: 5cqw; display: grid; place-items: center; font-size: 3cqw; }
+
+  .p-body { padding: 4.5cqw 5.5cqw; flex: 1; display: flex; flex-direction: column; gap: 3.6cqw; overflow: hidden; }
+
+  .p-miga { font-family: var(--mono); font-size: 2.7cqw; letter-spacing: 0.08em; text-transform: uppercase; color: var(--v-muted); }
+
+  .p-h { font-family: var(--display); font-weight: 400; font-size: 6.4cqw; line-height: 1.05; margin: 0; }
+
+  .p-img { aspect-ratio: 16 / 10; border-radius: 4cqw; overflow: hidden; background: var(--v-cream); flex: none; }
+  .p-img svg { width: 100%; height: 100%; display: block; }
+
+  .p-lbl { font-size: 3.1cqw; font-weight: 700; margin-bottom: 1.8cqw; display: flex; justify-content: space-between; }
+  .p-lbl span { font-weight: 500; color: var(--v-muted); }
+
+  .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqw; }
+
+  .chip {
+    height: 8.4cqw;
+    border-radius: 2.4cqw;
+    border: 1.5px solid var(--v-line);
+    background: #fff;
+    font-size: 3cqw;
+    font-weight: 600;
+    display: grid;
+    place-items: center;
+    color: var(--v-ink2);
+  }
+
+  .chip.on { border-color: var(--v-ink); background: var(--v-ink); color: var(--v-cream); }
+
+  .archivo {
+    border: 1.5px dashed var(--v-red);
+    background: #FFF7F3;
+    border-radius: 3cqw;
+    padding: 3cqw 3.4cqw;
+    display: flex;
+    align-items: center;
+    gap: 3cqw;
+    font-size: 3cqw;
+  }
+
+  .archivo .doc { width: 8cqw; height: 9.6cqw; border-radius: 1.4cqw; background: var(--v-red); color: #fff; font-family: var(--mono); font-size: 2.3cqw; font-weight: 600; display: grid; place-items: center; flex: none; }
+  .archivo b { display: block; font-size: 3.1cqw; }
+  .archivo span { color: var(--v-muted); font-size: 2.7cqw; }
+  .archivo .tilde { margin-left: auto; color: var(--v-ok); font-weight: 700; font-size: 3.8cqw; }
+
+  .p-pie {
+    margin-top: auto;
+    border-top: 1px solid var(--v-line);
+    padding: 3.6cqw 5.5cqw 5cqw;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3cqw;
+    flex: none;
+  }
+
+  .p-pie .tot small { display: block; font-size: 2.7cqw; color: var(--v-muted); }
+  .p-pie .tot b { font-family: var(--display); font-weight: 400; font-size: 5.2cqw; }
+
+  .p-cta {
+    height: 10.5cqw;
+    padding: 0 5cqw;
+    border-radius: 99px;
+    background: var(--v-red);
+    color: #fff;
+    font-size: 3.4cqw;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .p-cta.full { width: 100%; justify-content: center; }
+
+  .item {
+    display: grid;
+    grid-template-columns: 13cqw 1fr auto;
+    gap: 3cqw;
+    align-items: center;
+    padding-bottom: 3.4cqw;
+    border-bottom: 1px solid var(--v-line);
+  }
+
+  .item .mini { width: 13cqw; height: 13cqw; border-radius: 2.6cqw; overflow: hidden; background: var(--v-cream); }
+  .item .mini svg { width: 100%; height: 100%; display: block; }
+  .item b { display: block; font-size: 3.3cqw; }
+  .item span { font-size: 2.7cqw; color: var(--v-muted); }
+  .item .pr { font-size: 3.1cqw; font-weight: 700; }
+
+  .opciones { display: grid; gap: 2cqw; }
+
+  .opcion {
+    display: flex;
+    align-items: center;
+    gap: 3cqw;
+    height: 11cqw;
+    padding: 0 3.4cqw;
+    border-radius: 2.8cqw;
+    border: 1.5px solid var(--v-line);
+    background: #fff;
+    font-size: 3.1cqw;
+    font-weight: 600;
+  }
+
+  .opcion i { width: 4.4cqw; height: 4.4cqw; border-radius: 50%; border: 1.5px solid var(--v-muted); flex: none; }
+  .opcion.on { border-color: var(--v-ink); }
+  .opcion.on i { border: 1.4cqw solid var(--v-red); }
+  .opcion span { margin-left: auto; font-weight: 500; color: var(--v-muted); font-size: 2.8cqw; }
+
+  .pedido-n {
+    background: var(--v-ink);
+    color: var(--v-cream);
+    border-radius: 4cqw;
+    padding: 4cqw 4.4cqw;
+  }
+
+  .pedido-n small { font-family: var(--mono); font-size: 2.6cqw; letter-spacing: 0.12em; text-transform: uppercase; color: #B9AE9F; display: block; }
+  .pedido-n b { font-family: var(--display); font-weight: 400; font-size: 6.4cqw; display: block; margin: 1cqw 0 1.4cqw; }
+  .pedido-n span { font-size: 2.9cqw; color: #D8CDBE; }
+
+  .linea { list-style: none; margin: 0; padding: 0; display: grid; }
+
+  .linea li {
+    display: grid;
+    grid-template-columns: 7cqw 1fr;
+    gap: 3cqw;
+    position: relative;
+    padding-bottom: 4.2cqw;
+  }
+
+  .linea li:last-child { padding-bottom: 0; }
+
+  .linea li::after {
+    content: "";
+    position: absolute;
+    left: 3.5cqw;
+    top: 7cqw;
+    bottom: 0;
+    width: 2px;
+    margin-left: -1px;
+    background: var(--v-line);
+  }
+
+  .linea li:last-child::after { display: none; }
+  .linea li.ok::after { background: var(--v-ok); }
+
+  .linea .pt {
+    width: 7cqw;
+    height: 7cqw;
+    border-radius: 50%;
+    border: 2px solid var(--v-line);
+    background: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 3.2cqw;
+    font-weight: 700;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+  }
+
+  .linea li.ok .pt { background: var(--v-ok); border-color: var(--v-ok); }
+  .linea li.ahora .pt { border-color: var(--v-red); }
+  .linea li.ahora .pt::after { content: ""; width: 3cqw; height: 3cqw; border-radius: 50%; background: var(--v-red); }
+
+  .linea b { display: block; font-size: 3.4cqw; padding-top: 0.8cqw; }
+  .linea span { font-size: 2.8cqw; color: var(--v-muted); }
+  .linea li.ahora b { color: var(--v-red); }
+
+  .wa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2cqw;
+    height: 10.5cqw;
+    border-radius: 99px;
+    border: 1.5px solid var(--v-ink);
+    font-size: 3.3cqw;
+    font-weight: 700;
+    margin-top: auto;
+  }
+
+  /* Panel de control */
+  .panel { display: grid; grid-template-columns: 19cqw 1fr; min-height: 44cqw; }
+
+  .panel aside {
+    background: var(--v-ink);
+    color: var(--v-cream);
+    padding: 3cqw 2.4cqw;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6cqw;
+  }
+
+  .panel aside .t-logo { margin-bottom: 2.6cqw; }
+  .panel aside .t-logo b { color: var(--v-cream); font-size: 1.9cqw; }
+  .panel aside .t-logo svg { width: 3cqw; height: 3cqw; }
+
+  .panel aside a {
+    color: #CFC4B5;
+    text-decoration: none;
+    font-size: 1.3cqw;
+    font-weight: 600;
+    height: 3.6cqw;
+    padding: 0 1.4cqw;
+    border-radius: 0.8cqw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .panel aside a.on { background: rgba(244,236,223,0.12); color: #fff; }
+  .panel aside a em { font-style: normal; background: var(--v-red); color: #fff; border-radius: 99px; min-width: 2.2cqw; height: 2.2cqw; display: grid; place-items: center; font-size: 1.05cqw; padding: 0 0.6cqw; }
+
+  .panel .area { padding: 3cqw 3.4cqw; background: var(--v-paper); }
+
+  .area-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.4cqw; }
+  .area-head b { font-family: var(--display); font-weight: 400; font-size: 2.4cqw; }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4cqw; margin-bottom: 2.4cqw; }
+
+  .kpi { background: #fff; border: 1px solid var(--v-line); border-radius: 1cqw; padding: 1.4cqw 1.6cqw; }
+  .kpi small { display: block; font-size: 1.05cqw; color: var(--v-muted); font-weight: 600; }
+  .kpi b { font-family: var(--display); font-weight: 400; font-size: 2.6cqw; display: block; margin-top: 0.4cqw; }
+
+  .tabla { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--v-line); border-radius: 1cqw; overflow: hidden; font-size: 1.2cqw; }
+  .tabla th { text-align: left; font-family: var(--mono); font-size: 0.95cqw; letter-spacing: 0.1em; text-transform: uppercase; color: var(--v-muted); font-weight: 600; padding: 1.2cqw 1.6cqw; border-bottom: 1px solid var(--v-line); background: #FBF7F0; }
+  .tabla td { padding: 1.2cqw 1.6cqw; border-bottom: 1px solid var(--v-line); color: var(--v-ink2); }
+  .tabla tr:last-child td { border-bottom: 0; }
+  .tabla td:first-child { font-family: var(--mono); color: var(--v-ink); }
+  .tabla td b { color: var(--v-ink); font-weight: 700; }
+
+  .estado { display: inline-flex; align-items: center; height: 2.2cqw; padding: 0 1cqw; border-radius: 99px; font-size: 1.02cqw; font-weight: 700; }
+  .estado.nuevo { background: var(--v-redsoft); color: #9E2E1A; }
+  .estado.prod { background: #F3E6C8; color: #7A5A12; }
+  .estado.listo { background: var(--v-oksoft, #DCEBDF); color: #24603A; }
+  .estado.arch { background: #E7E2DA; color: #5B544C; }
+
+  .intro-wide { max-width: calc(var(--wrap) - 3rem); margin-inline: auto; }
+
+  .nota-maq {
+    font-size: 0.875rem;
+    color: var(--muted);
+    max-width: 38rem;
+    margin-top: 1.25rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+
+  /* ── Impresión / PDF ────────────────────────────────────────────── */
+
+  @page { margin: 14mm; }
+
+  @media print {
+    :root, :root[data-theme="dark"] {
+      --ground: #FFFFFF;
+      --surface: #FFFFFF;
+      --band: #1B1918;
+      --band-ink: #F4ECDF;
+      --band-faint: #A39A8E;
+      --ink: #1B1918;
+      --ink-2: #45403B;
+      --muted: #5E5850;
+      --faint: #9A9187;
+      --line: #D8CDBB;
+      --line-soft: #E6DDCF;
+      --accent: #B5361F;
+      --pop: #D9452B;
+      --ok: #2F7A4A;
+    }
+
+    body { font-size: 10.5pt; line-height: 1.68; }
+    .toggle { display: none; }
+    .band, .cierre, .ficha, .browser, .phone, .boton { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .band { padding-block: 1.75rem 1.5rem; }
+    .cierre { padding-block: 1.75rem; }
+    main { padding-block: 1.5rem 0.5rem; }
+    section { margin-bottom: 1.4rem; }
+    .vista, .telefonos figure, .plazos, .ficha, .pautas li, .lista li, .pasos li { break-inside: avoid; }
+    p, li, dt, dd, tr { break-inside: avoid; page-break-inside: avoid; }
+    h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
+    p, li { orphans: 2; widows: 2; }
+    .browser, .phone { box-shadow: none; }
+    a { text-decoration: none; }
+  }
+</style>
+
+<!-- Símbolos reutilizados en las maquetas -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="avion" viewBox="0 0 32 32">
+      <circle cx="16" cy="16" r="13.5" fill="none" stroke="#D9452B" stroke-width="2.6"/>
+      <path d="M8.5 16.6 23 9.5l-4.6 13.6-3.6-5.1z" fill="none" stroke="#D9452B" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M14.8 18 23 9.5" fill="none" stroke="#D9452B" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- Vinilo en vidriera -->
+    <symbol id="i-vinilo" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#F4ECDF"/>
+      <rect x="18" y="20" width="84" height="84" rx="3" fill="#1B1918"/>
+      <rect x="23" y="25" width="74" height="74" fill="#DCE6E4"/>
+      <path d="M23 25h28L23 70z" fill="#EEF3F2"/>
+      <circle cx="60" cy="58" r="20" fill="#D9452B"/>
+      <path d="M49 59 70 49l-6.5 19.5-5-7.2z" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"/>
+      <rect x="40" y="85" width="40" height="4" rx="2" fill="#1B1918"/>
+    </symbol>
+
+    <!-- Cartel / lona -->
+    <symbol id="i-cartel" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#EFE3D0"/>
+      <rect x="31" y="70" width="5" height="34" fill="#1B1918"/>
+      <rect x="84" y="70" width="5" height="34" fill="#1B1918"/>
+      <rect x="18" y="22" width="84" height="52" rx="3" fill="#D9452B"/>
+      <rect x="28" y="34" width="46" height="8" rx="2" fill="#FFFFFF"/>
+      <rect x="28" y="47" width="64" height="5" rx="2" fill="#F6D9CF"/>
+      <rect x="28" y="56" width="38" height="5" rx="2" fill="#F6D9CF"/>
+    </symbol>
+
+    <!-- Folletos -->
+    <symbol id="i-folletos" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#F4ECDF"/>
+      <g transform="rotate(-8 60 60)"><rect x="30" y="24" width="56" height="76" rx="2" fill="#E2D7C6"/></g>
+      <g transform="rotate(4 60 60)"><rect x="32" y="22" width="56" height="76" rx="2" fill="#FFFFFF" stroke="#E2D7C6"/>
+        <rect x="32" y="22" width="56" height="30" fill="#E8A25A"/>
+        <circle cx="60" cy="37" r="9" fill="#F4ECDF"/>
+        <rect x="40" y="60" width="40" height="5" rx="2" fill="#1B1918"/>
+        <rect x="40" y="70" width="32" height="4" rx="2" fill="#C9BCA8"/>
+        <rect x="40" y="78" width="36" height="4" rx="2" fill="#C9BCA8"/>
+      </g>
+    </symbol>
+
+    <!-- Stickers -->
+    <symbol id="i-stickers" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#EFE3D0"/>
+      <circle cx="52" cy="56" r="28" fill="#FFFFFF"/>
+      <circle cx="52" cy="56" r="22" fill="#1B1918"/>
+      <path d="M41 57 62 47l-6.5 19.5-5-7.2z" fill="none" stroke="#F4ECDF" stroke-width="2.6" stroke-linejoin="round"/>
+      <rect x="66" y="62" width="34" height="34" rx="8" fill="#D9452B"/>
+      <path d="M100 82v6a8 8 0 0 1-8 8h-6z" fill="#F6D9CF"/>
+      <rect x="73" y="72" width="20" height="4" rx="2" fill="#FFFFFF"/>
+      <rect x="73" y="80" width="13" height="4" rx="2" fill="#FFFFFF"/>
+    </symbol>
+
+    <!-- Exhibidor de acrílico con QR -->
+    <symbol id="i-qr" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#F4ECDF"/>
+      <path d="M38 98 50 22h20l12 76z" fill="#FFFFFF" stroke="#C9BCA8" stroke-width="2"/>
+      <rect x="49" y="40" width="22" height="22" fill="#1B1918"/>
+      <rect x="52" y="43" width="6" height="6" fill="#FFFFFF"/>
+      <rect x="62" y="43" width="6" height="6" fill="#FFFFFF"/>
+      <rect x="52" y="53" width="6" height="6" fill="#FFFFFF"/>
+      <rect x="62" y="53" width="3" height="3" fill="#FFFFFF"/>
+      <rect x="51" y="70" width="18" height="4" rx="2" fill="#D9452B"/>
+    </symbol>
+  </defs>
+</svg>
+
+<button class="toggle" id="toggle" type="button" aria-label="Cambiar entre tema claro y oscuro">◐</button>
+
+<header class="band">
+  <div class="wrap">
+    <div class="marca"><svg aria-hidden="true"><use href="#avion"/></svg><span>VEFARO</span></div>
+    <p class="eyebrow">Propuesta · 28 de octubre de 2026</p>
+    <h1>Tu gráfica, abierta<span class="pop">las 24 horas</span></h1>
+    <p class="dek">
+      Una tienda online para Vefaro: tus clientes eligen el producto, lo
+      configuran, ven el precio, suben su archivo y hacen el pedido sin
+      esperar una respuesta por chat. Abajo, cómo se podría ver.
+    </p>
+
+    <dl class="partes">
+      <div class="parte">
+        <dt>Para</dt>
+        <dd>Vefaro</dd>
+      </div>
+      <div class="parte">
+        <dt>De</dt>
+        <dd>Lucas Benítez</dd>
+      </div>
+      <div class="parte">
+        <dt>Validez</dt>
+        <dd>15 días</dd>
+      </div>
+    </dl>
+  </div>
+</header>
+
+<main>
+
+  <div class="wrap">
+    <section>
+      <h2><span class="num">01 · Punto de partida</span>Mismo taller, nueva etapa</h2>
+      <p class="lead">
+        Vefaro ya tiene lo más difícil: trabajo real a la vista, una comunidad
+        que lo sigue y una marca nueva con mucha personalidad.
+      </p>
+      <p>
+        Hoy el camino de un cliente es Instagram, después WhatsApp y después
+        una cotización hecha a mano. El catálogo de merchandising vive en una
+        carpeta de Drive y la web que figura en el Linktree todavía lleva el
+        nombre anterior. Con el cambio a Vefaro es el mejor momento para que
+        la marca nueva tenga <strong>su propia casa en internet</strong>, y
+        que esa casa además venda.
+      </p>
+    </section>
+
+    <section>
+      <h2><span class="num">02 · El problema</span>Cada pedido empieza con una pregunta</h2>
+      <p>En una gráfica casi nada tiene precio de góndola, y eso se nota en el día a día:</p>
+      <ul class="lista">
+        <li>«¿Cuánto sale un vinilo de 1 × 0,70?» se responde a mano, una y otra vez.</li>
+        <li>Medidas, materiales y cantidades se acuerdan en un ida y vuelta largo por chat.</li>
+        <li>Los archivos llegan por WhatsApp, por mail o por Drive, y hay que salir a buscarlos.</li>
+        <li>El cliente pregunta «¿ya está?» porque no sabe en qué etapa va su pedido.</li>
+        <li>Fuera de horario, quien quería encargar algo se va a otra gráfica.</li>
+      </ul>
+      <p>
+        Nada de eso se arregla contestando más rápido. Se arregla con
+        <strong>un lugar donde el cliente arme el pedido solo</strong>, con
+        el precio y el archivo incluidos, y donde el taller vea todo ordenado.
+      </p>
+    </section>
+  </div>
+
+  <div class="wide">
+    <section>
+      <div class="intro-wide">
+        <h2><span class="num">03 · Cómo se podría ver</span>La tienda de Vefaro</h2>
+        <p>
+          Una primera idea, armada con los colores y el avión de tu marca.
+          Es una maqueta: el diseño final lo definimos juntos y con tus fotos.
+        </p>
+      </div>
+
+      <figure class="vista">
+        <div class="browser" role="img" aria-label="Maqueta de la portada de la tienda Vefaro en computadora">
+          <div class="barra"><i></i><i></i><i></i><div class="url">vefaro.com.ar</div></div>
+
+          <div class="t-head">
+            <div class="t-logo"><svg aria-hidden="true"><use href="#avion"/></svg><b>VEFARO</b></div>
+            <div class="t-nav"><span>Productos</span><span>Empresas</span><span>Instalación</span><span>Cómo comprar</span></div>
+            <div class="t-acc"><div class="t-buscar">Buscar vinilos, lonas…</div><div class="t-carrito">Mi pedido <em>2</em></div></div>
+          </div>
+
+          <div class="t-hero">
+            <div>
+              <p class="kicker">Gráfica · Ciudad Evita · Envíos</p>
+              <h4>Gráfica para locales, marcas y <span>proyectos.</span></h4>
+              <p class="baj">Elegí el producto, configuralo y mirá el precio al instante. Lo producimos en el taller y te lo enviamos o lo retirás.</p>
+              <div class="t-btns"><div class="t-btn rojo">Ver productos</div><div class="t-btn">Cotizar a medida</div></div>
+            </div>
+            <div class="ilus">
+              <svg viewBox="0 0 400 300" aria-hidden="true">
+                <rect width="400" height="300" rx="14" fill="#EBDFCB"/>
+                <rect x="40" y="38" width="320" height="34" rx="4" fill="#1B1918"/>
+                <rect x="140" y="49" width="120" height="12" rx="3" fill="#F4ECDF"/>
+                <rect x="40" y="72" width="320" height="200" fill="#1B1918"/>
+                <rect x="52" y="84" width="140" height="176" fill="#DCE6E4"/>
+                <rect x="208" y="84" width="140" height="176" fill="#DCE6E4"/>
+                <path d="M52 84h60l-60 90z" fill="#EEF3F2"/>
+                <path d="M208 84h60l-60 90z" fill="#EEF3F2"/>
+                <circle cx="122" cy="160" r="44" fill="#D9452B"/>
+                <path d="M98 162 145 140l-14.5 43.6-11.2-16z" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+                <rect x="232" y="128" width="92" height="12" rx="3" fill="#1B1918"/>
+                <rect x="232" y="148" width="72" height="8" rx="3" fill="#D9452B"/>
+                <rect x="232" y="164" width="84" height="8" rx="3" fill="#8F877C"/>
+                <rect x="232" y="180" width="60" height="8" rx="3" fill="#8F877C"/>
+                <rect x="40" y="272" width="320" height="8" fill="#C9BCA8"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="t-benef">
+            <div><i>$</i>Precio al instante</div>
+            <div><i>↑</i>Subís tu archivo</div>
+            <div><i>✓</i>Pagás online</div>
+            <div><i>→</i>Seguís tu pedido</div>
+          </div>
+
+          <div class="t-prod">
+            <div class="t-prod-head"><b>Lo más pedido</b><span>Ver todo →</span></div>
+            <div class="t-grid">
+              <div class="t-card"><div class="img"><svg aria-hidden="true"><use href="#i-vinilo"/></svg></div><div class="txt"><small>Vinilos</small><b>Vinilo para vidriera</b><div class="desde">Desde <strong>$ 00.000</strong></div></div></div>
+              <div class="t-card"><div class="img"><svg aria-hidden="true"><use href="#i-cartel"/></svg></div><div class="txt"><small>Carteles</small><b>Lona impresa</b><div class="desde">Desde <strong>$ 00.000</strong></div></div></div>
+              <div class="t-card"><div class="img"><svg aria-hidden="true"><use href="#i-folletos"/></svg></div><div class="txt"><small>Imprenta</small><b>Folletos A5</b><div class="desde">Desde <strong>$ 00.000</strong></div></div></div>
+              <div class="t-card"><div class="img"><svg aria-hidden="true"><use href="#i-stickers"/></svg></div><div class="txt"><small>Etiquetas</small><b>Stickers troquelados</b><div class="desde">Desde <strong>$ 00.000</strong></div></div></div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="maqueta-titulo"><b>Portada.</b> Lo que hacés, a la vista y ordenado por producto. Precios de ejemplo.</figcaption>
+      </figure>
+
+      <div class="telefonos">
+        <figure>
+          <div class="phone" role="img" aria-label="Maqueta de la ficha de un producto en el celular">
+            <div class="pantalla">
+              <div class="p-status"><span>9:41</span><div class="isla"></div><div class="bat"></div></div>
+              <div class="p-top"><div class="t-logo"><svg aria-hidden="true"><use href="#avion"/></svg><b>VEFARO</b></div><div class="p-bolsa">Pedido <em>1</em></div></div>
+              <div class="p-body">
+                <div>
+                  <div class="p-miga">Vinilos · Vidrieras</div>
+                  <p class="p-h">Vinilo para vidriera</p>
+                </div>
+                <div class="p-img"><svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 10 120 100"><use href="#i-vinilo"/></svg></div>
+                <div>
+                  <div class="p-lbl">Medida <span>ancho × alto</span></div>
+                  <div class="chips"><div class="chip">50 × 70</div><div class="chip on">100 × 70</div><div class="chip">A medida</div></div>
+                </div>
+                <div>
+                  <div class="p-lbl">Terminación</div>
+                  <div class="chips"><div class="chip on">Mate</div><div class="chip">Brillante</div><div class="chip">Esmerilado</div></div>
+                </div>
+                <div class="archivo"><div class="doc">PDF</div><div><b>logo-local.pdf</b><span>Archivo listo para revisar</span></div><div class="tilde">✓</div></div>
+              </div>
+              <div class="p-pie"><div class="tot"><small>Total con instalación</small><b>$ 00.000</b></div><div class="p-cta">Agregar</div></div>
+            </div>
+          </div>
+          <figcaption class="maqueta-titulo"><b>Ficha.</b> Medida, terminación y archivo: el precio se calcula solo.</figcaption>
+        </figure>
+
+        <figure>
+          <div class="phone" role="img" aria-label="Maqueta del pedido y el pago en el celular">
+            <div class="pantalla">
+              <div class="p-status"><span>9:41</span><div class="isla"></div><div class="bat"></div></div>
+              <div class="p-top"><div class="t-logo"><svg aria-hidden="true"><use href="#avion"/></svg><b>VEFARO</b></div><div class="p-bolsa">Pedido <em>2</em></div></div>
+              <div class="p-body">
+                <p class="p-h">Tu pedido</p>
+                <div class="item"><div class="mini"><svg aria-hidden="true"><use href="#i-vinilo"/></svg></div><div><b>Vinilo para vidriera</b><span>100 × 70 · Mate</span></div><div class="pr">$ 00.000</div></div>
+                <div class="item"><div class="mini"><svg aria-hidden="true"><use href="#i-folletos"/></svg></div><div><b>Folletos A5</b><span>500 u. · Doble faz</span></div><div class="pr">$ 00.000</div></div>
+                <div>
+                  <div class="p-lbl">Entrega</div>
+                  <div class="opciones">
+                    <div class="opcion on"><i></i>Retiro en el taller<span>Ciudad Evita</span></div>
+                    <div class="opcion"><i></i>Envío a domicilio<span>A cotizar</span></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="p-lbl">Pago</div>
+                  <div class="opciones">
+                    <div class="opcion on"><i></i>Mercado Pago<span>Tarjeta o saldo</span></div>
+                    <div class="opcion"><i></i>Transferencia</div>
+                  </div>
+                </div>
+              </div>
+              <div class="p-pie"><div class="tot"><small>Total</small><b>$ 00.000</b></div><div class="p-cta">Pagar</div></div>
+            </div>
+          </div>
+          <figcaption class="maqueta-titulo"><b>Pedido.</b> Retiro o envío, y pago online o por transferencia.</figcaption>
+        </figure>
+
+        <figure>
+          <div class="phone" role="img" aria-label="Maqueta del seguimiento de un pedido en el celular">
+            <div class="pantalla">
+              <div class="p-status"><span>9:41</span><div class="isla"></div><div class="bat"></div></div>
+              <div class="p-top"><div class="t-logo"><svg aria-hidden="true"><use href="#avion"/></svg><b>VEFARO</b></div><div class="p-bolsa">Pedido <em>0</em></div></div>
+              <div class="p-body">
+                <div class="pedido-n"><small>Pedido</small><b>N.º 0128</b><span>Vinilo para vidriera · Folletos A5</span></div>
+                <ul class="linea">
+                  <li class="ok"><div class="pt">✓</div><div><b>Recibido y pagado</b><span>Lunes 10:12</span></div></li>
+                  <li class="ok"><div class="pt">✓</div><div><b>Archivo aprobado</b><span>Lunes 15:40</span></div></li>
+                  <li class="ahora"><div class="pt"></div><div><b>En producción</b><span>Lo estamos imprimiendo</span></div></li>
+                  <li><div class="pt"></div><div><b>Listo para retirar</b><span>Te avisamos por WhatsApp</span></div></li>
+                </ul>
+                <div class="wa">¿Dudas? Escribinos por WhatsApp</div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="maqueta-titulo"><b>Seguimiento.</b> El cliente ve en qué etapa está, sin preguntar.</figcaption>
+        </figure>
+      </div>
+
+      <figure class="vista" style="margin-top: clamp(2rem, 5vw, 3rem);">
+        <div class="browser" role="img" aria-label="Maqueta del panel de pedidos de Vefaro">
+          <div class="barra"><i></i><i></i><i></i><div class="url">vefaro.com.ar/panel</div></div>
+          <div class="panel">
+            <aside>
+              <div class="t-logo"><svg aria-hidden="true"><use href="#avion"/></svg><b>VEFARO</b></div>
+              <a class="on">Pedidos <em>3</em></a>
+              <a>Productos</a>
+              <a>Precios</a>
+              <a>Clientes</a>
+              <a>Portada</a>
+            </aside>
+            <div class="area">
+              <div class="area-head"><b>Pedidos</b><div class="t-carrito">+ Pedido manual</div></div>
+              <div class="kpis">
+                <div class="kpi"><small>Nuevos</small><b>3</b></div>
+                <div class="kpi"><small>Revisar archivo</small><b>2</b></div>
+                <div class="kpi"><small>En producción</small><b>5</b></div>
+                <div class="kpi"><small>Listos</small><b>4</b></div>
+              </div>
+              <table class="tabla">
+                <thead><tr><th>N.º</th><th>Cliente</th><th>Producto</th><th>Entrega</th><th>Estado</th></tr></thead>
+                <tbody>
+                  <tr><td>0131</td><td><b>Panadería del centro</b></td><td>Lona 2 × 1 m</td><td>Envío</td><td><span class="estado nuevo">Nuevo</span></td></tr>
+                  <tr><td>0130</td><td><b>Estudio contable</b></td><td>Vinilo esmerilado</td><td>Instalación</td><td><span class="estado arch">Revisar archivo</span></td></tr>
+                  <tr><td>0128</td><td><b>Local de ropa</b></td><td>Vinilo + folletos</td><td>Retiro</td><td><span class="estado prod">En producción</span></td></tr>
+                  <tr><td>0125</td><td><b>Veterinaria</b></td><td>Exhibidor QR × 10</td><td>Retiro</td><td><span class="estado listo">Listo</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <figcaption class="maqueta-titulo"><b>Panel.</b> Cada pedido con su archivo, su pago y su estado. Datos de ejemplo.</figcaption>
+      </figure>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section>
+      <h2><span class="num">04 · Cómo funciona</span>Un pedido, de punta a punta</h2>
+      <ol class="pasos">
+        <li><div><b>Elige y configura</b><span>Producto, medida, material, cantidad y si lleva instalación.</span></div></li>
+        <li><div><b>Ve el precio al instante</b><span>Sale de la tabla de precios que cargás vos en el panel: por metro cuadrado, por cantidad o por material.</span></div></li>
+        <li><div><b>Sube su archivo o pide el diseño</b><span>Si no tiene diseño, lo marca y lo suman al pedido.</span></div></li>
+        <li><div><b>Paga o coordina</b><span>Pago online con Mercado Pago o transferencia. Lo que es muy a medida sigue por WhatsApp, con el pedido ya armado.</span></div></li>
+        <li><div><b>Sigue su pedido</b><span>Ustedes cambian el estado en el panel y el cliente lo ve, con aviso por WhatsApp cuando está listo.</span></div></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2><span class="num">05 · Alcance</span>Qué incluye</h2>
+      <ul class="lista si">
+        <li>Tienda online con la marca Vefaro, pensada primero para el celular, porque tu tráfico viene de Instagram.</li>
+        <li>Catálogo por categorías: vinilos, carteles y lonas, imprenta, stickers, exhibidores, merchandising y lo que quieras sumar.</li>
+        <li>Fichas configurables: medida, material, terminación, cantidad e instalación, con precio calculado al momento.</li>
+        <li>Subida de archivos dentro del pedido, con opción «necesito diseño».</li>
+        <li>Carrito y pago online con Mercado Pago, más transferencia y retiro en el taller o envío.</li>
+        <li>Seguimiento del pedido para el cliente, con avisos por WhatsApp en cada cambio importante.</li>
+        <li>Botón «Cotizar a medida» para los trabajos especiales, que llega a WhatsApp con los datos ya cargados.</li>
+        <li>Panel privado: pedidos, archivos, estados, productos, tabla de precios, clientes y portada.</li>
+        <li>Páginas de Empresas, Instalación, Cómo comprar y Contacto, con dirección y horarios.</li>
+        <li>Carga inicial de productos, con las fotos, medidas y precios que nos pases.</li>
+        <li>Puesta online con tu dominio y una capacitación grabada para revisarla cuando quieran.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">06 · Límites</span>Qué no incluye</h2>
+      <p>Para que no haya sorpresas después:</p>
+      <ul class="lista no">
+        <li>Facturación electrónica automática ni conexión con un sistema contable.</li>
+        <li>Cálculo automático de envíos ni integración con correos: el envío se cotiza aparte.</li>
+        <li>Editor de diseño online para que el cliente arme su pieza en la web.</li>
+        <li>Costos de terceros: dominio propio y comisiones de Mercado Pago.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">07 · Mantenimiento</span>Para que siga funcionando y creciendo</h2>
+      <p>Después de la entrega, un abono mensual cubre:</p>
+      <ul class="lista si">
+        <li>Hosting, base de datos y almacenamiento de archivos funcionando.</li>
+        <li>Copias de seguridad diarias y actualizaciones de seguridad.</li>
+        <li>Soporte de lunes a viernes, por mensaje o videollamada.</li>
+        <li>Si algo se rompe, se arregla sin costo extra.</li>
+        <li>Mejoras chicas y ajustes del día a día: un producto nuevo, un cambio en la portada, una categoría más.</li>
+      </ul>
+      <p>
+        La idea es que la tienda <strong>no se quede como el día de la
+        entrega</strong>: se va ajustando con lo que muestran los pedidos.
+        Los datos son siempre de Vefaro y se pueden exportar cuando quieran.
+      </p>
+    </section>
+
+    <section>
+      <h2><span class="num">08 · Inversión</span>Los números</h2>
+      <div class="ficha">
+        <div class="renglon">
+          <span class="rotulo">Desarrollo</span>
+          <span class="que">Pago único, por hitos o en cuotas</span>
+          <span class="detalle">Depende de cuántos productos y opciones lleve la tienda. Lo cerramos después de la primera charla.</span>
+        </div>
+        <div class="renglon">
+          <span class="rotulo">Mantenimiento</span>
+          <span class="que">Abono mensual</span>
+          <span class="detalle">Arranca después de la entrega y se puede dejar avisando con 30 días.</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="num">09 · Plazos</span>Cuánto lleva</h2>
+      <table class="plazos">
+        <thead><tr><th>Etapa</th><th>Tiempo estimado</th></tr></thead>
+        <tbody>
+          <tr><td>Relevamiento: productos, medidas, materiales y precios</td><td>3 días hábiles</td></tr>
+          <tr><td>Diseño de la tienda con la marca Vefaro</td><td>1 semana</td></tr>
+          <tr><td>Desarrollo: tienda, pagos, archivos y panel</td><td>3 semanas</td></tr>
+          <tr><td>Carga de productos, pruebas y puesta online</td><td>1 semana</td></tr>
+          <tr><td>Acompañamiento cercano después de la entrega</td><td>Primer mes</td></tr>
+        </tbody>
+      </table>
+      <p>Todos los viernes hay una demo con lo hecho en la semana, para que lo vean y lo prueben.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">10 · Pautas de trabajo</span>El día a día</h2>
+      <ul class="pautas">
+        <li><b>Comunicación</b>Un grupo de WhatsApp con los referentes de Vefaro. Respondemos dentro de las 24 h hábiles.</li>
+        <li><b>Avance</b>Demo todos los viernes: un link a la versión de prueba para ver y probar lo hecho en la semana.</li>
+        <li><b>Revisiones</b>Dos rondas por hito, incluidas. Los pedidos se juntan en una lista y se resuelven juntos.</li>
+        <li><b>Aprobaciones</b>3 días hábiles para aprobar cada hito. Sin comentarios en ese plazo, el hito se da por aprobado.</li>
+        <li><b>Cambios</b>Se cotizan antes: lo que no está en la propuesta se presupuesta aparte y se hace solo con el visto bueno de Vefaro.</li>
+        <li><b>Fechas</b>Dependen de los datos: si la información o las respuestas llegan tarde, las fechas se corren lo mismo.</li>
+        <li><b>Datos</b>Son de Vefaro: se pueden exportar en cualquier momento, con acceso restringido y copia diaria.</li>
+        <li><b>No incluye</b>Costos de terceros, como el dominio propio o las comisiones de Mercado Pago.</li>
+        <li><b>Validez</b>Hasta el 12 de noviembre de 2026.</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="cierre">
+    <div class="wrap">
+      <h2>Próximo paso</h2>
+      <p>
+        Si te gusta la idea, charlemos 30 minutos para ver qué productos
+        querés vender online, cómo armás tus precios y qué es lo que más te
+        frena hoy. Con eso cierro los números y las fechas.
+      </p>
+      <p>
+        Si hay algo del alcance que querés cambiar —sacar una parte, sumar
+        otra— decime y lo reajusto <strong>antes de que definas nada</strong>.
+      </p>
+      <div class="botones">
+        <a class="boton lleno" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener">Agendar una charla</a>
+        <a class="boton borde" href="https://wa.me/5491152400334?text=Hola%20Lucas%2C%20vi%20la%20propuesta%20de%20la%20tienda%20online%20de%20Vefaro." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+      <div class="firma">
+        <span class="nombre">Lucas Benítez</span>
+        <span class="datos">WhatsApp <a href="https://wa.me/5491152400334">11 5240-0334</a></span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  (function () {
+    var raiz = document.documentElement;
+    var boton = document.getElementById("toggle");
+    boton.addEventListener("click", function () {
+      var oscuroAhora = raiz.getAttribute("data-theme") === "dark" ||
+        (!raiz.hasAttribute("data-theme") &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches);
+      var siguiente = oscuroAhora ? "light" : "dark";
+      raiz.setAttribute("data-theme", siguiente);
+      try { localStorage.setItem("propuesta-tema", siguiente); } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>

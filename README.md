@@ -5,6 +5,7 @@ Propuestas comerciales, una carpeta por cliente. Sitio estático, sin build.
 - `fan-wheels/` — Fan Wheels, agosto 2026.
 - `flota-weber/` — Panel de gestión de flota para la transportadora de Nahuel Weber, octubre 2026.
 - `8bit-wheels/` — Catálogo 8 bits con panel para 8bit Wheels (Santiago Meza), octubre 2026. `src/body.html` es la fuente; `index.html` se arma con el `<head>` de metadatos.
+- `vefaro/` — Tienda online para Vefaro (gráfica de Ciudad Evita), octubre 2026. Sin precios: maquetas de cómo se vería.
 
 Se sirve en propuestas.frontbeard.xyz y en propuestas.hakostudio.com.ar.
 
