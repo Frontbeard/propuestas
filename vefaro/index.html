@@ -4,1098 +4,467 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tienda online Vefaro</title>
-<meta name="description" content="Propuesta de tienda online para Vefaro: productos configurables, precio al instante, archivos, pagos y panel de pedidos.">
+<meta name="description" content="Propuesta de Hako Studio: tienda online para Vefaro, con productos configurables, precio al instante, archivos, pagos y panel de pedidos.">
 <!-- Propuesta comercial: que no la indexe nadie. -->
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1B1918">
+<meta name="theme-color" content="#0b0706">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Tienda online Vefaro">
-<meta property="og:description" content="Propuesta: tu gráfica, abierta las 24 horas. Así se podría ver.">
+<meta property="og:title" content="Tienda online · Vefaro">
+<meta property="og:description" content="Propuesta de Hako Studio: tu gráfica, abierta las 24 horas. Así se vería la tienda de Vefaro.">
 <meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Hako Studio">
 <meta property="og:url" content="https://propuestas.hakostudio.com.ar/vefaro/">
-<meta property="og:image" content="https://propuestas.hakostudio.com.ar/vefaro/fotos/og-v1.jpg">
+<meta property="og:image" content="https://propuestas.hakostudio.com.ar/vefaro/fotos/og-v2.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Propuesta: tienda online Vefaro">
+<meta property="og:image:alt" content="Propuesta de Hako Studio: tienda online para Vefaro">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://propuestas.hakostudio.com.ar/vefaro/fotos/og-v1.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2216%22%20fill%3D%22%23F4ECDF%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2211.5%22%20fill%3D%22none%22%20stroke%3D%22%23D9452B%22%20stroke-width%3D%222.4%22/%3E%3Cpath%20d%3D%22M9.5%2016.5%2022%2010l-4%2012.5-3.2-4.6z%22%20fill%3D%22none%22%20stroke%3D%22%23D9452B%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<meta name="twitter:title" content="Tienda online · Vefaro">
+<meta name="twitter:description" content="Propuesta de Hako Studio: tu gráfica, abierta las 24 horas.">
+<meta name="twitter:image" content="https://propuestas.hakostudio.com.ar/vefaro/fotos/og-v2.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%23F4ECDF%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2210.5%22%20fill%3D%22none%22%20stroke%3D%22%23D9452B%22%20stroke-width%3D%222.4%22/%3E%3Cpath%20d%3D%22M10.4%2016.4%2021.4%2011l-3.5%2010.4-2.8-4z%22%20fill%3D%22none%22%20stroke%3D%22%23D9452B%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=DM+Serif+Display:ital@1&family=Archivo+Black&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&text=%E7%AE%B1&display=swap">
 <script>
   try {
     var t = localStorage.getItem("propuesta-tema");
     if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
   } catch (e) {}
 </script>
+<style>
+/* Layout: una columna de vidrio líquido sobre luz cálida (bermellón y arena, los colores de Vefaro). Títulos grandes estilo iOS y el serif itálico de Hako para los acentos. Las maquetas usan la marca de Vefaro: papel crema, avión bermellón y negro. */
+:root{
+  --bg:#0b0706;
+  --blob-1:#e5502f; --blob-2:#7a1f10; --blob-3:#b88a5e; --blob-4:#ffb08a;
+  --fg:#fbf5ee; --muted:rgba(250,238,226,.66); --faint:rgba(250,238,226,.44); --line:rgba(255,255,255,.10);
+  --glass-1:rgba(255,255,255,.11); --glass-2:rgba(255,255,255,.035);
+  --edge:rgba(255,255,255,.16); --hi:rgba(255,255,255,.30); --hi-soft:rgba(255,255,255,.07);
+  --shadow:0 24px 60px rgba(0,0,0,.45);
+  --accent:#ff5a36; --accent-text:#ff8a6a; --on-accent:#ffffff; --accent-soft:rgba(255,90,54,.18);
+  --ok:#30d158; --ok-bg:rgba(48,209,88,.16);
+  --f-sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+  --f-serif:"DM Serif Display",Georgia,serif;
+  --f-brand:"Archivo Black","Arial Black",sans-serif;
+  --f-mono:"IBM Plex Mono","SF Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
+  --bg:#f5eee6;
+  --blob-1:#ff8a66; --blob-2:#f6c9b2; --blob-3:#e2cdb4; --blob-4:#ffd9c4;
+  --fg:#1a110e; --muted:rgba(40,24,18,.66); --faint:rgba(40,24,18,.46); --line:rgba(60,30,15,.10);
+  --glass-1:rgba(255,255,255,.72); --glass-2:rgba(255,255,255,.42);
+  --edge:rgba(255,255,255,.85); --hi:rgba(255,255,255,.95); --hi-soft:rgba(255,255,255,.5);
+  --shadow:0 24px 60px rgba(90,45,20,.16);
+  --accent:#d9452b; --accent-text:#b5361f; --on-accent:#ffffff; --accent-soft:rgba(217,69,43,.12);
+  --ok:#1f9d48; --ok-bg:rgba(52,199,89,.16);
+  color-scheme:light; } }
+:root[data-theme="light"]{
+  --bg:#f5eee6;
+  --blob-1:#ff8a66; --blob-2:#f6c9b2; --blob-3:#e2cdb4; --blob-4:#ffd9c4;
+  --fg:#1a110e; --muted:rgba(40,24,18,.66); --faint:rgba(40,24,18,.46); --line:rgba(60,30,15,.10);
+  --glass-1:rgba(255,255,255,.72); --glass-2:rgba(255,255,255,.42);
+  --edge:rgba(255,255,255,.85); --hi:rgba(255,255,255,.95); --hi-soft:rgba(255,255,255,.5);
+  --shadow:0 24px 60px rgba(90,45,20,.16);
+  --accent:#d9452b; --accent-text:#b5361f; --on-accent:#ffffff; --accent-soft:rgba(217,69,43,.12);
+  --ok:#1f9d48; --ok-bg:rgba(52,199,89,.16);
+  color-scheme:light;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;overflow-x:hidden}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+ul,ol{margin:0}
+a{color:var(--accent-text);text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+
+/* Campo de luz */
+.field{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.62}
+.b1{width:60vw;height:60vw;max-width:720px;max-height:720px;background:var(--blob-1);top:-16%;left:-14%}
+.b2{width:54vw;height:54vw;max-width:640px;max-height:640px;background:var(--blob-2);top:32%;right:-16%}
+.b3{width:44vw;height:44vw;max-width:520px;max-height:520px;background:var(--blob-3);bottom:-14%;left:16%;opacity:.36}
+.b4{width:26vw;height:26vw;max-width:300px;max-height:300px;background:var(--blob-4);top:12%;right:20%;opacity:.28}
+.grain{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:3px 3px;opacity:.5}
+
+.page{position:relative;z-index:1}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:20px}
+
+/* Vidrio líquido */
+.glass{position:relative;background:linear-gradient(145deg,var(--glass-1),var(--glass-2));-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);border:1px solid var(--edge);border-radius:28px;box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--hi-soft),var(--shadow);isolation:isolate}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 60% at 12% 0%,var(--hi-soft),transparent 55%);pointer-events:none;z-index:-1}
+.glass.soft{box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--hi-soft)}
+
+/* Navegación */
+.nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:20;margin:14px auto 0;width:max-content;max-width:calc(100% - 32px);border-radius:999px;display:flex;align-items:center;gap:2px;padding:6px 6px 6px 16px}
+.nav .brand{display:grid;place-items:center;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;font-weight:900;font-size:1.15rem;line-height:1;margin-right:8px;padding-inline:2px;color:var(--fg)}
+.nav a{color:var(--muted);font-size:.86rem;font-weight:500;padding:8px 12px;border-radius:999px;transition:background .25s,color .25s;white-space:nowrap}
+.nav a:hover{color:var(--fg);background:var(--hi-soft)}
+.nav a.cta{background:var(--accent);color:var(--on-accent);font-weight:600;margin-left:4px}
+.theme{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--muted);margin-left:2px}
+.theme:hover{background:var(--hi-soft);color:var(--fg)}
+.theme svg{width:17px;height:17px}
+@media (max-width:1080px){.nav a:not(.cta){display:none}}
+
+/* Portada */
+.hero{padding-block:80px 64px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
+.hero-copy{display:grid;gap:26px;justify-items:start}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:600;color:var(--muted);padding:6px 14px 6px 6px;border-radius:999px;max-width:100%}
+.kicker b{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:4px 10px;font-size:.72rem;flex:none}
+.hero h1{font-size:clamp(3rem,8vw,6.4rem);font-weight:800;letter-spacing:-.05em;line-height:.98}
+.hero h1 .line{display:block;overflow:hidden;padding-block:.02em .1em}
+.hero h1 .line span{display:inline-block}
+.hero h1 em,h2 em{font-family:var(--f-serif);font-weight:400;font-style:italic;letter-spacing:-.015em;color:var(--accent-text);padding-right:.06em}
+.lead{color:var(--muted);font-size:1.1rem;line-height:1.62;max-width:60ch}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px}
+.pill{display:inline-flex;align-items:baseline;gap:7px;padding:10px 16px;border-radius:999px;font-size:.88rem;font-weight:600;line-height:1.2}
+.pill small{color:var(--muted);font-weight:500;font-size:.84rem}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.hero-cta span{font-size:.88rem;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:var(--on-accent);font-weight:600;border-radius:16px;padding:13px 20px;font-size:.94rem;box-shadow:0 8px 20px rgba(217,69,43,.35),inset 0 1px 0 rgba(255,255,255,.3);white-space:nowrap}
+.btn svg{width:18px;height:18px}
+.btn.ghost{background:var(--hi-soft);color:var(--fg);box-shadow:inset 0 1px 0 var(--hi);border:1px solid var(--edge)}
+
+/* Pantalla bloqueada */
+.lock{padding:30px 16px 16px;border-radius:44px;display:grid;gap:10px;width:100%;max-width:430px;justify-self:end}
+.lock-time{text-align:center;display:grid;gap:2px;margin-bottom:12px}
+.lock-time small{font-size:.92rem;color:var(--muted);font-weight:600}
+.lock-time b{font-size:4.4rem;font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.notif{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:13px 14px;border-radius:24px;align-items:start}
+.appicon{width:40px;height:40px;border-radius:11px;overflow:hidden;display:block;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.appicon svg{width:100%;height:100%;display:block}
+.notif .top{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--muted);margin-bottom:2px}
+.notif .top b{color:var(--fg);font-weight:600}
+.notif p{font-size:.88rem;line-height:1.4}
+.notif p b{font-weight:600}
+
+/* Secciones */
+section{padding-block:96px}
+.sec-head{display:grid;gap:16px;margin-bottom:44px;max-width:800px}
+.eyebrow{font-size:.82rem;font-weight:600;color:var(--accent-text)}
+h2{font-size:clamp(2.2rem,5.2vw,3.8rem);font-weight:800;letter-spacing:-.045em;line-height:1.02}
+h3{font-size:1.35rem;letter-spacing:-.03em;line-height:1.15}
+
+/* Tarjetas en grilla */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cards > div{padding:22px;border-radius:24px;display:grid;gap:10px;align-content:start}
+.cards .ico{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;font-weight:800;font-size:.78rem}
+.cards b{font-size:1.05rem;letter-spacing:-.02em;line-height:1.3}
+.cards p{color:var(--muted);font-size:.9rem;line-height:1.5}
+.cards .step{font-size:.76rem;font-weight:700;color:var(--accent-text)}
+
+/* Control segmentado */
+.seg{display:inline-flex;padding:4px;gap:2px;border-radius:999px;position:relative;max-width:100%}
+.seg button{position:relative;z-index:1;font:600 .92rem var(--f-sans);letter-spacing:-.01em;border:0;background:transparent;color:var(--muted);padding:10px 22px;border-radius:999px;cursor:pointer;transition:color .3s;white-space:nowrap}
+.seg button[aria-selected="true"]{color:var(--fg)}
+.seg .thumb{position:absolute;top:4px;bottom:4px;left:4px;width:0;border-radius:999px;background:var(--glass-1);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),0 6px 18px rgba(0,0,0,.18);transition:transform .45s cubic-bezier(.3,1.4,.5,1),width .45s cubic-bezier(.3,1.4,.5,1)}
+.demo-note{font-size:.86rem;color:var(--faint);margin-top:16px;line-height:1.5}
+
+/* Ventana de escritorio */
+.window{margin-top:26px;overflow:hidden;border-radius:26px}
+.win-bar{display:grid;grid-template-columns:60px minmax(0,1fr) 60px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.win-bar .dots{display:flex;gap:7px}
+.win-bar .dots span{width:11px;height:11px;border-radius:50%}
+.win-bar .dots span:nth-child(1){background:#ff5f57}.win-bar .dots span:nth-child(2){background:#febc2e}.win-bar .dots span:nth-child(3){background:#28c840}
+.win-bar .url{justify-self:center;font-size:.76rem;color:var(--muted);background:var(--hi-soft);padding:4px 16px;border-radius:8px;white-space:nowrap}
+
+/* ── Maquetas: marca de Vefaro. Todo adentro se mide en cqw, así escalan enteras. ── */
+.mock{
+  --v-cream:#F4ECDF; --v-paper:#FBF7F0; --v-ink:#1B1918; --v-ink2:#4A443E; --v-muted:#7A7268;
+  --v-line:#E2D7C6; --v-red:#D9452B; --v-redsoft:#F6D9CF; --v-ok:#2F7A4A; --v-oksoft:#DCEBDF;
+  container-type:inline-size;background:var(--v-paper);color:var(--v-ink);font-family:"Inter",var(--f-sans);line-height:1.3;letter-spacing:-.01em
+}
+.v-logo{display:flex;align-items:center;gap:1cqw}
+.v-logo svg{width:3.4cqw;height:3.4cqw;flex:none}
+.v-logo b{font-family:var(--f-brand);font-weight:400;font-size:2.1cqw;letter-spacing:.02em}
+
+.t-head{display:flex;align-items:center;justify-content:space-between;height:7cqw;padding:0 4cqw;border-bottom:1px solid var(--v-line);background:var(--v-cream)}
+.t-nav{display:flex;gap:3cqw;font-size:1.3cqw;font-weight:600;color:var(--v-ink2)}
+.t-acc{display:flex;align-items:center;gap:1.6cqw}
+.t-buscar{width:16cqw;height:3.2cqw;border-radius:99px;border:1px solid var(--v-line);background:var(--v-paper);font-size:1.1cqw;color:var(--v-muted);display:flex;align-items:center;padding-left:1.4cqw}
+.t-carrito{height:3.2cqw;padding:0 1.6cqw;border-radius:99px;background:var(--v-ink);color:var(--v-cream);font-size:1.2cqw;font-weight:700;display:flex;align-items:center;gap:.8cqw;white-space:nowrap}
+.t-carrito em{font-style:normal;background:var(--v-red);color:#fff;border-radius:99px;min-width:2cqw;height:2cqw;display:grid;place-items:center;font-size:1.05cqw}
+
+.t-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:4cqw;align-items:center;padding:5cqw 4cqw 4.5cqw;background:var(--v-cream)}
+.t-kick{font-family:var(--f-mono);font-size:1.1cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--v-red);margin-bottom:1.4cqw}
+.t-h{font-family:var(--f-brand);font-weight:400;font-size:4.6cqw;line-height:1;letter-spacing:-.01em}
+.t-h span{color:var(--v-red)}
+.t-baj{font-size:1.55cqw;line-height:1.45;color:var(--v-ink2);margin:1.8cqw 0 2.6cqw;max-width:40cqw}
+.t-btns{display:flex;gap:1.2cqw}
+.t-btn{height:4cqw;padding:0 2.2cqw;border-radius:99px;font-size:1.3cqw;font-weight:700;display:flex;align-items:center;border:2px solid var(--v-ink)}
+.t-btn.rojo{background:var(--v-red);border-color:var(--v-red);color:#fff}
+.t-ilus{aspect-ratio:4/3;width:100%}
+.t-ilus svg{width:100%;height:100%;display:block;overflow:visible}
+
+.t-benef{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--v-line);border-bottom:1px solid var(--v-line)}
+.t-benef div{padding:2cqw 2.4cqw;display:flex;align-items:center;gap:1.2cqw;font-size:1.25cqw;font-weight:700}
+.t-benef div + div{border-left:1px solid var(--v-line)}
+.t-benef i{width:3.2cqw;height:3.2cqw;border-radius:50%;background:var(--v-redsoft);color:var(--v-red);font-style:normal;font-family:var(--f-mono);font-size:1.15cqw;display:grid;place-items:center;flex:none}
+
+.t-prod{padding:4cqw}
+.t-prod-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2.4cqw}
+.t-prod-head b{font-family:var(--f-brand);font-weight:400;font-size:2.5cqw}
+.t-prod-head span{font-size:1.2cqw;font-weight:700;color:var(--v-red)}
+.t-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw}
+.t-card{border:1px solid var(--v-line);border-radius:1.2cqw;overflow:hidden;background:#fff}
+.t-card .img{aspect-ratio:1/1;background:var(--v-cream)}
+.t-card .img svg{width:100%;height:100%;display:block}
+.t-card .txt{padding:1.4cqw 1.6cqw 1.8cqw}
+.t-card small{display:block;font-family:var(--f-mono);font-size:.95cqw;letter-spacing:.1em;text-transform:uppercase;color:var(--v-muted)}
+.t-card b{display:block;font-size:1.5cqw;margin:.5cqw 0 .9cqw}
+.t-card .desde{font-size:1.15cqw;color:var(--v-ink2)}
+.t-card .desde strong{color:var(--v-ink)}
+
+/* Panel */
+.panel{display:grid;grid-template-columns:19cqw 1fr;min-height:47cqw}
+.panel aside{background:var(--v-ink);color:var(--v-cream);padding:3cqw 2.4cqw;display:flex;flex-direction:column;gap:.6cqw}
+.panel aside .v-logo{margin-bottom:2.6cqw}
+.panel aside .v-logo b{color:var(--v-cream);font-size:1.9cqw}
+.panel aside .v-logo svg{width:3cqw;height:3cqw}
+.panel aside span{color:#CFC4B5;font-size:1.3cqw;font-weight:600;height:3.6cqw;padding:0 1.4cqw;border-radius:.8cqw;display:flex;align-items:center;justify-content:space-between}
+.panel aside span.on{background:rgba(244,236,223,.12);color:#fff}
+.panel aside em{font-style:normal;background:var(--v-red);color:#fff;border-radius:99px;min-width:2.2cqw;height:2.2cqw;display:grid;place-items:center;font-size:1.05cqw;padding:0 .6cqw}
+.panel .area{padding:3cqw 3.4cqw}
+.area-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:2.4cqw}
+.area-head b{font-family:var(--f-brand);font-weight:400;font-size:2.4cqw}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw;margin-bottom:2.4cqw}
+.kpi{background:#fff;border:1px solid var(--v-line);border-radius:1cqw;padding:1.4cqw 1.6cqw}
+.kpi small{display:block;font-size:1.05cqw;color:var(--v-muted);font-weight:600}
+.kpi b{font-family:var(--f-brand);font-weight:400;font-size:2.6cqw;display:block;margin-top:.4cqw}
+.tabla{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--v-line);border-radius:1cqw;overflow:hidden;font-size:1.2cqw}
+.tabla th{text-align:left;font-family:var(--f-mono);font-size:.95cqw;letter-spacing:.1em;text-transform:uppercase;color:var(--v-muted);font-weight:500;padding:1.2cqw 1.6cqw;border-bottom:1px solid var(--v-line);background:var(--v-paper)}
+.tabla td{padding:1.2cqw 1.6cqw;border-bottom:1px solid var(--v-line);color:var(--v-ink2)}
+.tabla tr:last-child td{border-bottom:0}
+.tabla td:first-child{font-family:var(--f-mono);color:var(--v-ink)}
+.tabla td b{color:var(--v-ink)}
+.estado{display:inline-flex;align-items:center;height:2.2cqw;padding:0 1cqw;border-radius:99px;font-size:1.02cqw;font-weight:700;white-space:nowrap}
+.estado.nuevo{background:var(--v-redsoft);color:#9E2E1A}
+.estado.prod{background:#F3E6C8;color:#7A5A12}
+.estado.listo{background:var(--v-oksoft);color:#24603A}
+.estado.arch{background:#E7E2DA;color:#5B544C}
+
+/* Teléfonos */
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:26px 0 22px}
+.phone-col{display:grid;gap:16px;align-content:start;min-width:0;container-type:inline-size}
+.phone-col > p{font-size:.88rem;color:var(--muted);line-height:1.5}
+.phone-col > p b{color:var(--fg);display:block;font-size:1rem;letter-spacing:-.02em;margin-bottom:2px}
+.phone{aspect-ratio:9/19.5;border-radius:15cqw;padding:2.8cqw;display:flex}
+.phone .mock{flex:1;border-radius:12.4cqw;overflow:hidden;display:flex;flex-direction:column;position:relative}
+
+.p-status{height:10cqw;display:flex;align-items:center;justify-content:space-between;padding:1.5cqw 8cqw 0;font-size:3.4cqw;font-weight:700;background:var(--v-cream);flex:none}
+.p-status .isla{width:26cqw;height:6.6cqw;border-radius:99px;background:#000}
+.p-status .bat{width:6.5cqw;height:3.2cqw;border:1.5px solid var(--v-ink);border-radius:1cqw;position:relative}
+.p-status .bat::after{content:"";position:absolute;inset:.5cqw;right:1.4cqw;background:var(--v-ink);border-radius:.3cqw}
+.p-top{display:flex;align-items:center;justify-content:space-between;padding:2cqw 5.5cqw 3.5cqw;background:var(--v-cream);border-bottom:1px solid var(--v-line);flex:none}
+.p-top .v-logo{gap:2cqw}
+.p-top .v-logo svg{width:7.5cqw;height:7.5cqw}
+.p-top .v-logo b{font-size:4.6cqw}
+.p-bolsa{height:8cqw;padding:0 3cqw;border-radius:99px;background:var(--v-ink);color:var(--v-cream);font-size:3.4cqw;font-weight:700;display:flex;align-items:center;gap:1.6cqw}
+.p-bolsa em{font-style:normal;background:var(--v-red);color:#fff;border-radius:99px;min-width:5cqw;height:5cqw;display:grid;place-items:center;font-size:3cqw}
+.p-body{padding:4.5cqw 5.5cqw;flex:1;display:flex;flex-direction:column;gap:3.6cqw;overflow:hidden;min-height:0}
+.p-miga{font-family:var(--f-mono);font-size:2.6cqw;letter-spacing:.08em;text-transform:uppercase;color:var(--v-muted)}
+.p-h{font-family:var(--f-brand);font-weight:400;font-size:6.4cqw;line-height:1.05;color:var(--v-ink)}
+.p-h.xl{font-size:8.6cqw;line-height:1}
+.p-h span{color:var(--v-red)}
+.p-img{aspect-ratio:16/10;border-radius:4cqw;overflow:hidden;background:var(--v-cream);flex:none}
+.p-img svg{width:100%;height:100%;display:block}
+.p-lbl{font-size:3.1cqw;font-weight:700;margin-bottom:1.8cqw;display:flex;justify-content:space-between}
+.p-lbl span{font-weight:500;color:var(--v-muted)}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw}
+.chip{height:8.4cqw;border-radius:2.4cqw;border:1.5px solid var(--v-line);background:#fff;font-size:3cqw;font-weight:600;display:grid;place-items:center;color:var(--v-ink2);transition:background .35s,color .35s,border-color .35s}
+.chip.on{border-color:var(--v-ink);background:var(--v-ink);color:var(--v-cream)}
+.archivo{border:1.5px dashed var(--v-red);background:#FFF7F3;border-radius:3cqw;padding:3cqw 3.4cqw;display:flex;align-items:center;gap:3cqw;position:relative;overflow:hidden}
+.archivo .doc{width:8cqw;height:9.6cqw;border-radius:1.4cqw;background:var(--v-red);color:#fff;font-family:var(--f-mono);font-size:2.3cqw;display:grid;place-items:center;flex:none}
+.archivo b{display:block;font-size:3.1cqw}
+.archivo span{color:var(--v-muted);font-size:2.7cqw}
+.archivo .tilde{margin-left:auto;color:var(--v-ok);font-weight:700;font-size:3.8cqw}
+.archivo .carga{position:absolute;left:0;bottom:0;height:.9cqw;width:100%;background:var(--v-red);transform-origin:left}
+.p-pie{margin-top:auto;border-top:1px solid var(--v-line);padding:3.6cqw 5.5cqw 6cqw;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:3cqw;flex:none}
+.p-pie .tot small{display:block;font-size:2.7cqw;color:var(--v-muted)}
+.p-pie .tot b{font-family:var(--f-brand);font-weight:400;font-size:5.2cqw}
+.p-cta{height:10.5cqw;padding:0 5cqw;border-radius:99px;background:var(--v-red);color:#fff;font-size:3.4cqw;font-weight:700;display:flex;align-items:center;white-space:nowrap}
+.p-search{height:10cqw;border-radius:99px;border:1.5px solid var(--v-line);background:#fff;display:flex;align-items:center;padding-left:4cqw;font-size:3.1cqw;color:var(--v-muted);flex:none}
+.p-search .caret{display:inline-block;width:.5cqw;height:4cqw;background:var(--v-red);margin-left:.4cqw;vertical-align:middle}
+.p-grid{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
+.p-tile{border:1px solid var(--v-line);border-radius:3.4cqw;overflow:hidden;background:#fff}
+.p-tile svg{width:100%;aspect-ratio:1/1;display:block}
+.p-tile b{display:block;font-size:3.1cqw;padding:2.2cqw 2.6cqw 2.6cqw}
+.p-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--v-line);background:#fff;padding:3cqw 2cqw 6cqw;margin-top:auto;flex:none}
+.p-tabs span{text-align:center;font-size:2.6cqw;font-weight:600;color:var(--v-muted)}
+.p-tabs span.on{color:var(--v-red)}
+.p-tabs i{display:block;width:5.4cqw;height:5.4cqw;margin:0 auto 1.2cqw;border-radius:1.6cqw;background:currentColor;opacity:.85}
+.item{display:grid;grid-template-columns:13cqw 1fr auto;gap:3cqw;align-items:center;padding-bottom:3.4cqw;border-bottom:1px solid var(--v-line)}
+.item .mini{width:13cqw;height:13cqw;border-radius:2.6cqw;overflow:hidden;background:var(--v-cream)}
+.item .mini svg{width:100%;height:100%;display:block}
+.item b{display:block;font-size:3.3cqw}
+.item span{font-size:2.7cqw;color:var(--v-muted)}
+.item .pr{font-size:3.1cqw;font-weight:700}
+.opciones{display:grid;gap:2cqw}
+.opcion{display:flex;align-items:center;gap:3cqw;height:11cqw;padding:0 3.4cqw;border-radius:2.8cqw;border:1.5px solid var(--v-line);background:#fff;font-size:3.1cqw;font-weight:600;transition:border-color .35s}
+.opcion i{width:4.4cqw;height:4.4cqw;border-radius:50%;border:1.5px solid var(--v-muted);flex:none;transition:border .35s}
+.opcion.on{border-color:var(--v-ink)}
+.opcion.on i{border:1.4cqw solid var(--v-red)}
+.opcion span{margin-left:auto;font-weight:500;color:var(--v-muted);font-size:2.8cqw}
+.pedido-n{background:var(--v-ink);color:var(--v-cream);border-radius:4cqw;padding:4cqw 4.4cqw;flex:none}
+.pedido-n small{font-family:var(--f-mono);font-size:2.6cqw;letter-spacing:.12em;text-transform:uppercase;color:#B9AE9F;display:block}
+.pedido-n b{font-family:var(--f-brand);font-weight:400;font-size:6.4cqw;display:block;margin:1cqw 0 1.4cqw}
+.pedido-n span{font-size:2.9cqw;color:#D8CDBE}
+.linea{list-style:none;margin:0;padding:0;display:grid}
+.linea li{display:grid;grid-template-columns:7cqw 1fr;gap:3cqw;position:relative;padding-bottom:4.2cqw}
+.linea li:last-child{padding-bottom:0}
+.linea li::after{content:"";position:absolute;left:3.5cqw;top:7cqw;bottom:0;width:2px;margin-left:-1px;background:var(--v-line)}
+.linea li:last-child::after{display:none}
+.linea li.ok::after{background:var(--v-ok)}
+.linea .pt{width:7cqw;height:7cqw;border-radius:50%;border:2px solid var(--v-line);background:#fff;display:grid;place-items:center;font-size:3.2cqw;font-weight:700;color:#fff;position:relative;z-index:1}
+.linea li.ok .pt{background:var(--v-ok);border-color:var(--v-ok)}
+.linea li.ahora .pt{border-color:var(--v-red)}
+.linea li.ahora .pt::after{content:"";width:3cqw;height:3cqw;border-radius:50%;background:var(--v-red)}
+.linea .halo{position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--v-red);opacity:0}
+.linea b{display:block;font-size:3.4cqw;padding-top:.8cqw}
+.linea span{font-size:2.8cqw;color:var(--v-muted)}
+.linea li.ahora b{color:var(--v-red)}
+.wa{display:flex;align-items:center;justify-content:center;height:10.5cqw;border-radius:99px;border:1.5px solid var(--v-ink);font-size:3.3cqw;font-weight:700;margin-top:auto;flex:none}
+
+/* Alcance */
+.scope{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.scope > div{padding:26px;display:grid;gap:12px;align-content:start;border-radius:24px}
+.scope ul{padding-left:1.05em;display:grid;gap:8px;color:var(--muted);font-size:.93rem;line-height:1.5}
+.scope .tag{font-size:.76rem;font-weight:600;color:var(--accent-text)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px}
+.notes div{display:grid;gap:6px;align-content:start;font-size:.93rem;color:var(--muted);line-height:1.55}
+.notes b{color:var(--fg);letter-spacing:-.02em}
+
+/* Gantt */
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:.84rem;color:var(--muted);margin-bottom:16px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:22px;height:8px;border-radius:99px;display:inline-block}
+.lg-a{background:var(--accent)}.lg-b{background:var(--ok)}
+.gantt{display:grid;grid-template-columns:200px repeat(6,minmax(0,1fr));border-radius:24px;overflow:hidden}
+.gantt > div{padding:14px 10px;border-bottom:1px solid var(--line);font-size:.86rem}
+.gantt .wk{font-size:.74rem;font-weight:600;color:var(--muted);text-align:center;border-left:1px solid var(--line)}
+.gantt .wk:first-child{border-left:0;text-align:left;padding-left:20px}
+.gantt .lbl{padding-left:20px;font-weight:600;display:flex;align-items:center}
+.gantt .bar-row{grid-column:2 / -1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:14px 0;border-left:1px solid var(--line);position:relative}
+.gantt .gb{height:14px;border-radius:99px;background:var(--accent);margin:0 8px;transform-origin:left;align-self:center;box-shadow:0 4px 14px rgba(217,69,43,.35)}
+.gantt .gb.fin{background:var(--ok);box-shadow:0 4px 14px rgba(48,209,88,.3)}
+.gantt > div:nth-last-child(-n+2){border-bottom:0}
+
+/* Hitos */
+.hitos{list-style:none;padding:0;display:grid;gap:12px;margin-top:20px}
+.hito{display:grid;grid-template-columns:170px minmax(0,1fr) 150px;gap:24px;align-items:start;padding:22px 24px;border-radius:24px}
+.h-when{display:grid;gap:3px}
+.h-n{font-size:.76rem;font-weight:700;color:var(--accent-text);letter-spacing:.02em}
+.h-when b{font-size:1.15rem;letter-spacing:-.03em;line-height:1.2}
+.h-when small{font-size:.8rem;color:var(--muted)}
+.h-what{display:grid;gap:8px}
+.h-what h3{font-size:1.2rem}
+.h-what p{font-size:.92rem;color:var(--muted);line-height:1.55}
+.h-pay{display:grid;gap:3px;text-align:right}
+.h-pay b{font-size:1.6rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+.h-pay small{font-size:.8rem;color:var(--muted)}
+
+/* Inversión */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.plan{padding:28px;border-radius:28px;display:grid;gap:14px;align-content:start}
+.plan .tag{font-size:.78rem;font-weight:600;color:var(--accent-text)}
+.plan .price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.plan .price b{font-size:2.6rem;font-weight:800;letter-spacing:-.05em;line-height:1}
+.plan .price small{color:var(--muted);font-size:.9rem}
+.plan > p{color:var(--muted);font-size:.95rem;line-height:1.55}
+.plan ul{list-style:none;padding:16px 0 0;display:grid;gap:10px;border-top:1px solid var(--line)}
+.plan li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:.92rem;line-height:1.45}
+.plan li::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--ok-bg) no-repeat center/11px url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2012%2012%22%3E%3Cpath%20d%3D%22M2.5%206.3%205%208.6%209.6%203.6%22%20fill%3D%22none%22%20stroke%3D%22%2330d158%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E");margin-top:1px}
+
+/* Pautas */
+.pautas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pautas > div{padding:22px;border-radius:24px;display:grid;gap:6px;align-content:start}
+.pautas small{font-size:.78rem;font-weight:600;color:var(--accent-text)}
+.pautas b{font-size:1.1rem;letter-spacing:-.025em;line-height:1.25}
+.pautas p{font-size:.9rem;color:var(--muted);line-height:1.55}
+
+/* Llamada */
+.talk-sec{padding-block:0 24px}
+.talk{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:20px;align-items:center;padding:24px 26px;border-radius:28px}
+.talk-ic{width:56px;height:56px;border-radius:16px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center}
+.talk-ic svg{width:28px;height:28px}
+.talk-txt{display:grid;gap:4px}
+.talk-txt small{font-size:.8rem;font-weight:600;color:var(--accent-text)}
+.talk-txt b{font-size:1.3rem;letter-spacing:-.03em;line-height:1.2}
+.talk-txt p{font-size:.9rem;color:var(--muted);line-height:1.55;max-width:60ch}
+.talk-btns{display:grid;gap:8px}
+
+footer{padding-block:30px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.86rem;color:var(--faint);border-top:1px solid var(--line)}
+footer .hako{color:var(--fg);font-weight:600}
+footer .hako a{color:var(--fg);font-weight:800;font-family:"Noto Sans JP",sans-serif}
+.foot-cal{color:var(--accent-text);font-weight:600}
+
+@media (max-width:1100px){
+  .phones{grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:28px}
+}
+@media (max-width:920px){
+  .hero{grid-template-columns:1fr;padding-block:56px 40px;gap:40px}
+  .lock{justify-self:center}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .scope,.notes,.plans{grid-template-columns:1fr}
+  .pautas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .talk{grid-template-columns:56px minmax(0,1fr)}
+  .talk-btns{grid-column:1/-1;grid-template-columns:1fr 1fr}
+  .hito{grid-template-columns:140px minmax(0,1fr)}
+  .h-pay{grid-column:2;text-align:left;display:flex;align-items:baseline;gap:10px}
+  .gantt{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .gantt .wk:first-child{display:none}
+  .gantt .wk:nth-child(2){border-left:0}
+  .gantt .lbl{grid-column:1/-1;border-bottom:0;padding:14px 16px 0}
+  .gantt .bar-row{grid-column:1/-1;border-left:0}
+  section{padding-block:72px}
+}
+@media (max-width:560px){
+  .wrap{padding-inline:16px}
+  .phones{grid-template-columns:minmax(0,300px)}
+  .cards,.pautas{grid-template-columns:1fr}
+  .talk{grid-template-columns:1fr;padding:22px}
+  .talk-btns{grid-template-columns:1fr}
+  .hito{grid-template-columns:1fr;gap:12px;padding:20px}
+  .h-pay{grid-column:auto}
+  section{padding-block:60px}
+  .sec-head{margin-bottom:32px;gap:12px}
+  .plan{padding:22px}
+  .lock{padding:24px 12px 12px;border-radius:38px}
+  .lock-time b{font-size:3.6rem}
+  .lead{font-size:1.02rem}
+  .hero-meta{display:grid;grid-template-columns:1fr;width:100%}
+  .hero-meta .pill{font-size:.84rem;padding:11px 16px;justify-content:space-between}
+  .hero-cta{width:100%}
+  .hero-cta .btn{width:100%}
+  .hero-cta span{width:100%;text-align:center}
+  .seg{display:flex;width:100%}
+  .seg button{flex:1;padding:10px 8px;font-size:.84rem}
+  .nav{padding-left:14px}
+  .win-bar{grid-template-columns:44px minmax(0,1fr) 44px;padding:10px 12px}
+  .win-bar .dots{gap:5px}
+  .win-bar .dots span{width:9px;height:9px}
+  .win-bar .url{font-size:.7rem;padding:4px 10px}
+  .gantt .wk{font-size:.66rem;padding:10px 2px}
+  .gantt .gb{margin:0 3px}
+}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+
+@media print{
+  .field,.nav{display:none}
+  .glass{-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+  section{padding-block:28px}
+  .hito,.plan,.pautas > div,.cards > div,.scope > div,.phone-col,.window,.gantt{break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
 </head>
 <body>
-<style>
-  /* Paleta tomada de la marca Vefaro: papel crema, bermellón del avión y negro tinta. */
-  :root {
-    --ground: #F4ECDF;
-    --surface: #FBF7F0;
-    --band: #1B1918;
-    --band-ink: #F4ECDF;
-    --band-faint: #A39A8E;
-    --ink: #1B1918;
-    --ink-2: #45403B;
-    --muted: #6E675F;
-    --faint: #9A9187;
-    --line: #DDD1BE;
-    --line-soft: #E8DECE;
-    --accent: #B5361F;
-    --pop: #D9452B;
-    --pop-ink: #FFFFFF;
-    --ok: #2F7A4A;
 
-    --display: "Archivo Black", "Archivo", "Helvetica Neue", Arial, sans-serif;
-    --body: "Archivo", "Helvetica Neue", Arial, sans-serif;
-    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
-
-    --wrap: 46rem;
-    --wide: 64rem;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --ground: #141211;
-      --surface: #1D1A18;
-      --band: #0B0A09;
-      --band-ink: #F2EADC;
-      --band-faint: #8C8379;
-      --ink: #F2EADC;
-      --ink-2: #CFC6B8;
-      --muted: #A0978C;
-      --faint: #7E766C;
-      --line: #322C27;
-      --line-soft: #26221F;
-      --accent: #FF7A5C;
-      --pop: #E5502F;
-      --ok: #5CC68A;
-    }
-  }
-
-  :root[data-theme="dark"] {
-    --ground: #141211;
-    --surface: #1D1A18;
-    --band: #0B0A09;
-    --band-ink: #F2EADC;
-    --band-faint: #8C8379;
-    --ink: #F2EADC;
-    --ink-2: #CFC6B8;
-    --muted: #A0978C;
-    --faint: #7E766C;
-    --line: #322C27;
-    --line-soft: #26221F;
-    --accent: #FF7A5C;
-    --pop: #E5502F;
-    --ok: #5CC68A;
-  }
-
-  * { box-sizing: border-box; }
-
-  html { -webkit-text-size-adjust: 100%; }
-
-  body {
-    margin: 0;
-    background: var(--ground);
-    color: var(--ink);
-    font-family: var(--body);
-    font-size: 17px;
-    line-height: 1.62;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-
-  .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: 1.5rem; }
-  .wide { max-width: var(--wide); margin-inline: auto; padding-inline: 1.5rem; }
-
-  /* ── Cabecera ───────────────────────────────────────────────────── */
-
-  .band {
-    background: var(--band);
-    color: var(--band-ink);
-    padding-block: clamp(2.5rem, 8vw, 4.25rem) clamp(2rem, 6vw, 3rem);
-    border-bottom: 4px solid var(--pop);
-  }
-
-  .marca {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    margin-bottom: 2rem;
-  }
-
-  .marca svg { width: 2.25rem; height: 2.25rem; flex: none; }
-
-  .marca span {
-    font-family: var(--display);
-    font-size: 1.25rem;
-    letter-spacing: 0.02em;
-    color: var(--band-ink);
-  }
-
-  .eyebrow {
-    font-family: var(--mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--band-faint);
-    margin: 0 0 1rem;
-  }
-
-  h1 {
-    font-family: var(--display);
-    font-weight: 400;
-    font-size: clamp(2.25rem, 8.5vw, 3.75rem);
-    line-height: 1;
-    letter-spacing: -0.01em;
-    margin: 0;
-    text-wrap: balance;
-  }
-
-  h1 .pop { display: block; color: var(--pop); }
-
-  .dek {
-    max-width: 34rem;
-    margin: 1.5rem 0 0;
-    font-size: 1.0625rem;
-    color: #C9BFB1;
-    line-height: 1.6;
-  }
-
-  .partes {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem 2rem;
-    margin: 2.5rem 0 0;
-    padding-top: 1.5rem;
-    border-top: 1px solid rgba(255,255,255,0.14);
-  }
-
-  .parte dt {
-    font-family: var(--mono);
-    font-size: 0.625rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--band-faint);
-    margin-bottom: 0.375rem;
-  }
-
-  .parte dd { margin: 0; font-size: 0.9375rem; font-weight: 600; color: var(--band-ink); }
-
-  @media (max-width: 30rem) {
-    .partes { grid-template-columns: 1fr 1fr; }
-  }
-
-  /* ── Cuerpo ─────────────────────────────────────────────────────── */
-
-  main { padding-block: clamp(2.5rem, 7vw, 4rem) 1rem; }
-
-  section { margin-bottom: clamp(2.75rem, 7vw, 4rem); }
-
-  h2 {
-    font-family: var(--display);
-    font-weight: 400;
-    font-size: clamp(1.5rem, 5vw, 2.125rem);
-    line-height: 1.08;
-    letter-spacing: -0.005em;
-    text-wrap: balance;
-    margin: 0 0 1.125rem;
-    color: var(--ink);
-  }
-
-  h2 .num {
-    font-family: var(--mono);
-    font-size: 0.625rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    color: var(--accent);
-    display: block;
-    margin-bottom: 0.625rem;
-    text-transform: uppercase;
-  }
-
-  h3.sub {
-    font-family: var(--body);
-    font-size: 0.9375rem;
-    font-weight: 700;
-    color: var(--ink);
-    margin: 1.75rem 0 0.625rem;
-  }
-
-  p { margin: 0 0 1.125rem; max-width: 38rem; color: var(--ink-2); }
-  p:last-child { margin-bottom: 0; }
-
-  strong { color: var(--ink); font-weight: 600; }
-
-  .lead { font-size: 1.125rem; color: var(--ink); }
-
-  a { color: var(--accent); text-underline-offset: 3px; }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-  .lista { list-style: none; margin: 0 0 1.125rem; padding: 0; max-width: 38rem; }
-
-  .lista li {
-    position: relative;
-    padding: 0.6875rem 0 0.6875rem 1.75rem;
-    border-bottom: 1px solid var(--line-soft);
-    color: var(--ink-2);
-  }
-
-  .lista li:first-child { border-top: 1px solid var(--line-soft); }
-
-  .lista li::before {
-    content: "";
-    position: absolute;
-    left: 0.25rem;
-    top: 1.3rem;
-    width: 0.5rem;
-    height: 1px;
-    background: var(--faint);
-  }
-
-  .lista.si li::before {
-    left: 0.125rem;
-    top: 1.05rem;
-    width: 0.75rem;
-    height: 0.375rem;
-    background: none;
-    border-left: 2px solid var(--ok);
-    border-bottom: 2px solid var(--ok);
-    transform: rotate(-45deg);
-  }
-
-  .lista.no li::before { left: 0.1875rem; top: 1.28rem; width: 0.625rem; height: 2px; }
-
-  /* Pasos del pedido */
-
-  .pasos {
-    list-style: none;
-    margin: 1.5rem 0 1.125rem;
-    padding: 0;
-    display: grid;
-    gap: 0;
-    counter-reset: paso;
-  }
-
-  .pasos li {
-    counter-increment: paso;
-    display: grid;
-    grid-template-columns: 2.5rem 1fr;
-    gap: 1rem;
-    padding: 1rem 0;
-    border-top: 1px solid var(--line-soft);
-  }
-
-  .pasos li:last-child { border-bottom: 1px solid var(--line-soft); }
-
-  .pasos li::before {
-    content: counter(paso, decimal-leading-zero);
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--accent);
-    padding-top: 0.2rem;
-  }
-
-  .pasos b { display: block; color: var(--ink); font-weight: 600; }
-  .pasos span { color: var(--ink-2); font-size: 0.9375rem; }
-
-  /* Tabla de plazos */
-
-  .plazos { width: 100%; border-collapse: collapse; margin-bottom: 1.125rem; }
-
-  .plazos th, .plazos td {
-    text-align: left;
-    padding: 0.8125rem 0.75rem 0.8125rem 0;
-    border-bottom: 1px solid var(--line-soft);
-    vertical-align: top;
-  }
-
-  .plazos th {
-    font-family: var(--mono);
-    font-size: 0.625rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-    border-bottom-color: var(--line);
-  }
-
-  .plazos th:last-child, .plazos td:last-child { text-align: right; padding-right: 0; }
-
-  .plazos td:last-child {
-    font-family: var(--mono);
-    font-size: 0.8125rem;
-    color: var(--ink);
-    white-space: nowrap;
-  }
-
-  .plazos td:first-child { color: var(--ink-2); }
-
-  /* Pautas */
-
-  .pautas {
-    list-style: none;
-    margin: 1.25rem 0 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr));
-    gap: 0.75rem;
-  }
-
-  .pautas li {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    padding: 1rem 1.125rem;
-    font-size: 0.875rem;
-    color: var(--ink-2);
-    line-height: 1.5;
-  }
-
-  .pautas b {
-    display: block;
-    font-family: var(--mono);
-    font-size: 0.625rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 0.375rem;
-  }
-
-  /* Ficha de inversión sin cifras */
-
-  .ficha {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-top: 4px solid var(--pop);
-    padding: clamp(1.5rem, 5vw, 2.25rem);
-  }
-
-  .ficha .renglon {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.25rem;
-    padding-block: 1.125rem;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .ficha .renglon:first-child { padding-top: 0; }
-  .ficha .renglon:last-of-type { border-bottom: 0; padding-bottom: 0; }
-
-  .rotulo {
-    font-family: var(--mono);
-    font-size: 0.625rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .ficha .que { font-weight: 600; color: var(--ink); }
-  .ficha .detalle { font-size: 0.9375rem; color: var(--ink-2); }
-
-  /* Cierre */
-
-  .cierre {
-    background: var(--band);
-    color: var(--band-ink);
-    padding-block: clamp(2.5rem, 7vw, 3.5rem);
-    margin-top: clamp(2rem, 6vw, 3rem);
-  }
-
-  .cierre h2 { color: var(--band-ink); }
-  .cierre p { color: #C9BFB1; }
-  .cierre strong { color: var(--band-ink); }
-
-  .botones { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
-
-  .boton {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 3rem;
-    padding: 0 1.375rem;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 0.9375rem;
-    text-decoration: none;
-    border: 2px solid var(--pop);
-  }
-
-  .boton.lleno { background: var(--pop); color: var(--pop-ink); }
-  .boton.borde { color: var(--band-ink); border-color: rgba(255,255,255,0.3); }
-
-  .firma {
-    margin-top: 2.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid rgba(255,255,255,0.14);
-  }
-
-  .firma .nombre {
-    font-family: "Pinyon Script", "Snell Roundhand", cursive;
-    font-size: 2.25rem;
-    line-height: 1;
-    color: var(--band-ink);
-    display: block;
-    margin-bottom: 0.5rem;
-  }
-
-  .firma .datos {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    color: var(--band-faint);
-  }
-
-  .firma a { color: var(--band-ink); }
-
-  .toggle {
-    position: fixed;
-    top: 0.875rem;
-    right: 0.875rem;
-    z-index: 10;
-    background: var(--surface);
-    color: var(--muted);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    width: 2.25rem;
-    height: 2.25rem;
-    font-size: 0.875rem;
-    cursor: pointer;
-    line-height: 1;
-    display: grid;
-    place-items: center;
-  }
-
-  .toggle:hover { color: var(--ink); border-color: var(--faint); }
-
-  /* ── Maquetas ─────────────────────────────────────────────────────
-     Todo lo de adentro se mide en cqw, así la maqueta escala entera
-     y no se desarma en el celular. Usan siempre la paleta de Vefaro,
-     sin importar el tema de la propuesta. */
-
-  .maqueta-titulo {
-    font-family: var(--mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.06em;
-    color: var(--muted);
-    padding-top: 0.625rem;
-    line-height: 1.45;
-    margin: 0;
-  }
-
-  .maqueta-titulo b { color: var(--ink); font-weight: 600; }
-
-  .vista { margin: 1.75rem 0 0; }
-
-  .browser {
-    --v-cream: #F4ECDF;
-    --v-paper: #FBF7F0;
-    --v-ink: #1B1918;
-    --v-ink2: #4A443E;
-    --v-muted: #7A7268;
-    --v-line: #E2D7C6;
-    --v-red: #D9452B;
-    --v-redsoft: #F6D9CF;
-    --v-ok: #2F7A4A;
-    container-type: inline-size;
-    background: var(--v-paper);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 20px 50px -24px rgba(27,25,24,0.35);
-    font-family: var(--body);
-    color: var(--v-ink);
-    line-height: 1.3;
-  }
-
-  .browser .barra {
-    display: flex;
-    align-items: center;
-    gap: 1.6cqw;
-    height: 4.2cqw;
-    padding: 0 1.6cqw;
-    background: #E9E0D1;
-    border-bottom: 1px solid var(--v-line);
-  }
-
-  .barra i { width: 1cqw; height: 1cqw; border-radius: 50%; background: #CBBFAE; display: block; }
-
-  .barra .url {
-    margin-left: 1.2cqw;
-    flex: 1;
-    max-width: 36cqw;
-    height: 2.5cqw;
-    border-radius: 99px;
-    background: var(--v-paper);
-    font-family: var(--mono);
-    font-size: 1.15cqw;
-    color: var(--v-muted);
-    display: flex;
-    align-items: center;
-    padding-left: 1.4cqw;
-  }
-
-  /* Encabezado de la tienda */
-  .t-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 7cqw;
-    padding: 0 4cqw;
-    border-bottom: 1px solid var(--v-line);
-    background: var(--v-cream);
-  }
-
-  .t-logo { display: flex; align-items: center; gap: 1cqw; }
-  .t-logo svg { width: 3.4cqw; height: 3.4cqw; }
-  .t-logo b { font-family: var(--display); font-weight: 400; font-size: 2.1cqw; letter-spacing: 0.02em; }
-
-  .t-nav { display: flex; gap: 3cqw; font-size: 1.3cqw; font-weight: 600; color: var(--v-ink2); }
-
-  .t-acc { display: flex; align-items: center; gap: 1.6cqw; }
-
-  .t-buscar {
-    width: 16cqw;
-    height: 3.2cqw;
-    border-radius: 99px;
-    border: 1px solid var(--v-line);
-    background: var(--v-paper);
-    font-size: 1.1cqw;
-    color: var(--v-muted);
-    display: flex;
-    align-items: center;
-    padding-left: 1.4cqw;
-  }
-
-  .t-carrito {
-    height: 3.2cqw;
-    padding: 0 1.6cqw;
-    border-radius: 99px;
-    background: var(--v-ink);
-    color: var(--v-cream);
-    font-size: 1.2cqw;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 0.8cqw;
-  }
-
-  .t-carrito em {
-    font-style: normal;
-    background: var(--v-red);
-    color: #fff;
-    border-radius: 99px;
-    min-width: 2cqw;
-    height: 2cqw;
-    display: grid;
-    place-items: center;
-    font-size: 1.05cqw;
-  }
-
-  /* Portada */
-  .t-hero {
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 4cqw;
-    align-items: center;
-    padding: 5cqw 4cqw 4.5cqw;
-    background: var(--v-cream);
-  }
-
-  .t-hero .kicker {
-    font-family: var(--mono);
-    font-size: 1.1cqw;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--v-red);
-    margin: 0 0 1.4cqw;
-    max-width: none;
-  }
-
-  .t-hero h4 {
-    font-family: var(--display);
-    font-weight: 400;
-    font-size: 4.6cqw;
-    line-height: 1;
-    letter-spacing: -0.01em;
-    margin: 0;
-  }
-
-  .t-hero h4 span { color: var(--v-red); }
-
-  .t-hero .baj {
-    font-size: 1.55cqw;
-    line-height: 1.45;
-    color: var(--v-ink2);
-    margin: 1.8cqw 0 2.6cqw;
-    max-width: 40cqw;
-  }
-
-  .t-btns { display: flex; gap: 1.2cqw; }
-
-  .t-btn {
-    height: 4cqw;
-    padding: 0 2.2cqw;
-    border-radius: 99px;
-    font-size: 1.3cqw;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    border: 2px solid var(--v-ink);
-  }
-
-  .t-btn.rojo { background: var(--v-red); border-color: var(--v-red); color: #fff; }
-
-  .t-hero .ilus { aspect-ratio: 4 / 3; width: 100%; }
-  .t-hero .ilus svg { width: 100%; height: 100%; display: block; }
-
-  /* Beneficios */
-  .t-benef {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    border-top: 1px solid var(--v-line);
-    border-bottom: 1px solid var(--v-line);
-    background: var(--v-paper);
-  }
-
-  .t-benef div {
-    padding: 2cqw 2.4cqw;
-    display: flex;
-    align-items: center;
-    gap: 1.2cqw;
-    font-size: 1.25cqw;
-    font-weight: 700;
-  }
-
-  .t-benef div + div { border-left: 1px solid var(--v-line); }
-
-  .t-benef i {
-    width: 3.2cqw;
-    height: 3.2cqw;
-    border-radius: 50%;
-    background: var(--v-redsoft);
-    color: var(--v-red);
-    font-style: normal;
-    font-family: var(--mono);
-    font-size: 1.15cqw;
-    display: grid;
-    place-items: center;
-    flex: none;
-  }
-
-  /* Grilla de productos */
-  .t-prod { padding: 4cqw; }
-
-  .t-prod-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 2.4cqw;
-  }
-
-  .t-prod-head b { font-family: var(--display); font-weight: 400; font-size: 2.5cqw; }
-  .t-prod-head span { font-size: 1.2cqw; font-weight: 700; color: var(--v-red); }
-
-  .t-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2cqw; }
-
-  .t-card { border: 1px solid var(--v-line); border-radius: 1.2cqw; overflow: hidden; background: #fff; }
-  .t-card .img { aspect-ratio: 1 / 1; background: var(--v-cream); }
-  .t-card .img svg { width: 100%; height: 100%; display: block; }
-  .t-card .txt { padding: 1.4cqw 1.6cqw 1.8cqw; }
-  .t-card small { display: block; font-family: var(--mono); font-size: 0.95cqw; letter-spacing: 0.1em; text-transform: uppercase; color: var(--v-muted); }
-  .t-card b { display: block; font-size: 1.5cqw; margin: 0.5cqw 0 0.9cqw; }
-  .t-card .desde { font-size: 1.15cqw; color: var(--v-ink2); }
-  .t-card .desde strong { color: var(--v-ink); font-weight: 700; }
-
-  /* Teléfonos */
-  .telefonos {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1rem, 3vw, 2rem);
-    margin-top: 1.75rem;
-  }
-
-  /* El marco del teléfono se mide contra la figura; la pantalla, contra el teléfono. */
-  .telefonos figure { margin: 0; container-type: inline-size; }
-
-  @media (max-width: 40rem) {
-    .telefonos { grid-template-columns: minmax(0, 17rem); justify-content: center; }
-  }
-
-  .phone {
-    --v-cream: #F4ECDF;
-    --v-paper: #FBF7F0;
-    --v-ink: #1B1918;
-    --v-ink2: #4A443E;
-    --v-muted: #7A7268;
-    --v-line: #E2D7C6;
-    --v-red: #D9452B;
-    --v-redsoft: #F6D9CF;
-    --v-ok: #2F7A4A;
-    --v-oksoft: #DCEBDF;
-    container-type: inline-size;
-    aspect-ratio: 9 / 19;
-    border-radius: 13cqw;
-    padding: 3.2cqw;
-    background: #1B1918;
-    box-shadow: 0 20px 45px -22px rgba(27,25,24,0.55);
-  }
-
-  .phone .pantalla {
-    height: 100%;
-    border-radius: 10cqw;
-    overflow: hidden;
-    background: var(--v-paper);
-    color: var(--v-ink);
-    font-family: var(--body);
-    line-height: 1.3;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-  }
-
-  .p-status {
-    height: 10cqw;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.5cqw 8cqw 0;
-    font-size: 3.4cqw;
-    font-weight: 700;
-    background: var(--v-cream);
-    flex: none;
-  }
-
-  .p-status .isla { width: 26cqw; height: 6.6cqw; border-radius: 99px; background: #1B1918; }
-  .p-status .bat { width: 6.5cqw; height: 3.2cqw; border: 1.5px solid var(--v-ink); border-radius: 1cqw; position: relative; }
-  .p-status .bat::after { content: ""; position: absolute; inset: 0.6cqw; right: 1.6cqw; background: var(--v-ink); border-radius: 0.4cqw; }
-
-  .p-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 2cqw 5.5cqw 3.5cqw;
-    background: var(--v-cream);
-    border-bottom: 1px solid var(--v-line);
-    flex: none;
-  }
-
-  .p-top .t-logo svg { width: 7.5cqw; height: 7.5cqw; }
-  .p-top .t-logo b { font-size: 4.6cqw; }
-  .p-top .t-logo { gap: 2cqw; }
-
-  .p-bolsa {
-    height: 8cqw;
-    padding: 0 3cqw;
-    border-radius: 99px;
-    background: var(--v-ink);
-    color: var(--v-cream);
-    font-size: 3.4cqw;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 1.6cqw;
-  }
-
-  .p-bolsa em { font-style: normal; background: var(--v-red); color: #fff; border-radius: 99px; min-width: 5cqw; height: 5cqw; display: grid; place-items: center; font-size: 3cqw; }
-
-  .p-body { padding: 4.5cqw 5.5cqw; flex: 1; display: flex; flex-direction: column; gap: 3.6cqw; overflow: hidden; }
-
-  .p-miga { font-family: var(--mono); font-size: 2.7cqw; letter-spacing: 0.08em; text-transform: uppercase; color: var(--v-muted); }
-
-  .p-h { font-family: var(--display); font-weight: 400; font-size: 6.4cqw; line-height: 1.05; margin: 0; color: var(--v-ink); max-width: none; }
-
-  .p-img { aspect-ratio: 16 / 10; border-radius: 4cqw; overflow: hidden; background: var(--v-cream); flex: none; }
-  .p-img svg { width: 100%; height: 100%; display: block; }
-
-  .p-lbl { font-size: 3.1cqw; font-weight: 700; margin-bottom: 1.8cqw; display: flex; justify-content: space-between; }
-  .p-lbl span { font-weight: 500; color: var(--v-muted); }
-
-  .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqw; }
-
-  .chip {
-    height: 8.4cqw;
-    border-radius: 2.4cqw;
-    border: 1.5px solid var(--v-line);
-    background: #fff;
-    font-size: 3cqw;
-    font-weight: 600;
-    display: grid;
-    place-items: center;
-    color: var(--v-ink2);
-  }
-
-  .chip.on { border-color: var(--v-ink); background: var(--v-ink); color: var(--v-cream); }
-
-  .archivo {
-    border: 1.5px dashed var(--v-red);
-    background: #FFF7F3;
-    border-radius: 3cqw;
-    padding: 3cqw 3.4cqw;
-    display: flex;
-    align-items: center;
-    gap: 3cqw;
-    font-size: 3cqw;
-  }
-
-  .archivo .doc { width: 8cqw; height: 9.6cqw; border-radius: 1.4cqw; background: var(--v-red); color: #fff; font-family: var(--mono); font-size: 2.3cqw; font-weight: 600; display: grid; place-items: center; flex: none; }
-  .archivo b { display: block; font-size: 3.1cqw; }
-  .archivo span { color: var(--v-muted); font-size: 2.7cqw; }
-  .archivo .tilde { margin-left: auto; color: var(--v-ok); font-weight: 700; font-size: 3.8cqw; }
-
-  .p-pie {
-    margin-top: auto;
-    border-top: 1px solid var(--v-line);
-    padding: 3.6cqw 5.5cqw 5cqw;
-    background: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 3cqw;
-    flex: none;
-  }
-
-  .p-pie .tot small { display: block; font-size: 2.7cqw; color: var(--v-muted); }
-  .p-pie .tot b { font-family: var(--display); font-weight: 400; font-size: 5.2cqw; }
-
-  .p-cta {
-    height: 10.5cqw;
-    padding: 0 5cqw;
-    border-radius: 99px;
-    background: var(--v-red);
-    color: #fff;
-    font-size: 3.4cqw;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    white-space: nowrap;
-  }
-
-  .p-cta.full { width: 100%; justify-content: center; }
-
-  .item {
-    display: grid;
-    grid-template-columns: 13cqw 1fr auto;
-    gap: 3cqw;
-    align-items: center;
-    padding-bottom: 3.4cqw;
-    border-bottom: 1px solid var(--v-line);
-  }
-
-  .item .mini { width: 13cqw; height: 13cqw; border-radius: 2.6cqw; overflow: hidden; background: var(--v-cream); }
-  .item .mini svg { width: 100%; height: 100%; display: block; }
-  .item b { display: block; font-size: 3.3cqw; }
-  .item span { font-size: 2.7cqw; color: var(--v-muted); }
-  .item .pr { font-size: 3.1cqw; font-weight: 700; }
-
-  .opciones { display: grid; gap: 2cqw; }
-
-  .opcion {
-    display: flex;
-    align-items: center;
-    gap: 3cqw;
-    height: 11cqw;
-    padding: 0 3.4cqw;
-    border-radius: 2.8cqw;
-    border: 1.5px solid var(--v-line);
-    background: #fff;
-    font-size: 3.1cqw;
-    font-weight: 600;
-  }
-
-  .opcion i { width: 4.4cqw; height: 4.4cqw; border-radius: 50%; border: 1.5px solid var(--v-muted); flex: none; }
-  .opcion.on { border-color: var(--v-ink); }
-  .opcion.on i { border: 1.4cqw solid var(--v-red); }
-  .opcion span { margin-left: auto; font-weight: 500; color: var(--v-muted); font-size: 2.8cqw; }
-
-  .pedido-n {
-    background: var(--v-ink);
-    color: var(--v-cream);
-    border-radius: 4cqw;
-    padding: 4cqw 4.4cqw;
-  }
-
-  .pedido-n small { font-family: var(--mono); font-size: 2.6cqw; letter-spacing: 0.12em; text-transform: uppercase; color: #B9AE9F; display: block; }
-  .pedido-n b { font-family: var(--display); font-weight: 400; font-size: 6.4cqw; display: block; margin: 1cqw 0 1.4cqw; }
-  .pedido-n span { font-size: 2.9cqw; color: #D8CDBE; }
-
-  .linea { list-style: none; margin: 0; padding: 0; display: grid; }
-
-  .linea li {
-    display: grid;
-    grid-template-columns: 7cqw 1fr;
-    gap: 3cqw;
-    position: relative;
-    padding-bottom: 4.2cqw;
-  }
-
-  .linea li:last-child { padding-bottom: 0; }
-
-  .linea li::after {
-    content: "";
-    position: absolute;
-    left: 3.5cqw;
-    top: 7cqw;
-    bottom: 0;
-    width: 2px;
-    margin-left: -1px;
-    background: var(--v-line);
-  }
-
-  .linea li:last-child::after { display: none; }
-  .linea li.ok::after { background: var(--v-ok); }
-
-  .linea .pt {
-    width: 7cqw;
-    height: 7cqw;
-    border-radius: 50%;
-    border: 2px solid var(--v-line);
-    background: #fff;
-    display: grid;
-    place-items: center;
-    font-size: 3.2cqw;
-    font-weight: 700;
-    color: #fff;
-    position: relative;
-    z-index: 1;
-  }
-
-  .linea li.ok .pt { background: var(--v-ok); border-color: var(--v-ok); }
-  .linea li.ahora .pt { border-color: var(--v-red); }
-  .linea li.ahora .pt::after { content: ""; width: 3cqw; height: 3cqw; border-radius: 50%; background: var(--v-red); }
-
-  .linea b { display: block; font-size: 3.4cqw; padding-top: 0.8cqw; }
-  .linea span { font-size: 2.8cqw; color: var(--v-muted); }
-  .linea li.ahora b { color: var(--v-red); }
-
-  .wa {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 2cqw;
-    height: 10.5cqw;
-    border-radius: 99px;
-    border: 1.5px solid var(--v-ink);
-    font-size: 3.3cqw;
-    font-weight: 700;
-    margin-top: auto;
-  }
-
-  /* Panel de control */
-  .panel { display: grid; grid-template-columns: 19cqw 1fr; min-height: 44cqw; }
-
-  .panel aside {
-    background: var(--v-ink);
-    color: var(--v-cream);
-    padding: 3cqw 2.4cqw;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6cqw;
-  }
-
-  .panel aside .t-logo { margin-bottom: 2.6cqw; }
-  .panel aside .t-logo b { color: var(--v-cream); font-size: 1.9cqw; }
-  .panel aside .t-logo svg { width: 3cqw; height: 3cqw; }
-
-  .panel aside a {
-    color: #CFC4B5;
-    text-decoration: none;
-    font-size: 1.3cqw;
-    font-weight: 600;
-    height: 3.6cqw;
-    padding: 0 1.4cqw;
-    border-radius: 0.8cqw;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .panel aside a.on { background: rgba(244,236,223,0.12); color: #fff; }
-  .panel aside a em { font-style: normal; background: var(--v-red); color: #fff; border-radius: 99px; min-width: 2.2cqw; height: 2.2cqw; display: grid; place-items: center; font-size: 1.05cqw; padding: 0 0.6cqw; }
-
-  .panel .area { padding: 3cqw 3.4cqw; background: var(--v-paper); }
-
-  .area-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.4cqw; }
-  .area-head b { font-family: var(--display); font-weight: 400; font-size: 2.4cqw; }
-
-  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4cqw; margin-bottom: 2.4cqw; }
-
-  .kpi { background: #fff; border: 1px solid var(--v-line); border-radius: 1cqw; padding: 1.4cqw 1.6cqw; }
-  .kpi small { display: block; font-size: 1.05cqw; color: var(--v-muted); font-weight: 600; }
-  .kpi b { font-family: var(--display); font-weight: 400; font-size: 2.6cqw; display: block; margin-top: 0.4cqw; }
-
-  .tabla { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--v-line); border-radius: 1cqw; overflow: hidden; font-size: 1.2cqw; }
-  .tabla th { text-align: left; font-family: var(--mono); font-size: 0.95cqw; letter-spacing: 0.1em; text-transform: uppercase; color: var(--v-muted); font-weight: 600; padding: 1.2cqw 1.6cqw; border-bottom: 1px solid var(--v-line); background: #FBF7F0; }
-  .tabla td { padding: 1.2cqw 1.6cqw; border-bottom: 1px solid var(--v-line); color: var(--v-ink2); }
-  .tabla tr:last-child td { border-bottom: 0; }
-  .tabla td:first-child { font-family: var(--mono); color: var(--v-ink); }
-  .tabla td b { color: var(--v-ink); font-weight: 700; }
-
-  .estado { display: inline-flex; align-items: center; height: 2.2cqw; padding: 0 1cqw; border-radius: 99px; font-size: 1.02cqw; font-weight: 700; }
-  .estado.nuevo { background: var(--v-redsoft); color: #9E2E1A; }
-  .estado.prod { background: #F3E6C8; color: #7A5A12; }
-  .estado.listo { background: var(--v-oksoft, #DCEBDF); color: #24603A; }
-  .estado.arch { background: #E7E2DA; color: #5B544C; }
-
-  .intro-wide { max-width: calc(var(--wrap) - 3rem); margin-inline: auto; }
-
-  .nota-maq {
-    font-size: 0.875rem;
-    color: var(--muted);
-    max-width: 38rem;
-    margin-top: 1.25rem;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { animation: none !important; transition: none !important; }
-  }
-
-  /* ── Impresión / PDF ────────────────────────────────────────────── */
-
-  @page { margin: 14mm; }
-
-  @media print {
-    :root, :root[data-theme="dark"] {
-      --ground: #FFFFFF;
-      --surface: #FFFFFF;
-      --band: #1B1918;
-      --band-ink: #F4ECDF;
-      --band-faint: #A39A8E;
-      --ink: #1B1918;
-      --ink-2: #45403B;
-      --muted: #5E5850;
-      --faint: #9A9187;
-      --line: #D8CDBB;
-      --line-soft: #E6DDCF;
-      --accent: #B5361F;
-      --pop: #D9452B;
-      --ok: #2F7A4A;
-    }
-
-    body { font-size: 10.5pt; line-height: 1.68; }
-    .toggle { display: none; }
-    .band, .cierre, .ficha, .browser, .phone, .boton { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .band { padding-block: 1.75rem 1.5rem; }
-    .cierre { padding-block: 1.75rem; }
-    main { padding-block: 1.5rem 0.5rem; }
-    section { margin-bottom: 1.4rem; }
-    .vista, .telefonos figure, .plazos, .ficha, .pautas li, .lista li, .pasos li { break-inside: avoid; }
-    p, li, dt, dd, tr { break-inside: avoid; page-break-inside: avoid; }
-    h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
-    p, li { orphans: 2; widows: 2; }
-    .browser, .phone { box-shadow: none; }
-    a { text-decoration: none; }
-  }
-</style>
-
-<!-- Símbolos reutilizados en las maquetas -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <symbol id="avion" viewBox="0 0 32 32">
@@ -1103,8 +472,11 @@
       <path d="M8.5 16.6 23 9.5l-4.6 13.6-3.6-5.1z" fill="none" stroke="#D9452B" stroke-width="2.2" stroke-linejoin="round"/>
       <path d="M14.8 18 23 9.5" fill="none" stroke="#D9452B" stroke-width="2.2" stroke-linecap="round"/>
     </symbol>
-
-    <!-- Vinilo en vidriera -->
+    <symbol id="app-vefaro" viewBox="0 0 40 40">
+      <rect width="40" height="40" fill="#F4ECDF"/>
+      <circle cx="20" cy="20" r="12" fill="none" stroke="#D9452B" stroke-width="2.6"/>
+      <path d="M13.4 20.6 26 14.4l-4 11.8-3.1-4.4z" fill="none" stroke="#D9452B" stroke-width="2.2" stroke-linejoin="round"/>
+    </symbol>
     <symbol id="i-vinilo" viewBox="0 0 120 120">
       <rect width="120" height="120" fill="#F4ECDF"/>
       <rect x="18" y="20" width="84" height="84" rx="3" fill="#1B1918"/>
@@ -1114,8 +486,6 @@
       <path d="M49 59 70 49l-6.5 19.5-5-7.2z" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"/>
       <rect x="40" y="85" width="40" height="4" rx="2" fill="#1B1918"/>
     </symbol>
-
-    <!-- Cartel / lona -->
     <symbol id="i-cartel" viewBox="0 0 120 120">
       <rect width="120" height="120" fill="#EFE3D0"/>
       <rect x="31" y="70" width="5" height="34" fill="#1B1918"/>
@@ -1125,8 +495,6 @@
       <rect x="28" y="47" width="64" height="5" rx="2" fill="#F6D9CF"/>
       <rect x="28" y="56" width="38" height="5" rx="2" fill="#F6D9CF"/>
     </symbol>
-
-    <!-- Folletos -->
     <symbol id="i-folletos" viewBox="0 0 120 120">
       <rect width="120" height="120" fill="#F4ECDF"/>
       <g transform="rotate(-8 60 60)"><rect x="30" y="24" width="56" height="76" rx="2" fill="#E2D7C6"/></g>
@@ -1138,8 +506,6 @@
         <rect x="40" y="78" width="36" height="4" rx="2" fill="#C9BCA8"/>
       </g>
     </symbol>
-
-    <!-- Stickers -->
     <symbol id="i-stickers" viewBox="0 0 120 120">
       <rect width="120" height="120" fill="#EFE3D0"/>
       <circle cx="52" cy="56" r="28" fill="#FFFFFF"/>
@@ -1150,116 +516,93 @@
       <rect x="73" y="72" width="20" height="4" rx="2" fill="#FFFFFF"/>
       <rect x="73" y="80" width="13" height="4" rx="2" fill="#FFFFFF"/>
     </symbol>
-
-    <!-- Exhibidor de acrílico con QR -->
-    <symbol id="i-qr" viewBox="0 0 120 120">
-      <rect width="120" height="120" fill="#F4ECDF"/>
-      <path d="M38 98 50 22h20l12 76z" fill="#FFFFFF" stroke="#C9BCA8" stroke-width="2"/>
-      <rect x="49" y="40" width="22" height="22" fill="#1B1918"/>
-      <rect x="52" y="43" width="6" height="6" fill="#FFFFFF"/>
-      <rect x="62" y="43" width="6" height="6" fill="#FFFFFF"/>
-      <rect x="52" y="53" width="6" height="6" fill="#FFFFFF"/>
-      <rect x="62" y="53" width="3" height="3" fill="#FFFFFF"/>
-      <rect x="51" y="70" width="18" height="4" rx="2" fill="#D9452B"/>
-    </symbol>
   </defs>
 </svg>
 
-<button class="toggle" id="toggle" type="button" aria-label="Cambiar entre tema claro y oscuro">◐</button>
+<div class="field" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="grain"></div></div>
 
-<header class="band">
-  <div class="wrap">
-    <div class="marca"><svg aria-hidden="true"><use href="#avion"/></svg><span>VEFARO</span></div>
-    <p class="eyebrow">Propuesta · 28 de octubre de 2026</p>
-    <h1>Tu gráfica, abierta <span class="pop">las 24 horas</span></h1>
-    <p class="dek">
-      Una tienda online para Vefaro: tus clientes eligen el producto, lo
-      configuran, ven el precio, suben su archivo y hacen el pedido sin
-      esperar una respuesta por chat. Abajo, cómo se podría ver.
-    </p>
-
-    <dl class="partes">
-      <div class="parte">
-        <dt>Para</dt>
-        <dd>Vefaro</dd>
-      </div>
-      <div class="parte">
-        <dt>De</dt>
-        <dd>Lucas Benítez</dd>
-      </div>
-      <div class="parte">
-        <dt>Validez</dt>
-        <dd>15 días</dd>
-      </div>
-    </dl>
-  </div>
-</header>
-
-<main>
+<div class="page">
+  <nav class="nav glass" aria-label="Secciones">
+    <span class="brand" aria-label="Hako Studio">箱</span>
+    <a href="#preview">Vista previa</a>
+    <a href="#funciona">Cómo funciona</a>
+    <a href="#alcance">Alcance</a>
+    <a href="#plan">Plan</a>
+    <a href="#inversion">Inversión</a>
+    <a href="#pautas">Pautas</a>
+    <a href="#hablemos" class="cta">Hablemos</a>
+    <button class="theme" id="theme" type="button" aria-label="Cambiar entre tema claro y oscuro"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 0 0 14z" fill="currentColor"/></svg></button>
+  </nav>
 
   <div class="wrap">
-    <section>
-      <h2><span class="num">01 · Punto de partida</span>Mismo taller, nueva etapa</h2>
-      <p class="lead">
-        Vefaro ya tiene lo más difícil: trabajo real a la vista, una comunidad
-        que lo sigue y una marca nueva con mucha personalidad.
-      </p>
-      <p>
-        Hoy el camino de un cliente es Instagram, después WhatsApp y después
-        una cotización hecha a mano. El catálogo de merchandising vive en una
-        carpeta de Drive y la web que figura en el Linktree todavía lleva el
-        nombre anterior. Con el cambio a Vefaro es el mejor momento para que
-        la marca nueva tenga <strong>su propia casa en internet</strong>, y
-        que esa casa además venda.
-      </p>
+    <header class="hero">
+      <div class="hero-copy">
+        <span class="kicker glass soft h-in"><b>Propuesta</b>Tienda online para Vefaro · 28/10/2026</span>
+        <h1>
+          <span class="line"><span>Tu gráfica,</span></span>
+          <span class="line"><span><em>abierta</em></span></span>
+          <span class="line"><span>las 24 horas.</span></span>
+        </h1>
+        <p class="lead h-in">Una tienda online con la marca Vefaro. El cliente elige el producto, configura medida, material y cantidad, ve el precio al instante, sube su archivo y hace el pedido sin esperar una respuesta por chat. El taller lo recibe todo ordenado en un panel.</p>
+        <div class="hero-meta h-in">
+          <span class="pill glass soft">Precio al instante <small>sin cotizar a mano</small></span>
+          <span class="pill glass soft">Pago online <small>Mercado Pago</small></span>
+          <span class="pill glass soft">6 semanas <small>de punta a punta</small></span>
+        </div>
+        <div class="hero-cta h-in"><a class="btn" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12" rx="2.5"/><path d="M3 8.5h14M7 2.8v3.4M13 2.8v3.4"/></svg>Agendar una llamada</a><span>30 minutos por Google Meet</span></div>
+      </div>
+      <div class="lock glass" aria-label="Avisos de ejemplo en el celular del taller">
+        <div class="lock-time"><small>Miércoles 4 de noviembre</small><b>23:41</b></div>
+        <div class="notif glass soft n-in"><span class="appicon"><svg><use href="#app-vefaro"/></svg></span><div><div class="top"><b>Pedido nuevo · pagado</b><span>ahora</span></div><p><b>Lona 2 × 1 m</b> con ojales. Retira en el taller.</p></div></div>
+        <div class="notif glass soft n-in"><span class="appicon"><svg><use href="#app-vefaro"/></svg></span><div><div class="top"><b>Archivo cargado</b><span>hace 40 min</span></div><p><b>logo-local.pdf</b> para un vinilo de vidriera, listo para revisar.</p></div></div>
+        <div class="notif glass soft n-in"><span class="appicon"><svg><use href="#app-vefaro"/></svg></span><div><div class="top"><b>Pedido para cotizar</b><span>hace 2 h</span></div><p>Ploteo de una camioneta. Mandó fotos y medidas.</p></div></div>
+      </div>
+    </header>
+
+    <section id="hoy">
+      <div class="sec-head rv">
+        <p class="eyebrow">Hoy</p>
+        <h2>Cada pedido empieza <em>con una pregunta</em></h2>
+        <p class="lead">Vefaro ya tiene lo más difícil: trabajo real a la vista, una comunidad que lo sigue y una marca nueva. Lo que falta es que vender no dependa de contestar a mano cada mensaje.</p>
+      </div>
+      <div class="cards">
+        <div class="glass rv"><span class="ico">$</span><b>¿Cuánto sale?</b><p>Cada precio se calcula y se responde a mano, una y otra vez, por Instagram o WhatsApp.</p></div>
+        <div class="glass rv"><span class="ico">↔</span><b>Un ida y vuelta largo</b><p>Medidas, materiales y cantidades se acuerdan de a un mensaje, y a veces el cliente se enfría.</p></div>
+        <div class="glass rv"><span class="ico">PDF</span><b>Archivos por todos lados</b><p>Llegan por WhatsApp, por mail o por Drive, y hay que salir a buscarlos antes de imprimir.</p></div>
+        <div class="glass rv"><span class="ico">?</span><b>«¿Ya está?»</b><p>El cliente no sabe en qué etapa va su pedido, y preguntar le cuesta tiempo a los dos.</p></div>
+      </div>
     </section>
 
-    <section>
-      <h2><span class="num">02 · El problema</span>Cada pedido empieza con una pregunta</h2>
-      <p>En una gráfica casi nada tiene precio de góndola, y eso se nota en el día a día:</p>
-      <ul class="lista">
-        <li>«¿Cuánto sale un vinilo de 1 × 0,70?» se responde a mano, una y otra vez.</li>
-        <li>Medidas, materiales y cantidades se acuerdan en un ida y vuelta largo por chat.</li>
-        <li>Los archivos llegan por WhatsApp, por mail o por Drive, y hay que salir a buscarlos.</li>
-        <li>El cliente pregunta «¿ya está?» porque no sabe en qué etapa va su pedido.</li>
-        <li>Fuera de horario, quien quería encargar algo se va a otra gráfica.</li>
-      </ul>
-      <p>
-        Nada de eso se arregla contestando más rápido. Se arregla con
-        <strong>un lugar donde el cliente arme el pedido solo</strong>, con
-        el precio y el archivo incluidos, y donde el taller vea todo ordenado.
-      </p>
-    </section>
-  </div>
-
-  <div class="wide">
-    <section>
-      <div class="intro-wide">
-        <h2><span class="num">03 · Cómo se podría ver</span>La tienda de Vefaro</h2>
-        <p>
-          Una primera idea, armada con los colores y el avión de tu marca.
-          Es una maqueta: el diseño final lo definimos juntos y con tus fotos.
-        </p>
+    <section id="preview">
+      <div class="sec-head rv">
+        <p class="eyebrow">Cómo se vería</p>
+        <h2>La tienda de Vefaro, <em>en la compu y en el celular</em></h2>
+        <p class="lead">Una primera idea con los colores y el avión de tu marca. Es una maqueta: el diseño final lo definimos juntos y con tus fotos. Precios, clientes y pedidos son de ejemplo.</p>
       </div>
 
-      <figure class="vista">
-        <div class="browser" role="img" aria-label="Maqueta de la portada de la tienda Vefaro en computadora">
-          <div class="barra"><i></i><i></i><i></i><div class="url">vefaro.com.ar</div></div>
+      <div class="seg glass soft rv" id="seg-main" role="tablist" aria-label="Vista previa">
+        <span class="thumb" aria-hidden="true"></span>
+        <button type="button" role="tab" id="tab-tienda" aria-selected="true" aria-controls="vista-tienda" data-url="vefaro.com.ar">La tienda</button>
+        <button type="button" role="tab" id="tab-panel" aria-selected="false" aria-controls="vista-panel" data-url="vefaro.com.ar/panel">El panel del taller</button>
+      </div>
 
+      <div class="window glass rv">
+        <div class="win-bar"><div class="dots"><span></span><span></span><span></span></div><div class="url" id="win-url">vefaro.com.ar</div><span></span></div>
+
+        <div class="mock" id="vista-tienda" role="tabpanel" aria-labelledby="tab-tienda">
           <div class="t-head">
-            <div class="t-logo"><svg aria-hidden="true"><use href="#avion"/></svg><b>VEFARO</b></div>
+            <div class="v-logo"><svg aria-hidden="true"><use href="#avion"/></svg><b>VEFARO</b></div>
             <div class="t-nav"><span>Productos</span><span>Empresas</span><span>Instalación</span><span>Cómo comprar</span></div>
-            <div class="t-acc"><div class="t-buscar">Buscar vinilos, lonas…</div><div class="t-carrito">Mi pedido <em>2</em></div></div>
+            <div class="t-acc"><div class="t-buscar">Buscar vinilos, lonas…</div><div class="t-carrito">Mi pedido <em id="cart-n">2</em></div></div>
           </div>
-
           <div class="t-hero">
             <div>
-              <p class="kicker">Gráfica · Ciudad Evita · Envíos</p>
-              <h4>Gráfica para locales, marcas y <span>proyectos.</span></h4>
-              <p class="baj">Elegí el producto, configuralo y mirá el precio al instante. Lo producimos en el taller y te lo enviamos o lo retirás.</p>
+              <p class="t-kick">Gráfica · Ciudad Evita · Envíos</p>
+              <p class="t-h">Gráfica para locales, marcas y <span>proyectos.</span></p>
+              <p class="t-baj">Elegí el producto, configuralo y mirá el precio al instante. Lo producimos en el taller y te lo enviamos o lo retirás.</p>
               <div class="t-btns"><div class="t-btn rojo">Ver productos</div><div class="t-btn">Cotizar a medida</div></div>
             </div>
-            <div class="ilus">
+            <div class="t-ilus">
               <svg viewBox="0 0 400 300" aria-hidden="true">
                 <rect width="400" height="300" rx="14" fill="#EBDFCB"/>
                 <rect x="40" y="38" width="320" height="34" rx="4" fill="#1B1918"/>
@@ -1269,24 +612,23 @@
                 <rect x="208" y="84" width="140" height="176" fill="#DCE6E4"/>
                 <path d="M52 84h60l-60 90z" fill="#EEF3F2"/>
                 <path d="M208 84h60l-60 90z" fill="#EEF3F2"/>
-                <circle cx="122" cy="160" r="44" fill="#D9452B"/>
-                <path d="M98 162 145 140l-14.5 43.6-11.2-16z" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+                <g id="ilu-sello"><circle cx="122" cy="160" r="44" fill="#D9452B"/>
+                <path d="M98 162 145 140l-14.5 43.6-11.2-16z" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/></g>
+                <g id="ilu-txt">
                 <rect x="232" y="128" width="92" height="12" rx="3" fill="#1B1918"/>
                 <rect x="232" y="148" width="72" height="8" rx="3" fill="#D9452B"/>
                 <rect x="232" y="164" width="84" height="8" rx="3" fill="#8F877C"/>
-                <rect x="232" y="180" width="60" height="8" rx="3" fill="#8F877C"/>
+                <rect x="232" y="180" width="60" height="8" rx="3" fill="#8F877C"/></g>
                 <rect x="40" y="272" width="320" height="8" fill="#C9BCA8"/>
               </svg>
             </div>
           </div>
-
           <div class="t-benef">
             <div><i>$</i>Precio al instante</div>
             <div><i>↑</i>Subís tu archivo</div>
             <div><i>✓</i>Pagás online</div>
             <div><i>→</i>Seguís tu pedido</div>
           </div>
-
           <div class="t-prod">
             <div class="t-prod-head"><b>Lo más pedido</b><span>Ver todo →</span></div>
             <div class="t-grid">
@@ -1297,107 +639,24 @@
             </div>
           </div>
         </div>
-        <figcaption class="maqueta-titulo"><b>Portada.</b> Lo que hacés, a la vista y ordenado por producto. Precios de ejemplo.</figcaption>
-      </figure>
 
-      <div class="telefonos">
-        <figure>
-          <div class="phone" role="img" aria-label="Maqueta de la ficha de un producto en el celular">
-            <div class="pantalla">
-              <div class="p-status"><span>9:41</span><div class="isla"></div><div class="bat"></div></div>
-              <div class="p-top"><div class="t-logo"><svg aria-hidden="true"><use href="#avion"/></svg><b>VEFARO</b></div><div class="p-bolsa">Pedido <em>1</em></div></div>
-              <div class="p-body">
-                <div>
-                  <div class="p-miga">Vinilos · Vidrieras</div>
-                  <p class="p-h">Vinilo para vidriera</p>
-                </div>
-                <div class="p-img"><svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 10 120 100"><use href="#i-vinilo"/></svg></div>
-                <div>
-                  <div class="p-lbl">Medida <span>ancho × alto</span></div>
-                  <div class="chips"><div class="chip">50 × 70</div><div class="chip on">100 × 70</div><div class="chip">A medida</div></div>
-                </div>
-                <div>
-                  <div class="p-lbl">Terminación</div>
-                  <div class="chips"><div class="chip on">Mate</div><div class="chip">Brillante</div><div class="chip">Esmerilado</div></div>
-                </div>
-                <div class="archivo"><div class="doc">PDF</div><div><b>logo-local.pdf</b><span>Archivo listo para revisar</span></div><div class="tilde">✓</div></div>
-              </div>
-              <div class="p-pie"><div class="tot"><small>Total con instalación</small><b>$ 00.000</b></div><div class="p-cta">Agregar</div></div>
-            </div>
-          </div>
-          <figcaption class="maqueta-titulo"><b>Ficha.</b> Medida, terminación y archivo: el precio se calcula solo.</figcaption>
-        </figure>
-
-        <figure>
-          <div class="phone" role="img" aria-label="Maqueta del pedido y el pago en el celular">
-            <div class="pantalla">
-              <div class="p-status"><span>9:41</span><div class="isla"></div><div class="bat"></div></div>
-              <div class="p-top"><div class="t-logo"><svg aria-hidden="true"><use href="#avion"/></svg><b>VEFARO</b></div><div class="p-bolsa">Pedido <em>2</em></div></div>
-              <div class="p-body">
-                <p class="p-h">Tu pedido</p>
-                <div class="item"><div class="mini"><svg aria-hidden="true"><use href="#i-vinilo"/></svg></div><div><b>Vinilo para vidriera</b><span>100 × 70 · Mate</span></div><div class="pr">$ 00.000</div></div>
-                <div class="item"><div class="mini"><svg aria-hidden="true"><use href="#i-folletos"/></svg></div><div><b>Folletos A5</b><span>500 u. · Doble faz</span></div><div class="pr">$ 00.000</div></div>
-                <div>
-                  <div class="p-lbl">Entrega</div>
-                  <div class="opciones">
-                    <div class="opcion on"><i></i>Retiro en el taller<span>Ciudad Evita</span></div>
-                    <div class="opcion"><i></i>Envío a domicilio<span>A cotizar</span></div>
-                  </div>
-                </div>
-                <div>
-                  <div class="p-lbl">Pago</div>
-                  <div class="opciones">
-                    <div class="opcion on"><i></i>Mercado Pago<span>Tarjeta o saldo</span></div>
-                    <div class="opcion"><i></i>Transferencia</div>
-                  </div>
-                </div>
-              </div>
-              <div class="p-pie"><div class="tot"><small>Total</small><b>$ 00.000</b></div><div class="p-cta">Pagar</div></div>
-            </div>
-          </div>
-          <figcaption class="maqueta-titulo"><b>Pedido.</b> Retiro o envío, y pago online o por transferencia.</figcaption>
-        </figure>
-
-        <figure>
-          <div class="phone" role="img" aria-label="Maqueta del seguimiento de un pedido en el celular">
-            <div class="pantalla">
-              <div class="p-status"><span>9:41</span><div class="isla"></div><div class="bat"></div></div>
-              <div class="p-top"><div class="t-logo"><svg aria-hidden="true"><use href="#avion"/></svg><b>VEFARO</b></div><div class="p-bolsa">Pedido <em>0</em></div></div>
-              <div class="p-body">
-                <div class="pedido-n"><small>Pedido</small><b>N.º 0128</b><span>Vinilo para vidriera · Folletos A5</span></div>
-                <ul class="linea">
-                  <li class="ok"><div class="pt">✓</div><div><b>Recibido y pagado</b><span>Lunes 10:12</span></div></li>
-                  <li class="ok"><div class="pt">✓</div><div><b>Archivo aprobado</b><span>Lunes 15:40</span></div></li>
-                  <li class="ahora"><div class="pt"></div><div><b>En producción</b><span>Lo estamos imprimiendo</span></div></li>
-                  <li><div class="pt"></div><div><b>Listo para retirar</b><span>Te avisamos por WhatsApp</span></div></li>
-                </ul>
-                <div class="wa">¿Dudas? Escribinos por WhatsApp</div>
-              </div>
-            </div>
-          </div>
-          <figcaption class="maqueta-titulo"><b>Seguimiento.</b> El cliente ve en qué etapa está, sin preguntar.</figcaption>
-        </figure>
-      </div>
-
-      <figure class="vista" style="margin-top: clamp(2rem, 5vw, 3rem);">
-        <div class="browser" role="img" aria-label="Maqueta del panel de pedidos de Vefaro">
-          <div class="barra"><i></i><i></i><i></i><div class="url">vefaro.com.ar/panel</div></div>
+        <div class="mock" id="vista-panel" role="tabpanel" aria-labelledby="tab-panel" hidden>
           <div class="panel">
             <aside>
-              <div class="t-logo"><svg aria-hidden="true"><use href="#avion"/></svg><b>VEFARO</b></div>
-              <a class="on">Pedidos <em>3</em></a>
-              <a>Productos</a>
-              <a>Precios</a>
-              <a>Clientes</a>
-              <a>Portada</a>
+              <div class="v-logo"><svg aria-hidden="true"><use href="#avion"/></svg><b>VEFARO</b></div>
+              <span class="on">Pedidos <em>3</em></span>
+              <span>Productos</span>
+              <span>Precios</span>
+              <span>Clientes</span>
+              <span>Portada</span>
             </aside>
             <div class="area">
               <div class="area-head"><b>Pedidos</b><div class="t-carrito">+ Pedido manual</div></div>
               <div class="kpis">
-                <div class="kpi"><small>Nuevos</small><b>3</b></div>
-                <div class="kpi"><small>Revisar archivo</small><b>2</b></div>
-                <div class="kpi"><small>En producción</small><b>5</b></div>
-                <div class="kpi"><small>Listos</small><b>4</b></div>
+                <div class="kpi"><small>Nuevos</small><b class="cnt" data-to="3">3</b></div>
+                <div class="kpi"><small>Revisar archivo</small><b class="cnt" data-to="2">2</b></div>
+                <div class="kpi"><small>En producción</small><b class="cnt" data-to="5">5</b></div>
+                <div class="kpi"><small>Listos</small><b class="cnt" data-to="4">4</b></div>
               </div>
               <table class="tabla">
                 <thead><tr><th>N.º</th><th>Cliente</th><th>Producto</th><th>Entrega</th><th>Estado</th></tr></thead>
@@ -1406,158 +665,380 @@
                   <tr><td>0130</td><td><b>Estudio contable</b></td><td>Vinilo esmerilado</td><td>Instalación</td><td><span class="estado arch">Revisar archivo</span></td></tr>
                   <tr><td>0128</td><td><b>Local de ropa</b></td><td>Vinilo + folletos</td><td>Retiro</td><td><span class="estado prod">En producción</span></td></tr>
                   <tr><td>0125</td><td><b>Veterinaria</b></td><td>Exhibidor QR × 10</td><td>Retiro</td><td><span class="estado listo">Listo</span></td></tr>
+                  <tr><td>0124</td><td><b>Ferretería</b></td><td>Stickers × 500</td><td>Envío</td><td><span class="estado listo">Listo</span></td></tr>
                 </tbody>
               </table>
             </div>
           </div>
         </div>
-        <figcaption class="maqueta-titulo"><b>Panel.</b> Cada pedido con su archivo, su pago y su estado. Datos de ejemplo.</figcaption>
-      </figure>
-    </section>
-  </div>
+      </div>
+      <p class="demo-note">Tocá «El panel del taller» para ver lo que ve Vefaro del otro lado.</p>
 
-  <div class="wrap">
-    <section>
-      <h2><span class="num">04 · Cómo funciona</span>Un pedido, de punta a punta</h2>
-      <ol class="pasos">
-        <li><div><b>Elige y configura</b><span>Producto, medida, material, cantidad y si lleva instalación.</span></div></li>
-        <li><div><b>Ve el precio al instante</b><span>Sale de la tabla de precios que cargás vos en el panel: por metro cuadrado, por cantidad o por material.</span></div></li>
-        <li><div><b>Sube su archivo o pide el diseño</b><span>Si no tiene diseño, lo marca y lo suman al pedido.</span></div></li>
-        <li><div><b>Paga o coordina</b><span>Pago online con Mercado Pago o transferencia. Lo que es muy a medida sigue por WhatsApp, con el pedido ya armado.</span></div></li>
-        <li><div><b>Sigue su pedido</b><span>Ustedes cambian el estado en el panel y el cliente lo ve, con aviso por WhatsApp cuando está listo.</span></div></li>
+      <div class="phones">
+        <div class="phone-col rv">
+          <div class="phone glass" role="img" aria-label="Inicio de la tienda en el celular">
+            <div class="mock">
+              <div class="p-status"><span>9:41</span><div class="isla"></div><div class="bat"></div></div>
+              <div class="p-top"><div class="v-logo"><svg aria-hidden="true"><use href="#avion"/></svg><b>VEFARO</b></div><div class="p-bolsa">Pedido <em>0</em></div></div>
+              <div class="p-body">
+                <p class="p-miga">Gráfica · Ciudad Evita</p>
+                <p class="p-h xl">Gráfica para tu <span>local.</span></p>
+                <div class="p-search"><span id="busca">vinilo esmerilado</span><span class="caret"></span></div>
+                <div class="p-grid">
+                  <div class="p-tile"><svg aria-hidden="true"><use href="#i-vinilo"/></svg><b>Vinilos</b></div>
+                  <div class="p-tile"><svg aria-hidden="true"><use href="#i-cartel"/></svg><b>Lonas</b></div>
+                  <div class="p-tile"><svg aria-hidden="true"><use href="#i-folletos"/></svg><b>Imprenta</b></div>
+                  <div class="p-tile"><svg aria-hidden="true"><use href="#i-stickers"/></svg><b>Stickers</b></div>
+                </div>
+              </div>
+              <div class="p-tabs"><span class="on"><i></i>Inicio</span><span><i></i>Productos</span><span><i></i>Pedido</span><span><i></i>Cuenta</span></div>
+            </div>
+          </div>
+          <p><b>Inicio</b>Todo por categoría y un buscador, pensado para quien llega desde Instagram.</p>
+        </div>
+
+        <div class="phone-col rv">
+          <div class="phone glass" role="img" aria-label="Ficha de un producto en el celular">
+            <div class="mock">
+              <div class="p-status"><span>9:41</span><div class="isla"></div><div class="bat"></div></div>
+              <div class="p-top"><div class="v-logo"><svg aria-hidden="true"><use href="#avion"/></svg><b>VEFARO</b></div><div class="p-bolsa">Pedido <em>1</em></div></div>
+              <div class="p-body">
+                <div><p class="p-miga">Vinilos · Vidrieras</p><p class="p-h">Vinilo para vidriera</p></div>
+                <div class="p-img"><svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 10 120 100"><use href="#i-vinilo"/></svg></div>
+                <div><div class="p-lbl">Medida <span>ancho × alto</span></div><div class="chips" id="chips-medida"><div class="chip">50 × 70</div><div class="chip on">100 × 70</div><div class="chip">A medida</div></div></div>
+                <div><div class="p-lbl">Terminación</div><div class="chips" id="chips-term"><div class="chip on">Mate</div><div class="chip">Brillante</div><div class="chip">Esmerilado</div></div></div>
+                <div class="archivo"><div class="doc">PDF</div><div><b>logo-local.pdf</b><span>Listo para revisar</span></div><div class="tilde">✓</div><span class="carga"></span></div>
+              </div>
+              <div class="p-pie"><div class="tot"><small>Total con instalación</small><b>$ 00.000</b></div><div class="p-cta">Agregar</div></div>
+            </div>
+          </div>
+          <p><b>Ficha</b>Medida, terminación y archivo. El precio se calcula solo con tu tabla.</p>
+        </div>
+
+        <div class="phone-col rv">
+          <div class="phone glass" role="img" aria-label="Pedido y pago en el celular">
+            <div class="mock">
+              <div class="p-status"><span>9:41</span><div class="isla"></div><div class="bat"></div></div>
+              <div class="p-top"><div class="v-logo"><svg aria-hidden="true"><use href="#avion"/></svg><b>VEFARO</b></div><div class="p-bolsa">Pedido <em>2</em></div></div>
+              <div class="p-body">
+                <p class="p-h">Tu pedido</p>
+                <div class="item"><div class="mini"><svg aria-hidden="true"><use href="#i-vinilo"/></svg></div><div><b>Vinilo vidriera</b><span>100 × 70 · Mate</span></div><div class="pr">$ 00.000</div></div>
+                <div class="item"><div class="mini"><svg aria-hidden="true"><use href="#i-folletos"/></svg></div><div><b>Folletos A5</b><span>500 u. · Doble faz</span></div><div class="pr">$ 00.000</div></div>
+                <div><div class="p-lbl">Entrega</div><div class="opciones" id="op-entrega"><div class="opcion on"><i></i>Retiro en el taller</div><div class="opcion"><i></i>Envío<span>A cotizar</span></div></div></div>
+                <div><div class="p-lbl">Pago</div><div class="opciones" id="op-pago"><div class="opcion on"><i></i>Mercado Pago</div><div class="opcion"><i></i>Transferencia</div></div></div>
+              </div>
+              <div class="p-pie"><div class="tot"><small>Total</small><b>$ 00.000</b></div><div class="p-cta">Pagar</div></div>
+            </div>
+          </div>
+          <p><b>Pedido</b>Retiro o envío, y pago online o por transferencia.</p>
+        </div>
+
+        <div class="phone-col rv">
+          <div class="phone glass" role="img" aria-label="Seguimiento de un pedido en el celular">
+            <div class="mock">
+              <div class="p-status"><span>9:41</span><div class="isla"></div><div class="bat"></div></div>
+              <div class="p-top"><div class="v-logo"><svg aria-hidden="true"><use href="#avion"/></svg><b>VEFARO</b></div><div class="p-bolsa">Pedido <em>0</em></div></div>
+              <div class="p-body">
+                <div class="pedido-n"><small>Pedido</small><b>N.º 0128</b><span>Vinilo vidriera · Folletos A5</span></div>
+                <ul class="linea">
+                  <li class="ok"><div class="pt">✓</div><div><b>Recibido y pagado</b><span>Lunes 10:12</span></div></li>
+                  <li class="ok"><div class="pt">✓</div><div><b>Archivo aprobado</b><span>Lunes 15:40</span></div></li>
+                  <li class="ahora"><div class="pt"><span class="halo"></span></div><div><b>En producción</b><span>Lo estamos imprimiendo</span></div></li>
+                  <li><div class="pt"></div><div><b>Listo para retirar</b><span>Te avisamos por WhatsApp</span></div></li>
+                </ul>
+                <div class="wa">¿Dudas? Escribinos</div>
+              </div>
+            </div>
+          </div>
+          <p><b>Seguimiento</b>El cliente ve en qué etapa está su pedido, sin tener que preguntar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="funciona">
+      <div class="sec-head rv">
+        <p class="eyebrow">Cómo funciona</p>
+        <h2>Un pedido, <em>de punta a punta</em></h2>
+        <p class="lead">El precio sale de una tabla que cargan ustedes en el panel: por metro cuadrado, por cantidad o por material. Si cambia el costo del vinilo, se actualiza en un solo lugar.</p>
+      </div>
+      <div class="cards">
+        <div class="glass rv"><span class="step">Paso 1</span><b>Elige y configura</b><p>Producto, medida, material, cantidad e instalación. El precio aparece al instante.</p></div>
+        <div class="glass rv"><span class="step">Paso 2</span><b>Sube su archivo</b><p>O marca «necesito diseño» y lo suman al pedido. Todo queda guardado con el pedido.</p></div>
+        <div class="glass rv"><span class="step">Paso 3</span><b>Paga o coordina</b><p>Mercado Pago o transferencia. Lo muy a medida sigue por WhatsApp, con el pedido ya armado.</p></div>
+        <div class="glass rv"><span class="step">Paso 4</span><b>Sigue su pedido</b><p>Ustedes cambian el estado en el panel y el cliente recibe el aviso por WhatsApp.</p></div>
+      </div>
+    </section>
+
+    <section id="alcance">
+      <div class="sec-head rv">
+        <p class="eyebrow">Alcance</p>
+        <h2>Qué incluye <em>la tienda</em></h2>
+        <p class="lead">Tomamos como base el sistema que ya funciona en Fan Wheels, con catálogo y panel propio, y le sumamos lo que necesita una gráfica.</p>
+      </div>
+      <div class="scope">
+        <div class="glass rv"><span class="tag">Para el cliente</span><h3>La tienda</h3>
+          <ul>
+            <li>Diseño con la marca Vefaro, pensado primero para el celular.</li>
+            <li>Catálogo por categorías: vinilos, carteles y lonas, imprenta, stickers, exhibidores y merchandising.</li>
+            <li>Fichas configurables con precio calculado al momento.</li>
+            <li>Buscador y páginas de Empresas, Instalación, Cómo comprar y Contacto.</li>
+            <li>Botón «Cotizar a medida» que llega a WhatsApp con los datos cargados.</li>
+          </ul>
+        </div>
+        <div class="glass rv"><span class="tag">La venta</span><h3>Pedidos y pagos</h3>
+          <ul>
+            <li>Carrito con varios productos en un mismo pedido.</li>
+            <li>Subida de archivos dentro del pedido, con opción «necesito diseño».</li>
+            <li>Pago online con Mercado Pago y por transferencia.</li>
+            <li>Retiro en el taller de Ciudad Evita o envío.</li>
+            <li>Seguimiento del pedido con avisos por WhatsApp.</li>
+          </ul>
+        </div>
+        <div class="glass rv"><span class="tag">Para el taller</span><h3>El panel</h3>
+          <ul>
+            <li>Pedidos con su archivo, su pago y su estado.</li>
+            <li>Productos, fotos, opciones y categorías.</li>
+            <li>Tabla de precios por metro cuadrado, cantidad o material.</li>
+            <li>Clientes y su historial de pedidos.</li>
+            <li>Portada y banners que cambian ustedes, sin depender de nadie.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="notes">
+        <div class="rv"><b>No incluye facturación electrónica</b>La tienda no emite facturas ni se conecta con un sistema contable. Se puede sumar después como otro proyecto.</div>
+        <div class="rv"><b>El envío se cotiza aparte</b>No hay cálculo automático ni integración con correos. El cliente elige envío y el costo se coordina.</div>
+        <div class="rv"><b>Sin editor de diseño online</b>El cliente sube su archivo o pide el diseño. No arma la pieza dentro de la web.</div>
+      </div>
+    </section>
+
+    <section id="plan">
+      <div class="sec-head rv">
+        <p class="eyebrow">Plan de trabajo</p>
+        <h2>Seis semanas, <em>con demo cada viernes</em></h2>
+        <p class="lead">Las fechas exactas las fijamos al aceptar. Cada hito cierra con una demo de la tienda funcionando, para que la vean y la prueben.</p>
+      </div>
+      <div class="legend rv"><span><i class="lg-a"></i>Trabajo</span><span><i class="lg-b"></i>Tienda online</span></div>
+      <div class="gantt glass rv">
+        <div class="wk">Etapa</div><div class="wk">Sem. 1</div><div class="wk">Sem. 2</div><div class="wk">Sem. 3</div><div class="wk">Sem. 4</div><div class="wk">Sem. 5</div><div class="wk">Sem. 6</div>
+        <div class="lbl">Productos y diseño</div><div class="bar-row"><span class="gb" style="grid-column:1 / 3"></span></div>
+        <div class="lbl">Tienda y fichas</div><div class="bar-row"><span class="gb" style="grid-column:3 / 5"></span></div>
+        <div class="lbl">Pagos y panel</div><div class="bar-row"><span class="gb" style="grid-column:5 / 6"></span></div>
+        <div class="lbl">Carga y lanzamiento</div><div class="bar-row"><span class="gb fin" style="grid-column:6 / 7"></span></div>
+      </div>
+      <ol class="hitos">
+        <li class="hito glass rv"><div class="h-when"><span class="h-n">Hito 1</span><b>Semanas 1 y 2</b><small>Relevamiento y diseño</small></div><div class="h-what"><h3>Productos, precios y diseño</h3><p>Armamos juntos la lista de productos, medidas, materiales y la tabla de precios. Diseño de la tienda con la marca Vefaro, con dos rondas de revisión.</p></div><div class="h-pay"><b>2 sem.</b><small>Diseño aprobado</small></div></li>
+        <li class="hito glass rv"><div class="h-when"><span class="h-n">Hito 2</span><b>Semanas 3 y 4</b><small>La tienda</small></div><div class="h-what"><h3>Catálogo, fichas y carrito</h3><p>La tienda navegable con las fichas configurables, el precio al instante y la subida de archivos.</p></div><div class="h-pay"><b>2 sem.</b><small>Tienda de prueba</small></div></li>
+        <li class="hito glass rv"><div class="h-when"><span class="h-n">Hito 3</span><b>Semana 5</b><small>Pagos y panel</small></div><div class="h-what"><h3>Mercado Pago, pedidos y avisos</h3><p>Pago online, panel de pedidos con estados, seguimiento para el cliente y avisos por WhatsApp.</p></div><div class="h-pay"><b>1 sem.</b><small>Compra de prueba</small></div></li>
+        <li class="hito glass rv"><div class="h-when"><span class="h-n">Hito 4</span><b>Semana 6</b><small>Puesta online</small></div><div class="h-what"><h3>Carga, pruebas y lanzamiento</h3><p>Carga de productos, pruebas con pedidos reales, tu dominio y una capacitación grabada. El primer mes, acompañamiento cercano.</p></div><div class="h-pay"><b>1 sem.</b><small>Tienda online</small></div></li>
       </ol>
     </section>
 
-    <section>
-      <h2><span class="num">05 · Alcance</span>Qué incluye</h2>
-      <ul class="lista si">
-        <li>Tienda online con la marca Vefaro, pensada primero para el celular, porque tu tráfico viene de Instagram.</li>
-        <li>Catálogo por categorías: vinilos, carteles y lonas, imprenta, stickers, exhibidores, merchandising y lo que quieras sumar.</li>
-        <li>Fichas configurables: medida, material, terminación, cantidad e instalación, con precio calculado al momento.</li>
-        <li>Subida de archivos dentro del pedido, con opción «necesito diseño».</li>
-        <li>Carrito y pago online con Mercado Pago, más transferencia y retiro en el taller o envío.</li>
-        <li>Seguimiento del pedido para el cliente, con avisos por WhatsApp en cada cambio importante.</li>
-        <li>Botón «Cotizar a medida» para los trabajos especiales, que llega a WhatsApp con los datos ya cargados.</li>
-        <li>Panel privado: pedidos, archivos, estados, productos, tabla de precios, clientes y portada.</li>
-        <li>Páginas de Empresas, Instalación, Cómo comprar y Contacto, con dirección y horarios.</li>
-        <li>Carga inicial de productos, con las fotos, medidas y precios que nos pases.</li>
-        <li>Puesta online con tu dominio y una capacitación grabada para revisarla cuando quieran.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2><span class="num">06 · Límites</span>Qué no incluye</h2>
-      <p>Para que no haya sorpresas después:</p>
-      <ul class="lista no">
-        <li>Facturación electrónica automática ni conexión con un sistema contable.</li>
-        <li>Cálculo automático de envíos ni integración con correos: el envío se cotiza aparte.</li>
-        <li>Editor de diseño online para que el cliente arme su pieza en la web.</li>
-        <li>Costos de terceros: dominio propio y comisiones de Mercado Pago.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2><span class="num">07 · Mantenimiento</span>Para que siga funcionando y creciendo</h2>
-      <p>Después de la entrega, un abono mensual cubre:</p>
-      <ul class="lista si">
-        <li>Hosting, base de datos y almacenamiento de archivos funcionando.</li>
-        <li>Copias de seguridad diarias y actualizaciones de seguridad.</li>
-        <li>Soporte de lunes a viernes, por mensaje o videollamada.</li>
-        <li>Si algo se rompe, se arregla sin costo extra.</li>
-        <li>Mejoras chicas y ajustes del día a día: un producto nuevo, un cambio en la portada, una categoría más.</li>
-      </ul>
-      <p>
-        La idea es que la tienda <strong>no se quede como el día de la
-        entrega</strong>: se va ajustando con lo que muestran los pedidos.
-        Los datos son siempre de Vefaro y se pueden exportar cuando quieran.
-      </p>
-    </section>
-
-    <section>
-      <h2><span class="num">08 · Inversión</span>Los números</h2>
-      <div class="ficha">
-        <div class="renglon">
-          <span class="rotulo">Desarrollo</span>
-          <span class="que">Pago único, por hitos o en cuotas</span>
-          <span class="detalle">Depende de cuántos productos y opciones lleve la tienda. Lo cerramos después de la primera charla.</span>
+    <section id="inversion">
+      <div class="sec-head rv">
+        <p class="eyebrow">Inversión</p>
+        <h2>Un precio cerrado, <em>sin sorpresas</em></h2>
+        <p class="lead">Los números los cerramos después de la primera charla, cuando sepamos cuántos productos y opciones lleva la tienda. Lo que quede escrito es lo que se paga.</p>
+      </div>
+      <div class="plans">
+        <div class="plan glass rv"><span class="tag">Desarrollo</span><div class="price"><b>A definir</b><small>pago único</small></div><p>Por hitos o en cuotas, a elección al aceptar. Todo lo que se ve en esta propuesta, con la tienda y el panel.</p>
+          <ul>
+            <li>Diseño de la tienda con la marca Vefaro</li>
+            <li>Tienda, pagos, archivos y seguimiento</li>
+            <li>Panel de pedidos, productos y precios</li>
+            <li>Carga inicial, dominio y capacitación</li>
+          </ul>
         </div>
-        <div class="renglon">
-          <span class="rotulo">Mantenimiento</span>
-          <span class="que">Abono mensual</span>
-          <span class="detalle">Arranca después de la entrega y se puede dejar avisando con 30 días.</span>
+        <div class="plan glass rv"><span class="tag">Mantenimiento</span><div class="price"><b>A definir</b><small>por mes</small></div><p>Arranca después de la entrega y se puede dejar avisando con 30 días. Para que la tienda siga funcionando y creciendo.</p>
+          <ul>
+            <li>Hosting, base de datos y archivos funcionando</li>
+            <li>Copias de seguridad diarias y actualizaciones</li>
+            <li>Soporte de lunes a viernes y arreglos sin costo extra</li>
+            <li>Ajustes del día a día: productos, portada y categorías</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section>
-      <h2><span class="num">09 · Plazos</span>Cuánto lleva</h2>
-      <table class="plazos">
-        <thead><tr><th>Etapa</th><th>Tiempo estimado</th></tr></thead>
-        <tbody>
-          <tr><td>Relevamiento: productos, medidas, materiales y precios</td><td>3 días hábiles</td></tr>
-          <tr><td>Diseño de la tienda con la marca Vefaro</td><td>1 semana</td></tr>
-          <tr><td>Desarrollo: tienda, pagos, archivos y panel</td><td>3 semanas</td></tr>
-          <tr><td>Carga de productos, pruebas y puesta online</td><td>1 semana</td></tr>
-          <tr><td>Acompañamiento cercano después de la entrega</td><td>Primer mes</td></tr>
-        </tbody>
-      </table>
-      <p>Todos los viernes hay una demo con lo hecho en la semana, para que lo vean y lo prueben.</p>
+    <section id="pautas">
+      <div class="sec-head rv">
+        <p class="eyebrow">Pautas de trabajo</p>
+        <h2>Cómo <em>trabajamos</em></h2>
+      </div>
+      <div class="pautas">
+        <div class="glass rv"><small>Comunicación</small><b>Un grupo de WhatsApp</b><p>Con los referentes de Vefaro. Respondemos dentro de las 24 h hábiles.</p></div>
+        <div class="glass rv"><small>Avance</small><b>Demo todos los viernes</b><p>Un link a la tienda de prueba para ver y probar lo hecho en la semana.</p></div>
+        <div class="glass rv"><small>Revisiones</small><b>Dos rondas por hito</b><p>Incluidas en el precio. Los pedidos se juntan en una lista y se resuelven juntos.</p></div>
+        <div class="glass rv"><small>Aprobaciones</small><b>3 días hábiles por hito</b><p>Sin comentarios en ese plazo, el hito se da por aprobado.</p></div>
+        <div class="glass rv"><small>Cambios</small><b>Se cotizan antes</b><p>Lo que no está en la propuesta se presupuesta aparte y se hace solo con el visto bueno de Vefaro.</p></div>
+        <div class="glass rv"><small>Fechas</small><b>Dependen de los datos</b><p>Si la información, las fotos o las respuestas llegan tarde, las fechas se corren lo mismo.</p></div>
+        <div class="glass rv"><small>Datos</small><b>Son de Vefaro</b><p>Se pueden exportar en cualquier momento, con acceso restringido y copia diaria.</p></div>
+        <div class="glass rv"><small>No incluye</small><b>Costos de terceros</b><p>Dominio propio y comisiones de Mercado Pago. Los servicios del proyecto van en el mantenimiento.</p></div>
+        <div class="glass rv"><small>Validez</small><b>Hasta el 12 de noviembre</b><p>Después de esa fecha, revisamos el alcance y las fechas de arranque.</p></div>
+      </div>
     </section>
 
-    <section>
-      <h2><span class="num">10 · Pautas de trabajo</span>El día a día</h2>
-      <ul class="pautas">
-        <li><b>Comunicación</b>Un grupo de WhatsApp con los referentes de Vefaro. Respondemos dentro de las 24 h hábiles.</li>
-        <li><b>Avance</b>Demo todos los viernes: un link a la versión de prueba para ver y probar lo hecho en la semana.</li>
-        <li><b>Revisiones</b>Dos rondas por hito, incluidas. Los pedidos se juntan en una lista y se resuelven juntos.</li>
-        <li><b>Aprobaciones</b>3 días hábiles para aprobar cada hito. Sin comentarios en ese plazo, el hito se da por aprobado.</li>
-        <li><b>Cambios</b>Se cotizan antes: lo que no está en la propuesta se presupuesta aparte y se hace solo con el visto bueno de Vefaro.</li>
-        <li><b>Fechas</b>Dependen de los datos: si la información o las respuestas llegan tarde, las fechas se corren lo mismo.</li>
-        <li><b>Datos</b>Son de Vefaro: se pueden exportar en cualquier momento, con acceso restringido y copia diaria.</li>
-        <li><b>No incluye</b>Costos de terceros, como el dominio propio o las comisiones de Mercado Pago.</li>
-        <li><b>Validez</b>Hasta el 12 de noviembre de 2026.</li>
-      </ul>
+    <section id="necesita">
+      <div class="sec-head rv">
+        <p class="eyebrow">De parte de Vefaro</p>
+        <h2>Lo que hace falta <em>para arrancar</em></h2>
+      </div>
+      <div class="cards">
+        <div class="glass rv"><span class="ico">XLS</span><b>Lista de productos</b><p>Qué venden, con medidas, materiales y terminaciones de cada uno.</p></div>
+        <div class="glass rv"><span class="ico">$</span><b>Cómo arman el precio</b><p>Por metro cuadrado, por cantidad o por material, para armar la tabla.</p></div>
+        <div class="glass rv"><span class="ico">JPG</span><b>Fotos de trabajos</b><p>Las de Instagram sirven: vidrieras, lonas, folletos y exhibidores.</p></div>
+        <div class="glass rv"><span class="ico">@</span><b>Dominio y Mercado Pago</b><p>El dominio para la tienda y la cuenta de Mercado Pago donde cobrar.</p></div>
+      </div>
     </section>
-  </div>
 
-  <div class="cierre">
-    <div class="wrap">
-      <h2>Próximo paso</h2>
-      <p>
-        Si te gusta la idea, charlemos 30 minutos para ver qué productos
-        querés vender online, cómo armás tus precios y qué es lo que más te
-        frena hoy. Con eso cierro los números y las fechas.
-      </p>
-      <p>
-        Si hay algo del alcance que querés cambiar —sacar una parte, sumar
-        otra— decime y lo reajusto <strong>antes de que definas nada</strong>.
-      </p>
-      <div class="botones">
-        <a class="boton lleno" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener">Agendar una charla</a>
-        <a class="boton borde" href="https://wa.me/5491152400334?text=Hola%20Lucas%2C%20vi%20la%20propuesta%20de%20la%20tienda%20online%20de%20Vefaro." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    <section id="hablemos" class="talk-sec">
+      <div class="talk glass rv">
+        <span class="talk-ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="15" height="14" rx="3.5"/><path d="m18 12 7-4v12l-7-4z" stroke-linejoin="round"/></svg></span>
+        <div class="talk-txt"><small>¿Te gusta la idea?</small><b>Hablemos 30 minutos por Google Meet</b><p>Vemos qué productos querés vender online y cómo armás tus precios. Con eso cierro los números y las fechas.</p></div>
+        <div class="talk-btns">
+          <a class="btn" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener">Agendar una llamada</a>
+          <a class="btn ghost" href="https://wa.me/5491152400334?text=Hola%20Lucas%2C%20vi%20la%20propuesta%20de%20la%20tienda%20online%20de%20Vefaro." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        </div>
       </div>
-      <div class="firma">
-        <span class="nombre">Lucas Benítez</span>
-        <span class="datos">WhatsApp <a href="https://wa.me/5491152400334">11 5240-0334</a></span>
-      </div>
-    </div>
+    </section>
+
+    <footer>
+      <span>Tienda online Vefaro · octubre de 2026 · Una propuesta de Hako Studio</span>
+      <a class="foot-cal" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener">Agendar una llamada · 30 min por Meet</a>
+      <span class="hako">Desarrollado por <a href="https://instagram.com/hako.std">箱.</a></span>
+    </footer>
   </div>
+</div>
 
-</main>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
-  (function () {
-    var raiz = document.documentElement;
-    var boton = document.getElementById("toggle");
-    boton.addEventListener("click", function () {
-      var oscuroAhora = raiz.getAttribute("data-theme") === "dark" ||
-        (!raiz.hasAttribute("data-theme") &&
-          window.matchMedia("(prefers-color-scheme: dark)").matches);
-      var siguiente = oscuroAhora ? "light" : "dark";
-      raiz.setAttribute("data-theme", siguiente);
-      try { localStorage.setItem("propuesta-tema", siguiente); } catch (e) {}
+(function(){
+  var raiz = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var G = window.gsap;
+  var anim = !!G && !reduce;
+
+  /* Tema claro / oscuro */
+  document.getElementById('theme').addEventListener('click', function(){
+    var oscuro = raiz.getAttribute('data-theme') === 'dark' ||
+      (!raiz.hasAttribute('data-theme') && !window.matchMedia('(prefers-color-scheme: light)').matches);
+    var sig = oscuro ? 'light' : 'dark';
+    raiz.setAttribute('data-theme', sig);
+    try { localStorage.setItem('propuesta-tema', sig); } catch (e) {}
+  });
+
+  function count(el){
+    if(!anim) return;
+    var to = parseFloat(el.dataset.to), o = {v:0};
+    G.to(o,{v:to,duration:1.1,ease:'power3.out',onUpdate:function(){ el.textContent = Math.round(o.v); }});
+  }
+
+  /* Control segmentado: tienda / panel */
+  var seg = document.getElementById('seg-main');
+  var thumb = seg.querySelector('.thumb'), btns = seg.querySelectorAll('button');
+  var url = document.getElementById('win-url');
+  function place(b){ thumb.style.width = b.offsetWidth+'px'; thumb.style.transform = 'translateX('+(b.offsetLeft-4)+'px)'; }
+  function current(){ return seg.querySelector('[aria-selected="true"]'); }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(o){
+        var on = o === b;
+        o.setAttribute('aria-selected', on ? 'true' : 'false');
+        document.getElementById(o.getAttribute('aria-controls')).hidden = !on;
+      });
+      url.textContent = b.dataset.url;
+      place(b);
+      if(anim){
+        var p = document.getElementById(b.getAttribute('aria-controls'));
+        if(p.id === 'vista-panel'){
+          G.fromTo(p.querySelectorAll('.kpi, .tabla tr'),{y:14,opacity:0},{y:0,opacity:1,duration:.5,stagger:.05,ease:'power2.out'});
+          p.querySelectorAll('.cnt').forEach(count);
+        } else {
+          G.fromTo(p.querySelectorAll('.t-hero > div, .t-card'),{y:18,opacity:0},{y:0,opacity:1,duration:.6,stagger:.06,ease:'power3.out'});
+        }
+      }
     });
-  })();
+  });
+  place(current());
+  window.addEventListener('resize', function(){ place(current()); });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ place(current()); });
+
+  if(!anim) return;
+  if(window.ScrollTrigger) G.registerPlugin(ScrollTrigger);
+
+  /* Luz ambiente */
+  G.to('.b1',{x:'8vw',y:'6vh',duration:18,ease:'sine.inOut',yoyo:true,repeat:-1});
+  G.to('.b2',{x:'-10vw',y:'-8vh',duration:22,ease:'sine.inOut',yoyo:true,repeat:-1});
+  G.to('.b3',{x:'6vw',y:'-6vh',duration:20,ease:'sine.inOut',yoyo:true,repeat:-1});
+  G.to('.b4',{x:'-5vw',y:'5vh',scale:1.2,duration:14,ease:'sine.inOut',yoyo:true,repeat:-1});
+
+  /* Entrada de la portada */
+  var tl = G.timeline({defaults:{ease:'power4.out'}});
+  tl.from('.nav',{y:-30,opacity:0,duration:.9})
+    .from('.hero h1 .line > span',{yPercent:110,duration:1.1,stagger:.1},'-=.6')
+    .from('.h-in',{y:20,opacity:0,duration:.8,stagger:.08},'-=.85')
+    .from('.lock',{y:40,opacity:0,scale:.96,duration:1.1},'-=1')
+    .from('.n-in',{y:-26,opacity:0,scale:.94,duration:.8,stagger:.14,ease:'back.out(1.6)'},'-=.6');
+
+  /* Maquetas vivas */
+  // Ilustración de la vidriera: el vinilo se "pega" y el texto entra.
+  G.from('#ilu-sello',{scale:0,transformOrigin:'122px 160px',duration:1,ease:'back.out(1.8)',delay:.2,scrollTrigger:{trigger:'#vista-tienda',start:'top 80%',once:true}});
+  G.from('#ilu-txt rect',{scaleX:0,transformOrigin:'left center',duration:.7,stagger:.1,ease:'power3.out',delay:.5,scrollTrigger:{trigger:'#vista-tienda',start:'top 80%',once:true}});
+  G.from('#vista-tienda .t-card',{y:24,opacity:0,duration:.7,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:'#vista-tienda .t-grid',start:'top 90%',once:true}});
+
+  // Carrito que suma un producto cada tanto.
+  var cart = document.getElementById('cart-n'), n = 2;
+  G.timeline({repeat:-1,repeatDelay:3.2,delay:4})
+    .to(cart,{scale:1.5,duration:.18,ease:'power2.out',onComplete:function(){ n = n >= 4 ? 1 : n+1; cart.textContent = n; }})
+    .to(cart,{scale:1,duration:.5,ease:'elastic.out(1,.4)'});
+
+  // Buscador que se escribe solo.
+  var busca = document.getElementById('busca'), palabras = ['vinilo esmerilado','lona con ojales','stickers redondos','folletos A5'], k = 0;
+  function escribir(){
+    var w = palabras[k % palabras.length], o = {i:0}; k++;
+    G.timeline({onComplete:function(){ G.delayedCall(1.6, escribir); }})
+      .to(o,{i:w.length,duration:w.length*.07,ease:'none',onUpdate:function(){ busca.textContent = w.slice(0,Math.round(o.i)); }})
+      .to(o,{i:0,duration:.5,ease:'none',delay:1.2,onUpdate:function(){ busca.textContent = w.slice(0,Math.round(o.i)); }});
+  }
+  busca.textContent = '';
+  escribir();
+  G.to('.p-search .caret',{opacity:0,duration:.5,repeat:-1,yoyo:true,ease:'steps(1)'});
+
+  // Chips que cambian solos, como si alguien configurara el producto.
+  function ciclar(id, cada){
+    var chips = document.querySelectorAll('#'+id+' .chip, #'+id+' .opcion'), i = 0;
+    chips.forEach(function(c,j){ if(c.classList.contains('on')) i = j; });
+    setInterval(function(){
+      chips[i].classList.remove('on'); i = (i+1) % chips.length; chips[i].classList.add('on');
+    }, cada);
+  }
+  ciclar('chips-medida', 2400);
+  ciclar('chips-term', 3100);
+  ciclar('op-entrega', 3700);
+  ciclar('op-pago', 4300);
+
+  // El archivo que se sube.
+  G.timeline({repeat:-1,repeatDelay:2.4})
+    .fromTo('.archivo .carga',{scaleX:0,opacity:1},{scaleX:1,duration:1.6,ease:'power2.inOut'})
+    .fromTo('.archivo .tilde',{scale:0},{scale:1,duration:.5,ease:'back.out(2.4)'},'-=.1')
+    .to('.archivo .carga',{opacity:0,duration:.3});
+
+  // La etapa actual del pedido late.
+  G.fromTo('.linea .halo',{scale:1,opacity:.8},{scale:1.9,opacity:0,duration:1.6,repeat:-1,ease:'power1.out'});
+
+  if(!window.ScrollTrigger) return;
+
+  /* Aparición al bajar */
+  var fold = window.innerHeight*0.92;
+  document.querySelectorAll('.rv').forEach(function(el){
+    if(el.getBoundingClientRect().top > fold) G.set(el,{y:34,opacity:0});
+  });
+  ScrollTrigger.batch('.rv',{
+    start:'top 92%', once:true,
+    onEnter:function(b){ G.to(b,{y:0,opacity:1,duration:.9,stagger:.07,ease:'power3.out',overwrite:true}); }
+  });
+  G.from('.gantt .gb',{scaleX:0,duration:.9,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.gantt',start:'top 82%',once:true}});
+})();
 </script>
 </body>
 </html>
