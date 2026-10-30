@@ -8,7 +8,7 @@ og = sys.argv[1] if len(sys.argv) > 1 else "og-v1"
 # common.css: base y componentes compartidos con flota-weber
 css = "\n".join((src / f).read_text() for f in ("tokens.css", "common.css", "style.css", "extra.css"))
 
-URL = "https://propuestas.frontbeard.xyz/catalogo-quimico/"
+URL = "https://propuestas.hakostudio.com.ar/catalogo-quimico/"
 desc = "Estimación de Hako Studio: catálogo digital para la industria química, con fichas técnicas, filtros y solicitud de cotización."
 icon = ("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E"
         "%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%230b2547%22/%3E"
