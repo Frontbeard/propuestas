@@ -7,6 +7,7 @@ Propuestas comerciales, una carpeta por cliente. Sitio estático, sin build.
 - `8bit-wheels/` — Catálogo 8 bits con panel para 8bit Wheels (Santiago Meza), octubre 2026. `src/body.html` es la fuente; `index.html` se arma con el `<head>` de metadatos.
 - `vefaro/` — Tienda online para Vefaro (gráfica de Ciudad Evita), octubre 2026. Estilo Weber (vidrio, GSAP), sin precios, con maquetas animadas.
 - `by-hornet/` — Tienda online y mantenimiento para ByHornet (Gian), sin precio, con maquetas. Octubre 2026. Misma estructura: `src/body.html` es la fuente.
+- `catalogo-quimico/` — Estimación de catálogo digital para una empresa química de Ciudad de México, octubre 2026. Republicada el 30/10 desde la rama `archivo/catalogo-quimico`.
 
 Se sirve en propuestas.frontbeard.xyz y en propuestas.hakostudio.com.ar.
 
@@ -16,5 +17,4 @@ lleva `noindex`, así que un cliente no llega a la de otro.
 Archivadas (fuera de línea, código guardado):
 
 - App Fan Wheels — rama `archivo/fan-wheels-app`. Para volver a publicarla: `git checkout archivo/fan-wheels-app -- fan-wheels-app` y subir a master.
-- Catálogo químico (México) — rama `archivo/catalogo-quimico`. Para volver a publicarla: `git checkout archivo/catalogo-quimico -- catalogo-quimico` y subir a master.
 - Apart Matute — rama `archivo/apart-matute`. Para volver a publicarla: `git checkout archivo/apart-matute -- apart-matute` y subir a master.
