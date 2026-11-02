@@ -404,7 +404,14 @@ h3{font-size:1.35rem;letter-spacing:-.03em;line-height:1.15}
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .plan{padding:28px;border-radius:28px;display:grid;gap:14px;align-content:start}
 .plan .tag{font-size:.78rem;font-weight:600;color:var(--accent-text)}
-.plan .price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.plan-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.plan .seg.sm{padding:3px}
+.seg.sm button{padding:7px 14px;font-size:.82rem}
+.seg.sm .thumb{top:3px;bottom:3px;left:3px}
+.plan .price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-height:2.8rem}
+.plan .save{font-size:.74rem;font-weight:700;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:4px 10px;align-self:center}
+.plan .pnote{color:var(--muted);font-size:.95rem;line-height:1.55;min-height:3.1em}
+.pay-note{margin-top:16px;font-size:.88rem;color:var(--faint);line-height:1.55;max-width:80ch}
 .plan .price b{font-size:2.6rem;font-weight:800;letter-spacing:-.05em;line-height:1}
 .plan .price small{color:var(--muted);font-size:.9rem}
 .plan > p{color:var(--muted);font-size:.95rem;line-height:1.55}
@@ -815,10 +822,17 @@ footer .hako a{color:var(--fg);font-weight:800;font-family:"Noto Sans JP",sans-s
       <div class="sec-head rv">
         <p class="eyebrow">Inversión</p>
         <h2>Un precio cerrado, <em>sin sorpresas</em></h2>
-        <p class="lead">Los números los cerramos después de la primera charla, cuando sepamos cuántos productos y opciones lleva la tienda. Lo que quede escrito es lo que se paga.</p>
+        <p class="lead">Todo lo que se ve en esta propuesta, por un precio cerrado en pesos. La forma de pago y el plan de mantenimiento se eligen al aceptar.</p>
       </div>
       <div class="plans">
-        <div class="plan glass rv"><span class="tag">Desarrollo</span><div class="price"><b>A definir</b><small>pago único</small></div><p>Por hitos o en cuotas, a elección al aceptar. Todo lo que se ve en esta propuesta, con la tienda y el panel.</p>
+        <div class="plan glass rv">
+          <div class="plan-top"><span class="tag">Desarrollo</span>
+            <div class="seg sm glass soft" data-group="dev" role="tablist" aria-label="Forma de pago del desarrollo"><span class="thumb" aria-hidden="true"></span><button type="button" role="tab" aria-selected="true" data-k="unico">Pago único</button><button type="button" role="tab" aria-selected="false" data-k="cuotas">En 2 cuotas</button></div>
+          </div>
+          <div class="price" data-show="dev" data-k="unico"><b>$&nbsp;300.000</b><small>pago único</small></div>
+          <div class="price" data-show="dev" data-k="cuotas" hidden><b>2 × $&nbsp;175.000</b><small>$&nbsp;350.000 en total</small></div>
+          <p class="pnote" data-show="dev" data-k="unico">Se paga una sola vez, al aceptar la propuesta. Es la opción más conveniente.</p>
+          <p class="pnote" data-show="dev" data-k="cuotas" hidden>La primera cuota al aceptar y la segunda contra la entrega de la tienda online.</p>
           <ul>
             <li>Diseño y desarrollo a medida, con la marca Vefaro</li>
             <li>Tienda, pagos, archivos y seguimiento</li>
@@ -826,7 +840,14 @@ footer .hako a{color:var(--fg);font-weight:800;font-family:"Noto Sans JP",sans-s
             <li>Carga inicial, dominio y capacitación</li>
           </ul>
         </div>
-        <div class="plan glass rv"><span class="tag">Mantenimiento</span><div class="price"><b>A definir</b><small>por mes</small></div><p>Arranca después de la entrega y se puede dejar avisando con 30 días. Para que la tienda siga funcionando y creciendo.</p>
+        <div class="plan glass rv">
+          <div class="plan-top"><span class="tag">Mantenimiento</span>
+            <div class="seg sm glass soft" data-group="mant" role="tablist" aria-label="Plan de mantenimiento"><span class="thumb" aria-hidden="true"></span><button type="button" role="tab" aria-selected="true" data-k="anual">Anual</button><button type="button" role="tab" aria-selected="false" data-k="mensual">Mensual</button></div>
+          </div>
+          <div class="price" data-show="mant" data-k="anual"><b>$&nbsp;400.000</b><small>por año</small><span class="save">2 meses de regalo</span></div>
+          <div class="price" data-show="mant" data-k="mensual" hidden><b>$&nbsp;40.000</b><small>por mes</small></div>
+          <p class="pnote" data-show="mant" data-k="anual">Un solo pago por 12 meses: queda en $&nbsp;33.333 por mes. Arranca con la entrega.</p>
+          <p class="pnote" data-show="mant" data-k="mensual" hidden>Se paga del 1 al 10 de cada mes y se puede dejar avisando con 30 días.</p>
           <ul>
             <li>Hosting, base de datos y archivos funcionando</li>
             <li>Copias de seguridad diarias y actualizaciones</li>
@@ -835,6 +856,7 @@ footer .hako a{color:var(--fg);font-weight:800;font-family:"Noto Sans JP",sans-s
           </ul>
         </div>
       </div>
+      <p class="pay-note rv">Precios en pesos argentinos. Se puede pagar en efectivo, por transferencia o en USDT. No incluyen el dominio propio ni las comisiones de Mercado Pago.</p>
     </section>
 
     <section id="pautas">
@@ -851,7 +873,7 @@ footer .hako a{color:var(--fg);font-weight:800;font-family:"Noto Sans JP",sans-s
         <div class="glass rv"><small>Fechas</small><b>Dependen de los datos</b><p>Si la información, las fotos o las respuestas llegan tarde, las fechas se corren lo mismo.</p></div>
         <div class="glass rv"><small>Datos</small><b>Son de Vefaro</b><p>Se pueden exportar en cualquier momento, con acceso restringido y copia diaria.</p></div>
         <div class="glass rv"><small>No incluye</small><b>Costos de terceros</b><p>Dominio propio y comisiones de Mercado Pago. Los servicios del proyecto van en el mantenimiento.</p></div>
-        <div class="glass rv"><small>Validez</small><b>Hasta el 12 de noviembre</b><p>Después de esa fecha, revisamos el alcance y las fechas de arranque.</p></div>
+        <div class="glass rv"><small>Validez</small><b>Hasta el 16 de noviembre</b><p>El precio se mantiene si se acepta hasta esa fecha. Después, revisamos alcance y fechas.</p></div>
       </div>
     </section>
 
@@ -942,6 +964,27 @@ footer .hako a{color:var(--fg);font-weight:800;font-family:"Noto Sans JP",sans-s
   window.addEventListener('load', function(){ if(window.ScrollTrigger) ScrollTrigger.refresh(); });
   window.addEventListener('resize', function(){ place(current()); });
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ place(current()); });
+
+  /* Controles chicos de precios: forma de pago y plan de mantenimiento */
+  document.querySelectorAll('.seg.sm[data-group]').forEach(function(sg){
+    var th = sg.querySelector('.thumb'), bs = sg.querySelectorAll('button'), grp = sg.dataset.group;
+    function put(b){ th.style.width = b.offsetWidth+'px'; th.style.transform = 'translateX('+(b.offsetLeft-3)+'px)'; }
+    function cur(){ return sg.querySelector('[aria-selected="true"]'); }
+    bs.forEach(function(b){
+      b.addEventListener('click', function(){
+        bs.forEach(function(o){ o.setAttribute('aria-selected', o === b ? 'true' : 'false'); });
+        put(b);
+        var shown = [];
+        document.querySelectorAll('[data-show="'+grp+'"]').forEach(function(el){
+          var on = el.dataset.k === b.dataset.k; el.hidden = !on; if(on) shown.push(el);
+        });
+        if(anim) G.fromTo(shown,{y:8,opacity:0},{y:0,opacity:1,duration:.45,stagger:.05,ease:'power2.out'});
+      });
+    });
+    put(cur());
+    window.addEventListener('resize', function(){ put(cur()); });
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ put(cur()); });
+  });
 
   if(!anim) return;
   if(window.ScrollTrigger) G.registerPlugin(ScrollTrigger);
