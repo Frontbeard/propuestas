@@ -1,0 +1,1855 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>H&amp;E FlipMarket · Propuesta MVP</title>
+<meta name="description" content="Propuesta de Hako Studio para el MVP de H&amp;E FlipMarket: marketplace inmobiliario con curaduría, pagos con ePayco y panel autoadministrable.">
+<!-- Propuesta comercial: que no la indexe nadie. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0a08">
+<meta property="og:type" content="website">
+<meta property="og:title" content="H&amp;E FlipMarket · Propuesta MVP">
+<meta property="og:description" content="Propuesta de Hako Studio para el MVP de H&amp;E FlipMarket: marketplace inmobiliario con curaduría, pagos con ePayco y panel autoadministrable.">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="Hako Studio">
+<meta property="og:url" content="https://propuestas.hakostudio.com.ar/flipmarket/">
+<meta property="og:image" content="https://propuestas.hakostudio.com.ar/flipmarket/fotos/og-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Propuesta de Hako Studio para el MVP de H&amp;E FlipMarket">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://propuestas.hakostudio.com.ar/flipmarket/fotos/og-v1.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%230b0a08%22/%3E%3Cpath%20d%3D%22M7%2015L16%208l9%207v10H7z%22%20fill%3D%22none%22%20stroke%3D%22%23e6c487%22%20stroke-width%3D%222.4%22%20stroke-linejoin%3D%22round%22/%3E%3Crect%20x%3D%2213.5%22%20y%3D%2218%22%20width%3D%225%22%20height%3D%227%22%20fill%3D%22%23d97a4f%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=DM+Serif+Display:ital@1&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&text=%E7%AE%B1&display=swap">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<style>
+/* H&E FlipMarket: vidrio sobre luz cálida de obra (bronce, terracota y verde salvia). */
+:root{
+  --bg:#0b0a08;
+  --blob-1:#8a6a2f; --blob-2:#2b2219; --blob-3:#6b3c27; --blob-4:#c9a15a;
+  --fg:#f6f2ea; --muted:rgba(240,232,218,.70); --faint:rgba(240,232,218,.48); --line:rgba(255,255,255,.10);
+  --glass-1:rgba(255,255,255,.11); --glass-2:rgba(255,255,255,.035); --glass-solid:rgba(24,20,14,.72);
+  --edge:rgba(255,255,255,.16); --hi:rgba(255,255,255,.30); --hi-soft:rgba(255,255,255,.07);
+  --shadow:0 24px 60px rgba(0,0,0,.48);
+  --accent:#c99a4b; --accent-text:#e6c487; --on-accent:#1a1308; --accent-soft:rgba(214,170,96,.16); --accent-2:#d97a4f;
+  --flip:#e6b35c; --flip-bg:rgba(230,179,92,.16); --rent:#7fc4a0; --rent-bg:rgba(127,196,160,.16);
+  --ok:#30d158; --w60:#ffd60a; --w30:#ff9f0a; --bad:#ff453a;
+  --ok-bg:rgba(48,209,88,.16); --w60-bg:rgba(255,214,10,.14); --w30-bg:rgba(255,159,10,.16); --bad-bg:rgba(255,69,58,.16);
+  --screen:#14110d; --screen-2:#1e1a14; --screen-line:rgba(255,255,255,.08);
+  --f-sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+  --f-serif:"DM Serif Display",Georgia,serif;
+  --f-mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
+  --bg:#f2ede4;
+  --blob-1:#e9cf9c; --blob-2:#e6dccb; --blob-3:#efc2a7; --blob-4:#d9c38f;
+  --fg:#17130c; --muted:rgba(40,30,16,.70); --faint:rgba(40,30,16,.50); --line:rgba(40,30,16,.11);
+  --glass-1:rgba(255,255,255,.74); --glass-2:rgba(255,255,255,.44); --glass-solid:rgba(255,255,255,.74);
+  --edge:rgba(255,255,255,.86); --hi:rgba(255,255,255,.95); --hi-soft:rgba(255,255,255,.52);
+  --shadow:0 24px 60px rgba(70,50,20,.16);
+  --accent:#8a6222; --accent-text:#75521a; --on-accent:#ffffff; --accent-soft:rgba(138,98,34,.12); --accent-2:#b0532b;
+  --flip:#8f6216; --flip-bg:rgba(201,140,40,.16); --rent:#2f7a55; --rent-bg:rgba(47,122,85,.13);
+  --ok:#1f9d48; --w60:#8a6d00; --w30:#b85f00; --bad:#d62d23;
+  --ok-bg:rgba(52,199,89,.16); --w60-bg:rgba(255,204,0,.2); --w30-bg:rgba(255,149,0,.16); --bad-bg:rgba(255,59,48,.13);
+  --screen:#fbf9f5; --screen-2:#f1ece3; --screen-line:rgba(40,30,16,.09);
+  color-scheme:light; } }
+:root[data-theme="light"]{
+  --bg:#f2ede4;
+  --blob-1:#e9cf9c; --blob-2:#e6dccb; --blob-3:#efc2a7; --blob-4:#d9c38f;
+  --fg:#17130c; --muted:rgba(40,30,16,.70); --faint:rgba(40,30,16,.50); --line:rgba(40,30,16,.11);
+  --glass-1:rgba(255,255,255,.74); --glass-2:rgba(255,255,255,.44); --glass-solid:rgba(255,255,255,.74);
+  --edge:rgba(255,255,255,.86); --hi:rgba(255,255,255,.95); --hi-soft:rgba(255,255,255,.52);
+  --shadow:0 24px 60px rgba(70,50,20,.16);
+  --accent:#8a6222; --accent-text:#75521a; --on-accent:#ffffff; --accent-soft:rgba(138,98,34,.12); --accent-2:#b0532b;
+  --flip:#8f6216; --flip-bg:rgba(201,140,40,.16); --rent:#2f7a55; --rent-bg:rgba(47,122,85,.13);
+  --ok:#1f9d48; --w60:#8a6d00; --w30:#b85f00; --bad:#d62d23;
+  --ok-bg:rgba(52,199,89,.16); --w60-bg:rgba(255,204,0,.2); --w30-bg:rgba(255,149,0,.16); --bad-bg:rgba(255,59,48,.13);
+  --screen:#fbf9f5; --screen-2:#f1ece3; --screen-line:rgba(40,30,16,.09);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;overflow-x:hidden}
+.num{font-variant-numeric:tabular-nums}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+ul,ol{margin:0}
+a{color:var(--accent-text);text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+
+/* Light field */
+.field{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.72}
+.b1{width:60vw;height:60vw;max-width:720px;max-height:720px;background:var(--blob-1);top:-14%;left:-12%}
+.b2{width:54vw;height:54vw;max-width:640px;max-height:640px;background:var(--blob-2);top:32%;right:-16%}
+.b3{width:44vw;height:44vw;max-width:520px;max-height:520px;background:var(--blob-3);bottom:-14%;left:16%;opacity:.42}
+.b4{width:26vw;height:26vw;max-width:300px;max-height:300px;background:var(--blob-4);top:12%;right:20%;opacity:.32}
+.grain{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:3px 3px;opacity:.5}
+
+.page{position:relative;z-index:1}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:20px}
+
+/* Liquid glass */
+.glass{position:relative;background:linear-gradient(145deg,var(--glass-1),var(--glass-2));-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);border:1px solid var(--edge);border-radius:28px;box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--hi-soft),var(--shadow);isolation:isolate}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 60% at 12% 0%,var(--hi-soft),transparent 55%);pointer-events:none;z-index:-1}
+.glass.soft{box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--hi-soft)}
+
+/* Nav */
+.nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:20;margin:14px auto 0;width:max-content;max-width:calc(100% - 32px);border-radius:999px;display:flex;align-items:center;gap:2px;padding:6px 6px 6px 16px}
+.nav .brand{display:grid;place-items:center;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;font-weight:900;font-size:1.15rem;line-height:1;margin-right:8px;padding-inline:2px}
+.sq{width:10px;height:10px;background:var(--fg);display:inline-block;border-radius:2px;flex:none}
+.nav a{color:var(--muted);font-size:.86rem;font-weight:500;padding:8px 12px;border-radius:999px;transition:background .25s,color .25s;white-space:nowrap}
+.nav a:hover{color:var(--fg);background:var(--hi-soft)}
+.nav a.cta{background:var(--accent);color:var(--on-accent);font-weight:600;margin-left:4px}
+@media (max-width:1080px){.nav a:not(.cta){display:none}}
+
+/* Hero */
+.hero{padding-block:80px 64px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
+.hero-copy{display:grid;gap:26px;justify-items:start}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:600;color:var(--muted);padding:6px 14px 6px 6px;border-radius:999px;max-width:100%}
+.kicker b{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:4px 10px;font-size:.72rem;flex:none}
+.hero h1{font-size:clamp(3rem,8vw,6.4rem);font-weight:800;letter-spacing:-.05em;line-height:.98}
+.hero h1 .line{display:block;overflow:hidden;padding-block:.02em .1em}
+.hero h1 .line span{display:inline-block}
+.hero h1 em{font-family:var(--f-serif);font-weight:400;font-style:italic;letter-spacing:-.015em;color:var(--accent-text);padding-right:.06em}
+.lead{color:var(--muted);font-size:1.1rem;line-height:1.62;max-width:60ch}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px}
+.pill{display:inline-flex;align-items:baseline;gap:7px;padding:10px 16px;border-radius:999px;font-size:.88rem;font-weight:600;line-height:1.2}
+.pill small{color:var(--muted);font-weight:500;font-size:.84rem}
+
+/* Lock screen */
+.lock{padding:30px 16px 16px;border-radius:44px;display:grid;gap:10px;width:100%;max-width:430px;justify-self:end}
+.lock-time{text-align:center;display:grid;gap:2px;margin-bottom:12px}
+.lock-time small{font-size:.92rem;color:var(--muted);font-weight:600}
+.lock-time b{font-size:4.4rem;font-weight:700;letter-spacing:-.04em;line-height:1}
+.notif{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:13px 14px;border-radius:24px;align-items:start}
+.appicon{width:40px;height:40px;border-radius:11px;overflow:hidden;display:block;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.appicon svg{width:100%;height:100%;display:block}
+.notif .top{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--muted);margin-bottom:2px}
+.notif .top b{color:var(--fg);font-weight:600}
+.notif p{font-size:.88rem;line-height:1.4}
+.notif p b{font-weight:600}
+
+/* Sections */
+section{padding-block:96px}
+.sec-head{display:grid;gap:16px;margin-bottom:44px;max-width:800px}
+.eyebrow{font-size:.82rem;font-weight:600;color:var(--accent-text);letter-spacing:0}
+h2{font-size:clamp(2.2rem,5.2vw,3.8rem);font-weight:800;letter-spacing:-.045em;line-height:1.02}
+h2 em,.answer em{font-family:var(--f-serif);font-weight:400;font-style:italic;letter-spacing:-.01em;color:var(--accent-text);padding-right:.05em}
+h3{font-size:1.35rem;letter-spacing:-.03em;line-height:1.15}
+
+/* Scope */
+.scope{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.scope > div{padding:26px;display:grid;gap:12px;align-content:start;border-radius:24px}
+.scope ul{padding-left:1.05em;display:grid;gap:8px;color:var(--muted);font-size:.93rem;line-height:1.5}
+.scope .tag{font-size:.76rem;font-weight:600;color:var(--accent-text)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px}
+.notes div{display:grid;gap:6px;align-content:start;font-size:.93rem;color:var(--muted);line-height:1.55}
+.notes b{color:var(--fg);letter-spacing:-.02em}
+
+/* Gantt */
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.86rem;color:var(--muted);margin-bottom:16px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:26px;height:10px;border-radius:99px;display:inline-block}
+.lg-s{background:var(--accent)} .lg-c{background:var(--accent-2)} .lg-o{border:2px dashed var(--accent)} .lg-t{background:var(--ok)}
+.gantt-wrap{overflow:hidden;border-radius:26px}
+.gantt{display:grid;grid-template-columns:220px repeat(8,minmax(0,1fr));min-width:0}
+.gantt > div{padding:11px 12px;border-bottom:1px solid var(--line);font-size:.85rem}
+.gantt .wk{font-size:.74rem;color:var(--muted);text-align:center;font-weight:600;border-left:1px solid var(--line)}
+.gantt .lbl{line-height:1.3}
+.gantt .lbl b{display:block;font-size:.92rem;letter-spacing:-.02em}
+.gantt .lbl small{color:var(--faint);font-size:.76rem}
+.gantt .bar-c{display:flex;align-items:center;padding:11px 5px;border-left:1px solid var(--line)}
+.gantt .gb{height:16px;border-radius:99px;background:var(--accent);width:100%;transform-origin:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.gantt .gb.comp{background:var(--accent-2)}
+.gantt .gb.opt{background:transparent;border:2px dashed var(--accent);box-shadow:none}
+.gantt .gb.test{background:var(--ok)}
+.gantt .end{grid-column:1/-1;border-bottom:0;color:var(--muted);font-size:.86rem;padding:14px 16px}
+.milestones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.ms{padding:20px 22px;border-radius:22px;display:grid;gap:6px}
+.ms small{font-size:.8rem;color:var(--muted);font-weight:500}
+.ms b{font-size:1.45rem;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.ms span{font-size:.88rem;color:var(--muted);line-height:1.45}
+
+/* Budget */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.plan{padding:30px;display:grid;gap:22px;align-content:start}
+.plan-rec{border:1.5px solid var(--accent);box-shadow:inset 0 1px 0 var(--hi),0 0 0 6px var(--accent-soft),var(--shadow)}
+.plan-top{display:grid;gap:8px}
+.plan-name{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.plan-name span{font-size:1rem;font-weight:700;letter-spacing:-.02em}
+.rec{font-size:.72rem;font-weight:700;background:var(--accent);color:var(--on-accent);border-radius:999px;padding:4px 10px}
+.price{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
+.price b{font-size:3.5rem;line-height:1;font-weight:800;letter-spacing:-.055em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price s{font-size:1.15rem;color:var(--faint);font-weight:600}
+.plan-top small{color:var(--muted);font-size:.88rem;line-height:1.4}
+.save{font-size:.76rem;font-weight:700;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:4px 10px;width:max-content;max-width:100%}
+.plan ul{padding:0;list-style:none;display:grid;gap:10px;color:var(--muted);font-size:.94rem;line-height:1.45}
+.plan li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px}
+.plan li::before{content:"✓";color:var(--accent-text);font-weight:700}
+.plan ul b{color:var(--fg);font-weight:600}
+.pays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pays div{background:var(--hi-soft);border:1px solid var(--line);border-radius:16px;padding:12px 13px;display:grid;gap:5px;align-content:start}
+.pays b{font-size:1.35rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+.pays span{font-size:.76rem;color:var(--muted);line-height:1.4}
+.extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.extras > div{padding:22px;display:grid;gap:8px;align-content:start;border-radius:24px}
+.extras small{font-size:.8rem;font-weight:600;color:var(--accent-text)}
+.extras b{font-size:1.6rem;line-height:1.05;font-weight:800;letter-spacing:-.04em}
+.extras p{color:var(--muted);font-size:.9rem;line-height:1.5}
+.detail{margin-top:20px;border-radius:24px}
+.detail summary{cursor:pointer;padding:18px 22px;font-weight:600;font-size:.94rem;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.detail summary::-webkit-details-marker{display:none}
+.detail summary::after{content:"+";color:var(--accent-text);font-weight:700;font-size:1.1rem;line-height:1}
+.detail[open] summary::after{content:"–"}
+.detail[open] summary{border-bottom:1px solid var(--line)}
+.btable td,.btable th{padding:13px 18px}
+.btable td:first-child{white-space:normal;min-width:220px;line-height:1.35}
+.btable td:first-child b{display:block;font-weight:600}
+.btable td:first-child small{color:var(--faint);font-size:.78rem}
+.btable tr.sub td{font-weight:700;background:var(--hi-soft)}
+.btable tr.disc td{color:var(--ok);font-weight:600}
+.fine{font-size:.86rem;color:var(--faint);margin-top:18px;line-height:1.5}
+
+.deal{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.side-col{display:grid;gap:20px}
+.cols{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+.support{padding:26px;border-radius:28px;display:grid;gap:14px;align-content:start}
+.deal .support{grid-template-rows:auto auto auto auto auto 1fr}
+.deal .support > p:last-child{align-self:end}
+.support small{font-size:.82rem;font-weight:600;color:var(--accent-text)}
+.support p{font-size:.88rem;color:var(--muted);line-height:1.5}
+.support p.big{font-size:1.15rem;color:var(--fg);font-weight:600;letter-spacing:-.02em;line-height:1.35}
+.support ul{padding:0;list-style:none;display:grid;gap:9px;color:var(--muted);font-size:.92rem;line-height:1.45}
+.support li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px}
+.support li::before{content:"✓";color:var(--accent-text);font-weight:700}
+.price.sm b{font-size:2.8rem}
+.price.sm span{color:var(--muted);font-size:1rem;font-weight:500}
+.addons-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin:52px 0 18px}
+.addons-head h3{font-size:1.7rem;font-weight:800;letter-spacing:-.04em}
+.addons-head p{font-size:.88rem;color:var(--muted)}
+.addons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.addon{padding:22px;border-radius:24px;display:grid;gap:12px;align-content:start;grid-template-rows:auto auto 1fr}
+.addon b{font-size:1.05rem;letter-spacing:-.02em;display:block;margin-bottom:4px}
+.addon p{font-size:.88rem;color:var(--muted);line-height:1.5}
+.ap{font-size:1.5rem;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--accent-text)}
+.addon small{font-size:.78rem;color:var(--faint);align-self:end;line-height:1.4}
+
+/* Hitos */
+.hitos{list-style:none;padding:0;display:grid;gap:12px}
+.hito{display:grid;grid-template-columns:170px minmax(0,1fr) 150px;gap:24px;align-items:start;padding:22px 24px;border-radius:24px}
+.hito.hl{border-color:var(--accent);box-shadow:inset 0 1px 0 var(--hi),0 0 0 4px var(--accent-soft),var(--shadow)}
+.h-when{display:grid;gap:3px}
+.h-n{font-size:.76rem;font-weight:700;color:var(--accent-text);letter-spacing:.02em}
+.h-when b{font-size:1.15rem;letter-spacing:-.03em;line-height:1.2}
+.h-when small{font-size:.8rem;color:var(--muted)}
+.h-what{display:grid;gap:8px}
+.h-what h3{font-size:1.2rem}
+.h-what p{font-size:.92rem;color:var(--muted);line-height:1.55}
+.h-what .h-ok{font-size:.84rem}
+.h-what .h-ok b{color:var(--fg);font-weight:600}
+.h-pay{display:grid;gap:3px;text-align:right}
+.h-pay b{font-size:1.6rem;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.h-pay small{font-size:.8rem;color:var(--muted)}
+.h-pay.muted b{color:var(--faint)}
+.h-total{margin-top:16px;padding:20px 24px;border-radius:24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.h-total span{font-weight:600}
+.h-total b{font-size:2rem;font-weight:800;letter-spacing:-.05em;margin-left:auto;font-variant-numeric:tabular-nums}
+.h-total small{flex-basis:100%;text-align:right;color:var(--muted);font-size:.84rem}
+
+/* Pautas */
+.pautas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pautas > div{padding:22px;border-radius:24px;display:grid;gap:6px;align-content:start}
+.pautas small{font-size:.78rem;font-weight:600;color:var(--accent-text)}
+.pautas b{font-size:1.1rem;letter-spacing:-.025em;line-height:1.25}
+.pautas p{font-size:.9rem;color:var(--muted);line-height:1.55}
+
+.cancel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cancel > div{padding:22px;border-radius:24px;display:grid;gap:6px;grid-template-rows:auto auto 1fr auto}
+.cancel .art{margin-top:10px}
+.law-by{display:inline-block;margin-top:8px;color:var(--fg);font-weight:600}
+.law-note{margin-top:20px;font-size:.86rem;color:var(--muted);line-height:1.6;max-width:90ch}
+.cancel small{font-size:.78rem;font-weight:600;color:var(--accent-text)}
+.cancel b{font-size:1.1rem;letter-spacing:-.025em;line-height:1.25}
+.cancel p{font-size:.9rem;color:var(--muted);line-height:1.55}
+
+/* Marco legal */
+.law{margin-top:20px;padding:26px;border-radius:28px;display:grid;gap:20px}
+.law-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.law-head div{display:grid;gap:4px}
+.law-head small{font-size:.8rem;font-weight:600;color:var(--accent-text)}
+.law-head b{font-size:1.3rem;letter-spacing:-.03em;line-height:1.2}
+.law-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.law-grid > div{display:grid;grid-template-rows:auto auto 1fr;gap:6px;padding:16px 18px;border-radius:18px;background:var(--hi-soft);border:1px solid var(--line)}
+.art{justify-self:start;font-size:.72rem;font-weight:700;color:var(--accent-text);background:var(--accent-soft);border-radius:999px;padding:3px 10px;letter-spacing:.01em}
+.law-grid b{font-size:1rem;letter-spacing:-.02em}
+.law-grid p{font-size:.88rem;color:var(--muted);line-height:1.55}
+
+/* Llamada */
+.talk-sec{padding-block:0 24px}
+.talk{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:20px;align-items:center;padding:24px 26px;border-radius:28px}
+.talk-ic{color:var(--accent-text)}
+.talk-ic{width:56px;height:56px;border-radius:16px;background:var(--accent-soft);display:grid;place-items:center}
+.talk-ic svg{width:28px;height:28px}
+.talk-txt{display:grid;gap:4px}
+.talk-txt small{font-size:.8rem;font-weight:600;color:var(--accent-text)}
+.talk-txt b{font-size:1.3rem;letter-spacing:-.03em;line-height:1.2}
+.talk-txt p{font-size:.9rem;color:var(--muted);line-height:1.55;max-width:60ch}
+.talk-btn{display:inline-flex;justify-content:center;padding:14px 26px;white-space:nowrap;color:var(--on-accent)}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.hero-cta span{font-size:.88rem;color:var(--muted)}
+.cal-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;color:var(--on-accent)}
+.cal-btn svg{width:18px;height:18px;color:var(--on-accent)}
+.foot-cal{color:var(--accent-text);font-weight:600}
+
+/* Aceptación */
+.sign-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+.sign{padding:28px;border-radius:28px;display:grid;gap:18px;align-content:start}
+.hako-sign{grid-template-rows:auto auto auto 1fr}
+.hako-sign .sum-list{align-self:end}
+.sign-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.sign-head b{font-size:1.15rem;letter-spacing:-.025em}
+.f-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fld2{display:grid;gap:6px;font-size:.8rem;font-weight:500;color:var(--muted)}
+.fld2 input{font:500 .95rem var(--f-sans);color:var(--fg);background:var(--hi-soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;min-width:0;letter-spacing:-.01em}
+.fld2 input::placeholder{color:var(--faint)}
+.fld2 input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.pad-wrap{position:relative;display:grid;gap:6px}
+.pad-top{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;font-weight:500;color:var(--muted)}
+.linkbtn{all:unset;cursor:pointer;color:var(--accent-text);font-weight:600;font-size:.82rem;padding:4px 6px;border-radius:8px}
+.linkbtn:focus-visible{outline:2px solid var(--accent)}
+#s-pad{display:block;width:100%;height:170px;border-radius:18px;background:var(--hi-soft);border:1.5px dashed var(--edge);touch-action:none;cursor:crosshair}
+.pad-hint{position:absolute;left:0;right:0;top:calc(50% + 10px);text-align:center;font-size:.86rem;color:var(--faint);pointer-events:none}
+.check{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-size:.9rem;color:var(--muted);line-height:1.5;cursor:pointer}
+.check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent)}
+.err{font-size:.86rem;color:var(--bad);font-weight:500}
+.btn.big{border:0;font:600 1rem var(--f-sans);padding:16px;cursor:pointer;width:100%}
+.btn.big:disabled{opacity:.5;cursor:default}
+.done{display:grid;gap:8px;justify-items:start;padding:18px;border-radius:20px;background:var(--ok-bg)}
+.stamp{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;color:var(--ok);border:2px solid var(--ok);border-radius:8px;padding:4px 10px;transform:rotate(-2deg)}
+.done p{font-size:.92rem;line-height:1.5}
+.done p.small{font-size:.84rem;color:var(--muted)}
+.sig-hako{font-family:"Pinyon Script","Snell Roundhand","Apple Chancery",cursive;font-style:normal;font-weight:400;font-size:3.2rem;letter-spacing:0;line-height:1.1;height:170px;display:grid;place-items:center;border-radius:18px;background:var(--hi-soft);border:1.5px solid var(--line);color:var(--fg)}
+.sig-data{margin:0;display:grid;gap:10px}
+.sig-data div{display:flex;justify-content:space-between;gap:12px;font-size:.9rem}
+.sig-data dt{color:var(--muted)}
+.sig-data dd{margin:0;font-weight:600;text-align:right}
+.sum-list{display:grid;border-top:1px solid var(--line);padding-top:8px}
+.sum-list div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:.9rem;border-bottom:1px solid var(--line)}
+.sum-list div:last-child{border-bottom:0}
+.sum-list span{color:var(--muted)}
+.sum-list b{font-variant-numeric:tabular-nums}
+
+.split{display:grid;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.split div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;background:var(--hi-soft)}
+.split div + div{border-top:1px solid var(--line)}
+.split span{font-size:.9rem;font-weight:500;line-height:1.3}
+.split span small{display:block;font-size:.76rem;color:var(--muted);font-weight:400;margin-top:2px}
+.split b{font-size:1.05rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.methods{display:grid;gap:8px}
+.methods small{font-size:.8rem;font-weight:600;color:var(--accent-text)}
+.methods div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.methods span{text-align:center;font-size:.86rem;font-weight:600;padding:10px 6px;border-radius:12px;background:var(--hi-soft);border:1px solid var(--line)}
+.paybox{margin-top:20px;padding:26px;border-radius:28px;display:grid;gap:18px}
+.pb-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 24px;flex-wrap:wrap}
+.pb-head div{display:grid;gap:4px}
+.pb-head small{font-size:.8rem;font-weight:600;color:var(--accent-text)}
+.pb-head b{font-size:1.3rem;letter-spacing:-.03em;line-height:1.2}
+.pb-head p{font-size:.86rem;color:var(--muted);max-width:44ch;line-height:1.5}
+.pb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pm{display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;padding:18px;border-radius:20px;background:var(--hi-soft);border:1px solid var(--line)}
+.pm-ic{width:44px;height:44px;border-radius:13px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;margin-bottom:4px}
+.pm-ic svg{width:24px;height:24px}
+.pm b{font-size:1.05rem;letter-spacing:-.02em}
+.pm p{font-size:.88rem;color:var(--muted);line-height:1.55}
+.pm-tag{justify-self:start;font-size:.74rem;font-weight:700;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:4px 10px;margin-top:4px}
+.wa-btn{display:flex;justify-content:center;align-items:center;width:100%;margin-top:4px;background:#25d366;color:#06240f;box-shadow:none;text-decoration:none}
+.pay-note{font-size:.86rem;color:var(--muted);text-align:center}
+
+/* Needs */
+.needs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.needs > div{padding:22px;border-radius:24px;display:grid;gap:10px;align-content:start}
+.needs .ico{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;font-weight:800;font-size:.78rem}
+.needs b{font-size:1.05rem;letter-spacing:-.02em}
+.needs p{color:var(--muted);font-size:.9rem;line-height:1.5}
+
+footer{padding-block:30px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.86rem;color:var(--faint);border-top:1px solid var(--line)}
+
+/* Piezas propias de esta propuesta */
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;line-height:1.3}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.c-ok{color:var(--ok);background:var(--ok-bg)} .c-60{color:var(--w60);background:var(--w60-bg)} .c-30{color:var(--w30);background:var(--w30-bg)} .c-bad{color:var(--bad);background:var(--bad-bg)}
+.btn{display:inline-flex;justify-content:center;align-items:center;background:var(--accent);color:var(--on-accent);font-weight:600;border-radius:16px;padding:14px;text-align:center;font-size:.94rem;box-shadow:0 8px 20px rgba(14,127,153,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+.demo-note{font-size:.86rem;color:var(--faint);margin-top:16px;line-height:1.5}
+
+/* Segmented control */
+.seg{display:inline-flex;padding:4px;gap:2px;border-radius:999px;position:relative;max-width:100%}
+.seg button{position:relative;z-index:1;font:600 .92rem var(--f-sans);letter-spacing:-.01em;border:0;background:transparent;color:var(--muted);padding:10px 22px;border-radius:999px;cursor:pointer;transition:color .3s;white-space:nowrap}
+.seg button[aria-selected="true"]{color:var(--fg)}
+.seg .thumb{position:absolute;top:4px;bottom:4px;left:4px;width:0;border-radius:999px;background:var(--glass-1);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),0 6px 18px rgba(0,0,0,.18);transition:transform .45s cubic-bezier(.3,1.4,.5,1),width .45s cubic-bezier(.3,1.4,.5,1)}
+.seg.sm button{padding:8px 16px;font-size:.84rem}
+
+/* Hero: diagnóstico tipo widget */
+.diag{padding:24px;border-radius:36px;display:grid;gap:16px;width:100%;max-width:440px;justify-self:end}
+.diag-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.diag-head div{display:grid;gap:2px;min-width:0}
+.diag-head small{font-size:.78rem;color:var(--muted);font-weight:600}
+.diag-head b{font-size:1.15rem;letter-spacing:-.03em;line-height:1.2}
+.rings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ring{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;padding:14px;border-radius:22px;background:var(--hi-soft);border:1px solid var(--line);min-width:0}
+.ring svg{width:64px;height:64px;display:block;transform:rotate(-90deg)}
+.ring .tr{fill:none;stroke:var(--line);stroke-width:7}
+.ring .pr{fill:none;stroke-width:7;stroke-linecap:round}
+.ring .g{stroke:var(--ok)} .ring .y{stroke:var(--w30)} .ring .r{stroke:var(--bad)}
+.ring-in{position:relative;width:64px;height:64px}
+.ring-in b{position:absolute;inset:0;display:grid;place-items:center;font-size:1.1rem;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.ring-in b.sm{font-size:.86rem}
+.ring-t{display:grid;gap:2px;min-width:0}
+.ring-t b{font-size:.9rem;letter-spacing:-.02em;line-height:1.25}
+.ring-t small{font-size:.74rem;color:var(--faint);line-height:1.35}
+.diag-foot{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;border-radius:18px;background:var(--bad-bg);font-size:.84rem;line-height:1.45;color:var(--fg)}
+.diag-foot svg{width:22px;height:22px;color:var(--bad);margin-top:1px}
+
+/* Diagnóstico */
+.finds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.find{padding:22px;border-radius:24px;display:grid;gap:10px;grid-template-rows:auto auto 1fr auto;align-content:start}
+.find-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.f-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.f-ic svg{width:22px;height:22px}
+.f-ic.r{background:var(--bad-bg);color:var(--bad)} .f-ic.o{background:var(--w30-bg);color:var(--w30)} .f-ic.b{background:var(--accent-soft);color:var(--accent-text)}
+.find h3{font-size:1.08rem;line-height:1.25}
+.find p{font-size:.9rem;color:var(--muted);line-height:1.55}
+.find .fix{font-size:.84rem;color:var(--fg);border-top:1px solid var(--line);padding-top:12px;line-height:1.45}
+.find .fix b{color:var(--accent-text);font-weight:600}
+.metric{font-size:1.8rem;font-weight:800;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.honest{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:18px 20px;border-radius:22px;margin-top:20px}
+.honest .wn-ic{width:44px;height:44px;border-radius:13px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center}
+.honest .wn-ic svg{width:24px;height:24px}
+.honest b{display:block;font-size:1rem;letter-spacing:-.02em;margin-bottom:4px;line-height:1.3}
+.honest p{font-size:.9rem;color:var(--muted);line-height:1.55}
+
+/* WCK: panel de WordPress + vista previa */
+.wck-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px}
+.wck-bar p{font-size:.88rem;color:var(--muted)}
+.wck{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px;align-items:stretch}
+.wpwin{overflow:hidden;border-radius:26px;display:flex;flex-direction:column}
+.win-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.win-bar .dots{display:flex;gap:7px}.win-bar .dots span{width:11px;height:11px;border-radius:50%}
+.win-bar .dots span:nth-child(1){background:#ff5f57}.win-bar .dots span:nth-child(2){background:#febc2e}.win-bar .dots span:nth-child(3){background:#28c840}
+.win-bar .url{margin-inline:auto;font-size:.76rem;color:var(--muted);background:var(--hi-soft);padding:4px 16px;border-radius:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.wp-app{display:grid;grid-template-columns:150px minmax(0,1fr);flex:1}
+.wp-side{background:var(--wp);color:#c3c4c7;padding:12px 0;display:flex;flex-direction:column;gap:1px;font-size:.8rem}
+.wp-side span{padding:8px 14px;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wp-side span i{width:14px;height:14px;border-radius:3px;background:#646970;flex:none}
+.wp-side span.on{background:var(--wp-blue);color:#ffffff;font-weight:600}
+.wp-side span.on i{background:#ffffff}
+.wp-side span.sub{padding-left:36px;font-size:.76rem;color:#a7aaad}
+.wp-side span.sub.on{background:var(--wp-2);color:#ffffff}
+.wp-main{padding:20px;display:grid;gap:14px;align-content:start;min-width:0}
+.wp-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.wp-head h4{font-size:1.25rem;font-weight:700;letter-spacing:-.03em}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.lang button{font:600 .76rem var(--f-sans);border:0;background:transparent;color:var(--muted);padding:7px 11px;cursor:pointer;letter-spacing:.02em}
+.lang button + button{border-left:1px solid var(--line)}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.mbox{border:1px solid var(--line);border-radius:16px;background:var(--hi-soft);overflow:hidden}
+.mbox-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:.84rem;font-weight:600}
+.mbox-h small{font-weight:500;color:var(--faint);font-size:.74rem}
+.mbox-b{padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wf{display:grid;gap:6px;align-content:start;font-size:.76rem;color:var(--muted);font-weight:500;min-width:0}
+.wf.full{grid-column:1/-1}
+.wf input,.wf textarea{font:500 .9rem var(--f-sans);letter-spacing:-.01em;color:var(--fg);background:var(--glass-solid);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-width:0;outline:0;transition:border-color .2s,box-shadow .2s;resize:none}
+.wf textarea{height:66px;line-height:1.4}
+.wf input:focus,.wf textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.wf input[type=number]{font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.wf input::-webkit-outer-spin-button,.wf input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.checks{display:flex;flex-wrap:wrap;gap:6px}
+.checks label{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--fg);background:var(--glass-solid);border:1px solid var(--line);border-radius:999px;padding:6px 11px;cursor:pointer;white-space:nowrap}
+.checks input{accent-color:var(--accent);width:14px;height:14px;margin:0}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.thumbs span{aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--line);display:block}
+.thumbs span svg{width:100%;height:100%;display:block}
+.thumbs span.add{display:grid;place-items:center;font-size:1.3rem;color:var(--accent-text);background:var(--accent-soft);border-style:dashed;border-color:var(--accent)}
+.toggle{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.84rem;color:var(--fg);font-weight:500;cursor:pointer}
+.toggle small{display:block;color:var(--faint);font-size:.74rem;font-weight:400;margin-top:2px}
+.sw{position:relative;width:46px;height:28px;flex:none}
+.sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.sw i{position:absolute;inset:0;border-radius:999px;background:var(--line);transition:background .25s;pointer-events:none}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#ffffff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.sw input:checked + i{background:var(--ok)}
+.sw input:checked + i::after{transform:translateX(18px)}
+.sw input:focus-visible + i{outline:2px solid var(--accent);outline-offset:2px}
+.wp-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.76rem;color:var(--faint)}
+.wp-btn{font:600 .82rem var(--f-sans);background:var(--wp-blue);color:#ffffff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;white-space:nowrap}
+
+.prev{border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
+.prev-body{padding:18px;display:grid;gap:14px;align-content:start;flex:1}
+.prev-tag{font-size:.74rem;font-weight:600;color:var(--muted)}
+.unit{border-radius:22px;overflow:hidden;background:var(--glass-solid);border:1px solid var(--line);display:grid}
+.u-img{position:relative;aspect-ratio:16/10;overflow:hidden}
+.u-img svg{width:100%;height:100%;display:block}
+.u-promo{position:absolute;top:12px;left:12px;font-size:.74rem;font-weight:700;background:var(--accent-2);color:#1d1204;border-radius:999px;padding:5px 11px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.u-txt{padding:16px;display:grid;gap:10px}
+.u-txt h5{font-size:1.25rem;font-weight:800;letter-spacing:-.035em;line-height:1.15}
+.u-txt p{font-size:.86rem;color:var(--muted);line-height:1.5}
+.u-meta{display:flex;flex-wrap:wrap;gap:6px}
+.u-meta span{font-size:.74rem;font-weight:600;color:var(--fg);background:var(--hi-soft);border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.u-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.u-foot div{display:grid;gap:1px}
+.u-foot small{font-size:.72rem;color:var(--faint)}
+.u-foot b{font-size:1.2rem;font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.u-foot .btn{padding:10px 16px;font-size:.84rem;border-radius:12px;white-space:nowrap}
+.flash{animation:flash 1s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.types > div{padding:20px;border-radius:24px;display:grid;gap:8px;align-content:start}
+.types .ico{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center}
+.types .ico svg{width:22px;height:22px}
+.types b{font-size:1.02rem;letter-spacing:-.02em}
+.types p{font-size:.88rem;color:var(--muted);line-height:1.5}
+
+/* Hosting y dominio */
+.own{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.own > div{padding:22px;border-radius:24px;display:grid;gap:8px;align-content:start}
+.own small{font-size:.78rem;font-weight:600;color:var(--accent-text)}
+.own b{font-size:1.1rem;letter-spacing:-.025em;line-height:1.25}
+.own p{font-size:.9rem;color:var(--muted);line-height:1.55}
+
+/* Forma de pago */
+.paymode{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:12px 20px;margin-bottom:20px}
+.paymode p{font-size:.88rem;color:var(--muted);max-width:52ch}
+.gantt.w3{grid-template-columns:220px repeat(3,minmax(0,1fr))}
+.gantt.w5{grid-template-columns:220px repeat(5,minmax(0,1fr))}
+
+@media (max-width:1040px){
+  .finds{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .types{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wck{grid-template-columns:1fr}
+}
+@media (max-width:920px){
+  .hero,.plans{grid-template-columns:1fr}
+  .hero{padding-block:56px 40px;gap:40px}
+  .diag{justify-self:center}
+  .scope,.notes,.extras,.milestones,.deal,.sign-grid,.own{grid-template-columns:1fr}
+  .pautas,.cancel{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .talk{grid-template-columns:56px minmax(0,1fr)}
+  .talk-btn{grid-column:1/-1}
+  .hito{grid-template-columns:140px minmax(0,1fr)}
+  .h-pay{grid-column:2;text-align:left;display:flex;align-items:baseline;gap:10px}
+  .addons{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .needs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  section{padding-block:72px}
+}
+@media (max-width:760px){
+  .gantt.w3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .gantt.w5{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .gantt .wk:first-child,.gantt .lbl{grid-column:1/-1;border-left:0}
+  .gantt .lbl{padding-bottom:2px;border-bottom:0}
+  .gantt .wk{font-size:.7rem;padding:10px 2px}
+  .gantt .bar-c{padding:6px 3px 14px}
+  .gantt .wk:nth-child(2){border-left:0}
+  .wp-app{grid-template-columns:1fr}
+  .wp-side{flex-direction:row;overflow:hidden;padding:0}
+  .wp-side span{display:none}
+  .wp-side span.on,.wp-side span.sub{display:flex;padding:9px 12px}
+}
+@media (max-width:560px){
+  .wrap{padding-inline:16px}
+  .finds,.types,.needs,.addons,.pautas,.cancel,.f-row,.pb-grid{grid-template-columns:1fr}
+  .rings{grid-template-columns:1fr 1fr;gap:8px}
+  .ring{grid-template-columns:1fr;justify-items:center;text-align:center;padding:12px 8px}
+  .diag{padding:18px;border-radius:30px}
+  .mbox-b{grid-template-columns:1fr}
+  .wp-main{padding:14px}
+  .thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .paybox{padding:20px}
+  .talk{grid-template-columns:1fr;padding:22px}
+  .hito{grid-template-columns:1fr;gap:12px;padding:20px}
+  .h-pay{grid-column:auto}
+  .sign{padding:20px}
+  .sig-hako{font-size:2.7rem}
+  .cols{grid-template-columns:1fr}
+  .btable td,.btable th{padding:11px 10px}
+  .btable td:first-child{min-width:0}
+  section{padding-block:60px}
+  .sec-head{margin-bottom:32px;gap:12px}
+  .pays{grid-template-columns:1fr}
+  .plan{padding:22px}
+  .price b{font-size:2.9rem}
+  .lead{font-size:1.02rem}
+  .hero-meta{display:grid;grid-template-columns:1fr;width:100%}
+  .hero-meta .pill{font-size:.84rem;padding:11px 16px;justify-content:space-between}
+  .hero-cta{width:100%}
+  .cal-btn{width:100%;justify-content:center}
+  .hero-cta span{width:100%;text-align:center}
+  .nav{padding-left:14px}
+  .seg button{padding:10px 16px}
+  .u-foot{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+.pays.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:560px){.pays.c4{grid-template-columns:1fr 1fr}}
+.rec{white-space:nowrap;flex:none}
+
+/* Opciones */
+.optbar{margin-bottom:20px}
+.cmp{border-radius:28px;overflow:hidden}
+.cmp-row{display:grid;grid-template-columns:180px minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
+.cmp-row:last-child{border-bottom:0}
+.cmp-row > *{padding:15px 20px;margin:0;font-size:.92rem;line-height:1.45;min-width:0}
+.cmp-row > span{color:var(--muted);font-weight:600;font-size:.84rem}
+.cmp-row p{color:var(--muted);border-left:1px solid var(--line);transition:background .35s,color .35s}
+.cmp-h > b{font-size:1rem;letter-spacing:-.02em;border-left:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:8px;transition:background .35s}
+.cmp-h .rec{font-style:normal}
+.cmp-p b{font-size:1.4rem;font-weight:800;letter-spacing:-.04em;color:var(--fg)}
+body[data-opt="o1"] .cmp-row > :nth-child(2), body[data-opt="o2"] .cmp-row > :nth-child(3){background:var(--accent-soft);color:var(--fg)}
+
+/* Planes */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+.plans .plan{display:flex;flex-direction:column;gap:22px;transition:box-shadow .35s,border-color .35s}
+.plans .plan ul{flex:1;align-content:start}
+.plans .plan.sel{border:1.5px solid var(--accent);box-shadow:inset 0 1px 0 var(--hi),0 0 0 6px var(--accent-soft),var(--shadow)}
+.pick-chip{font-size:.72rem;font-weight:700;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:4px 10px;white-space:nowrap;visibility:hidden}
+.plan.sel .pick-chip{visibility:visible}
+.choose{border:0;font:600 .95rem var(--f-sans);cursor:pointer;width:100%}
+.plan.sel .choose{background:var(--hi-soft);color:var(--muted);box-shadow:none;border:1px solid var(--line);cursor:default}
+.support.wide{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start}
+.sup-l{display:grid;gap:12px;justify-items:start}
+.sel-opt{display:grid;gap:8px;font-size:.8rem;font-weight:500;color:var(--muted)}
+.sel-opt .seg{justify-self:start}
+.lead b{color:var(--fg);font-weight:600}
+@media (max-width:920px){
+  .plans,.support.wide{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .cmp-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .cmp-row > span{grid-column:1/-1;padding-bottom:0}
+  .cmp-row p,.cmp-h > b{border-left:0}
+  .cmp-row > :nth-child(3){border-left:1px solid var(--line)}
+  .cmp-h > span{display:none}
+}
+@media (max-width:560px){
+
+  .cmp-row > *{padding:12px 14px;font-size:.86rem}
+  .optbar .seg button{padding:10px 12px;font-size:.84rem}
+}
+
+/* Detalle de horas */
+.tbl-wrap{overflow:hidden}
+.btable{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.92rem}
+.btable col.c-h{width:96px}.btable col.c-u{width:120px}
+.btable th,.btable td{padding:14px 22px;text-align:right;vertical-align:middle;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+.btable th{font-size:.74rem;font-weight:600;color:var(--muted);letter-spacing:.02em;padding-block:12px}
+.btable .l{text-align:left;white-space:normal}
+.btable td.l b{display:block;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.btable td.l small{display:block;color:var(--faint);font-size:.8rem;line-height:1.4;margin-top:2px}
+.btable tbody tr:last-child td{border-bottom:0}
+.btable tr.sub td{font-weight:700;background:var(--hi-soft)}
+.btable tr.disc td{color:var(--ok);font-weight:600}
+.btable tr.fin td{font-weight:800;font-size:1.05rem;background:var(--accent-soft)}
+.btable tr.fin td:last-child{color:var(--accent-text)}
+@media (max-width:560px){
+  .btable{font-size:.86rem}
+  .btable col.c-h{width:58px}.btable col.c-u{width:72px}
+  .btable th,.btable td{padding:12px 14px}
+  .btable th:not(.l),.btable td:not(.l){padding-inline:10px 14px}
+}
+
+/* ===== FlipMarket: piezas propias de esta propuesta ===== */
+.btn{box-shadow:0 8px 22px rgba(150,105,30,.32),inset 0 1px 0 rgba(255,255,255,.3)}
+.nav .brand{color:var(--fg)}
+.kicker b{color:var(--on-accent)}
+@media (min-width:921px){.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.hero h1{font-size:clamp(2.9rem,7.4vw,6rem)}
+
+/* --- Teléfono iOS --- */
+.phone{width:100%;max-width:384px;justify-self:end;padding:11px;border-radius:54px}
+.screen{position:relative;overflow:hidden;border-radius:44px;background:var(--screen);color:var(--fg);height:720px;display:grid;grid-template-rows:auto auto 1fr;isolation:isolate}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:14px 26px 6px;font-size:.82rem;font-weight:600;font-variant-numeric:tabular-nums}
+.sbar i{display:inline-flex;gap:5px;align-items:center}
+.sbar svg{height:11px;width:auto;fill:currentColor}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:104px;height:30px;border-radius:20px;background:#000;z-index:3}
+.app-h{padding:8px 18px 12px;display:grid;gap:12px;border-bottom:1px solid var(--screen-line)}
+.app-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.app-logo{display:grid;gap:1px;line-height:1}
+.app-logo small{font-size:.62rem;font-weight:700;letter-spacing:.16em;color:var(--accent-text)}
+.app-logo b{font-size:1.25rem;font-weight:800;letter-spacing:-.04em}
+.app-av{width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;font-size:.74rem;font-weight:700}
+.ios-seg{display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:12px;background:var(--screen-2);position:relative}
+.ios-seg button{all:unset;position:relative;z-index:1;text-align:center;font-size:.86rem;font-weight:600;padding:8px 6px;border-radius:9px;cursor:pointer;color:var(--muted);transition:color .25s}
+.ios-seg button[aria-pressed="true"]{color:var(--fg)}
+.ios-seg button:focus-visible{outline:2px solid var(--accent)}
+.ios-seg .knob{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:9px;background:var(--screen);box-shadow:0 2px 8px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.06);transition:transform .45s cubic-bezier(.3,1.35,.5,1)}
+.ios-seg[data-v="rent"] .knob{transform:translateX(100%)}
+.f-row2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.f-row2 button{all:unset;cursor:pointer;text-align:center;white-space:nowrap;font-size:.7rem;font-weight:600;padding:7px 2px;border-radius:999px;background:var(--screen-2);color:var(--muted);transition:background .2s,color .2s}
+.f-row2 button[aria-pressed="true"]{background:var(--fg);color:var(--screen)}
+.f-row2 button:focus-visible{outline:2px solid var(--accent)}
+.feed{overflow-y:auto;overscroll-behavior:contain;padding:14px 14px 22px;display:flex;flex-direction:column;gap:14px;scrollbar-width:none;min-height:0}
+.feed > *{flex:none}
+.feed::-webkit-scrollbar{display:none}
+.feed-n{font-size:.74rem;color:var(--faint);font-weight:600;padding-inline:4px}
+.card{border-radius:20px;background:var(--screen-2);overflow:hidden;display:grid}
+.card-img{position:relative;aspect-ratio:16/9;display:block;background:var(--screen-line)}
+.card-img svg{display:block;width:100%;height:100%}
+.card-img .tag{position:absolute;color:#fff;top:10px;left:10px;font-size:.66rem;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(10,8,5,.62);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.roi{position:absolute;top:10px;right:10px;font-size:.68rem;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--flip);color:#1a1308}
+.card-b{padding:12px 14px 14px;display:grid;gap:6px}
+.card-b h4{font-size:.98rem;letter-spacing:-.02em;line-height:1.2}
+.card-b .pr{font-size:1.08rem;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.card-b .mt{font-size:.74rem;color:var(--muted);line-height:1.4}
+.buy{all:unset;cursor:pointer;margin-top:6px;text-align:center;font-size:.82rem;font-weight:700;padding:11px 10px;border-radius:13px;background:var(--accent);color:var(--on-accent)}
+.buy.open{background:var(--ok-bg);color:var(--ok)}
+.buy:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+
+/* Hoja inferior (checkout) */
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.42);opacity:0;pointer-events:none;transition:opacity .35s;z-index:4}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:5;background:var(--screen);border-radius:26px 26px 0 0;padding:10px 18px 26px;display:grid;gap:14px;transform:translateY(105%);transition:transform .5s cubic-bezier(.2,1,.3,1);box-shadow:0 -10px 40px rgba(0,0,0,.3)}
+.screen.sheet-on .dim{opacity:1;pointer-events:auto}
+.screen.sheet-on .sheet{transform:none}
+.grab{width:38px;height:5px;border-radius:9px;background:var(--screen-line);justify-self:center;background:rgba(127,127,127,.4)}
+.sh-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sh-h div{display:grid;gap:2px}
+.sh-h small{font-size:.7rem;font-weight:700;color:var(--accent-text);letter-spacing:.04em}
+.sh-h b{font-size:1.05rem;letter-spacing:-.02em;line-height:1.25}
+.x{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--screen-2);color:var(--muted);font-size:1rem;flex:none}
+.x:focus-visible{outline:2px solid var(--accent)}
+.lines{display:grid;border-radius:14px;background:var(--screen-2);padding:4px 14px}
+.lines div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;font-size:.84rem;border-bottom:1px solid var(--screen-line);font-variant-numeric:tabular-nums}
+.lines div:last-child{border-bottom:0;font-weight:800;font-size:.94rem}
+.lines span{color:var(--muted)}
+.lines div:last-child span{color:var(--fg)}
+.meth{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.meth button{all:unset;cursor:pointer;text-align:center;font-size:.72rem;font-weight:700;padding:10px 2px;border-radius:12px;background:var(--screen-2);color:var(--muted);border:1.5px solid transparent}
+.meth button[aria-pressed="true"]{border-color:var(--accent);color:var(--fg)}
+.meth button:focus-visible{outline:2px solid var(--accent)}
+.sh-note{font-size:.72rem;color:var(--faint);text-align:center;line-height:1.4}
+.spin{width:38px;height:38px;border-radius:50%;border:3px solid var(--screen-line);border-top-color:var(--accent);justify-self:center;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.st-proc{display:grid;gap:12px;justify-items:center;padding:28px 0;text-align:center;font-size:.88rem;color:var(--muted)}
+.okmark{width:52px;height:52px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;justify-self:center}
+.okmark svg{width:28px;height:28px}
+.st-ok{display:grid;gap:12px}
+.st-ok > b{text-align:center;font-size:1.1rem;letter-spacing:-.02em}
+.contact{display:grid;gap:8px;padding:14px;border-radius:14px;background:var(--screen-2)}
+.contact div{display:flex;justify-content:space-between;gap:10px;font-size:.84rem}
+.contact span{color:var(--muted)}
+.contact b{text-align:right;font-variant-numeric:tabular-nums}
+.sbtn{all:unset;cursor:pointer;text-align:center;font-weight:700;font-size:.92rem;padding:14px;border-radius:15px;background:var(--accent);color:var(--on-accent)}
+.sbtn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.sbtn.ghost{background:var(--screen-2);color:var(--fg)}
+.demo-cap{font-size:.78rem;color:var(--faint);text-align:center;margin-top:10px}
+.phone-col{display:grid;justify-items:end;width:100%}
+.phone-col .demo-cap{width:100%;max-width:384px}
+
+/* --- Requisitos --- */
+.reqs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.req{padding:22px;border-radius:24px;display:grid;gap:10px;grid-template-rows:auto auto 1fr auto;align-content:start}
+.req-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.req-n{font-size:.76rem;font-weight:700;color:var(--accent-text)}
+.req h3{font-size:1.08rem;line-height:1.25}
+.req p{font-size:.9rem;color:var(--muted);line-height:1.55}
+.req .how{font-size:.84rem;color:var(--fg);border-top:1px solid var(--line);padding-top:12px;line-height:1.45}
+.req .how b{color:var(--accent-text);font-weight:600}
+.req.wide{grid-column:span 3;grid-template-rows:auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.nf{display:grid;gap:6px;align-content:start}
+.nf b{font-size:.98rem;letter-spacing:-.02em}
+.nf p{font-size:.86rem}
+.req-foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+
+/* --- Previews de vendedor y administrador --- */
+.pv-tabs{display:flex;justify-content:flex-start;margin-bottom:22px}
+.vend{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,384px);gap:48px;align-items:center}
+.vsteps{list-style:none;padding:0;display:grid;gap:12px;counter-reset:s}
+.vsteps li{padding:18px 20px;border-radius:22px;display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:start;transition:opacity .3s,box-shadow .3s,border-color .3s}
+.vsteps li .n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.9rem;background:var(--hi-soft);border:1px solid var(--line)}
+.vsteps li div{display:grid;gap:4px}
+.vsteps li b{font-size:1.02rem;letter-spacing:-.02em}
+.vsteps li p{font-size:.88rem;color:var(--muted);line-height:1.5}
+.vsteps li.on{border-color:var(--accent);box-shadow:inset 0 1px 0 var(--hi),0 0 0 4px var(--accent-soft),var(--shadow)}
+.vsteps li.on .n{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.vsteps li.done .n{background:var(--ok-bg);color:var(--ok);border-color:transparent}
+.vbody{overflow-y:auto;padding:16px 16px 22px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none;min-height:0}
+.vbody > *{flex:none}
+.vbody::-webkit-scrollbar{display:none}
+.vbody h4{font-size:1.15rem;letter-spacing:-.03em;line-height:1.2}
+.vbody > p{font-size:.82rem;color:var(--muted);line-height:1.45}
+.pk{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--screen-2);border:1.5px solid transparent}
+.pk[aria-pressed="true"]{border-color:var(--accent)}
+.pk:focus-visible{outline:2px solid var(--accent)}
+.pk b{font-size:.94rem}
+.pk small{grid-column:1;font-size:.74rem;color:var(--muted)}
+.pk strong{grid-row:1/3;grid-column:2;font-size:1rem;font-variant-numeric:tabular-nums}
+.vf2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vf2 label{display:grid;gap:4px;font-size:.68rem;font-weight:600;color:var(--muted);min-width:0}
+.vf2 label.full{grid-column:1/-1}
+.vf2 span{font:600 .84rem var(--f-sans);color:var(--fg);background:var(--screen-2);border-radius:10px;padding:9px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ups > *{aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--screen-2);display:grid;place-items:center;font-size:.7rem;color:var(--muted);font-weight:700}
+.ups svg{width:100%;height:100%;display:block}
+.ups em{font-style:normal;text-align:center;line-height:1.2;border:1.5px dashed var(--screen-line)}
+.zip{font-size:.7rem;color:var(--ok);font-weight:600}
+.pend{display:grid;gap:12px;justify-items:center;text-align:center;padding-top:30px}
+.pend p{font-size:.86rem;color:var(--muted);line-height:1.5}
+.pend .chip{margin-top:2px}
+.clock{width:60px;height:60px;border-radius:50%;background:var(--w60-bg);color:var(--w60);display:grid;place-items:center}
+.clock svg{width:30px;height:30px}
+
+/* Ventana del panel */
+.win{border-radius:26px;overflow:hidden;padding:0}
+.win-top{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:7px;flex:none}
+.dots i{width:12px;height:12px;border-radius:50%;background:#ff5f57}
+.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.url{flex:1;min-width:0;text-align:center;font-size:.8rem;color:var(--muted);background:var(--hi-soft);border-radius:9px;padding:6px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:560px;background:var(--glass-solid)}
+.side{display:grid;gap:4px;align-content:start;padding:16px 12px;border-right:1px solid var(--line)}
+.side small{font-size:.7rem;font-weight:700;color:var(--faint);padding:4px 10px 8px;letter-spacing:.04em}
+.side button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.88rem;font-weight:600;padding:10px 12px;border-radius:12px;color:var(--muted)}
+.side button[aria-selected="true"]{background:var(--accent-soft);color:var(--fg)}
+.side button:focus-visible{outline:2px solid var(--accent)}
+.side .bd{font-size:.7rem;font-weight:800;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center}
+.main{padding:22px;display:grid;gap:16px;align-content:start;min-width:0}
+.m-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.m-head h4{font-size:1.25rem;letter-spacing:-.03em}
+.m-head span{font-size:.8rem;color:var(--muted)}
+.cur{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;align-items:start}
+.queue{display:grid;gap:8px}
+.qi{all:unset;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;padding:10px;border-radius:16px;background:var(--hi-soft);border:1.5px solid transparent}
+.qi[aria-pressed="true"]{border-color:var(--accent)}
+.qi:focus-visible{outline:2px solid var(--accent)}
+.qi .th{width:52px;height:52px;border-radius:12px;overflow:hidden}
+.qi .th svg{width:100%;height:100%;display:block}
+.qi div{display:grid;gap:2px;min-width:0}
+.qi b{font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qi small{font-size:.74rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-empty{font-size:.86rem;color:var(--muted);padding:18px;border-radius:16px;background:var(--hi-soft);text-align:center;line-height:1.5}
+.det{display:grid;gap:14px;padding:18px;border-radius:20px;background:var(--hi-soft);border:1px solid var(--line)}
+.det-ph{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px}
+.det-ph > *{border-radius:12px;overflow:hidden;aspect-ratio:4/3}
+.det-ph svg{width:100%;height:100%;display:block}
+.det h5{margin:0;font-size:1.05rem;letter-spacing:-.02em}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kv div{display:grid;gap:2px;padding:8px 10px;border-radius:10px;background:var(--hi-soft)}
+.kv small{font-size:.66rem;color:var(--faint);font-weight:600}
+.kv b{font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dec{display:grid;gap:10px}
+.dec > small{font-size:.74rem;font-weight:700;color:var(--muted)}
+.cls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cls button{all:unset;cursor:pointer;text-align:center;font-size:.86rem;font-weight:700;padding:10px;border-radius:12px;background:var(--hi-soft);border:1.5px solid var(--line);color:var(--muted)}
+.cls button[aria-pressed="true"][data-c="flip"]{border-color:var(--flip);color:var(--flip);background:var(--flip-bg)}
+.cls button[aria-pressed="true"][data-c="rent"]{border-color:var(--rent);color:var(--rent);background:var(--rent-bg)}
+.cls button:focus-visible{outline:2px solid var(--accent)}
+.in2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fi{display:grid;gap:4px;font-size:.72rem;font-weight:600;color:var(--muted);min-width:0}
+.fi input,.fi textarea{font:600 .9rem var(--f-sans);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:10px 12px;width:100%;min-width:0;font-variant-numeric:tabular-nums}
+.fi textarea{font-weight:500;font-size:.84rem;line-height:1.45;resize:vertical;min-height:74px}
+.fi input:focus,.fi textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.fi.off{opacity:.38}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.abtn{all:unset;cursor:pointer;text-align:center;font-size:.88rem;font-weight:700;padding:12px;border-radius:13px;background:var(--accent);color:var(--on-accent)}
+.abtn.ghost{background:var(--hi-soft);color:var(--fg);border:1px solid var(--line)}
+.abtn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi2{display:grid;gap:4px;padding:14px 16px;border-radius:16px;background:var(--hi-soft);border:1px solid var(--line)}
+.kpi2 small{font-size:.74rem;color:var(--muted);font-weight:600}
+.kpi2 b{font-size:1.5rem;font-weight:800;letter-spacing:-.04em;line-height:1.05;font-variant-numeric:tabular-nums}
+.kpi2 em{font-style:normal;font-size:.76rem;color:var(--faint)}
+.rows{display:grid;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.rows > div{display:grid;grid-template-columns:72px minmax(0,1.5fr) minmax(0,1fr) 120px;gap:12px;align-items:center;padding:11px 14px;font-size:.84rem;border-bottom:1px solid var(--line);background:var(--hi-soft)}
+.rows > div:last-child{border-bottom:0}
+.rows .hd{font-size:.72rem;font-weight:700;color:var(--faint);background:transparent}
+.rows span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rows .r{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.rows .mu{color:var(--muted)}
+.prt > div{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 96px 130px}
+.set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.set-g{display:grid;gap:10px;padding:16px;border-radius:18px;background:var(--hi-soft);border:1px solid var(--line);align-content:start}
+.set-g > b{font-size:.94rem;letter-spacing:-.02em}
+.set-g .in2 + .in2{margin-top:0}
+.toast{position:fixed;left:50%;bottom:28px;z-index:60;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 18px;border-radius:16px;font-size:.88rem;font-weight:600;display:flex;gap:10px;align-items:center;max-width:calc(100% - 32px);transition:opacity .3s,transform .3s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast svg{width:18px;height:18px;color:var(--ok);flex:none}
+.adm-note{font-size:.8rem;color:var(--faint);margin-top:12px}
+
+/* --- Tecnología --- */
+.stack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.stk{padding:22px;border-radius:24px;display:grid;gap:10px;grid-template-rows:auto auto 1fr;align-content:start}
+.stk .lg{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-text);font-weight:800;font-size:.84rem;letter-spacing:-.02em}
+.stk b{font-size:1.08rem;letter-spacing:-.02em}
+.stk p{font-size:.9rem;color:var(--muted);line-height:1.55}
+.why{margin-top:20px;border-radius:26px;overflow:hidden}
+.why-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);gap:16px;padding:16px 22px;border-bottom:1px solid var(--line);font-size:.9rem;line-height:1.45}
+.why-row:last-child{border-bottom:0}
+.why-row > span{font-weight:600}
+.why-row p{color:var(--muted)}
+.why-row.h{font-size:.78rem;font-weight:700;color:var(--faint);padding-block:12px}
+.why-row.h b{color:var(--accent-text)}
+.why-row p.us{color:var(--fg)}
+.own2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.own2 > div{padding:22px;border-radius:24px;display:grid;gap:8px;align-content:start}
+.own2 small{font-size:.78rem;font-weight:600;color:var(--accent-text)}
+.own2 b{font-size:1.1rem;letter-spacing:-.025em;line-height:1.25}
+.own2 p{font-size:.9rem;color:var(--muted);line-height:1.55}
+
+/* --- Cronograma --- */
+.weeks{list-style:none;padding:0;display:grid;gap:12px}
+.wk2{display:grid;grid-template-columns:120px minmax(0,1fr) 200px;gap:24px;align-items:start;padding:22px 24px;border-radius:24px}
+.wk2.pay{border-color:var(--accent);box-shadow:inset 0 1px 0 var(--hi),0 0 0 4px var(--accent-soft),var(--shadow)}
+.wk-n{display:grid;gap:2px}
+.wk-n small{font-size:.74rem;font-weight:700;color:var(--accent-text);letter-spacing:.02em}
+.wk-n b{font-size:2.2rem;font-weight:800;letter-spacing:-.05em;line-height:1}
+.wk-w{display:grid;gap:8px}
+.wk-w .ph{justify-self:start;font-size:.72rem;font-weight:700;color:var(--accent-text);background:var(--accent-soft);border-radius:999px;padding:3px 10px}
+.wk-w h3{font-size:1.18rem}
+.wk-w p{font-size:.92rem;color:var(--muted);line-height:1.55}
+.wk-w .fri{font-size:.84rem;color:var(--fg)}
+.wk-w .fri b{color:var(--accent-text);font-weight:600}
+.wk-h{display:grid;gap:4px;justify-items:end;text-align:right}
+.wk-h b{font-size:1.25rem;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.wk-h small{font-size:.8rem;color:var(--muted);line-height:1.4}
+.wk-h .payb{font-size:.76rem;font-weight:700;color:var(--on-accent);background:var(--accent);border-radius:999px;padding:4px 10px;margin-top:4px}
+
+/* --- Precio --- */
+.deal2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.cop{font-size:1.02rem;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.cop b{color:var(--fg)}
+.facts{display:grid;gap:12px;padding:26px;border-radius:28px;align-content:start}
+.facts > small{font-size:.82rem;font-weight:600;color:var(--accent-text)}
+.facts > small.f2{margin-top:10px;padding-top:16px;border-top:1px solid var(--line)}
+.plan-name .rec{font-size:.72rem}
+.facts dl{margin:0;display:grid}
+.facts dl div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.facts dl div:last-child{border-bottom:0}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.facts p{font-size:.86rem;color:var(--muted);line-height:1.55}
+
+/* --- Aclaraciones --- */
+.clar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.clar > div{padding:22px;border-radius:24px;display:grid;gap:6px;align-content:start}
+.clar small{font-size:.78rem;font-weight:600;color:var(--accent-text)}
+.clar b{font-size:1.08rem;letter-spacing:-.025em;line-height:1.25}
+.clar p{font-size:.9rem;color:var(--muted);line-height:1.55}
+
+/* --- Pagos: detalle de hitos dentro del cuadro de pagos --- */
+.pm-tag.usd{color:var(--accent-text);background:var(--accent-soft)}
+
+/* ===== Responsive ===== */
+@media (max-width:1040px){
+  .reqs,.clar,.own2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .req.wide{grid-column:span 2;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stack{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cur{grid-template-columns:1fr}
+}
+@media (max-width:920px){
+  .phone{justify-self:center}
+  .phone-col{justify-items:center}
+  .vend{grid-template-columns:1fr;gap:28px}
+  .vend .phone{order:-1}
+  .deal2{grid-template-columns:1fr}
+  .adm{grid-template-columns:1fr}
+  .side{grid-auto-flow:column;grid-auto-columns:max-content;border-right:0;border-bottom:1px solid var(--line);padding:10px;gap:4px;display:flex;flex-wrap:wrap}
+  .side small{display:none}
+  .side button{padding:8px 12px;font-size:.84rem}
+  .wk2{grid-template-columns:90px minmax(0,1fr)}
+  .wk-h{grid-column:2;justify-items:start;text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+  .why-row{grid-template-columns:1fr 1fr}
+  .why-row > span{grid-column:1/-1}
+  .why-row.h > span{display:none}
+}
+@media (max-width:560px){
+  .reqs,.clar,.own2,.stack{grid-template-columns:1fr}
+  .req.wide{grid-column:auto;grid-template-columns:1fr}
+  .screen{height:660px;border-radius:40px}
+  .phone{padding:9px;border-radius:49px}
+  .main{padding:16px}
+  .kpis{grid-template-columns:1fr}
+  .kv{grid-template-columns:1fr 1fr}
+  .set{grid-template-columns:1fr}
+  .rows > div{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+  .rows > div > :nth-child(1){display:none}
+  .rows > div > :nth-child(3){grid-column:1;grid-row:2;font-size:.76rem;color:var(--muted)}
+  .rows > div > :nth-child(4){grid-column:2;grid-row:1/3}
+  .rows .hd{display:none!important}
+  .prt > div > :nth-child(1){display:block}
+  .prt > div > :nth-child(2){display:none}
+  .prt > div > :nth-child(3){grid-column:1;grid-row:2}
+  .wk2{grid-template-columns:1fr;gap:12px;padding:20px}
+  .wk-h{grid-column:auto}
+  .wk-n{display:flex;align-items:baseline;gap:10px}
+  .wk-n b{font-size:1.6rem}
+  .why-row{grid-template-columns:1fr;padding:14px 18px}
+  .why-row p::before{display:block;font-size:.72rem;font-weight:700;color:var(--faint);margin-bottom:2px}
+  .why-row p:nth-of-type(1)::before{content:"Bubble"}
+  .why-row p:nth-of-type(2)::before{content:"Desarrollo a medida";color:var(--accent-text)}
+  .why-row.h{display:none}
+  .facts{padding:22px}
+  .det-ph{grid-template-columns:2fr 1fr}
+  .det-ph > :nth-child(3){display:none}
+}
+
+</style>
+<div class="field" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+  <div class="grain"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-paypal" viewBox="0 0 24 24"><path d="M7.5 20.5l2.6-16h6.1c2.9 0 4.6 1.6 4.1 4.3-.6 3.3-3 4.9-6.2 4.9h-2.4l-1.2 6.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 17.5l2.4-14" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".45"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8.5h8M12 8.5v8M8.5 12c2 .9 5 .9 7 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3.5 9.5L12 4.5l8.5 5M5.5 10v7.5M10 10v7.5M14 10v7.5M18.5 10v7.5M3.5 20h17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="page">
+  <nav class="nav glass" aria-label="Secciones">
+    <span class="brand" aria-label="Hako Studio">箱</span>
+    <a href="#requisitos">Requisitos</a>
+    <a href="#preview">Vista previa</a>
+    <a href="#tecnologia">Tecnología</a>
+    <a href="#presupuesto">Presupuesto</a>
+    <a href="#cronograma">Cronograma</a>
+    <a href="#pagos">Pagos</a>
+    <a href="#condiciones">Condiciones</a>
+    <a href="#aceptacion" class="cta">Aceptar</a>
+  </nav>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-copy">
+        <span class="kicker glass soft h-in"><b>Propuesta</b>H&amp;E FlipMarket · 06/11/2026</span>
+        <h1>
+          <span class="line"><span>Su marketplace</span></span>
+          <span class="line"><span><em>de inversión</em></span></span>
+          <span class="line"><span>inmobiliaria.</span></span>
+        </h1>
+        <p class="lead h-in">Esta es la cotización del MVP de H&amp;E FlipMarket, hecha sobre su especificación de requisitos. Incluye los siete módulos del documento, sin agregados: catálogo de Flipping y Renta, publicación con pago previo y curaduría, compra de contactos con ePayco, partners, kits de asesoría y el panel de administración. En la vista previa puede probar cómo se vería.</p>
+        <div class="hero-meta h-in">
+          <span class="pill glass soft">8 semanas <small>demo los viernes</small></span>
+          <span class="pill glass soft">US$ 2.200 <small>precio fijo</small></span>
+          <span class="pill glass soft">Cuentas <small>a su nombre</small></span>
+        </div>
+        <div class="hero-cta h-in"><a class="btn cal-btn" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Agendar una llamada</a><span>30 minutos por Google Meet para revisar la propuesta</span></div>
+      </div>
+
+      <div class="phone-col">
+        <div class="phone glass" aria-label="Vista previa del catálogo para compradores, con datos de ejemplo">
+          <div class="screen" id="buyer">
+            <span class="island" aria-hidden="true"></span>
+            <div class="sbar" aria-hidden="true"><span>9:41</span><i><svg viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/></svg><svg viewBox="0 0 25 11"><rect x="0.5" y="0.5" width="21" height="10" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="16" height="7" rx="1.6"/><rect x="22.6" y="3.5" width="1.6" height="4" rx=".8" opacity=".45"/></svg></i></div>
+            <div class="app-h">
+              <div class="app-top">
+                <span class="app-logo"><small>H&amp;E</small><b>FlipMarket</b></span>
+                <span class="app-av" aria-hidden="true">AG</span>
+              </div>
+              <div class="ios-seg" id="b-seg" data-v="flip" role="group" aria-label="Categoría">
+                <span class="knob" aria-hidden="true"></span>
+                <button type="button" data-v="flip" aria-pressed="true">Flipping</button>
+                <button type="button" data-v="rent" aria-pressed="false">Inversión de renta</button>
+              </div>
+              <div class="f-row2" id="b-price" role="group" aria-label="Rango de precio">
+                <button type="button" data-r="" aria-pressed="true">Todos</button>
+                <button type="button" data-r="0-350" aria-pressed="false">≤ $350 M</button>
+                <button type="button" data-r="350-500" aria-pressed="false">$350–500 M</button>
+                <button type="button" data-r="500-9999" aria-pressed="false">> $500 M</button>
+              </div>
+            </div>
+            <div class="feed" id="b-feed" aria-live="polite"></div>
+            <div class="dim" id="b-dim"></div>
+            <div class="sheet" id="b-sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" aria-hidden="true">
+              <span class="grab" aria-hidden="true"></span>
+              <div class="sh-h"><div><small>CONTACTO DIRECTO</small><b id="sh-t">Apartamento · Chapinero Alto</b></div><button type="button" class="x" id="sh-x" aria-label="Cerrar">✕</button></div>
+              <div id="st-pay" class="st-ok">
+                <div class="lines">
+                  <div><span>Contacto del oferente</span><b id="sh-sub">COP 25.000</b></div>
+                  <div><span>IVA 19 %</span><b id="sh-iva">COP 4.750</b></div>
+                  <div><span>Total</span><b id="sh-tot">COP 29.750</b></div>
+                </div>
+                <div class="meth" id="sh-meth" role="group" aria-label="Medio de pago">
+                  <button type="button" aria-pressed="true">Tarjeta</button><button type="button" aria-pressed="false">PSE</button><button type="button" aria-pressed="false">Nequi</button><button type="button" aria-pressed="false">Daviplata</button>
+                </div>
+                <button type="button" class="sbtn" id="sh-go">Pagar con ePayco</button>
+                <p class="sh-note">Pago simulado. En la plataforma real, el cobro lo procesa ePayco sin salir de la página.</p>
+              </div>
+              <div id="st-proc" class="st-proc" hidden><span class="spin" aria-hidden="true"></span><span>Confirmando el pago con ePayco…</span></div>
+              <div id="st-ok" class="st-ok" hidden>
+                <span class="okmark"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+                <b>Pago aprobado</b>
+                <div class="contact">
+                  <div><span>Oferente</span><b>Carolina R. (ejemplo)</b></div>
+                  <div><span>Celular</span><b>+57 300 000 0000</b></div>
+                  <div><span>Correo</span><b>oferente@ejemplo.co</b></div>
+                </div>
+                <p class="sh-note">También se lo enviamos a su correo.</p>
+                <button type="button" class="sbtn ghost" id="sh-done">Listo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="demo-cap">Pruébelo: cambie de categoría, filtre y compre un contacto. Datos de ejemplo.</p>
+      </div>
+    </header>
+
+    <section id="requisitos">
+      <div class="sec-head rv">
+        <p class="eyebrow">Su documento, punto por punto</p>
+        <h2>Todo lo que pide, <em>nada que no pida</em></h2>
+        <p class="lead">Leímos la especificación completa. Cada tarjeta es un módulo del documento y cómo lo vamos a resolver. Lo que el documento no define lo dejamos aclarado más abajo, para que no haya sorpresas.</p>
+      </div>
+      <div class="reqs">
+        <article class="req glass rv"><div class="req-top"><span class="req-n">Módulo 1</span><span class="chip c-ok">Incluido</span></div><h3>Autenticación, roles y perfiles</h3><p>Cuatro roles: comprador inversionista, oferente o vendedor, partner comercial y administrador. Cada uno ve y hace solo lo que le corresponde.</p><p class="how"><b>Cómo:</b> registro e ingreso con correo, y permisos por rol en la base de datos. El visitante navega libre sin crear cuenta.</p></article>
+        <article class="req glass rv"><div class="req-top"><span class="req-n">Módulo 2</span><span class="chip c-ok">Incluido</span></div><h3>Catálogo y buscador</h3><p>Selector de Flipping o Inversión de renta en la cabecera, tarjetas con foto, tipo, zona, precio, metraje y ROI orientativo en Flipping, y el botón «Comprar contacto».</p><p class="how"><b>Cómo:</b> filtros por precio, localidad, habitaciones, baños y parqueaderos, que se combinan sin recargar la página.</p></article>
+        <article class="req glass rv"><div class="req-top"><span class="req-n">Módulo 3</span><span class="chip c-ok">Incluido</span></div><h3>Publicación con pago previo y curaduría</h3><p>El vendedor paga su paquete (1, 2 o 3 inmuebles por 30 días), completa el formulario con todos los campos del documento y sube fotos o enlaces de video.</p><p class="how"><b>Cómo:</b> nada se publica solo. Queda «Pendiente de curaduría» con el mensaje de 24 a 48 horas que ustedes definieron.</p></article>
+        <article class="req glass rv"><div class="req-top"><span class="req-n">Módulo 4</span><span class="chip c-ok">Incluido</span></div><h3>Compra de contacto con ePayco</h3><p>Un panel lateral con el resumen y el pago integrado: tarjeta, PSE, Nequi y Daviplata, sin recargar la página.</p><p class="how"><b>Cómo:</b> cuando ePayco confirma el pago, el contacto se muestra en pantalla y se envía por correo, de forma automática.</p></article>
+        <article class="req glass rv"><div class="req-top"><span class="req-n">Módulo 5</span><span class="chip c-ok">Incluido</span></div><h3>Directorio y pauta B2B</h3><p>Espacio para partners de materiales, acabados y servicios, con logo, descripción y datos de contacto, a COP 60.000 por mes.</p><p class="how"><b>Cómo:</b> el partner paga su espacio por ePayco y el panel controla cuándo vence cada uno.</p></article>
+        <article class="req glass rv"><div class="req-top"><span class="req-n">Módulo 6</span><span class="chip c-ok">Incluido</span></div><h3>Kits de asesoría</h3><p>Sección informativa del Kit Básico de Análisis Técnico y Prefactibilidad y de la Gestión Comercial de Compraventa, solo para inmuebles de Flipping.</p><p class="how"><b>Cómo:</b> formulario de solicitud que llega al panel y por correo al equipo.</p></article>
+        <article class="req glass rv"><div class="req-top"><span class="req-n">Módulo 7</span><span class="chip c-ok">Incluido</span></div><h3>Panel de administración</h3><p>Curaduría, clasificación y precio definitivo de cada inmueble, usuarios, activación de anuncios, vigencias de pauta e histórico de transacciones.</p><p class="how"><b>Cómo:</b> además, desde el panel pueden cambiar precios y textos del sitio sin depender de un programador.</p></article>
+        <article class="req glass rv"><div class="req-top"><span class="req-n">Entregables</span><span class="chip c-ok">Incluido</span></div><h3>Precio y cronograma por semanas</h3><p>El precio total con su equivalencia en pesos colombianos, y el cronograma semana a semana con las fases que pidieron: UI/UX, base de datos, ePayco, panel y QA.</p><p class="how"><b>Dónde:</b> en las secciones <a href="#presupuesto">Presupuesto</a> y <a href="#cronograma">Cronograma</a>.</p></article>
+        <article class="req glass rv"><div class="req-top"><span class="req-n">Modelo de negocio</span><span class="chip c-ok">Respetado</span></div><h3>Sin calculadoras públicas</h3><p>El documento pide no exponer calculadoras de ROI o ARV en el sitio, para proteger su know-how.</p><p class="how"><b>Cómo:</b> el ROI de cada tarjeta es un dato que carga el administrador a mano al curar el inmueble. No hay ningún cálculo visible.</p></article>
+        <div class="req wide glass rv">
+          <div class="nf"><span class="req-n">Requisito no funcional</span><b>Mobile-first</b><p>Diseñado primero para el celular y adaptado al computador.</p></div>
+          <div class="nf"><span class="req-n">Requisito no funcional</span><b>Habeas Data</b><p>Los datos de contacto no se envían al navegador hasta que el pago está confirmado. Casillas de autorización y registro del consentimiento.</p></div>
+          <div class="nf"><span class="req-n">Requisito no funcional</span><b>Compresión de imágenes</b><p>Las fotos se optimizan solas al subirlas, para que el catálogo cargue rápido.</p></div>
+          <div class="nf"><span class="req-n">Requisito no funcional</span><b>Cuentas a su nombre</b><p>Base de datos, hosting, dominio y ePayco quedan a nombre de la empresa operadora.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="preview">
+      <div class="sec-head rv">
+        <p class="eyebrow">Vista previa</p>
+        <h2>Cómo se vería, <em>del otro lado</em></h2>
+        <p class="lead">Arriba vio la experiencia del comprador. Acá están las otras dos: el vendedor que publica y el equipo que cura y administra. Son maquetas navegables con datos de ejemplo; el diseño final se define en la semana 1 con ustedes.</p>
+      </div>
+      <div class="pv-tabs rv">
+        <div class="seg glass soft" id="pv-seg" role="tablist" aria-label="Vista previa"><span class="thumb"></span><button type="button" role="tab" aria-selected="true" aria-controls="pv-vend" data-v="vend">Vendedor</button><button type="button" role="tab" aria-selected="false" aria-controls="pv-adm" data-v="adm">Administrador</button></div>
+      </div>
+
+      <div id="pv-vend" role="tabpanel" class="vend">
+        <ol class="vsteps" id="v-steps">
+          <li class="glass rv on"><span class="n">1</span><div><b>Elige y paga su paquete</b><p>1, 2 o 3 inmuebles por 30 días, con los precios del documento. El pago va por ePayco antes de cargar nada.</p></div></li>
+          <li class="glass rv"><span class="n">2</span><div><b>Completa la información básica</b><p>El formulario privado se abre solo después del pago confirmado, con todos los campos estructurados y la carga de fotos o videos.</p></div></li>
+          <li class="glass rv"><span class="n">3</span><div><b>Queda pendiente de curaduría</b><p>No se publica automáticamente. El equipo lo evalúa, lo clasifica y acuerda el precio definitivo con el vendedor.</p></div></li>
+        </ol>
+        <div class="phone glass" aria-label="Vista previa del flujo del vendedor, con datos de ejemplo">
+          <div class="screen" id="seller">
+            <span class="island" aria-hidden="true"></span>
+            <div class="sbar" aria-hidden="true"><span>9:41</span><i><svg viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/></svg><svg viewBox="0 0 25 11"><rect x="0.5" y="0.5" width="21" height="10" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="16" height="7" rx="1.6"/><rect x="22.6" y="3.5" width="1.6" height="4" rx=".8" opacity=".45"/></svg></i></div>
+            <div class="app-h"><div class="app-top"><span class="app-logo"><small>PUBLICAR</small><b id="v-title">Paquete de pauta</b></span><span class="app-av" aria-hidden="true" id="v-step">1/3</span></div></div>
+            <div class="vbody" id="v1">
+              <p>Elija cuántos inmuebles quiere publicar. Cada paquete dura 30 días desde que el anuncio se activa.</p>
+              <div class="queue" id="v-pk" role="group" aria-label="Paquetes">
+                <button type="button" class="pk" aria-pressed="true" data-p="45000"><b>1 inmueble</b><small>30 días</small><strong>COP 45.000</strong></button>
+                <button type="button" class="pk" aria-pressed="false" data-p="80000"><b>2 inmuebles</b><small>30 días</small><strong>COP 80.000</strong></button>
+                <button type="button" class="pk" aria-pressed="false" data-p="105000"><b>3 inmuebles</b><small>30 días</small><strong>COP 105.000</strong></button>
+              </div>
+              <button type="button" class="sbtn" id="v-pay">Pagar COP 45.000 con ePayco</button>
+              <p class="sh-note">Pago simulado.</p>
+            </div>
+            <div class="vbody" id="v2" hidden>
+              <p><span class="chip c-ok">Pago confirmado</span></p>
+              <div class="vf2">
+                <label>Tipo de inmueble<span>Apartamento</span></label>
+                <label>Metros cuadrados<span>72 m²</span></label>
+                <label>Habitaciones<span>3</span></label>
+                <label>Baños<span>2</span></label>
+                <label>Parqueaderos<span>1 · cubierto</span></label>
+                <label>Piso y orientación<span>4 · Exterior</span></label>
+                <label>Ascensor<span>Sí</span></label>
+                <label>Construcción<span>1978</span></label>
+                <label class="full">Barrio o localidad en Bogotá<span>Chapinero Alto · Chapinero</span></label>
+                <label class="full">Precio de pretensión inicial<span>COP 430.000.000</span></label>
+              </div>
+              <div class="ups" id="v-ups"><em>+ Fotos</em></div>
+              <span class="zip">✓ 3 fotos optimizadas: de 14,2 MB a 1,1 MB</span>
+              <button type="button" class="sbtn" id="v-send">Enviar para evaluación</button>
+            </div>
+            <div class="vbody" id="v3" hidden>
+              <div class="pend">
+                <span class="clock"><svg aria-hidden="true"><use href="#i-clock"/></svg></span>
+                <h4>Información y pago recibidos</h4>
+                <p>Nuestro equipo evaluará el activo y lo contactará en 24 a 48 horas para definir su clasificación y publicación oficial.</p>
+                <span class="chip c-60">Pendiente de curaduría</span>
+              </div>
+              <button type="button" class="sbtn ghost" id="v-again">Volver a empezar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="pv-adm" role="tabpanel" hidden>
+        <div class="win glass">
+          <div class="win-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">flipmarket.co/admin</span></div>
+          <div class="adm">
+            <div class="side" role="tablist" aria-label="Secciones del panel">
+              <small>PANEL</small>
+              <button type="button" role="tab" aria-selected="true" data-v="cur">Curaduría <span class="bd" id="q-bd">3</span></button>
+              <button type="button" role="tab" aria-selected="false" data-v="trx">Transacciones</button>
+              <button type="button" role="tab" aria-selected="false" data-v="prt">Partners</button>
+              <button type="button" role="tab" aria-selected="false" data-v="aj">Precios y textos</button>
+            </div>
+            <div class="main">
+              <div class="av" data-v="cur">
+                <div class="m-head"><h4>Curaduría</h4><span id="q-txt">3 inmuebles esperan revisión</span></div>
+                <div class="cur" style="margin-top:16px">
+                  <div class="queue" id="q-list"></div>
+                  <div class="det" id="q-det"></div>
+                </div>
+              </div>
+              <div class="av" data-v="trx" hidden>
+                <div class="m-head"><h4>Transacciones de noviembre</h4><button type="button" class="abtn ghost" id="t-xls" style="padding:9px 14px;font-size:.82rem">Exportar a Excel</button></div>
+                <div class="kpis" style="margin-top:16px">
+                  <div class="kpi2"><small>Contactos vendidos</small><b>38</b><em>COP 1.130.500 con IVA</em></div>
+                  <div class="kpi2"><small>Paquetes de pauta</small><b>14</b><em>COP 855.000</em></div>
+                  <div class="kpi2"><small>Partners activos</small><b>6</b><em>COP 360.000 este mes</em></div>
+                </div>
+                <div class="rows" style="margin-top:16px">
+                  <div class="hd"><span>Fecha</span><span>Concepto</span><span>Medio</span><span class="r">Monto</span></div>
+                  <div><span class="mu">06/11</span><span>Contacto · Casa en Teusaquillo</span><span class="mu">PSE</span><span class="r">COP 29.750</span></div>
+                  <div><span class="mu">06/11</span><span>Paquete 2 inmuebles</span><span class="mu">Tarjeta</span><span class="r">COP 80.000</span></div>
+                  <div><span class="mu">05/11</span><span>Contacto · Apto en Cedritos</span><span class="mu">Nequi</span><span class="r">COP 29.750</span></div>
+                  <div><span class="mu">05/11</span><span>Pauta mensual · Acabados Andinos</span><span class="mu">PSE</span><span class="r">COP 60.000</span></div>
+                  <div><span class="mu">04/11</span><span>Paquete 1 inmueble</span><span class="mu">Daviplata</span><span class="r">COP 45.000</span></div>
+                </div>
+              </div>
+              <div class="av" data-v="prt" hidden>
+                <div class="m-head"><h4>Partners</h4><span>6 activos · COP 60.000 por espacio al mes</span></div>
+                <div class="rows prt" style="margin-top:16px">
+                  <div class="hd"><span>Empresa</span><span>Rubro</span><span>Vence</span><span class="r">Estado</span></div>
+                  <div><span>Acabados Andinos</span><span class="mu">Acabados</span><span class="mu">05/12</span><span class="r"><span class="chip c-ok">Activo</span></span></div>
+                  <div><span>Maderas del Norte</span><span class="mu">Pisos y madera</span><span class="mu">11/11</span><span class="r"><span class="chip c-60">Vence pronto</span></span></div>
+                  <div><span>Arq. Laura Méndez</span><span class="mu">Diseño y obra</span><span class="mu">28/11</span><span class="r"><span class="chip c-ok">Activo</span></span></div>
+                  <div><span>Ferretería La 80</span><span class="mu">Materiales</span><span class="mu">02/11</span><span class="r"><span class="chip c-bad">Vencido</span></span></div>
+                </div>
+                <p class="adm-note">Al vencer, el espacio se oculta del sitio hasta que el partner renueve el pago.</p>
+              </div>
+              <div class="av" data-v="aj" hidden>
+                <div class="m-head"><h4>Precios y textos</h4><span>Cambie un valor y mire el teléfono de arriba</span></div>
+                <div class="set" style="margin-top:16px">
+                  <div class="set-g"><b>Compradores</b>
+                    <div class="in2"><label class="fi">Precio del contacto (COP)<input id="aj-ct" type="text" inputmode="numeric" value="25.000"></label><label class="fi">IVA (%)<input id="aj-iva" type="text" inputmode="numeric" value="19"></label></div>
+                  </div>
+                  <div class="set-g"><b>Paquetes de pauta · 30 días</b>
+                    <div class="in2"><label class="fi">1 inmueble<input type="text" inputmode="numeric" value="45.000"></label><label class="fi">2 inmuebles<input type="text" inputmode="numeric" value="80.000"></label></div>
+                    <div class="in2"><label class="fi">3 inmuebles<input type="text" inputmode="numeric" value="105.000"></label><label class="fi">Partner por mes<input type="text" inputmode="numeric" value="60.000"></label></div>
+                  </div>
+                  <div class="set-g"><b>Kits de asesoría</b>
+                    <div class="in2"><label class="fi">Kit básico (COP)<input type="text" inputmode="numeric" value="400.000"></label><label class="fi">Gestión comercial (%)<input type="text" inputmode="numeric" value="1"></label></div>
+                  </div>
+                  <div class="set-g"><b>Textos</b>
+                    <label class="fi">Mensaje al vendedor después de pagar<textarea>Información y pago recibidos. Nuestro equipo evaluará el activo y te contactará en 24-48 horas para definir su clasificación y publicación oficial.</textarea></label>
+                  </div>
+                </div>
+                <div class="acts" style="margin-top:16px;max-width:360px"><button type="button" class="abtn" id="aj-save">Guardar cambios</button><button type="button" class="abtn ghost" id="aj-reset">Restablecer</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="adm-note">Maqueta navegable con datos de ejemplo. Pruebe curar un inmueble: clasifíquelo, fije el precio y publíquelo.</p>
+      </div>
+    </section>
+
+    <section id="tecnologia">
+      <div class="sec-head rv">
+        <p class="eyebrow">Tecnología</p>
+        <h2>Desarrollo a medida, <em>con el código a su nombre</em></h2>
+        <p class="lead">Su documento recomienda Bubble.io o una tecnología equivalente. Proponemos desarrollo a medida con herramientas estándar del mercado: cumple los mismos requisitos, al mismo precio, y la plataforma queda 100 % de ustedes.</p>
+      </div>
+      <div class="stack">
+        <div class="stk glass rv"><span class="lg">N</span><b>Next.js</b><p>El sitio público y el panel de administración. Rápido en el celular, cada inmueble con su propia página para Google.</p></div>
+        <div class="stk glass rv"><span class="lg">DB</span><b>Supabase</b><p>Base de datos PostgreSQL, ingreso de usuarios, almacenamiento de fotos y permisos por rol. Los contactos quedan protegidos a nivel de base de datos.</p></div>
+        <div class="stk glass rv"><span class="lg">▲</span><b>Vercel</b><p>Hosting con HTTPS, copias de cada versión y publicación sin cortes. El dominio se conecta directo.</p></div>
+        <div class="stk glass rv"><span class="lg">eP</span><b>ePayco</b><p>La pasarela que pidieron: tarjetas, PSE, Nequi y Daviplata, con confirmación automática por webhook.</p></div>
+      </div>
+      <div class="why glass rv">
+        <div class="why-row h"><span></span><span>Bubble.io</span><b>Desarrollo a medida</b></div>
+        <div class="why-row"><span>Propiedad</span><p>La aplicación vive dentro de Bubble y no se puede llevar a otro lado.</p><p class="us">El código fuente es de ustedes. Cualquier desarrollador lo puede continuar.</p></div>
+        <div class="why-row"><span>Costo al crecer</span><p>Se cobra por «unidades de carga»: más visitas y pagos pueden obligar a subir de plan.</p><p class="us">Planes con cupos amplios y precio previsible para un MVP.</p></div>
+        <div class="why-row"><span>Velocidad y Google</span><p>Las páginas las genera la plataforma, con menos control sobre la velocidad y el SEO.</p><p class="us">Páginas livianas, pensadas para el celular y para posicionar cada inmueble.</p></div>
+        <div class="why-row"><span>Datos sensibles</span><p>Reglas de privacidad que se configuran en el editor visual.</p><p class="us">Reglas en la base de datos y en el código: el contacto no sale del servidor sin pago confirmado.</p></div>
+      </div>
+      <div class="own2">
+        <div class="glass rv"><small>Autoadministrable</small><b>Sin depender de nosotros</b><p>Desde el panel cambian precios, IVA, paquetes, textos y partners. El día a día lo maneja su equipo.</p></div>
+        <div class="glass rv"><small>Entrega</small><b>Manual y capacitación</b><p>Una guía con capturas y una sesión por Google Meet para el equipo, antes de salir a producción.</p></div>
+        <div class="glass rv"><small>Honestidad</small><b>Lo técnico sigue siendo técnico</b><p>Errores, actualizaciones o funciones nuevas necesitan un desarrollador. Puede ser cualquiera: el código y las cuentas son suyos.</p></div>
+      </div>
+    </section>
+
+    <section id="presupuesto">
+      <div class="sec-head rv">
+        <p class="eyebrow">Presupuesto</p>
+        <h2>Un precio, <em>todo el MVP</em></h2>
+        <p class="lead">Precio fijo por el MVP completamente funcional, con todos los módulos del documento. Si alguna fase lleva más horas de las estimadas, no se cobran.</p>
+      </div>
+      <div class="deal2">
+        <div class="plan plan-rec glass rv">
+          <div class="plan-top">
+            <div class="plan-name"><span>MVP H&amp;E FlipMarket</span><span class="rec">Precio fijo</span></div>
+            <div class="price"><b>US$ <span class="cnt" data-to="2200">2.200</span></b></div>
+            <span class="cop">≈ <b>COP 7.000.000</b> a la TRM del 03/11/2026</span>
+            <small>8 semanas · 192 horas estimadas · demo cada viernes</small>
+          </div>
+          <ul class="cols">
+            <li><span>Diseño UI/UX mobile-first, aprobado antes de programar</span></li>
+            <li><span>Cuatro roles con ingreso y permisos</span></li>
+            <li><span>Catálogo Flipping y Renta con filtros</span></li>
+            <li><span>Publicación con pago previo y curaduría</span></li>
+            <li><span>Compra de contactos con ePayco</span></li>
+            <li><span>Partners B2B y kits de asesoría</span></li>
+            <li><span>Panel de administración completo</span></li>
+            <li><span>Precios y textos editables desde el panel</span></li>
+            <li><span>Compresión de fotos y pantallas de Habeas Data</span></li>
+            <li><span>Manual, capacitación y traspaso de cuentas</span></li>
+          </ul>
+          <div class="pays"><div><b>40 %</b><span>US$ 880<br>al firmar</span></div><div><b>30 %</b><span>US$ 660<br>fin de semana 4</span></div><div><b>30 %</b><span>US$ 660<br>entrega</span></div></div>
+        </div>
+        <div class="facts glass rv">
+          <small>Costos mensuales de terceros · los paga la empresa</small>
+          <dl>
+            <div><dt>Supabase · base de datos</dt><dd>Gratis al inicio · Pro US$ 25</dd></div>
+            <div><dt>Vercel · hosting</dt><dd>Pro desde US$ 20</dd></div>
+            <div><dt>Dominio .co o .com.co</dt><dd>Pago anual</dd></div>
+            <div><dt>ePayco</dt><dd>Comisión por venta</dd></div>
+          </dl>
+          <p>Valores de referencia de cada proveedor en noviembre de 2026; pueden cambiar. Se pagan directo a cada uno, con las cuentas a nombre de la empresa. En comparación, el plan Starter de Bubble para web cuesta entre US$ 29 y US$ 32 por mes.</p>
+          <small class="f2">Los pagos en pesos colombianos · referencia</small>
+          <dl>
+            <div><dt>Anticipo · US$ 880</dt><dd>≈ COP 2.801.000</dd></div>
+            <div><dt>Pago 2 · US$ 660</dt><dd>≈ COP 2.101.000</dd></div>
+            <div><dt>Pago 3 · US$ 660</dt><dd>≈ COP 2.101.000</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <details class="detail glass rv">
+        <summary>Detalle de horas por fase</summary>
+        <div class="tbl-wrap">
+          <table class="btable">
+<colgroup><col><col class="c-h"><col class="c-u"></colgroup>
+<thead><tr><th class="l">Fase</th><th>Semana</th><th>Horas</th></tr></thead>
+<tbody>
+<tr><td class="l"><b>Maquetación UI/UX</b><small>Wireframes y diseño de catálogo, ficha, compra de contacto, publicación, partners, kits y panel, en celular y computador</small></td><td>1</td><td>24</td></tr>
+<tr><td class="l"><b>Estructura de la base de datos</b><small>Modelo de datos, cuatro roles, ingreso y permisos, y protección de los contactos</small></td><td>2</td><td>16</td></tr>
+<tr><td class="l"><b>Catálogo y buscador</b><small>Selector Flipping y Renta, tarjetas, ficha y filtros avanzados básicos</small></td><td>2–3</td><td>22</td></tr>
+<tr><td class="l"><b>Publicación del vendedor</b><small>Paquetes, formulario post-pago, fotos con compresión, videos y estado de curaduría</small></td><td>3–4</td><td>24</td></tr>
+<tr><td class="l"><b>Integración ePayco</b><small>Contactos, paquetes y partners, confirmación por webhook, desbloqueo y correos</small></td><td>4–5</td><td>28</td></tr>
+<tr><td class="l"><b>Panel Administrador</b><small>Curaduría, clasificación, precio definitivo, ROI orientativo, usuarios, vigencias e histórico</small></td><td>5–7</td><td>40</td></tr>
+<tr><td class="l"><b>Partners y kits</b><small>Espacios publicitarios y sección de kits con formulario de solicitud</small></td><td>7</td><td>6</td></tr>
+<tr><td class="l"><b>Precios y textos editables</b><small>Para que el equipo cambie valores y contenidos sin programar</small></td><td>7</td><td>8</td></tr>
+<tr><td class="l"><b>QA y entrega</b><small>Pruebas, pagos de prueba, Habeas Data, puesta online, traspaso de cuentas, manual y capacitación</small></td><td>8</td><td>24</td></tr>
+<tr class="sub fin"><td class="l">Total</td><td>8</td><td>192</td></tr>
+</tbody>
+</table>
+        </div>
+      </details>
+    </section>
+
+    <section id="cronograma">
+      <div class="sec-head rv">
+        <p class="eyebrow">Cronograma por semanas</p>
+        <h2>Ocho semanas, <em>una fase por vez</em></h2>
+        <p class="lead">La semana 1 arranca el lunes siguiente al pago del anticipo. Cada viernes hay una demo con un enlace de prueba para ver lo hecho. Las fases son las que pide su documento.</p>
+      </div>
+      <ol class="weeks">
+        <li class="wk2 glass rv"><div class="wk-n"><small>Semana</small><b>1</b></div><div class="wk-w"><span class="ph">Maquetación UI/UX</span><h3>Diseño de todas las pantallas</h3><p>Recorrido de cada rol y diseño en celular y computador del catálogo, la ficha, la compra de contacto, la publicación, partners, kits y el panel.</p><p class="fri"><b>Viernes:</b> ustedes aprueban el diseño antes de programar.</p></div><div class="wk-h"><b>24 h</b><small>Diseño</small></div></li>
+        <li class="wk2 glass rv"><div class="wk-n"><small>Semana</small><b>2</b></div><div class="wk-w"><span class="ph">Estructura DB</span><h3>Base de datos, roles e ingreso</h3><p>Inmuebles, usuarios, paquetes, partners y transacciones. Cuatro roles con sus permisos, ingreso con correo y las cuentas creadas a nombre de la empresa.</p><p class="fri"><b>Viernes:</b> ya se puede crear una cuenta de cada rol.</p></div><div class="wk-h"><b>24 h</b><small>Base de datos y catálogo</small></div></li>
+        <li class="wk2 glass rv"><div class="wk-n"><small>Semana</small><b>3</b></div><div class="wk-w"><span class="ph">Catálogo</span><h3>Catálogo, buscador y ficha</h3><p>Selector Flipping y Renta, tarjetas, ficha del inmueble y filtros por precio, localidad, habitaciones, baños y parqueaderos.</p><p class="fri"><b>Viernes:</b> catálogo navegable con inmuebles de prueba.</p></div><div class="wk-h"><b>24 h</b><small>Catálogo y publicación</small></div></li>
+        <li class="wk2 glass rv pay"><div class="wk-n"><small>Semana</small><b>4</b></div><div class="wk-w"><span class="ph">Publicación</span><h3>Flujo del vendedor</h3><p>Paquetes, formulario post-pago con todos los campos, fotos con compresión, enlaces de video y estado «Pendiente de curaduría». Además, la cuenta de ePayco queda conectada en modo de prueba.</p><p class="fri"><b>Viernes:</b> sitio de prueba con catálogo y publicación completos.</p></div><div class="wk-h"><b>24 h</b><small>Publicación y ePayco</small><span class="payb">Pago 2 · US$ 660</span></div></li>
+        <li class="wk2 glass rv"><div class="wk-n"><small>Semana</small><b>5</b></div><div class="wk-w"><span class="ph">Integración ePayco</span><h3>Pagos de punta a punta</h3><p>Compra de contacto en el panel lateral, pago de paquetes y de espacios de partners, confirmación por webhook, desbloqueo del contacto y correos.</p><p class="fri"><b>Viernes:</b> pagos de prueba con tarjeta, PSE, Nequi y Daviplata.</p></div><div class="wk-h"><b>24 h</b><small>ePayco</small></div></li>
+        <li class="wk2 glass rv"><div class="wk-n"><small>Semana</small><b>6</b></div><div class="wk-w"><span class="ph">Panel Administrador</span><h3>Curaduría y publicación</h3><p>Revisión de cada inmueble, clasificación en Flipping o Renta, precio definitivo, ROI orientativo y activación o desactivación de anuncios.</p><p class="fri"><b>Viernes:</b> el equipo prueba curar y publicar un inmueble.</p></div><div class="wk-h"><b>24 h</b><small>Panel</small></div></li>
+        <li class="wk2 glass rv"><div class="wk-n"><small>Semana</small><b>7</b></div><div class="wk-w"><span class="ph">Panel Administrador</span><h3>Administración y contenidos</h3><p>Usuarios, vigencias de pauta, histórico de transacciones con exportación a Excel, partners, kits y precios y textos editables.</p><p class="fri"><b>Viernes:</b> el equipo cambia un precio y lo ve en el sitio.</p></div><div class="wk-h"><b>24 h</b><small>Panel, partners y kits</small></div></li>
+        <li class="wk2 glass rv pay"><div class="wk-n"><small>Semana</small><b>8</b></div><div class="wk-w"><span class="ph">QA</span><h3>Pruebas, entrega y capacitación</h3><p>Pruebas en celular y computador, revisión de Habeas Data, puesta online con su dominio, traspaso de todas las cuentas, manual y capacitación.</p><p class="fri"><b>Viernes:</b> la plataforma queda online y en sus manos.</p></div><div class="wk-h"><b>24 h</b><small>QA y entrega</small><span class="payb">Pago 3 · US$ 660</span></div></li>
+      </ol>
+      <div class="h-total glass rv"><span>Total · MVP H&amp;E FlipMarket</span><b>US$ 2.200</b><small>192 horas estimadas · 8 semanas · precio fijo</small></div>
+    </section>
+
+    <section id="pagos">
+      <div class="sec-head rv">
+        <p class="eyebrow">Pagos</p>
+        <h2>Tres pagos, <em>en dólares</em></h2>
+        <p class="lead">El precio está fijado en dólares para que no cambie con la tasa de cambio. La equivalencia en pesos colombianos es solo de referencia, a la TRM de 3.182,99 del 03/11/2026.</p>
+      </div>
+      <ol class="hitos">
+        <li class="hito glass rv hl"><div class="h-when"><span class="h-n">Pago 1</span><b>Al firmar</b><small>Reserva la agenda</small></div><div class="h-what"><h3>Anticipo</h3><p>Confirma el proyecto. La semana 1 arranca el lunes siguiente.</p></div><div class="h-pay"><b>US$ 880</b><small>40 % · ≈ COP 2.801.000</small></div></li>
+        <li class="hito glass rv"><div class="h-when"><span class="h-n">Pago 2</span><b>Fin de semana 4</b><small>Contra entrega</small></div><div class="h-what"><h3>Sitio de prueba</h3><p>Catálogo, buscador y flujo del vendedor funcionando en el sitio de prueba.</p></div><div class="h-pay"><b>US$ 660</b><small>30 % · ≈ COP 2.101.000</small></div></li>
+        <li class="hito glass rv"><div class="h-when"><span class="h-n">Pago 3</span><b>Semana 8</b><small>Contra entrega</small></div><div class="h-what"><h3>Plataforma online</h3><p>Pagos, panel y pruebas terminados, cuentas traspasadas y equipo capacitado.</p></div><div class="h-pay"><b>US$ 660</b><small>30 % · ≈ COP 2.101.000</small></div></li>
+      </ol>
+      <div class="paybox glass rv">
+        <div class="pb-head"><div><small>Medios de pago</small><b>Elija el que le quede más cómodo</b></div><p>Los datos de pago se envían por WhatsApp al firmar; no se publican en esta página.</p></div>
+        <div class="pb-grid">
+          <div class="pm"><span class="pm-ic"><svg aria-hidden="true"><use href="#i-paypal"/></svg></span><b>PayPal</b><p>Pago en dólares desde su cuenta o tarjeta. La comisión de PayPal se suma al monto de cada pago.</p><span class="pm-tag usd">USD</span></div>
+          <div class="pm"><span class="pm-ic"><svg aria-hidden="true"><use href="#i-coin"/></svg></span><b>Lemon · USDT</b><p>Transferencia en USDT a la billetera de Lemon de Hako Studio. Le confirmamos la red al enviarle los datos.</p><span class="pm-tag">Sin comisión de nuestra parte</span></div>
+          <div class="pm"><span class="pm-ic"><svg aria-hidden="true"><use href="#i-bank"/></svg></span><b>Lemon · USD</b><p>Transferencia en dólares a la cuenta de Lemon de Hako Studio.</p><span class="pm-tag usd">USD</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="aclaraciones">
+      <div class="sec-head rv">
+        <p class="eyebrow">Aclaraciones</p>
+        <h2>Lo que el documento <em>no define</em></h2>
+        <p class="lead">Estos puntos no están en la especificación. Los dejamos escritos para que el alcance quede claro desde el principio.</p>
+      </div>
+      <div class="clar">
+        <div class="glass rv"><small>Facturación</small><b>Factura electrónica DIAN</b><p>No incluida. El panel registra cada venta con su IVA y se exporta a Excel para que su contador emita las facturas.</p></div>
+        <div class="glass rv"><small>Textos legales</small><b>Los redacta su asesor</b><p>La política de tratamiento de datos y los términos de uso los define su asesor legal. Nosotros armamos las pantallas, las casillas de autorización y el registro del consentimiento.</p></div>
+        <div class="glass rv"><small>ROI estimado</small><b>Lo carga el administrador</b><p>Es un dato manual de cada inmueble de Flipping, sin calculadora pública, como pide su modelo de negocio.</p></div>
+        <div class="glass rv"><small>Partners</small><b>Renovación mensual</b><p>Cada mes el partner paga su espacio por ePayco. El débito automático no está incluido.</p></div>
+        <div class="glass rv"><small>Cuenta de ePayco</small><b>La abre la empresa</b><p>A su nombre, con la documentación que pide ePayco. Nos comparten las llaves para integrarla.</p></div>
+        <div class="glass rv"><small>Después de la entrega</small><b>Mantenimiento aparte</b><p>No está incluido. Si lo necesitan más adelante, se cotiza por separado.</p></div>
+      </div>
+    </section>
+
+    <section id="pautas">
+      <div class="sec-head rv">
+        <p class="eyebrow">Pautas de trabajo</p>
+        <h2>Cómo <em>trabajamos</em></h2>
+        <p class="lead">Las mismas reglas en todos los proyectos, para que siempre sepa en qué punto está el suyo.</p>
+      </div>
+      <div class="pautas">
+        <div class="glass rv"><small>Comunicación</small><b>Un grupo de WhatsApp</b><p>Con los referentes de la empresa. Respondemos dentro de las 24 h hábiles. Trabajamos desde Buenos Aires, 2 horas por delante de Bogotá.</p></div>
+        <div class="glass rv"><small>Avance</small><b>Demo todos los viernes</b><p>Un enlace al proyecto de prueba para ver y probar lo hecho en la semana.</p></div>
+        <div class="glass rv"><small>Revisiones</small><b>Dos rondas por hito</b><p>Incluidas en el precio. Los pedidos se juntan en una lista y se resuelven juntos.</p></div>
+        <div class="glass rv"><small>Aprobaciones</small><b>3 días hábiles</b><p>Para aprobar cada hito. Sin comentarios en ese plazo, el hito se da por aprobado.</p></div>
+        <div class="glass rv"><small>Cambios</small><b>Se cotizan antes</b><p>Lo que no está en la propuesta se presupuesta aparte y se hace solo con el visto bueno de la empresa.</p></div>
+        <div class="glass rv"><small>Fechas</small><b>Dependen de los datos</b><p>Si la información, las llaves de ePayco o las respuestas llegan tarde, las fechas se corren lo mismo.</p></div>
+        <div class="glass rv"><small>Datos</small><b>Son de la empresa</b><p>Se pueden exportar en cualquier momento, con acceso restringido y copia diaria.</p></div>
+        <div class="glass rv"><small>No incluye</small><b>Costos de terceros</b><p>Hosting, base de datos, dominio, comisiones de ePayco y otros servicios externos.</p></div>
+        <div class="glass rv"><small>Validez</small><b>Hasta el 21/11/2026</b><p>El precio se mantiene firmando hasta esa fecha.</p></div>
+      </div>
+    </section>
+
+    <section id="condiciones">
+      <div class="sec-head rv">
+        <p class="eyebrow">Cancelación</p>
+        <h2>Si hay que frenar, <em>reglas claras</em></h2>
+        <p class="lead">Cualquiera de las dos partes puede cancelar avisando por escrito, por correo o por el grupo de WhatsApp. Esto es lo que pasa en cada caso.</p>
+      </div>
+      <div class="cancel">
+        <div class="glass rv"><small>Anticipo</small><b>Es una seña</b><p>El 40 % (US$ 880) se paga al firmar como seña y se toma a cuenta del precio. Si la empresa cancela, la seña queda para Hako Studio.</p><span class="art">Arts. 1059 y 1060 CCyC · seña</span></div>
+        <div class="glass rv"><small>Antes del inicio</small><b>Se pierde la seña</b><p>Si la empresa cancela después de firmar y antes de arrancar, no debe nada más, pero pierde la seña a favor de Hako Studio.</p><span class="art">Art. 1059 CCyC · quien entregó la seña la pierde</span></div>
+        <div class="glass rv"><small>Desde el inicio</small><b>Se paga lo hecho</b><p>Se cobran los hitos terminados y las horas de la fase en curso, a US$ 11 la hora, descontando lo ya pagado. El anticipo nunca se devuelve.</p><span class="art">Art. 1261 CCyC · desistimiento del comitente</span></div>
+        <div class="glass rv"><small>Si cancela Hako Studio</small><b>H&amp;E FlipMarket no pierde nada</b><p>Si Hako Studio deja el proyecto, devuelve el dinero de todo lo que no llegó a entregar, anticipo incluido. Y H&amp;E FlipMarket se queda con todo lo hecho hasta ese día: código, diseños y datos.</p><span class="art">Art. 1080 CCyC · restitución</span></div>
+        <div class="glass rv"><small>Pagos atrasados</small><b>Se frena el trabajo</b><p>Si un pago se atrasa más de 7 días, el trabajo se pausa hasta regularizarlo.</p><span class="art">Arts. 886 y 1031 CCyC · mora y suspensión</span></div>
+        <div class="glass rv"><small>Pausas</small><b>Hasta 30 días</b><p>El proyecto se puede pausar sin costo. Después de 30 días sin respuesta de la empresa, las fechas se reprograman según la agenda.</p><span class="art">Arts. 961 y 1031 CCyC · buena fe</span></div>
+        <div class="glass rv"><small>Cuentas</small><b>Siempre de la empresa</b><p>Base de datos, hosting, dominio y ePayco se crean a nombre de la empresa desde el inicio. Pase lo que pase, nunca quedan en manos de Hako Studio.</p><span class="art">Art. 961 CCyC · buena fe</span></div>
+        <div class="glass rv"><small>Propiedad</small><b>Al pagar el total</b><p>Con el saldo pagado, el código es de la empresa. Mientras tanto, queda en manos de Hako Studio.</p><span class="art">Leyes 11.723 y 25.036 · software</span></div>
+        <div class="glass rv"><small>Datos y terceros</small><b>Los datos siempre se entregan</b><p>La información cargada nunca queda retenida. Lo pagado a servicios de terceros por meses ya usados no se devuelve.</p><span class="art">Ley 25.326 · datos personales</span></div>
+      </div>
+      <p class="law-note rv">Esta propuesta firmada es un contrato de obra regido por el Código Civil y Comercial de la Nación Argentina (arts. 1251 a 1261). El anticipo es una seña (arts. 1059 y 1060). Ante un incumplimiento, se intima por escrito con 15 días para cumplir (arts. 1087 a 1089). La firma de esta página es una firma electrónica (Ley 25.506). Jurisdicción: tribunales ordinarios de la Ciudad Autónoma de Buenos Aires.<br><span class="law-by">Asesoramiento legal: Estudio Renó.</span></p>
+    </section>
+
+    <section>
+      <div class="sec-head rv">
+        <p class="eyebrow">De parte de la empresa</p>
+        <h2>Lo que hace falta <em>para arrancar</em></h2>
+      </div>
+      <div class="needs">
+        <div class="glass rv"><span class="ico">Aa</span><b>Marca</b><p>Logo, colores y tipografías de H&amp;E FlipMarket, si ya los tienen.</p></div>
+        <div class="glass rv"><span class="ico">eP</span><b>Cuenta de ePayco</b><p>Abierta a nombre de la empresa, con las llaves de integración.</p></div>
+        <div class="glass rv"><span class="ico">.co</span><b>Dominio</b><p>Comprado a nombre de la empresa, o el nombre que quieren para comprarlo.</p></div>
+        <div class="glass rv"><span class="ico">§</span><b>Textos legales</b><p>Política de tratamiento de datos y términos de uso de su asesor legal.</p></div>
+      </div>
+    </section>
+
+    <section id="hablemos" class="talk-sec">
+      <div class="talk glass rv">
+        <span class="talk-ic"><svg aria-hidden="true"><use href="#i-cal"/></svg></span>
+        <div class="talk-txt"><small>¿Dudas antes de firmar?</small><b>Hablemos 30 minutos por Google Meet</b><p>Elija el día y la hora que le queden cómodos. Revisamos la propuesta juntos y respondemos todo antes de arrancar.</p></div>
+        <a class="btn talk-btn" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener">Elegir horario</a>
+      </div>
+    </section>
+
+    <section id="aceptacion">
+      <div class="sec-head rv">
+        <p class="eyebrow">Aceptación</p>
+        <h2>Firme y <em>arrancamos</em></h2>
+        <p class="lead">Al firmar, la empresa acepta el alcance, el precio de US$ 2.200, los pagos, las aclaraciones, las pautas de trabajo y las condiciones de cancelación de esta propuesta, incluido que el anticipo no se devuelve.</p>
+      </div>
+      <div class="sign-grid">
+        <form class="sign glass rv" id="sign-form" novalidate>
+          <div class="sign-head"><b>Por la empresa</b><span class="chip c-60" id="sign-state">Pendiente de firma</span></div>
+          <div class="f-row">
+            <label class="fld2" for="s-name">Nombre y apellido<input id="s-name" type="text" autocomplete="name" placeholder="Alejandro García Luque"></label>
+            <label class="fld2" for="s-role">Cargo<input id="s-role" type="text" placeholder="Representante"></label>
+          </div>
+          <div class="f-row">
+            <label class="fld2" for="s-doc">Cédula o NIT<input id="s-doc" type="text" inputmode="numeric" placeholder="Sin puntos ni guiones"></label>
+            <label class="fld2" for="s-date">Fecha<input id="s-date" type="text" inputmode="numeric" placeholder="dd/mm/aaaa"></label>
+          </div>
+          <div class="pad-wrap">
+            <div class="pad-top"><span>Firma</span><button type="button" class="linkbtn" id="s-clear">Borrar</button></div>
+            <canvas id="s-pad" aria-label="Espacio para firmar con el dedo o el mouse"></canvas>
+            <span class="pad-hint" id="s-hint">Firme acá con el dedo o el mouse</span>
+          </div>
+          <input type="text" id="s-hp" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <label class="check" for="s-ok"><input id="s-ok" type="checkbox"><span>Leí y acepto la propuesta: alcance, precio, pagos, aclaraciones, pautas de trabajo y condiciones de cancelación.</span></label>
+          <p class="err" id="s-err" hidden></p>
+          <button type="submit" class="btn big" id="s-submit">Aceptar propuesta</button>
+          <div class="done" id="s-done" hidden>
+            <span class="stamp">Aceptado</span>
+            <p id="s-summary"></p>
+            <p class="small">Último paso: toque el botón para enviarle la aceptación a Lucas por WhatsApp. El mensaje ya está escrito.</p>
+            <a class="btn wa-btn" id="s-wa" href="https://wa.me/5491152400334" target="_blank" rel="noopener">Avisar a Lucas por WhatsApp</a>
+          </div>
+        </form>
+        <div class="sign glass rv hako-sign">
+          <div class="sign-head"><b>Por Hako Studio</b><span class="chip c-ok">Firmado</span></div>
+          <div class="sig-hako">Lucas Benítez</div>
+          <dl class="sig-data">
+            <div><dt>Aclaración</dt><dd>Lucas Benítez</dd></div>
+            <div><dt>Cargo</dt><dd>Fundador, Hako Studio</dd></div>
+            <div><dt>Fecha</dt><dd>06/11/2026</dd></div>
+          </dl>
+          <div class="sum-list">
+            <div><span>MVP completo</span><b>US$ 2.200</b></div>
+            <div><span>Anticipo al firmar</span><b>US$ 880</b></div>
+            <div><span>Plazo</span><b>8 semanas</b></div>
+            <div><span>Validez</span><b>Hasta el 21/11/2026</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>H&amp;E FlipMarket · MVP · noviembre de 2026 · Una propuesta de Hako Studio</span>
+      <a class="foot-cal" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener">Agendar una llamada · 30 min por Meet</a>
+      <span class="hako">Desarrollado por <a href="https://instagram.com/hako.std">箱.</a></span>
+    </footer>
+  </div>
+</div>
+
+<div class="toast glass" id="toast" role="status" aria-live="polite"><svg aria-hidden="true"><use href="#i-check"/></svg><span id="toast-t"></span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var G = window.gsap;
+  var anim = !!G && !reduce;
+  function $(id){ return document.getElementById(id); }
+  function cop(n){ return 'COP ' + Math.round(n).toLocaleString('es-CO'); }
+  function num(s){ var n = parseInt(String(s).replace(/[^0-9]/g,''),10); return isNaN(n) ? 0 : n; }
+
+  /* Aviso flotante */
+  var tt;
+  function toast(msg){ var t = $('toast'); $('toast-t').textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(function(){ t.classList.remove('on'); }, 2600); }
+
+  /* Ilustración de fachada, sin fotos: edificio o casa con ventanas, según una semilla */
+  function art(seed, kind){
+    var r = function(){ seed = (seed*9301+49297)%233280; return seed/233280; };
+    var sky = ['#e9c98f','#d9a774','#b8c7c9','#c9b9a6','#e2b49a','#a9bfb0'][seed%6];
+    var wall = ['#7a5a3a','#5c4a3e','#8d6b4f','#4d5a52','#6e4f3d','#857160'][(seed+2)%6];
+    var s = '<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sk'+seed+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+sky+'"/><stop offset="1" stop-color="#f3ead9"/></linearGradient></defs><rect width="320" height="180" fill="url(#sk'+seed+')"/>';
+    s += '<path d="M0 140 L60 96 L110 124 L170 84 L230 120 L320 92 V180 H0Z" fill="#6f7f73" opacity=".35"/>';
+    if(kind === 'casa'){
+      s += '<rect x="70" y="88" width="180" height="78" fill="'+wall+'"/><path d="M58 92 L160 40 L262 92Z" fill="#3b2a20"/>';
+      for(var i=0;i<3;i++){ s += '<rect x="'+(88+i*56)+'" y="104" width="34" height="26" rx="2" fill="#f4e3c1" opacity="'+(0.55+r()*0.4).toFixed(2)+'"/>'; }
+      s += '<rect x="146" y="136" width="28" height="30" fill="#2a1d15"/>';
+    } else {
+      var x = 92, w = 136, floors = 5 + Math.floor(r()*3);
+      s += '<rect x="'+x+'" y="'+(170-floors*20-12)+'" width="'+w+'" height="'+(floors*20+12)+'" fill="'+wall+'"/>';
+      s += '<rect x="'+(x-6)+'" y="'+(170-floors*20-18)+'" width="'+(w+12)+'" height="8" fill="#2f241c"/>';
+      for(var f=0; f<floors; f++){ for(var c=0;c<4;c++){ s += '<rect x="'+(x+12+c*31)+'" y="'+(170-floors*20+f*20-4)+'" width="20" height="12" rx="1.5" fill="#f4e3c1" opacity="'+(0.3+r()*0.65).toFixed(2)+'"/>'; } }
+      s += '<rect x="'+(x-58)+'" y="118" width="46" height="52" fill="#5f5246" opacity=".8"/><rect x="'+(x+w+14)+'" y="104" width="52" height="66" fill="#544a40" opacity=".8"/>';
+    }
+    s += '<rect y="166" width="320" height="14" fill="#3a3129"/></svg>';
+    return s;
+  }
+
+  /* Precios editables (los mueve el panel de administración) */
+  var cfg = {ct:25000, iva:19};
+  function totals(){ var iva = Math.round(cfg.ct*cfg.iva/100); return {sub:cfg.ct, iva:iva, tot:cfg.ct+iva}; }
+
+  /* ===== Comprador ===== */
+  var P = [
+    {c:'flip',k:'apto',t:'Apartamento · Chapinero Alto',p:420,m:72,h:3,b:2,q:1,roi:18,s:11},
+    {c:'flip',k:'casa',t:'Casa · Teusaquillo',p:690,m:180,h:4,b:3,q:2,roi:22,s:23},
+    {c:'flip',k:'apto',t:'Apartamento · Cedritos',p:365,m:64,h:2,b:2,q:1,roi:15,s:37},
+    {c:'flip',k:'apto',t:'Apartamento · La Soledad',p:310,m:58,h:2,b:1,q:0,roi:20,s:41},
+    {c:'rent',k:'apto',t:'Apartamento · Usaquén',p:395,m:60,h:2,b:2,q:1,s:53},
+    {c:'rent',k:'apto',t:'Apartaestudio · Chapinero Central',p:235,m:38,h:1,b:1,q:0,s:67},
+    {c:'rent',k:'apto',t:'Apartamento · Suba Pinar',p:280,m:62,h:3,b:2,q:1,s:71},
+    {c:'rent',k:'casa',t:'Casa · Modelia',p:540,m:140,h:4,b:3,q:2,s:83}
+  ];
+  var bs = {cat:'flip', range:'', open:{}, cur:null};
+  var feed = $('b-feed'), screen = $('buyer');
+  function renderFeed(){
+    if(!feed) return;
+    feed.textContent = '';
+    var lo = 0, hi = 1e9; if(bs.range){ var a = bs.range.split('-'); lo = +a[0]; hi = +a[1]; }
+    var list = P.filter(function(x){ return x.c === bs.cat && x.p >= lo && x.p < hi; });
+    var n = document.createElement('p'); n.className = 'feed-n';
+    n.textContent = list.length + (list.length === 1 ? ' inmueble' : ' inmuebles') + ' en Bogotá';
+    feed.appendChild(n);
+    list.forEach(function(x){
+      var i = P.indexOf(x);
+      var card = document.createElement('article'); card.className = 'card';
+      var img = document.createElement('div'); img.className = 'card-img'; img.innerHTML = art(x.s, x.k);
+      var tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = x.c === 'flip' ? 'Flipping' : 'Renta'; img.appendChild(tag);
+      if(x.roi){ var roi = document.createElement('span'); roi.className = 'roi'; roi.textContent = 'ROI est. ' + x.roi + ' %'; img.appendChild(roi); }
+      var b = document.createElement('div'); b.className = 'card-b';
+      var h = document.createElement('h4'); h.textContent = x.t;
+      var pr = document.createElement('span'); pr.className = 'pr'; pr.textContent = cop(x.p*1e6);
+      var mt = document.createElement('span'); mt.className = 'mt'; mt.textContent = x.m + ' m² · ' + x.h + ' hab. · ' + x.b + (x.b === 1 ? ' baño' : ' baños') + ' · ' + (x.q ? x.q + ' parq.' : 'sin parq.');
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'buy' + (bs.open[i] ? ' open' : '');
+      btn.textContent = bs.open[i] ? '✓ Ver contacto' : 'Comprar contacto (' + cop(cfg.ct).replace('COP ','$') + ' + IVA)';
+      btn.addEventListener('click', function(){ openSheet(i, !!bs.open[i]); });
+      b.appendChild(h); b.appendChild(pr); b.appendChild(mt); b.appendChild(btn);
+      card.appendChild(img); card.appendChild(b); feed.appendChild(card);
+    });
+    if(!list.length){ var e = document.createElement('p'); e.className = 'feed-n'; e.textContent = 'Sin inmuebles en este rango. Pruebe con otro.'; feed.appendChild(e); }
+    if(anim) G.fromTo(feed.querySelectorAll('.card'),{y:14,opacity:0},{y:0,opacity:1,duration:.45,stagger:.06,ease:'power2.out'});
+  }
+  function showState(k){ ['st-pay','st-proc','st-ok'].forEach(function(id){ $(id).hidden = id !== k; }); }
+  function openSheet(i, already){
+    bs.cur = i; $('sh-t').textContent = P[i].t;
+    var t = totals(); $('sh-sub').textContent = cop(t.sub); $('sh-iva').textContent = cop(t.iva); $('sh-tot').textContent = cop(t.tot);
+    $('sh-go').textContent = 'Pagar ' + cop(t.tot) + ' con ePayco';
+    document.querySelector('#b-sheet .lines div:nth-child(2) span').textContent = 'IVA ' + cfg.iva + ' %';
+    showState(already ? 'st-ok' : 'st-pay');
+    screen.classList.add('sheet-on'); $('b-sheet').setAttribute('aria-hidden','false');
+  }
+  function closeSheet(){ screen.classList.remove('sheet-on'); $('b-sheet').setAttribute('aria-hidden','true'); }
+  if(feed){
+    document.querySelectorAll('#b-seg button').forEach(function(b){
+      b.addEventListener('click', function(){
+        bs.cat = b.dataset.v; $('b-seg').dataset.v = bs.cat;
+        document.querySelectorAll('#b-seg button').forEach(function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        feed.scrollTop = 0; renderFeed();
+      });
+    });
+    document.querySelectorAll('#b-price button').forEach(function(b){
+      b.addEventListener('click', function(){
+        bs.range = b.dataset.r;
+        document.querySelectorAll('#b-price button').forEach(function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        renderFeed();
+      });
+    });
+    document.querySelectorAll('#sh-meth button').forEach(function(b){
+      b.addEventListener('click', function(){ document.querySelectorAll('#sh-meth button').forEach(function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); }); });
+    });
+    $('sh-x').addEventListener('click', closeSheet);
+    $('b-dim').addEventListener('click', closeSheet);
+    $('sh-done').addEventListener('click', closeSheet);
+    $('sh-go').addEventListener('click', function(){
+      showState('st-proc');
+      setTimeout(function(){
+        bs.open[bs.cur] = 1; showState('st-ok'); renderFeed();
+        if(anim) G.fromTo('#st-ok .okmark',{scale:.4,opacity:0},{scale:1,opacity:1,duration:.6,ease:'back.out(2)'});
+      }, 1300);
+    });
+    renderFeed();
+  }
+
+  /* ===== Segmentados con indicador (vista previa) ===== */
+  function placeThumb(seg){ var b = seg.querySelector('[aria-selected="true"]'), t = seg.querySelector('.thumb'); if(!b || !t) return; t.style.width = b.offsetWidth+'px'; t.style.transform = 'translateX('+(b.offsetLeft-4)+'px)'; }
+  var pvSeg = $('pv-seg');
+  if(pvSeg){
+    pvSeg.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){
+        pvSeg.querySelectorAll('button').forEach(function(o){ o.setAttribute('aria-selected', o === b ? 'true' : 'false'); });
+        $('pv-vend').hidden = b.dataset.v !== 'vend'; $('pv-adm').hidden = b.dataset.v !== 'adm';
+        placeThumb(pvSeg);
+        var shown = b.dataset.v === 'vend' ? $('pv-vend') : $('pv-adm');
+        if(anim){ G.fromTo(shown,{y:16,opacity:0},{y:0,opacity:1,duration:.5,ease:'power2.out'}); shown.querySelectorAll('.rv').forEach(function(el){ G.set(el,{y:0,opacity:1}); }); }
+      });
+    });
+    window.addEventListener('resize', function(){ placeThumb(pvSeg); });
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ placeThumb(pvSeg); });
+    placeThumb(pvSeg);
+  }
+
+  /* ===== Vendedor ===== */
+  (function(){
+    var v1 = $('v1'); if(!v1) return;
+    var steps = document.querySelectorAll('#v-steps li');
+    var titles = ['Paquete de pauta','Datos del inmueble','Solicitud enviada'];
+    function go(n){
+      [ 'v1','v2','v3' ].forEach(function(id, i){ $(id).hidden = i !== n; });
+      steps.forEach(function(li, i){ li.classList.toggle('on', i === n); li.classList.toggle('done', i < n); });
+      $('v-title').textContent = titles[n]; $('v-step').textContent = (n+1) + '/3';
+      var cur = $(['v1','v2','v3'][n]); cur.scrollTop = 0;
+      if(anim) G.fromTo(cur,{x:24,opacity:0},{x:0,opacity:1,duration:.45,ease:'power2.out'});
+    }
+    var price = 45000;
+    document.querySelectorAll('#v-pk .pk').forEach(function(b){
+      b.addEventListener('click', function(){
+        document.querySelectorAll('#v-pk .pk').forEach(function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        price = +b.dataset.p; $('v-pay').textContent = 'Pagar ' + cop(price) + ' con ePayco';
+      });
+    });
+    var ups = $('v-ups'), add = ups.querySelector('em');
+    [101,202,303].forEach(function(s, i){ var d = document.createElement('span'); d.innerHTML = art(s, i === 1 ? 'casa' : 'apto'); ups.insertBefore(d, add); });
+    $('v-pay').addEventListener('click', function(){ var b = this; b.textContent = 'Confirmando con ePayco…'; setTimeout(function(){ b.textContent = 'Pagar ' + cop(price) + ' con ePayco'; go(1); }, 900); });
+    $('v-send').addEventListener('click', function(){ go(2); });
+    $('v-again').addEventListener('click', function(){ go(0); });
+    steps.forEach(function(li, i){ li.style.cursor = 'pointer'; li.addEventListener('click', function(){ go(i); }); });
+  })();
+
+  /* ===== Administrador ===== */
+  (function(){
+    var list = $('q-list'); if(!list) return;
+    var Q = [
+      {t:'Apartamento · Chapinero Alto',k:'apto',s:11,m:'72 m²',h:'3 hab. · 2 baños',q:'1 · cubierto',piso:'4 · Exterior',asc:'Sí',ano:'1978',pre:430,fin:420,cls:'flip',roi:'18',who:'Carolina R.'},
+      {t:'Casa · Kennedy Central',k:'casa',s:23,m:'126 m²',h:'4 hab. · 2 baños',q:'1 · descubierto',piso:'1 · Exterior',asc:'No',ano:'1985',pre:380,fin:365,cls:'flip',roi:'16',who:'Jorge M.'},
+      {t:'Apartamento · Usaquén',k:'apto',s:53,m:'60 m²',h:'2 hab. · 2 baños',q:'1 · cubierto',piso:'7 · Exterior',asc:'Sí',ano:'2009',pre:410,fin:395,cls:'rent',roi:'',who:'Inmobiliaria Andes'}
+    ];
+    var cur = 0, det = $('q-det');
+    function badge(){ $('q-bd').textContent = Q.length; $('q-bd').hidden = !Q.length; $('q-txt').textContent = Q.length ? Q.length + (Q.length === 1 ? ' inmueble espera revisión' : ' inmuebles esperan revisión') : 'Todo revisado'; }
+    function renderQ(){
+      list.textContent = '';
+      if(!Q.length){
+        var e = document.createElement('p'); e.className = 'q-empty'; e.textContent = 'No hay inmuebles pendientes. Los nuevos aparecen acá apenas el vendedor envía el formulario.'; list.appendChild(e);
+        var again = document.createElement('button'); again.type = 'button'; again.className = 'abtn ghost'; again.textContent = 'Volver a cargar el ejemplo';
+        again.addEventListener('click', function(){ Q = seed.slice(); cur = 0; renderQ(); });
+        list.appendChild(again); det.hidden = true; badge(); return;
+      }
+      det.hidden = false;
+      Q.forEach(function(x, i){
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'qi'; b.setAttribute('aria-pressed', i === cur ? 'true' : 'false');
+        var th = document.createElement('span'); th.className = 'th'; th.innerHTML = art(x.s, x.k);
+        var d = document.createElement('div'); var bb = document.createElement('b'); bb.textContent = x.t; var sm = document.createElement('small'); sm.textContent = x.m + ' · pide ' + cop(x.pre*1e6);
+        d.appendChild(bb); d.appendChild(sm); b.appendChild(th); b.appendChild(d);
+        b.addEventListener('click', function(){ cur = i; renderQ(); });
+        list.appendChild(b);
+      });
+      renderDet(); badge();
+    }
+    function cell(k, v){ return '<div><small>'+k+'</small><b>'+v+'</b></div>'; }
+    function renderDet(){
+      var x = Q[cur];
+      det.innerHTML = '<div class="det-ph"><span>'+art(x.s,x.k)+'</span><span>'+art(x.s+5,'apto')+'</span><span>'+art(x.s+9,x.k)+'</span></div>'
+        + '<h5></h5>'
+        + '<div class="kv">'+cell('Metraje',x.m)+cell('Distribución',x.h)+cell('Parqueadero',x.q)+cell('Piso',x.piso)+cell('Ascensor',x.asc)+cell('Construcción',x.ano)+'</div>'
+        + '<div class="dec"><small>Clasificación acordada con el vendedor</small><div class="cls"><button type="button" data-c="flip">Flipping</button><button type="button" data-c="rent">Inversión de renta</button></div>'
+        + '<div class="in2"><label class="fi">Precio definitivo (COP)<input id="d-fin" type="text" inputmode="numeric"></label><label class="fi" id="d-roi-w">ROI estimado (%)<input id="d-roi" type="text" inputmode="numeric"></label></div></div>'
+        + '<div class="acts"><button type="button" class="abtn" id="d-pub">Publicar</button><button type="button" class="abtn ghost" id="d-chg">Pedir cambios</button></div>';
+      det.querySelector('h5').textContent = x.t + ' · ' + x.who;
+      $('d-fin').value = (x.fin*1e6).toLocaleString('es-CO'); $('d-roi').value = x.roi;
+      function setCls(c){ x.cls = c; det.querySelectorAll('.cls button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.c === c ? 'true' : 'false'); }); var w = $('d-roi-w'); w.classList.toggle('off', c !== 'flip'); $('d-roi').disabled = c !== 'flip'; }
+      det.querySelectorAll('.cls button').forEach(function(b){ b.addEventListener('click', function(){ setCls(b.dataset.c); }); });
+      setCls(x.cls);
+      $('d-pub').addEventListener('click', function(){
+        var name = x.t; var cat = x.cls === 'flip' ? 'Flipping' : 'Inversión de renta';
+        var fin = num($('d-fin').value);
+        Q.splice(cur,1); cur = 0;
+        toast('Publicado en ' + cat + ' · ' + cop(fin));
+        renderQ();
+      });
+      $('d-chg').addEventListener('click', function(){ toast('Se le avisa al vendedor por correo qué debe corregir'); });
+      if(anim) G.fromTo(det,{opacity:.4},{opacity:1,duration:.35});
+    }
+    var seed = Q.slice();
+    renderQ();
+
+    /* Pestañas del panel */
+    var sb = document.querySelectorAll('.side button');
+    sb.forEach(function(b){
+      b.addEventListener('click', function(){
+        sb.forEach(function(o){ o.setAttribute('aria-selected', o === b ? 'true' : 'false'); });
+        document.querySelectorAll('.main .av').forEach(function(v){ v.hidden = v.dataset.v !== b.dataset.v; });
+        var v = document.querySelector('.main .av[data-v="'+b.dataset.v+'"]');
+        if(anim) G.fromTo(v,{y:10,opacity:0},{y:0,opacity:1,duration:.4,ease:'power2.out'});
+      });
+    });
+    $('t-xls').addEventListener('click', function(){ toast('Excel descargado con las transacciones del mes'); });
+
+    /* Precios y textos: cambian el teléfono del comprador */
+    var ct = $('aj-ct'), iva = $('aj-iva');
+    function save(){
+      cfg.ct = num(ct.value) || 25000; cfg.iva = Math.min(num(iva.value), 100);
+      ct.value = cfg.ct.toLocaleString('es-CO'); iva.value = cfg.iva;
+      renderFeed(); toast('Guardado. El nuevo precio ya se ve en el catálogo: ' + cop(totals().tot) + ' con IVA');
+    }
+    $('aj-save').addEventListener('click', save);
+    $('aj-reset').addEventListener('click', function(){ ct.value = '25.000'; iva.value = '19'; save(); });
+    document.querySelectorAll('.set input').forEach(function(i){ i.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); save(); } }); });
+  })();
+
+  /* ===== Firma ===== */
+  (function(){
+    var form = $('sign-form'); if(!form) return;
+    var pad = $('s-pad'), ctx = pad.getContext('2d'), hint = $('s-hint');
+    var drawing = false, drawn = false, strokes = [], curS = null;
+    var dateIn = $('s-date');
+    try{ var d = new Date(); dateIn.value = String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear(); }catch(e){}
+    function ink(){ return getComputedStyle(document.documentElement).getPropertyValue('--fg').trim() || '#000'; }
+    function size(){ var r = pad.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; pad.width = Math.max(1, Math.round(r.width*dpr)); pad.height = Math.max(1, Math.round(r.height*dpr)); ctx.setTransform(dpr,0,0,dpr,0,0); redraw(); }
+    function redraw(){ ctx.clearRect(0,0,pad.width,pad.height); ctx.strokeStyle = ink(); ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; strokes.forEach(function(s){ ctx.beginPath(); s.forEach(function(p,i){ i ? ctx.lineTo(p[0],p[1]) : ctx.moveTo(p[0],p[1]); }); ctx.stroke(); }); }
+    function pos(e){ var r = pad.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; }
+    pad.addEventListener('pointerdown',function(e){ if(form.dataset.locked) return; drawing = true; curS = [pos(e)]; strokes.push(curS); pad.setPointerCapture(e.pointerId); hint.hidden = true; });
+    pad.addEventListener('pointermove',function(e){ if(!drawing) return; curS.push(pos(e)); drawn = true; redraw(); });
+    ['pointerup','pointercancel','pointerleave'].forEach(function(ev){ pad.addEventListener(ev,function(){ drawing = false; }); });
+    $('s-clear').addEventListener('click',function(){ if(form.dataset.locked) return; strokes = []; drawn = false; hint.hidden = false; redraw(); });
+    window.addEventListener('resize', size);
+    if(window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw);
+    size();
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      if($('s-hp').value) return;
+      var name = $('s-name').value.trim(), ok = $('s-ok').checked, err = $('s-err');
+      var miss = [];
+      if(!name) miss.push('su nombre y apellido');
+      if(!drawn) miss.push('la firma');
+      if(!ok) miss.push('marcar la aceptación');
+      if(miss.length){ err.textContent = 'Falta completar ' + miss.join(', ') + '.'; err.hidden = false; return; }
+      err.hidden = true;
+      var role = $('s-role').value.trim(), doc = $('s-doc').value.trim(), fecha = dateIn.value || '';
+      var now = new Date(), hora = String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+      $('s-summary').textContent = name + (role ? ' ('+role+')' : '') + (doc ? ' · Cédula/NIT ' + doc : '') + ' aceptó la propuesta de US$ 2.200 el ' + fecha + ' a las ' + hora + '.';
+      form.dataset.locked = '1';
+      form.querySelectorAll('input').forEach(function(i){ i.disabled = true; });
+      $('s-submit').hidden = true;
+      var st = $('sign-state'); st.textContent = 'Firmado'; st.className = 'chip c-ok';
+      var done = $('s-done'); done.hidden = false;
+      if(anim) G.fromTo(done,{y:12,opacity:0,scale:.98},{y:0,opacity:1,scale:1,duration:.6,ease:'back.out(1.6)'});
+      var txt = 'Hola Lucas, acepto la propuesta del MVP de H&E FlipMarket (US$ 2.200).\n'
+        + 'Nombre: ' + name + (role ? ' · ' + role : '') + '\n'
+        + (doc ? 'Cédula/NIT: ' + doc + '\n' : '')
+        + 'Firmado el ' + fecha + ' a las ' + hora + '.\n'
+        + 'Quedo atento a los datos para pagar el anticipo de US$ 880.';
+      $('s-wa').href = 'https://wa.me/5491152400334?text=' + encodeURIComponent(txt);
+    });
+  })();
+
+  if(!anim) return;
+  if(window.ScrollTrigger) G.registerPlugin(ScrollTrigger);
+  G.to('.b1',{x:'8vw',y:'6vh',duration:18,ease:'sine.inOut',yoyo:true,repeat:-1});
+  G.to('.b2',{x:'-10vw',y:'-8vh',duration:22,ease:'sine.inOut',yoyo:true,repeat:-1});
+  G.to('.b3',{x:'6vw',y:'-6vh',duration:20,ease:'sine.inOut',yoyo:true,repeat:-1});
+  G.to('.b4',{x:'-5vw',y:'5vh',scale:1.2,duration:14,ease:'sine.inOut',yoyo:true,repeat:-1});
+  var tl = G.timeline({defaults:{ease:'power4.out'}});
+  tl.from('.nav',{y:-30,opacity:0,duration:.9})
+    .from('.hero h1 .line > span',{yPercent:110,duration:1.1,stagger:.1},'-=.6')
+    .from('.h-in',{y:20,opacity:0,duration:.8,stagger:.08},'-=.85')
+    .from('.hero .phone',{y:50,opacity:0,rotate:2,scale:.96,duration:1.2},'-=1');
+  if(!window.ScrollTrigger) return;
+  var fold = window.innerHeight*0.92;
+  document.querySelectorAll('.rv').forEach(function(el){ if(el.getBoundingClientRect().top > fold) G.set(el,{y:34,opacity:0}); });
+  ScrollTrigger.batch('.rv',{ start:'top 92%', once:true, onEnter:function(b){ G.to(b,{y:0,opacity:1,duration:.9,stagger:.07,ease:'power3.out',overwrite:true}); } });
+  document.querySelectorAll('.cnt').forEach(function(el){
+    var to = +el.dataset.to, o = {v:0};
+    ScrollTrigger.create({trigger:el, start:'top 90%', once:true, onEnter:function(){ G.to(o,{v:to,duration:1.4,ease:'power2.out',onUpdate:function(){ el.textContent = Math.round(o.v).toLocaleString('es-CO'); }}); }});
+  });
+  /* El teléfono del vendedor entra con un leve giro */
+  G.from('#pv-vend .phone',{scrollTrigger:{trigger:'#pv-vend',start:'top 80%',once:true},y:40,opacity:0,rotate:-2,duration:1.1,ease:'power3.out'});
+})();
+</script>
+</body>
+</html>

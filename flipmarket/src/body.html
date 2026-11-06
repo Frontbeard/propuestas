@@ -1,0 +1,533 @@
+<div class="field" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+  <div class="grain"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-paypal" viewBox="0 0 24 24"><path d="M7.5 20.5l2.6-16h6.1c2.9 0 4.6 1.6 4.1 4.3-.6 3.3-3 4.9-6.2 4.9h-2.4l-1.2 6.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 17.5l2.4-14" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".45"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8.5h8M12 8.5v8M8.5 12c2 .9 5 .9 7 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3.5 9.5L12 4.5l8.5 5M5.5 10v7.5M10 10v7.5M14 10v7.5M18.5 10v7.5M3.5 20h17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="page">
+  <nav class="nav glass" aria-label="Secciones">
+    <span class="brand" aria-label="Hako Studio">箱</span>
+    <a href="#requisitos">Requisitos</a>
+    <a href="#preview">Vista previa</a>
+    <a href="#tecnologia">Tecnología</a>
+    <a href="#presupuesto">Presupuesto</a>
+    <a href="#cronograma">Cronograma</a>
+    <a href="#pagos">Pagos</a>
+    <a href="#condiciones">Condiciones</a>
+    <a href="#aceptacion" class="cta">Aceptar</a>
+  </nav>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-copy">
+        <span class="kicker glass soft h-in"><b>Propuesta</b>H&amp;E FlipMarket · 06/11/2026</span>
+        <h1>
+          <span class="line"><span>Su marketplace</span></span>
+          <span class="line"><span><em>de inversión</em></span></span>
+          <span class="line"><span>inmobiliaria.</span></span>
+        </h1>
+        <p class="lead h-in">Esta es la cotización del MVP de H&amp;E FlipMarket, hecha sobre su especificación de requisitos. Incluye los siete módulos del documento, sin agregados: catálogo de Flipping y Renta, publicación con pago previo y curaduría, compra de contactos con ePayco, partners, kits de asesoría y el panel de administración. En la vista previa puede probar cómo se vería.</p>
+        <div class="hero-meta h-in">
+          <span class="pill glass soft">8 semanas <small>demo los viernes</small></span>
+          <span class="pill glass soft">US$ 2.200 <small>precio fijo</small></span>
+          <span class="pill glass soft">Cuentas <small>a su nombre</small></span>
+        </div>
+        <div class="hero-cta h-in"><a class="btn cal-btn" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Agendar una llamada</a><span>30 minutos por Google Meet para revisar la propuesta</span></div>
+      </div>
+
+      <div class="phone-col">
+        <div class="phone glass" aria-label="Vista previa del catálogo para compradores, con datos de ejemplo">
+          <div class="screen" id="buyer">
+            <span class="island" aria-hidden="true"></span>
+            <div class="sbar" aria-hidden="true"><span>9:41</span><i><svg viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/></svg><svg viewBox="0 0 25 11"><rect x="0.5" y="0.5" width="21" height="10" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="16" height="7" rx="1.6"/><rect x="22.6" y="3.5" width="1.6" height="4" rx=".8" opacity=".45"/></svg></i></div>
+            <div class="app-h">
+              <div class="app-top">
+                <span class="app-logo"><small>H&amp;E</small><b>FlipMarket</b></span>
+                <span class="app-av" aria-hidden="true">AG</span>
+              </div>
+              <div class="ios-seg" id="b-seg" data-v="flip" role="group" aria-label="Categoría">
+                <span class="knob" aria-hidden="true"></span>
+                <button type="button" data-v="flip" aria-pressed="true">Flipping</button>
+                <button type="button" data-v="rent" aria-pressed="false">Inversión de renta</button>
+              </div>
+              <div class="f-row2" id="b-price" role="group" aria-label="Rango de precio">
+                <button type="button" data-r="" aria-pressed="true">Todos</button>
+                <button type="button" data-r="0-350" aria-pressed="false">≤ $350 M</button>
+                <button type="button" data-r="350-500" aria-pressed="false">$350–500 M</button>
+                <button type="button" data-r="500-9999" aria-pressed="false">> $500 M</button>
+              </div>
+            </div>
+            <div class="feed" id="b-feed" aria-live="polite"></div>
+            <div class="dim" id="b-dim"></div>
+            <div class="sheet" id="b-sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" aria-hidden="true">
+              <span class="grab" aria-hidden="true"></span>
+              <div class="sh-h"><div><small>CONTACTO DIRECTO</small><b id="sh-t">Apartamento · Chapinero Alto</b></div><button type="button" class="x" id="sh-x" aria-label="Cerrar">✕</button></div>
+              <div id="st-pay" class="st-ok">
+                <div class="lines">
+                  <div><span>Contacto del oferente</span><b id="sh-sub">COP 25.000</b></div>
+                  <div><span>IVA 19 %</span><b id="sh-iva">COP 4.750</b></div>
+                  <div><span>Total</span><b id="sh-tot">COP 29.750</b></div>
+                </div>
+                <div class="meth" id="sh-meth" role="group" aria-label="Medio de pago">
+                  <button type="button" aria-pressed="true">Tarjeta</button><button type="button" aria-pressed="false">PSE</button><button type="button" aria-pressed="false">Nequi</button><button type="button" aria-pressed="false">Daviplata</button>
+                </div>
+                <button type="button" class="sbtn" id="sh-go">Pagar con ePayco</button>
+                <p class="sh-note">Pago simulado. En la plataforma real, el cobro lo procesa ePayco sin salir de la página.</p>
+              </div>
+              <div id="st-proc" class="st-proc" hidden><span class="spin" aria-hidden="true"></span><span>Confirmando el pago con ePayco…</span></div>
+              <div id="st-ok" class="st-ok" hidden>
+                <span class="okmark"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+                <b>Pago aprobado</b>
+                <div class="contact">
+                  <div><span>Oferente</span><b>Carolina R. (ejemplo)</b></div>
+                  <div><span>Celular</span><b>+57 300 000 0000</b></div>
+                  <div><span>Correo</span><b>oferente@ejemplo.co</b></div>
+                </div>
+                <p class="sh-note">También se lo enviamos a su correo.</p>
+                <button type="button" class="sbtn ghost" id="sh-done">Listo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="demo-cap">Pruébelo: cambie de categoría, filtre y compre un contacto. Datos de ejemplo.</p>
+      </div>
+    </header>
+
+    <section id="requisitos">
+      <div class="sec-head rv">
+        <p class="eyebrow">Su documento, punto por punto</p>
+        <h2>Todo lo que pide, <em>nada que no pida</em></h2>
+        <p class="lead">Leímos la especificación completa. Cada tarjeta es un módulo del documento y cómo lo vamos a resolver. Lo que el documento no define lo dejamos aclarado más abajo, para que no haya sorpresas.</p>
+      </div>
+      <div class="reqs">
+        <article class="req glass rv"><div class="req-top"><span class="req-n">Módulo 1</span><span class="chip c-ok">Incluido</span></div><h3>Autenticación, roles y perfiles</h3><p>Cuatro roles: comprador inversionista, oferente o vendedor, partner comercial y administrador. Cada uno ve y hace solo lo que le corresponde.</p><p class="how"><b>Cómo:</b> registro e ingreso con correo, y permisos por rol en la base de datos. El visitante navega libre sin crear cuenta.</p></article>
+        <article class="req glass rv"><div class="req-top"><span class="req-n">Módulo 2</span><span class="chip c-ok">Incluido</span></div><h3>Catálogo y buscador</h3><p>Selector de Flipping o Inversión de renta en la cabecera, tarjetas con foto, tipo, zona, precio, metraje y ROI orientativo en Flipping, y el botón «Comprar contacto».</p><p class="how"><b>Cómo:</b> filtros por precio, localidad, habitaciones, baños y parqueaderos, que se combinan sin recargar la página.</p></article>
+        <article class="req glass rv"><div class="req-top"><span class="req-n">Módulo 3</span><span class="chip c-ok">Incluido</span></div><h3>Publicación con pago previo y curaduría</h3><p>El vendedor paga su paquete (1, 2 o 3 inmuebles por 30 días), completa el formulario con todos los campos del documento y sube fotos o enlaces de video.</p><p class="how"><b>Cómo:</b> nada se publica solo. Queda «Pendiente de curaduría» con el mensaje de 24 a 48 horas que ustedes definieron.</p></article>
+        <article class="req glass rv"><div class="req-top"><span class="req-n">Módulo 4</span><span class="chip c-ok">Incluido</span></div><h3>Compra de contacto con ePayco</h3><p>Un panel lateral con el resumen y el pago integrado: tarjeta, PSE, Nequi y Daviplata, sin recargar la página.</p><p class="how"><b>Cómo:</b> cuando ePayco confirma el pago, el contacto se muestra en pantalla y se envía por correo, de forma automática.</p></article>
+        <article class="req glass rv"><div class="req-top"><span class="req-n">Módulo 5</span><span class="chip c-ok">Incluido</span></div><h3>Directorio y pauta B2B</h3><p>Espacio para partners de materiales, acabados y servicios, con logo, descripción y datos de contacto, a COP 60.000 por mes.</p><p class="how"><b>Cómo:</b> el partner paga su espacio por ePayco y el panel controla cuándo vence cada uno.</p></article>
+        <article class="req glass rv"><div class="req-top"><span class="req-n">Módulo 6</span><span class="chip c-ok">Incluido</span></div><h3>Kits de asesoría</h3><p>Sección informativa del Kit Básico de Análisis Técnico y Prefactibilidad y de la Gestión Comercial de Compraventa, solo para inmuebles de Flipping.</p><p class="how"><b>Cómo:</b> formulario de solicitud que llega al panel y por correo al equipo.</p></article>
+        <article class="req glass rv"><div class="req-top"><span class="req-n">Módulo 7</span><span class="chip c-ok">Incluido</span></div><h3>Panel de administración</h3><p>Curaduría, clasificación y precio definitivo de cada inmueble, usuarios, activación de anuncios, vigencias de pauta e histórico de transacciones.</p><p class="how"><b>Cómo:</b> además, desde el panel pueden cambiar precios y textos del sitio sin depender de un programador.</p></article>
+        <article class="req glass rv"><div class="req-top"><span class="req-n">Entregables</span><span class="chip c-ok">Incluido</span></div><h3>Precio y cronograma por semanas</h3><p>El precio total con su equivalencia en pesos colombianos, y el cronograma semana a semana con las fases que pidieron: UI/UX, base de datos, ePayco, panel y QA.</p><p class="how"><b>Dónde:</b> en las secciones <a href="#presupuesto">Presupuesto</a> y <a href="#cronograma">Cronograma</a>.</p></article>
+        <article class="req glass rv"><div class="req-top"><span class="req-n">Modelo de negocio</span><span class="chip c-ok">Respetado</span></div><h3>Sin calculadoras públicas</h3><p>El documento pide no exponer calculadoras de ROI o ARV en el sitio, para proteger su know-how.</p><p class="how"><b>Cómo:</b> el ROI de cada tarjeta es un dato que carga el administrador a mano al curar el inmueble. No hay ningún cálculo visible.</p></article>
+        <div class="req wide glass rv">
+          <div class="nf"><span class="req-n">Requisito no funcional</span><b>Mobile-first</b><p>Diseñado primero para el celular y adaptado al computador.</p></div>
+          <div class="nf"><span class="req-n">Requisito no funcional</span><b>Habeas Data</b><p>Los datos de contacto no se envían al navegador hasta que el pago está confirmado. Casillas de autorización y registro del consentimiento.</p></div>
+          <div class="nf"><span class="req-n">Requisito no funcional</span><b>Compresión de imágenes</b><p>Las fotos se optimizan solas al subirlas, para que el catálogo cargue rápido.</p></div>
+          <div class="nf"><span class="req-n">Requisito no funcional</span><b>Cuentas a su nombre</b><p>Base de datos, hosting, dominio y ePayco quedan a nombre de la empresa operadora.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="preview">
+      <div class="sec-head rv">
+        <p class="eyebrow">Vista previa</p>
+        <h2>Cómo se vería, <em>del otro lado</em></h2>
+        <p class="lead">Arriba vio la experiencia del comprador. Acá están las otras dos: el vendedor que publica y el equipo que cura y administra. Son maquetas navegables con datos de ejemplo; el diseño final se define en la semana 1 con ustedes.</p>
+      </div>
+      <div class="pv-tabs rv">
+        <div class="seg glass soft" id="pv-seg" role="tablist" aria-label="Vista previa"><span class="thumb"></span><button type="button" role="tab" aria-selected="true" aria-controls="pv-vend" data-v="vend">Vendedor</button><button type="button" role="tab" aria-selected="false" aria-controls="pv-adm" data-v="adm">Administrador</button></div>
+      </div>
+
+      <div id="pv-vend" role="tabpanel" class="vend">
+        <ol class="vsteps" id="v-steps">
+          <li class="glass rv on"><span class="n">1</span><div><b>Elige y paga su paquete</b><p>1, 2 o 3 inmuebles por 30 días, con los precios del documento. El pago va por ePayco antes de cargar nada.</p></div></li>
+          <li class="glass rv"><span class="n">2</span><div><b>Completa la información básica</b><p>El formulario privado se abre solo después del pago confirmado, con todos los campos estructurados y la carga de fotos o videos.</p></div></li>
+          <li class="glass rv"><span class="n">3</span><div><b>Queda pendiente de curaduría</b><p>No se publica automáticamente. El equipo lo evalúa, lo clasifica y acuerda el precio definitivo con el vendedor.</p></div></li>
+        </ol>
+        <div class="phone glass" aria-label="Vista previa del flujo del vendedor, con datos de ejemplo">
+          <div class="screen" id="seller">
+            <span class="island" aria-hidden="true"></span>
+            <div class="sbar" aria-hidden="true"><span>9:41</span><i><svg viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/></svg><svg viewBox="0 0 25 11"><rect x="0.5" y="0.5" width="21" height="10" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="16" height="7" rx="1.6"/><rect x="22.6" y="3.5" width="1.6" height="4" rx=".8" opacity=".45"/></svg></i></div>
+            <div class="app-h"><div class="app-top"><span class="app-logo"><small>PUBLICAR</small><b id="v-title">Paquete de pauta</b></span><span class="app-av" aria-hidden="true" id="v-step">1/3</span></div></div>
+            <div class="vbody" id="v1">
+              <p>Elija cuántos inmuebles quiere publicar. Cada paquete dura 30 días desde que el anuncio se activa.</p>
+              <div class="queue" id="v-pk" role="group" aria-label="Paquetes">
+                <button type="button" class="pk" aria-pressed="true" data-p="45000"><b>1 inmueble</b><small>30 días</small><strong>COP 45.000</strong></button>
+                <button type="button" class="pk" aria-pressed="false" data-p="80000"><b>2 inmuebles</b><small>30 días</small><strong>COP 80.000</strong></button>
+                <button type="button" class="pk" aria-pressed="false" data-p="105000"><b>3 inmuebles</b><small>30 días</small><strong>COP 105.000</strong></button>
+              </div>
+              <button type="button" class="sbtn" id="v-pay">Pagar COP 45.000 con ePayco</button>
+              <p class="sh-note">Pago simulado.</p>
+            </div>
+            <div class="vbody" id="v2" hidden>
+              <p><span class="chip c-ok">Pago confirmado</span></p>
+              <div class="vf2">
+                <label>Tipo de inmueble<span>Apartamento</span></label>
+                <label>Metros cuadrados<span>72 m²</span></label>
+                <label>Habitaciones<span>3</span></label>
+                <label>Baños<span>2</span></label>
+                <label>Parqueaderos<span>1 · cubierto</span></label>
+                <label>Piso y orientación<span>4 · Exterior</span></label>
+                <label>Ascensor<span>Sí</span></label>
+                <label>Construcción<span>1978</span></label>
+                <label class="full">Barrio o localidad en Bogotá<span>Chapinero Alto · Chapinero</span></label>
+                <label class="full">Precio de pretensión inicial<span>COP 430.000.000</span></label>
+              </div>
+              <div class="ups" id="v-ups"><em>+ Fotos</em></div>
+              <span class="zip">✓ 3 fotos optimizadas: de 14,2 MB a 1,1 MB</span>
+              <button type="button" class="sbtn" id="v-send">Enviar para evaluación</button>
+            </div>
+            <div class="vbody" id="v3" hidden>
+              <div class="pend">
+                <span class="clock"><svg aria-hidden="true"><use href="#i-clock"/></svg></span>
+                <h4>Información y pago recibidos</h4>
+                <p>Nuestro equipo evaluará el activo y lo contactará en 24 a 48 horas para definir su clasificación y publicación oficial.</p>
+                <span class="chip c-60">Pendiente de curaduría</span>
+              </div>
+              <button type="button" class="sbtn ghost" id="v-again">Volver a empezar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="pv-adm" role="tabpanel" hidden>
+        <div class="win glass">
+          <div class="win-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">flipmarket.co/admin</span></div>
+          <div class="adm">
+            <div class="side" role="tablist" aria-label="Secciones del panel">
+              <small>PANEL</small>
+              <button type="button" role="tab" aria-selected="true" data-v="cur">Curaduría <span class="bd" id="q-bd">3</span></button>
+              <button type="button" role="tab" aria-selected="false" data-v="trx">Transacciones</button>
+              <button type="button" role="tab" aria-selected="false" data-v="prt">Partners</button>
+              <button type="button" role="tab" aria-selected="false" data-v="aj">Precios y textos</button>
+            </div>
+            <div class="main">
+              <div class="av" data-v="cur">
+                <div class="m-head"><h4>Curaduría</h4><span id="q-txt">3 inmuebles esperan revisión</span></div>
+                <div class="cur" style="margin-top:16px">
+                  <div class="queue" id="q-list"></div>
+                  <div class="det" id="q-det"></div>
+                </div>
+              </div>
+              <div class="av" data-v="trx" hidden>
+                <div class="m-head"><h4>Transacciones de noviembre</h4><button type="button" class="abtn ghost" id="t-xls" style="padding:9px 14px;font-size:.82rem">Exportar a Excel</button></div>
+                <div class="kpis" style="margin-top:16px">
+                  <div class="kpi2"><small>Contactos vendidos</small><b>38</b><em>COP 1.130.500 con IVA</em></div>
+                  <div class="kpi2"><small>Paquetes de pauta</small><b>14</b><em>COP 855.000</em></div>
+                  <div class="kpi2"><small>Partners activos</small><b>6</b><em>COP 360.000 este mes</em></div>
+                </div>
+                <div class="rows" style="margin-top:16px">
+                  <div class="hd"><span>Fecha</span><span>Concepto</span><span>Medio</span><span class="r">Monto</span></div>
+                  <div><span class="mu">06/11</span><span>Contacto · Casa en Teusaquillo</span><span class="mu">PSE</span><span class="r">COP 29.750</span></div>
+                  <div><span class="mu">06/11</span><span>Paquete 2 inmuebles</span><span class="mu">Tarjeta</span><span class="r">COP 80.000</span></div>
+                  <div><span class="mu">05/11</span><span>Contacto · Apto en Cedritos</span><span class="mu">Nequi</span><span class="r">COP 29.750</span></div>
+                  <div><span class="mu">05/11</span><span>Pauta mensual · Acabados Andinos</span><span class="mu">PSE</span><span class="r">COP 60.000</span></div>
+                  <div><span class="mu">04/11</span><span>Paquete 1 inmueble</span><span class="mu">Daviplata</span><span class="r">COP 45.000</span></div>
+                </div>
+              </div>
+              <div class="av" data-v="prt" hidden>
+                <div class="m-head"><h4>Partners</h4><span>6 activos · COP 60.000 por espacio al mes</span></div>
+                <div class="rows prt" style="margin-top:16px">
+                  <div class="hd"><span>Empresa</span><span>Rubro</span><span>Vence</span><span class="r">Estado</span></div>
+                  <div><span>Acabados Andinos</span><span class="mu">Acabados</span><span class="mu">05/12</span><span class="r"><span class="chip c-ok">Activo</span></span></div>
+                  <div><span>Maderas del Norte</span><span class="mu">Pisos y madera</span><span class="mu">11/11</span><span class="r"><span class="chip c-60">Vence pronto</span></span></div>
+                  <div><span>Arq. Laura Méndez</span><span class="mu">Diseño y obra</span><span class="mu">28/11</span><span class="r"><span class="chip c-ok">Activo</span></span></div>
+                  <div><span>Ferretería La 80</span><span class="mu">Materiales</span><span class="mu">02/11</span><span class="r"><span class="chip c-bad">Vencido</span></span></div>
+                </div>
+                <p class="adm-note">Al vencer, el espacio se oculta del sitio hasta que el partner renueve el pago.</p>
+              </div>
+              <div class="av" data-v="aj" hidden>
+                <div class="m-head"><h4>Precios y textos</h4><span>Cambie un valor y mire el teléfono de arriba</span></div>
+                <div class="set" style="margin-top:16px">
+                  <div class="set-g"><b>Compradores</b>
+                    <div class="in2"><label class="fi">Precio del contacto (COP)<input id="aj-ct" type="text" inputmode="numeric" value="25.000"></label><label class="fi">IVA (%)<input id="aj-iva" type="text" inputmode="numeric" value="19"></label></div>
+                  </div>
+                  <div class="set-g"><b>Paquetes de pauta · 30 días</b>
+                    <div class="in2"><label class="fi">1 inmueble<input type="text" inputmode="numeric" value="45.000"></label><label class="fi">2 inmuebles<input type="text" inputmode="numeric" value="80.000"></label></div>
+                    <div class="in2"><label class="fi">3 inmuebles<input type="text" inputmode="numeric" value="105.000"></label><label class="fi">Partner por mes<input type="text" inputmode="numeric" value="60.000"></label></div>
+                  </div>
+                  <div class="set-g"><b>Kits de asesoría</b>
+                    <div class="in2"><label class="fi">Kit básico (COP)<input type="text" inputmode="numeric" value="400.000"></label><label class="fi">Gestión comercial (%)<input type="text" inputmode="numeric" value="1"></label></div>
+                  </div>
+                  <div class="set-g"><b>Textos</b>
+                    <label class="fi">Mensaje al vendedor después de pagar<textarea>Información y pago recibidos. Nuestro equipo evaluará el activo y te contactará en 24-48 horas para definir su clasificación y publicación oficial.</textarea></label>
+                  </div>
+                </div>
+                <div class="acts" style="margin-top:16px;max-width:360px"><button type="button" class="abtn" id="aj-save">Guardar cambios</button><button type="button" class="abtn ghost" id="aj-reset">Restablecer</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="adm-note">Maqueta navegable con datos de ejemplo. Pruebe curar un inmueble: clasifíquelo, fije el precio y publíquelo.</p>
+      </div>
+    </section>
+
+    <section id="tecnologia">
+      <div class="sec-head rv">
+        <p class="eyebrow">Tecnología</p>
+        <h2>Desarrollo a medida, <em>con el código a su nombre</em></h2>
+        <p class="lead">Su documento recomienda Bubble.io o una tecnología equivalente. Proponemos desarrollo a medida con herramientas estándar del mercado: cumple los mismos requisitos, al mismo precio, y la plataforma queda 100 % de ustedes.</p>
+      </div>
+      <div class="stack">
+        <div class="stk glass rv"><span class="lg">N</span><b>Next.js</b><p>El sitio público y el panel de administración. Rápido en el celular, cada inmueble con su propia página para Google.</p></div>
+        <div class="stk glass rv"><span class="lg">DB</span><b>Supabase</b><p>Base de datos PostgreSQL, ingreso de usuarios, almacenamiento de fotos y permisos por rol. Los contactos quedan protegidos a nivel de base de datos.</p></div>
+        <div class="stk glass rv"><span class="lg">▲</span><b>Vercel</b><p>Hosting con HTTPS, copias de cada versión y publicación sin cortes. El dominio se conecta directo.</p></div>
+        <div class="stk glass rv"><span class="lg">eP</span><b>ePayco</b><p>La pasarela que pidieron: tarjetas, PSE, Nequi y Daviplata, con confirmación automática por webhook.</p></div>
+      </div>
+      <div class="why glass rv">
+        <div class="why-row h"><span></span><span>Bubble.io</span><b>Desarrollo a medida</b></div>
+        <div class="why-row"><span>Propiedad</span><p>La aplicación vive dentro de Bubble y no se puede llevar a otro lado.</p><p class="us">El código fuente es de ustedes. Cualquier desarrollador lo puede continuar.</p></div>
+        <div class="why-row"><span>Costo al crecer</span><p>Se cobra por «unidades de carga»: más visitas y pagos pueden obligar a subir de plan.</p><p class="us">Planes con cupos amplios y precio previsible para un MVP.</p></div>
+        <div class="why-row"><span>Velocidad y Google</span><p>Las páginas las genera la plataforma, con menos control sobre la velocidad y el SEO.</p><p class="us">Páginas livianas, pensadas para el celular y para posicionar cada inmueble.</p></div>
+        <div class="why-row"><span>Datos sensibles</span><p>Reglas de privacidad que se configuran en el editor visual.</p><p class="us">Reglas en la base de datos y en el código: el contacto no sale del servidor sin pago confirmado.</p></div>
+      </div>
+      <div class="own2">
+        <div class="glass rv"><small>Autoadministrable</small><b>Sin depender de nosotros</b><p>Desde el panel cambian precios, IVA, paquetes, textos y partners. El día a día lo maneja su equipo.</p></div>
+        <div class="glass rv"><small>Entrega</small><b>Manual y capacitación</b><p>Una guía con capturas y una sesión por Google Meet para el equipo, antes de salir a producción.</p></div>
+        <div class="glass rv"><small>Honestidad</small><b>Lo técnico sigue siendo técnico</b><p>Errores, actualizaciones o funciones nuevas necesitan un desarrollador. Puede ser cualquiera: el código y las cuentas son suyos.</p></div>
+      </div>
+    </section>
+
+    <section id="presupuesto">
+      <div class="sec-head rv">
+        <p class="eyebrow">Presupuesto</p>
+        <h2>Un precio, <em>todo el MVP</em></h2>
+        <p class="lead">Precio fijo por el MVP completamente funcional, con todos los módulos del documento. Si alguna fase lleva más horas de las estimadas, no se cobran.</p>
+      </div>
+      <div class="deal2">
+        <div class="plan plan-rec glass rv">
+          <div class="plan-top">
+            <div class="plan-name"><span>MVP H&amp;E FlipMarket</span><span class="rec">Precio fijo</span></div>
+            <div class="price"><b>US$ <span class="cnt" data-to="2200">2.200</span></b></div>
+            <span class="cop">≈ <b>COP 7.000.000</b> a la TRM del 03/11/2026</span>
+            <small>8 semanas · 192 horas estimadas · demo cada viernes</small>
+          </div>
+          <ul class="cols">
+            <li><span>Diseño UI/UX mobile-first, aprobado antes de programar</span></li>
+            <li><span>Cuatro roles con ingreso y permisos</span></li>
+            <li><span>Catálogo Flipping y Renta con filtros</span></li>
+            <li><span>Publicación con pago previo y curaduría</span></li>
+            <li><span>Compra de contactos con ePayco</span></li>
+            <li><span>Partners B2B y kits de asesoría</span></li>
+            <li><span>Panel de administración completo</span></li>
+            <li><span>Precios y textos editables desde el panel</span></li>
+            <li><span>Compresión de fotos y pantallas de Habeas Data</span></li>
+            <li><span>Manual, capacitación y traspaso de cuentas</span></li>
+          </ul>
+          <div class="pays"><div><b>40 %</b><span>US$ 880<br>al firmar</span></div><div><b>30 %</b><span>US$ 660<br>fin de semana 4</span></div><div><b>30 %</b><span>US$ 660<br>entrega</span></div></div>
+        </div>
+        <div class="facts glass rv">
+          <small>Costos mensuales de terceros · los paga la empresa</small>
+          <dl>
+            <div><dt>Supabase · base de datos</dt><dd>Gratis al inicio · Pro US$ 25</dd></div>
+            <div><dt>Vercel · hosting</dt><dd>Pro desde US$ 20</dd></div>
+            <div><dt>Dominio .co o .com.co</dt><dd>Pago anual</dd></div>
+            <div><dt>ePayco</dt><dd>Comisión por venta</dd></div>
+          </dl>
+          <p>Valores de referencia de cada proveedor en noviembre de 2026; pueden cambiar. Se pagan directo a cada uno, con las cuentas a nombre de la empresa. En comparación, el plan Starter de Bubble para web cuesta entre US$ 29 y US$ 32 por mes.</p>
+          <small class="f2">Los pagos en pesos colombianos · referencia</small>
+          <dl>
+            <div><dt>Anticipo · US$ 880</dt><dd>≈ COP 2.801.000</dd></div>
+            <div><dt>Pago 2 · US$ 660</dt><dd>≈ COP 2.101.000</dd></div>
+            <div><dt>Pago 3 · US$ 660</dt><dd>≈ COP 2.101.000</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <details class="detail glass rv">
+        <summary>Detalle de horas por fase</summary>
+        <div class="tbl-wrap">
+          <table class="btable">
+<colgroup><col><col class="c-h"><col class="c-u"></colgroup>
+<thead><tr><th class="l">Fase</th><th>Semana</th><th>Horas</th></tr></thead>
+<tbody>
+<tr><td class="l"><b>Maquetación UI/UX</b><small>Wireframes y diseño de catálogo, ficha, compra de contacto, publicación, partners, kits y panel, en celular y computador</small></td><td>1</td><td>24</td></tr>
+<tr><td class="l"><b>Estructura de la base de datos</b><small>Modelo de datos, cuatro roles, ingreso y permisos, y protección de los contactos</small></td><td>2</td><td>16</td></tr>
+<tr><td class="l"><b>Catálogo y buscador</b><small>Selector Flipping y Renta, tarjetas, ficha y filtros avanzados básicos</small></td><td>2–3</td><td>22</td></tr>
+<tr><td class="l"><b>Publicación del vendedor</b><small>Paquetes, formulario post-pago, fotos con compresión, videos y estado de curaduría</small></td><td>3–4</td><td>24</td></tr>
+<tr><td class="l"><b>Integración ePayco</b><small>Contactos, paquetes y partners, confirmación por webhook, desbloqueo y correos</small></td><td>4–5</td><td>28</td></tr>
+<tr><td class="l"><b>Panel Administrador</b><small>Curaduría, clasificación, precio definitivo, ROI orientativo, usuarios, vigencias e histórico</small></td><td>5–7</td><td>40</td></tr>
+<tr><td class="l"><b>Partners y kits</b><small>Espacios publicitarios y sección de kits con formulario de solicitud</small></td><td>7</td><td>6</td></tr>
+<tr><td class="l"><b>Precios y textos editables</b><small>Para que el equipo cambie valores y contenidos sin programar</small></td><td>7</td><td>8</td></tr>
+<tr><td class="l"><b>QA y entrega</b><small>Pruebas, pagos de prueba, Habeas Data, puesta online, traspaso de cuentas, manual y capacitación</small></td><td>8</td><td>24</td></tr>
+<tr class="sub fin"><td class="l">Total</td><td>8</td><td>192</td></tr>
+</tbody>
+</table>
+        </div>
+      </details>
+    </section>
+
+    <section id="cronograma">
+      <div class="sec-head rv">
+        <p class="eyebrow">Cronograma por semanas</p>
+        <h2>Ocho semanas, <em>una fase por vez</em></h2>
+        <p class="lead">La semana 1 arranca el lunes siguiente al pago del anticipo. Cada viernes hay una demo con un enlace de prueba para ver lo hecho. Las fases son las que pide su documento.</p>
+      </div>
+      <ol class="weeks">
+        <li class="wk2 glass rv"><div class="wk-n"><small>Semana</small><b>1</b></div><div class="wk-w"><span class="ph">Maquetación UI/UX</span><h3>Diseño de todas las pantallas</h3><p>Recorrido de cada rol y diseño en celular y computador del catálogo, la ficha, la compra de contacto, la publicación, partners, kits y el panel.</p><p class="fri"><b>Viernes:</b> ustedes aprueban el diseño antes de programar.</p></div><div class="wk-h"><b>24 h</b><small>Diseño</small></div></li>
+        <li class="wk2 glass rv"><div class="wk-n"><small>Semana</small><b>2</b></div><div class="wk-w"><span class="ph">Estructura DB</span><h3>Base de datos, roles e ingreso</h3><p>Inmuebles, usuarios, paquetes, partners y transacciones. Cuatro roles con sus permisos, ingreso con correo y las cuentas creadas a nombre de la empresa.</p><p class="fri"><b>Viernes:</b> ya se puede crear una cuenta de cada rol.</p></div><div class="wk-h"><b>24 h</b><small>Base de datos y catálogo</small></div></li>
+        <li class="wk2 glass rv"><div class="wk-n"><small>Semana</small><b>3</b></div><div class="wk-w"><span class="ph">Catálogo</span><h3>Catálogo, buscador y ficha</h3><p>Selector Flipping y Renta, tarjetas, ficha del inmueble y filtros por precio, localidad, habitaciones, baños y parqueaderos.</p><p class="fri"><b>Viernes:</b> catálogo navegable con inmuebles de prueba.</p></div><div class="wk-h"><b>24 h</b><small>Catálogo y publicación</small></div></li>
+        <li class="wk2 glass rv pay"><div class="wk-n"><small>Semana</small><b>4</b></div><div class="wk-w"><span class="ph">Publicación</span><h3>Flujo del vendedor</h3><p>Paquetes, formulario post-pago con todos los campos, fotos con compresión, enlaces de video y estado «Pendiente de curaduría». Además, la cuenta de ePayco queda conectada en modo de prueba.</p><p class="fri"><b>Viernes:</b> sitio de prueba con catálogo y publicación completos.</p></div><div class="wk-h"><b>24 h</b><small>Publicación y ePayco</small><span class="payb">Pago 2 · US$ 660</span></div></li>
+        <li class="wk2 glass rv"><div class="wk-n"><small>Semana</small><b>5</b></div><div class="wk-w"><span class="ph">Integración ePayco</span><h3>Pagos de punta a punta</h3><p>Compra de contacto en el panel lateral, pago de paquetes y de espacios de partners, confirmación por webhook, desbloqueo del contacto y correos.</p><p class="fri"><b>Viernes:</b> pagos de prueba con tarjeta, PSE, Nequi y Daviplata.</p></div><div class="wk-h"><b>24 h</b><small>ePayco</small></div></li>
+        <li class="wk2 glass rv"><div class="wk-n"><small>Semana</small><b>6</b></div><div class="wk-w"><span class="ph">Panel Administrador</span><h3>Curaduría y publicación</h3><p>Revisión de cada inmueble, clasificación en Flipping o Renta, precio definitivo, ROI orientativo y activación o desactivación de anuncios.</p><p class="fri"><b>Viernes:</b> el equipo prueba curar y publicar un inmueble.</p></div><div class="wk-h"><b>24 h</b><small>Panel</small></div></li>
+        <li class="wk2 glass rv"><div class="wk-n"><small>Semana</small><b>7</b></div><div class="wk-w"><span class="ph">Panel Administrador</span><h3>Administración y contenidos</h3><p>Usuarios, vigencias de pauta, histórico de transacciones con exportación a Excel, partners, kits y precios y textos editables.</p><p class="fri"><b>Viernes:</b> el equipo cambia un precio y lo ve en el sitio.</p></div><div class="wk-h"><b>24 h</b><small>Panel, partners y kits</small></div></li>
+        <li class="wk2 glass rv pay"><div class="wk-n"><small>Semana</small><b>8</b></div><div class="wk-w"><span class="ph">QA</span><h3>Pruebas, entrega y capacitación</h3><p>Pruebas en celular y computador, revisión de Habeas Data, puesta online con su dominio, traspaso de todas las cuentas, manual y capacitación.</p><p class="fri"><b>Viernes:</b> la plataforma queda online y en sus manos.</p></div><div class="wk-h"><b>24 h</b><small>QA y entrega</small><span class="payb">Pago 3 · US$ 660</span></div></li>
+      </ol>
+      <div class="h-total glass rv"><span>Total · MVP H&amp;E FlipMarket</span><b>US$ 2.200</b><small>192 horas estimadas · 8 semanas · precio fijo</small></div>
+    </section>
+
+    <section id="pagos">
+      <div class="sec-head rv">
+        <p class="eyebrow">Pagos</p>
+        <h2>Tres pagos, <em>en dólares</em></h2>
+        <p class="lead">El precio está fijado en dólares para que no cambie con la tasa de cambio. La equivalencia en pesos colombianos es solo de referencia, a la TRM de 3.182,99 del 03/11/2026.</p>
+      </div>
+      <ol class="hitos">
+        <li class="hito glass rv hl"><div class="h-when"><span class="h-n">Pago 1</span><b>Al firmar</b><small>Reserva la agenda</small></div><div class="h-what"><h3>Anticipo</h3><p>Confirma el proyecto. La semana 1 arranca el lunes siguiente.</p></div><div class="h-pay"><b>US$ 880</b><small>40 % · ≈ COP 2.801.000</small></div></li>
+        <li class="hito glass rv"><div class="h-when"><span class="h-n">Pago 2</span><b>Fin de semana 4</b><small>Contra entrega</small></div><div class="h-what"><h3>Sitio de prueba</h3><p>Catálogo, buscador y flujo del vendedor funcionando en el sitio de prueba.</p></div><div class="h-pay"><b>US$ 660</b><small>30 % · ≈ COP 2.101.000</small></div></li>
+        <li class="hito glass rv"><div class="h-when"><span class="h-n">Pago 3</span><b>Semana 8</b><small>Contra entrega</small></div><div class="h-what"><h3>Plataforma online</h3><p>Pagos, panel y pruebas terminados, cuentas traspasadas y equipo capacitado.</p></div><div class="h-pay"><b>US$ 660</b><small>30 % · ≈ COP 2.101.000</small></div></li>
+      </ol>
+      <div class="paybox glass rv">
+        <div class="pb-head"><div><small>Medios de pago</small><b>Elija el que le quede más cómodo</b></div><p>Los datos de pago se envían por WhatsApp al firmar; no se publican en esta página.</p></div>
+        <div class="pb-grid">
+          <div class="pm"><span class="pm-ic"><svg aria-hidden="true"><use href="#i-paypal"/></svg></span><b>PayPal</b><p>Pago en dólares desde su cuenta o tarjeta. La comisión de PayPal se suma al monto de cada pago.</p><span class="pm-tag usd">USD</span></div>
+          <div class="pm"><span class="pm-ic"><svg aria-hidden="true"><use href="#i-coin"/></svg></span><b>Lemon · USDT</b><p>Transferencia en USDT a la billetera de Lemon de Hako Studio. Le confirmamos la red al enviarle los datos.</p><span class="pm-tag">Sin comisión de nuestra parte</span></div>
+          <div class="pm"><span class="pm-ic"><svg aria-hidden="true"><use href="#i-bank"/></svg></span><b>Lemon · USD</b><p>Transferencia en dólares a la cuenta de Lemon de Hako Studio.</p><span class="pm-tag usd">USD</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="aclaraciones">
+      <div class="sec-head rv">
+        <p class="eyebrow">Aclaraciones</p>
+        <h2>Lo que el documento <em>no define</em></h2>
+        <p class="lead">Estos puntos no están en la especificación. Los dejamos escritos para que el alcance quede claro desde el principio.</p>
+      </div>
+      <div class="clar">
+        <div class="glass rv"><small>Facturación</small><b>Factura electrónica DIAN</b><p>No incluida. El panel registra cada venta con su IVA y se exporta a Excel para que su contador emita las facturas.</p></div>
+        <div class="glass rv"><small>Textos legales</small><b>Los redacta su asesor</b><p>La política de tratamiento de datos y los términos de uso los define su asesor legal. Nosotros armamos las pantallas, las casillas de autorización y el registro del consentimiento.</p></div>
+        <div class="glass rv"><small>ROI estimado</small><b>Lo carga el administrador</b><p>Es un dato manual de cada inmueble de Flipping, sin calculadora pública, como pide su modelo de negocio.</p></div>
+        <div class="glass rv"><small>Partners</small><b>Renovación mensual</b><p>Cada mes el partner paga su espacio por ePayco. El débito automático no está incluido.</p></div>
+        <div class="glass rv"><small>Cuenta de ePayco</small><b>La abre la empresa</b><p>A su nombre, con la documentación que pide ePayco. Nos comparten las llaves para integrarla.</p></div>
+        <div class="glass rv"><small>Después de la entrega</small><b>Mantenimiento aparte</b><p>No está incluido. Si lo necesitan más adelante, se cotiza por separado.</p></div>
+      </div>
+    </section>
+
+    <section id="pautas">
+      <div class="sec-head rv">
+        <p class="eyebrow">Pautas de trabajo</p>
+        <h2>Cómo <em>trabajamos</em></h2>
+        <p class="lead">Las mismas reglas en todos los proyectos, para que siempre sepa en qué punto está el suyo.</p>
+      </div>
+      <div class="pautas">
+        <div class="glass rv"><small>Comunicación</small><b>Un grupo de WhatsApp</b><p>Con los referentes de la empresa. Respondemos dentro de las 24 h hábiles. Trabajamos desde Buenos Aires, 2 horas por delante de Bogotá.</p></div>
+        <div class="glass rv"><small>Avance</small><b>Demo todos los viernes</b><p>Un enlace al proyecto de prueba para ver y probar lo hecho en la semana.</p></div>
+        <div class="glass rv"><small>Revisiones</small><b>Dos rondas por hito</b><p>Incluidas en el precio. Los pedidos se juntan en una lista y se resuelven juntos.</p></div>
+        <div class="glass rv"><small>Aprobaciones</small><b>3 días hábiles</b><p>Para aprobar cada hito. Sin comentarios en ese plazo, el hito se da por aprobado.</p></div>
+        <div class="glass rv"><small>Cambios</small><b>Se cotizan antes</b><p>Lo que no está en la propuesta se presupuesta aparte y se hace solo con el visto bueno de la empresa.</p></div>
+        <div class="glass rv"><small>Fechas</small><b>Dependen de los datos</b><p>Si la información, las llaves de ePayco o las respuestas llegan tarde, las fechas se corren lo mismo.</p></div>
+        <div class="glass rv"><small>Datos</small><b>Son de la empresa</b><p>Se pueden exportar en cualquier momento, con acceso restringido y copia diaria.</p></div>
+        <div class="glass rv"><small>No incluye</small><b>Costos de terceros</b><p>Hosting, base de datos, dominio, comisiones de ePayco y otros servicios externos.</p></div>
+        <div class="glass rv"><small>Validez</small><b>Hasta el 21/11/2026</b><p>El precio se mantiene firmando hasta esa fecha.</p></div>
+      </div>
+    </section>
+
+    <section id="condiciones">
+      <div class="sec-head rv">
+        <p class="eyebrow">Cancelación</p>
+        <h2>Si hay que frenar, <em>reglas claras</em></h2>
+        <p class="lead">Cualquiera de las dos partes puede cancelar avisando por escrito, por correo o por el grupo de WhatsApp. Esto es lo que pasa en cada caso.</p>
+      </div>
+      <div class="cancel">
+        <div class="glass rv"><small>Anticipo</small><b>Es una seña</b><p>El 40 % (US$ 880) se paga al firmar como seña y se toma a cuenta del precio. Si la empresa cancela, la seña queda para Hako Studio.</p><span class="art">Arts. 1059 y 1060 CCyC · seña</span></div>
+        <div class="glass rv"><small>Antes del inicio</small><b>Se pierde la seña</b><p>Si la empresa cancela después de firmar y antes de arrancar, no debe nada más, pero pierde la seña a favor de Hako Studio.</p><span class="art">Art. 1059 CCyC · quien entregó la seña la pierde</span></div>
+        <div class="glass rv"><small>Desde el inicio</small><b>Se paga lo hecho</b><p>Se cobran los hitos terminados y las horas de la fase en curso, a US$ 11 la hora, descontando lo ya pagado. El anticipo nunca se devuelve.</p><span class="art">Art. 1261 CCyC · desistimiento del comitente</span></div>
+        <div class="glass rv"><small>Si cancela Hako Studio</small><b>H&amp;E FlipMarket no pierde nada</b><p>Si Hako Studio deja el proyecto, devuelve el dinero de todo lo que no llegó a entregar, anticipo incluido. Y H&amp;E FlipMarket se queda con todo lo hecho hasta ese día: código, diseños y datos.</p><span class="art">Art. 1080 CCyC · restitución</span></div>
+        <div class="glass rv"><small>Pagos atrasados</small><b>Se frena el trabajo</b><p>Si un pago se atrasa más de 7 días, el trabajo se pausa hasta regularizarlo.</p><span class="art">Arts. 886 y 1031 CCyC · mora y suspensión</span></div>
+        <div class="glass rv"><small>Pausas</small><b>Hasta 30 días</b><p>El proyecto se puede pausar sin costo. Después de 30 días sin respuesta de la empresa, las fechas se reprograman según la agenda.</p><span class="art">Arts. 961 y 1031 CCyC · buena fe</span></div>
+        <div class="glass rv"><small>Cuentas</small><b>Siempre de la empresa</b><p>Base de datos, hosting, dominio y ePayco se crean a nombre de la empresa desde el inicio. Pase lo que pase, nunca quedan en manos de Hako Studio.</p><span class="art">Art. 961 CCyC · buena fe</span></div>
+        <div class="glass rv"><small>Propiedad</small><b>Al pagar el total</b><p>Con el saldo pagado, el código es de la empresa. Mientras tanto, queda en manos de Hako Studio.</p><span class="art">Leyes 11.723 y 25.036 · software</span></div>
+        <div class="glass rv"><small>Datos y terceros</small><b>Los datos siempre se entregan</b><p>La información cargada nunca queda retenida. Lo pagado a servicios de terceros por meses ya usados no se devuelve.</p><span class="art">Ley 25.326 · datos personales</span></div>
+      </div>
+      <p class="law-note rv">Esta propuesta firmada es un contrato de obra regido por el Código Civil y Comercial de la Nación Argentina (arts. 1251 a 1261). El anticipo es una seña (arts. 1059 y 1060). Ante un incumplimiento, se intima por escrito con 15 días para cumplir (arts. 1087 a 1089). La firma de esta página es una firma electrónica (Ley 25.506). Jurisdicción: tribunales ordinarios de la Ciudad Autónoma de Buenos Aires.<br><span class="law-by">Asesoramiento legal: Estudio Renó.</span></p>
+    </section>
+
+    <section>
+      <div class="sec-head rv">
+        <p class="eyebrow">De parte de la empresa</p>
+        <h2>Lo que hace falta <em>para arrancar</em></h2>
+      </div>
+      <div class="needs">
+        <div class="glass rv"><span class="ico">Aa</span><b>Marca</b><p>Logo, colores y tipografías de H&amp;E FlipMarket, si ya los tienen.</p></div>
+        <div class="glass rv"><span class="ico">eP</span><b>Cuenta de ePayco</b><p>Abierta a nombre de la empresa, con las llaves de integración.</p></div>
+        <div class="glass rv"><span class="ico">.co</span><b>Dominio</b><p>Comprado a nombre de la empresa, o el nombre que quieren para comprarlo.</p></div>
+        <div class="glass rv"><span class="ico">§</span><b>Textos legales</b><p>Política de tratamiento de datos y términos de uso de su asesor legal.</p></div>
+      </div>
+    </section>
+
+    <section id="hablemos" class="talk-sec">
+      <div class="talk glass rv">
+        <span class="talk-ic"><svg aria-hidden="true"><use href="#i-cal"/></svg></span>
+        <div class="talk-txt"><small>¿Dudas antes de firmar?</small><b>Hablemos 30 minutos por Google Meet</b><p>Elija el día y la hora que le queden cómodos. Revisamos la propuesta juntos y respondemos todo antes de arrancar.</p></div>
+        <a class="btn talk-btn" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener">Elegir horario</a>
+      </div>
+    </section>
+
+    <section id="aceptacion">
+      <div class="sec-head rv">
+        <p class="eyebrow">Aceptación</p>
+        <h2>Firme y <em>arrancamos</em></h2>
+        <p class="lead">Al firmar, la empresa acepta el alcance, el precio de US$ 2.200, los pagos, las aclaraciones, las pautas de trabajo y las condiciones de cancelación de esta propuesta, incluido que el anticipo no se devuelve.</p>
+      </div>
+      <div class="sign-grid">
+        <form class="sign glass rv" id="sign-form" novalidate>
+          <div class="sign-head"><b>Por la empresa</b><span class="chip c-60" id="sign-state">Pendiente de firma</span></div>
+          <div class="f-row">
+            <label class="fld2" for="s-name">Nombre y apellido<input id="s-name" type="text" autocomplete="name" placeholder="Alejandro García Luque"></label>
+            <label class="fld2" for="s-role">Cargo<input id="s-role" type="text" placeholder="Representante"></label>
+          </div>
+          <div class="f-row">
+            <label class="fld2" for="s-doc">Cédula o NIT<input id="s-doc" type="text" inputmode="numeric" placeholder="Sin puntos ni guiones"></label>
+            <label class="fld2" for="s-date">Fecha<input id="s-date" type="text" inputmode="numeric" placeholder="dd/mm/aaaa"></label>
+          </div>
+          <div class="pad-wrap">
+            <div class="pad-top"><span>Firma</span><button type="button" class="linkbtn" id="s-clear">Borrar</button></div>
+            <canvas id="s-pad" aria-label="Espacio para firmar con el dedo o el mouse"></canvas>
+            <span class="pad-hint" id="s-hint">Firme acá con el dedo o el mouse</span>
+          </div>
+          <input type="text" id="s-hp" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <label class="check" for="s-ok"><input id="s-ok" type="checkbox"><span>Leí y acepto la propuesta: alcance, precio, pagos, aclaraciones, pautas de trabajo y condiciones de cancelación.</span></label>
+          <p class="err" id="s-err" hidden></p>
+          <button type="submit" class="btn big" id="s-submit">Aceptar propuesta</button>
+          <div class="done" id="s-done" hidden>
+            <span class="stamp">Aceptado</span>
+            <p id="s-summary"></p>
+            <p class="small">Último paso: toque el botón para enviarle la aceptación a Lucas por WhatsApp. El mensaje ya está escrito.</p>
+            <a class="btn wa-btn" id="s-wa" href="https://wa.me/5491152400334" target="_blank" rel="noopener">Avisar a Lucas por WhatsApp</a>
+          </div>
+        </form>
+        <div class="sign glass rv hako-sign">
+          <div class="sign-head"><b>Por Hako Studio</b><span class="chip c-ok">Firmado</span></div>
+          <div class="sig-hako">Lucas Benítez</div>
+          <dl class="sig-data">
+            <div><dt>Aclaración</dt><dd>Lucas Benítez</dd></div>
+            <div><dt>Cargo</dt><dd>Fundador, Hako Studio</dd></div>
+            <div><dt>Fecha</dt><dd>06/11/2026</dd></div>
+          </dl>
+          <div class="sum-list">
+            <div><span>MVP completo</span><b>US$ 2.200</b></div>
+            <div><span>Anticipo al firmar</span><b>US$ 880</b></div>
+            <div><span>Plazo</span><b>8 semanas</b></div>
+            <div><span>Validez</span><b>Hasta el 21/11/2026</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>H&amp;E FlipMarket · MVP · noviembre de 2026 · Una propuesta de Hako Studio</span>
+      <a class="foot-cal" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener">Agendar una llamada · 30 min por Meet</a>
+      <span class="hako">Desarrollado por <a href="https://instagram.com/hako.std">箱.</a></span>
+    </footer>
+  </div>
+</div>
+
+<div class="toast glass" id="toast" role="status" aria-live="polite"><svg aria-hidden="true"><use href="#i-check"/></svg><span id="toast-t"></span></div>

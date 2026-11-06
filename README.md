@@ -8,6 +8,7 @@ Propuestas comerciales, una carpeta por cliente. Sitio estático, sin build.
 - `vefaro/` — Tienda online para Vefaro (gráfica de Ciudad Evita), octubre 2026. Estilo Weber (vidrio, GSAP), sin precios, con maquetas animadas.
 - `by-hornet/` — Tienda online y mantenimiento para ByHornet (Gian), sin precio, con maquetas. Octubre 2026. Misma estructura: `src/body.html` es la fuente.
 - `catalogo-quimico/` — Estimación de catálogo digital para una empresa química de Ciudad de México, octubre 2026. Republicada el 30/10 desde la rama `archivo/catalogo-quimico`.
+- `flipmarket/` — MVP de marketplace inmobiliario para H&E FlipMarket (Alejandro García Luque, Bogotá), noviembre 2026. US$ 2.200, 8 semanas, con vista previa navegable de comprador, vendedor y panel. `src/` es la fuente; `python3 flipmarket/src/build.py og-v1` arma `index.html`.
 
 Se sirve en propuestas.frontbeard.xyz y en propuestas.hakostudio.com.ar.
 
