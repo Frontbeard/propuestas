@@ -32,20 +32,25 @@
     return s;
   }
 
+  /* Fotos de ejemplo de Unsplash (licencia libre). Si una no carga, queda la ilustración de respaldo. */
+  function ph(id, w, seed, kind){
+    return '<img src="https://images.unsplash.com/'+id+'?auto=format&fit=crop&w='+w+'&q=70" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'"><span class="fb">'+art(seed||1, kind||'apto')+'</span>';
+  }
+
   /* Precios editables (los mueve el panel de administración) */
   var cfg = {ct:25000, iva:19};
   function totals(){ var iva = Math.round(cfg.ct*cfg.iva/100); return {sub:cfg.ct, iva:iva, tot:cfg.ct+iva}; }
 
   /* ===== Comprador ===== */
   var P = [
-    {c:'flip',k:'apto',t:'Apartamento · Chapinero Alto',p:420,m:72,h:3,b:2,q:1,roi:18,s:11},
-    {c:'flip',k:'casa',t:'Casa · Teusaquillo',p:690,m:180,h:4,b:3,q:2,roi:22,s:23},
-    {c:'flip',k:'apto',t:'Apartamento · Cedritos',p:365,m:64,h:2,b:2,q:1,roi:15,s:37},
-    {c:'flip',k:'apto',t:'Apartamento · La Soledad',p:310,m:58,h:2,b:1,q:0,roi:20,s:41},
-    {c:'rent',k:'apto',t:'Apartamento · Usaquén',p:395,m:60,h:2,b:2,q:1,s:53},
-    {c:'rent',k:'apto',t:'Apartaestudio · Chapinero Central',p:235,m:38,h:1,b:1,q:0,s:67},
-    {c:'rent',k:'apto',t:'Apartamento · Suba Pinar',p:280,m:62,h:3,b:2,q:1,s:71},
-    {c:'rent',k:'casa',t:'Casa · Modelia',p:540,m:140,h:4,b:3,q:2,s:83}
+    {c:'flip',k:'apto',t:'Apartamento · Chapinero Alto',p:420,m:72,h:3,b:2,q:1,roi:18,s:11,ph:'photo-1785970841472-ac4d3a690c13'},
+    {c:'flip',k:'casa',t:'Casa · Teusaquillo',p:690,m:180,h:4,b:3,q:2,roi:22,s:23,ph:'photo-1728817603061-5d7af73f6c05'},
+    {c:'flip',k:'apto',t:'Apartamento · Cedritos',p:365,m:64,h:2,b:2,q:1,roi:15,s:37,ph:'photo-1761253467093-af291f940e95'},
+    {c:'flip',k:'apto',t:'Apartamento · La Soledad',p:310,m:58,h:2,b:1,q:0,roi:20,s:41,ph:'photo-1664246197582-77c466324d75'},
+    {c:'rent',k:'apto',t:'Apartamento · Usaquén',p:395,m:60,h:2,b:2,q:1,s:53,ph:'photo-1665249934445-1de680641f50'},
+    {c:'rent',k:'apto',t:'Apartaestudio · Chapinero Central',p:235,m:38,h:1,b:1,q:0,s:67,ph:'photo-1630699294897-723e02620662'},
+    {c:'rent',k:'apto',t:'Apartamento · Suba Pinar',p:280,m:62,h:3,b:2,q:1,s:71,ph:'photo-1758448511320-05d7d28f4298'},
+    {c:'rent',k:'casa',t:'Casa · Modelia',p:540,m:140,h:4,b:3,q:2,s:83,ph:'photo-1629964642991-4838222984e0'}
   ];
   var bs = {cat:'flip', range:'', open:{}, cur:null};
   var feed = $('b-feed'), screen = $('buyer');
@@ -60,7 +65,7 @@
     list.forEach(function(x){
       var i = P.indexOf(x);
       var card = document.createElement('article'); card.className = 'card';
-      var img = document.createElement('div'); img.className = 'card-img'; img.innerHTML = art(x.s, x.k);
+      var img = document.createElement('div'); img.className = 'card-img'; img.innerHTML = ph(x.ph, 720, x.s, x.k);
       var tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = x.c === 'flip' ? 'Flipping' : 'Renta'; img.appendChild(tag);
       if(x.roi){ var roi = document.createElement('span'); roi.className = 'roi'; roi.textContent = 'ROI est. ' + x.roi + ' %'; img.appendChild(roi); }
       var b = document.createElement('div'); b.className = 'card-b';
@@ -155,7 +160,7 @@
       });
     });
     var ups = $('v-ups'), add = ups.querySelector('em');
-    [101,202,303].forEach(function(s, i){ var d = document.createElement('span'); d.innerHTML = art(s, i === 1 ? 'casa' : 'apto'); ups.insertBefore(d, add); });
+    ['photo-1785970841472-ac4d3a690c13','photo-1613575831056-0acd5da8f085','photo-1772797583328-f83bc3f94f80'].forEach(function(id, i){ var d = document.createElement('span'); d.innerHTML = ph(id, 200, 101+i*101, 'apto'); ups.insertBefore(d, add); });
     $('v-pay').addEventListener('click', function(){ var b = this; b.textContent = 'Confirmando con ePayco…'; setTimeout(function(){ b.textContent = 'Pagar ' + cop(price) + ' con ePayco'; go(1); }, 900); });
     $('v-send').addEventListener('click', function(){ go(2); });
     $('v-again').addEventListener('click', function(){ go(0); });
@@ -166,9 +171,9 @@
   (function(){
     var list = $('q-list'); if(!list) return;
     var Q = [
-      {t:'Apartamento · Chapinero Alto',k:'apto',s:11,m:'72 m²',h:'3 hab. · 2 baños',q:'1 · cubierto',piso:'4 · Exterior',asc:'Sí',ano:'1978',pre:430,fin:420,cls:'flip',roi:'18',who:'Carolina R.'},
-      {t:'Casa · Kennedy Central',k:'casa',s:23,m:'126 m²',h:'4 hab. · 2 baños',q:'1 · descubierto',piso:'1 · Exterior',asc:'No',ano:'1985',pre:380,fin:365,cls:'flip',roi:'16',who:'Jorge M.'},
-      {t:'Apartamento · Usaquén',k:'apto',s:53,m:'60 m²',h:'2 hab. · 2 baños',q:'1 · cubierto',piso:'7 · Exterior',asc:'Sí',ano:'2009',pre:410,fin:395,cls:'rent',roi:'',who:'Inmobiliaria Andes'}
+      {t:'Apartamento · Chapinero Alto',k:'apto',s:11,pics:['photo-1785970841472-ac4d3a690c13','photo-1613575831056-0acd5da8f085','photo-1772797583328-f83bc3f94f80'],m:'72 m²',h:'3 hab. · 2 baños',q:'1 · cubierto',piso:'4 · Exterior',asc:'Sí',ano:'1978',pre:430,fin:420,cls:'flip',roi:'18',who:'Carolina R.'},
+      {t:'Casa · Kennedy Central',k:'casa',s:23,pics:['photo-1728653345373-f19e3e4c6bd3','photo-1600493505873-cddd69453072','photo-1628592102751-ba83b0314276'],m:'126 m²',h:'4 hab. · 2 baños',q:'1 · descubierto',piso:'1 · Exterior',asc:'No',ano:'1985',pre:380,fin:365,cls:'flip',roi:'16',who:'Jorge M.'},
+      {t:'Apartamento · Usaquén',k:'apto',s:53,pics:['photo-1738168279272-c08d6dd22002','photo-1738168246881-40f35f8aba0a','photo-1663756915304-40b7eda63e41'],m:'60 m²',h:'2 hab. · 2 baños',q:'1 · cubierto',piso:'7 · Exterior',asc:'Sí',ano:'2009',pre:410,fin:395,cls:'rent',roi:'',who:'Inmobiliaria Andes'}
     ];
     var cur = 0, det = $('q-det');
     function badge(){ $('q-bd').textContent = Q.length; $('q-bd').hidden = !Q.length; $('q-txt').textContent = Q.length ? Q.length + (Q.length === 1 ? ' inmueble espera revisión' : ' inmuebles esperan revisión') : 'Todo revisado'; }
@@ -183,7 +188,7 @@
       det.hidden = false;
       Q.forEach(function(x, i){
         var b = document.createElement('button'); b.type = 'button'; b.className = 'qi'; b.setAttribute('aria-pressed', i === cur ? 'true' : 'false');
-        var th = document.createElement('span'); th.className = 'th'; th.innerHTML = art(x.s, x.k);
+        var th = document.createElement('span'); th.className = 'th'; th.innerHTML = ph(x.pics[0], 160, x.s, x.k);
         var d = document.createElement('div'); var bb = document.createElement('b'); bb.textContent = x.t; var sm = document.createElement('small'); sm.textContent = x.m + ' · pide ' + cop(x.pre*1e6);
         d.appendChild(bb); d.appendChild(sm); b.appendChild(th); b.appendChild(d);
         b.addEventListener('click', function(){ cur = i; renderQ(); });
@@ -194,7 +199,7 @@
     function cell(k, v){ return '<div><small>'+k+'</small><b>'+v+'</b></div>'; }
     function renderDet(){
       var x = Q[cur];
-      det.innerHTML = '<div class="det-ph"><span>'+art(x.s,x.k)+'</span><span>'+art(x.s+5,'apto')+'</span><span>'+art(x.s+9,x.k)+'</span></div>'
+      det.innerHTML = '<div class="det-ph"><span>'+ph(x.pics[0],720,x.s,x.k)+'</span><span>'+ph(x.pics[1],360,x.s+5,'apto')+'</span><span>'+ph(x.pics[2],360,x.s+9,x.k)+'</span></div>'
         + '<h5></h5>'
         + '<div class="kv">'+cell('Metraje',x.m)+cell('Distribución',x.h)+cell('Parqueadero',x.q)+cell('Piso',x.piso)+cell('Ascensor',x.asc)+cell('Construcción',x.ano)+'</div>'
         + '<div class="dec"><small>Clasificación acordada con el vendedor</small><div class="cls"><button type="button" data-c="flip">Flipping</button><button type="button" data-c="rent">Inversión de renta</button></div>'

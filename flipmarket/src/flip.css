@@ -331,3 +331,10 @@
   .det-ph{grid-template-columns:2fr 1fr}
   .det-ph > :nth-child(3){display:none}
 }
+
+/* Fotos de ejemplo (Unsplash) sobre la ilustración de respaldo */
+.card-img,.qi .th,.det-ph > *,.ups > span{position:relative;overflow:hidden}
+.card-img > img,.qi .th > img,.det-ph img,.ups img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1}
+.fb{position:absolute;inset:0;display:block}
+.fb svg{width:100%;height:100%;display:block}
+.card-img .tag,.card-img .roi{z-index:2}
