@@ -197,13 +197,13 @@
 
   /* ===== Presupuesto ===== */
   var P = [
-    {name:'Brenda Gamarra', sub:'4 páginas · TidyCal y Stripe', d:280, dev:420},
-    {name:'One Green Grape', sub:'4 páginas · Discovery', d:260, dev:380},
-    {name:'OneKlick', sub:'4 páginas · selector de servicio', d:260, dev:380},
-    {name:'OneKlick Industrial', sub:'Landing de una página', d:120, dev:200}
+    {name:'Brenda Gamarra', sub:'4 páginas · TidyCal y Stripe', d:280, dev:540},
+    {name:'One Green Grape', sub:'4 páginas · Discovery', d:260, dev:490},
+    {name:'OneKlick', sub:'4 páginas · selector de servicio', d:260, dev:490},
+    {name:'OneKlick Industrial', sub:'Landing de una página', d:120, dev:280}
   ];
-  var BIL = 420, DISC = {o1:200, o2:120}, FEE = 1.04;
-  var S = {opt:'o1', lang:'es', pay:'hitos'};
+  var BIL = 0, DISC = {o1:200, o2:120}, FEE = 1.04;
+  var S = {opt:'o1', lang:'bi', pay:'hitos'};
   function calc(opt, lang, pay){
     var d = 0, dev = 0;
     P.forEach(function(p){ if(opt === 'o1') d += p.d; dev += p.dev; });
@@ -237,7 +237,7 @@
       var d = S.opt === 'o1' ? p.d : 0;
       return '<tr><td class="l"><b>'+p.name+'</b><small>'+p.sub+'</small></td><td class="'+(d ? '' : 'dash')+'">'+(d ? usd(d) : '—')+'</td><td>'+usd(p.dev)+'</td><td>'+usd(d+p.dev)+'</td></tr>';
     }).join('');
-    if(r.bil) rows += '<tr><td class="l"><b>Versión en inglés</b><small>Polylang · las cuatro webs</small></td><td class="dash">—</td><td>'+usd(r.bil)+'</td><td>'+usd(r.bil)+'</td></tr>';
+    rows += '<tr class="disc"><td class="l"><b>Versión en inglés</b><small>Polylang · las cuatro webs</small></td><td></td><td></td><td>Sin costo</td></tr>';
     rows += '<tr class="sub"><td class="l">Subtotal</td><td>'+(r.d ? usd(r.d) : '—')+'</td><td>'+usd(r.dev+r.bil)+'</td><td>'+usd(r.d+r.dev+r.bil)+'</td></tr>';
     rows += '<tr class="disc"><td class="l">Precio por contratar las cuatro</td><td></td><td></td><td>− '+usd(DISC[S.opt])+'</td></tr>';
     if(S.pay === 'cuotas') rows += '<tr class="fee"><td class="l">Recargo por pagar en 4 cuotas</td><td></td><td></td><td>+ '+usd(r.fee)+'</td></tr>';
@@ -292,7 +292,6 @@
   }
   $$('.choose').forEach(function(b){ b.addEventListener('click', function(){ S.opt = b.dataset.pick; render(); }); });
   $$('.plan').forEach(function(p){ p.addEventListener('click', function(e){ if(e.target.closest('a')) return; if(S.opt !== p.dataset.plan){ S.opt = p.dataset.plan; render(); } }); });
-  seg('lang-seg', function(v){ S.lang = v; render(); });
   seg('pay-seg', function(v){ S.pay = v; render(); });
   render();
 
@@ -329,7 +328,7 @@
       $('s-summary').textContent = name + (role ? ' ('+role+')' : '') + (doc ? ' · NIF/CIF ' + doc : '') + ' aceptó la ' + S.optName + ', ' + S.langName + ', ' + S.payName + ', por ' + usd(S.r.total) + ', el ' + fecha + ' a las ' + hora + '.';
       form.dataset.locked = '1';
       form.querySelectorAll('input').forEach(function(i){ i.disabled = true; });
-      $$('.choose, #lang-seg button, #pay-seg button').forEach(function(b){ b.disabled = true; });
+      $$('.choose, #pay-seg button').forEach(function(b){ b.disabled = true; });
       $('s-submit').hidden = true;
       var stt = $('sign-state'); stt.textContent = 'Firmado'; stt.className = 'chip c-ok';
       var done = $('s-done'); done.hidden = false;
