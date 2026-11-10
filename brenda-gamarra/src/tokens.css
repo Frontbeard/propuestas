@@ -1,0 +1,41 @@
+/* Brenda Gamarra · One Green Grape · OneKlick: vidrio sobre luz de uva (violeta, vino y verde uva). */
+:root{
+  --bg:#0c0a0f;
+  --blob-1:#4b2a63; --blob-2:#1c3528; --blob-3:#6e2f4b; --blob-4:#8fa65a;
+  --fg:#f4f1f7; --muted:rgba(236,230,244,.70); --faint:rgba(236,230,244,.48); --line:rgba(255,255,255,.10);
+  --glass-1:rgba(255,255,255,.11); --glass-2:rgba(255,255,255,.035); --glass-solid:rgba(20,16,26,.74);
+  --edge:rgba(255,255,255,.16); --hi:rgba(255,255,255,.30); --hi-soft:rgba(255,255,255,.07);
+  --shadow:0 24px 60px rgba(0,0,0,.48);
+  --accent:#b99af0; --accent-text:#cdb6f7; --on-accent:#160b24; --accent-soft:rgba(185,154,240,.16); --accent-2:#a9c97a;
+  --ok:#30d158; --w60:#ffd60a; --w30:#ff9f0a; --bad:#ff453a;
+  --ok-bg:rgba(48,209,88,.16); --w60-bg:rgba(255,214,10,.14); --w30-bg:rgba(255,159,10,.16); --bad-bg:rgba(255,69,58,.16);
+  --wp:#1d2327; --wp-2:#2c3338; --wp-blue:#2271b1;
+  --f-sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+  --f-serif:"DM Serif Display",Georgia,serif;
+  --f-mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
+  --bg:#f1eef4;
+  --blob-1:#d9c8f0; --blob-2:#cfe0c4; --blob-3:#ebc7d6; --blob-4:#dce7b8;
+  --fg:#17111f; --muted:rgba(34,24,46,.70); --faint:rgba(34,24,46,.50); --line:rgba(34,24,46,.11);
+  --glass-1:rgba(255,255,255,.74); --glass-2:rgba(255,255,255,.44); --glass-solid:rgba(255,255,255,.76);
+  --edge:rgba(255,255,255,.86); --hi:rgba(255,255,255,.95); --hi-soft:rgba(255,255,255,.52);
+  --shadow:0 24px 60px rgba(60,40,90,.16);
+  --accent:#6a3fa8; --accent-text:#5b3394; --on-accent:#ffffff; --accent-soft:rgba(106,63,168,.12); --accent-2:#5e7f2e;
+  --ok:#1f9d48; --w60:#8a6d00; --w30:#b85f00; --bad:#d62d23;
+  --ok-bg:rgba(52,199,89,.16); --w60-bg:rgba(255,204,0,.2); --w30-bg:rgba(255,149,0,.16); --bad-bg:rgba(255,59,48,.13);
+  color-scheme:light; } }
+:root[data-theme="light"]{
+  --bg:#f1eef4;
+  --blob-1:#d9c8f0; --blob-2:#cfe0c4; --blob-3:#ebc7d6; --blob-4:#dce7b8;
+  --fg:#17111f; --muted:rgba(34,24,46,.70); --faint:rgba(34,24,46,.50); --line:rgba(34,24,46,.11);
+  --glass-1:rgba(255,255,255,.74); --glass-2:rgba(255,255,255,.44); --glass-solid:rgba(255,255,255,.76);
+  --edge:rgba(255,255,255,.86); --hi:rgba(255,255,255,.95); --hi-soft:rgba(255,255,255,.52);
+  --shadow:0 24px 60px rgba(60,40,90,.16);
+  --accent:#6a3fa8; --accent-text:#5b3394; --on-accent:#ffffff; --accent-soft:rgba(106,63,168,.12); --accent-2:#5e7f2e;
+  --ok:#1f9d48; --w60:#8a6d00; --w30:#b85f00; --bad:#d62d23;
+  --ok-bg:rgba(52,199,89,.16); --w60-bg:rgba(255,204,0,.2); --w30-bg:rgba(255,149,0,.16); --bad-bg:rgba(255,59,48,.13);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{color-scheme:dark}
