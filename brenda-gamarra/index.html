@@ -1,0 +1,2128 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brenda Gamarra · One Green Grape · OneKlick · Propuesta</title>
+<meta name="description" content="Propuesta de Hako Studio para las webs de Brenda Gamarra, One Green Grape, OneKlick y OneKlick Industrial: diseño en Figma, temas propios en WordPress, WCK y Elementor.">
+<!-- Propuesta comercial: que no la indexe nadie. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c0a0f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brenda Gamarra · One Green Grape · OneKlick · Propuesta">
+<meta property="og:description" content="Propuesta de Hako Studio para las webs de Brenda Gamarra, One Green Grape, OneKlick y OneKlick Industrial: diseño en Figma, temas propios en WordPress, WCK y Elementor.">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Hako Studio">
+<meta property="og:url" content="https://propuestas.hakostudio.com.ar/brenda-gamarra/">
+<meta property="og:image" content="https://propuestas.hakostudio.com.ar/brenda-gamarra/fotos/og-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Propuesta de Hako Studio para las webs de Brenda Gamarra, One Green Grape y OneKlick">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://propuestas.hakostudio.com.ar/brenda-gamarra/fotos/og-v1.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%230c0a0f%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%224%22%20fill%3D%22%23b99af0%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2212%22%20r%3D%224%22%20fill%3D%22%23b99af0%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2219%22%20r%3D%224%22%20fill%3D%22%23a9c97a%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=DM+Serif+Display:ital@1&family=Pinyon+Script&family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Unbounded:wght@500;700;800&family=Archivo+Narrow:wght@700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&text=%E7%AE%B1&display=swap">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<style>
+/* Brenda Gamarra · One Green Grape · OneKlick: vidrio sobre luz de uva (violeta, vino y verde uva). */
+:root{
+  --bg:#0c0a0f;
+  --blob-1:#4b2a63; --blob-2:#1c3528; --blob-3:#6e2f4b; --blob-4:#8fa65a;
+  --fg:#f4f1f7; --muted:rgba(236,230,244,.70); --faint:rgba(236,230,244,.48); --line:rgba(255,255,255,.10);
+  --glass-1:rgba(255,255,255,.11); --glass-2:rgba(255,255,255,.035); --glass-solid:rgba(20,16,26,.74);
+  --edge:rgba(255,255,255,.16); --hi:rgba(255,255,255,.30); --hi-soft:rgba(255,255,255,.07);
+  --shadow:0 24px 60px rgba(0,0,0,.48);
+  --accent:#b99af0; --accent-text:#cdb6f7; --on-accent:#160b24; --accent-soft:rgba(185,154,240,.16); --accent-2:#a9c97a;
+  --ok:#30d158; --w60:#ffd60a; --w30:#ff9f0a; --bad:#ff453a;
+  --ok-bg:rgba(48,209,88,.16); --w60-bg:rgba(255,214,10,.14); --w30-bg:rgba(255,159,10,.16); --bad-bg:rgba(255,69,58,.16);
+  --wp:#1d2327; --wp-2:#2c3338; --wp-blue:#2271b1;
+  --f-sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+  --f-serif:"DM Serif Display",Georgia,serif;
+  --f-mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
+  --bg:#f1eef4;
+  --blob-1:#d9c8f0; --blob-2:#cfe0c4; --blob-3:#ebc7d6; --blob-4:#dce7b8;
+  --fg:#17111f; --muted:rgba(34,24,46,.70); --faint:rgba(34,24,46,.50); --line:rgba(34,24,46,.11);
+  --glass-1:rgba(255,255,255,.74); --glass-2:rgba(255,255,255,.44); --glass-solid:rgba(255,255,255,.76);
+  --edge:rgba(255,255,255,.86); --hi:rgba(255,255,255,.95); --hi-soft:rgba(255,255,255,.52);
+  --shadow:0 24px 60px rgba(60,40,90,.16);
+  --accent:#6a3fa8; --accent-text:#5b3394; --on-accent:#ffffff; --accent-soft:rgba(106,63,168,.12); --accent-2:#5e7f2e;
+  --ok:#1f9d48; --w60:#8a6d00; --w30:#b85f00; --bad:#d62d23;
+  --ok-bg:rgba(52,199,89,.16); --w60-bg:rgba(255,204,0,.2); --w30-bg:rgba(255,149,0,.16); --bad-bg:rgba(255,59,48,.13);
+  color-scheme:light; } }
+:root[data-theme="light"]{
+  --bg:#f1eef4;
+  --blob-1:#d9c8f0; --blob-2:#cfe0c4; --blob-3:#ebc7d6; --blob-4:#dce7b8;
+  --fg:#17111f; --muted:rgba(34,24,46,.70); --faint:rgba(34,24,46,.50); --line:rgba(34,24,46,.11);
+  --glass-1:rgba(255,255,255,.74); --glass-2:rgba(255,255,255,.44); --glass-solid:rgba(255,255,255,.76);
+  --edge:rgba(255,255,255,.86); --hi:rgba(255,255,255,.95); --hi-soft:rgba(255,255,255,.52);
+  --shadow:0 24px 60px rgba(60,40,90,.16);
+  --accent:#6a3fa8; --accent-text:#5b3394; --on-accent:#ffffff; --accent-soft:rgba(106,63,168,.12); --accent-2:#5e7f2e;
+  --ok:#1f9d48; --w60:#8a6d00; --w30:#b85f00; --bad:#d62d23;
+  --ok-bg:rgba(52,199,89,.16); --w60-bg:rgba(255,204,0,.2); --w30-bg:rgba(255,149,0,.16); --bad-bg:rgba(255,59,48,.13);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;overflow-x:hidden}
+.num{font-variant-numeric:tabular-nums}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+ul,ol{margin:0}
+a{color:var(--accent-text);text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+
+/* Light field */
+.field{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.72}
+.b1{width:60vw;height:60vw;max-width:720px;max-height:720px;background:var(--blob-1);top:-14%;left:-12%}
+.b2{width:54vw;height:54vw;max-width:640px;max-height:640px;background:var(--blob-2);top:32%;right:-16%}
+.b3{width:44vw;height:44vw;max-width:520px;max-height:520px;background:var(--blob-3);bottom:-14%;left:16%;opacity:.42}
+.b4{width:26vw;height:26vw;max-width:300px;max-height:300px;background:var(--blob-4);top:12%;right:20%;opacity:.32}
+.grain{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:3px 3px;opacity:.5}
+
+.page{position:relative;z-index:1}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:20px}
+
+/* Liquid glass */
+.glass{position:relative;background:linear-gradient(145deg,var(--glass-1),var(--glass-2));-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);border:1px solid var(--edge);border-radius:28px;box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--hi-soft),var(--shadow);isolation:isolate}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 60% at 12% 0%,var(--hi-soft),transparent 55%);pointer-events:none;z-index:-1}
+.glass.soft{box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--hi-soft)}
+
+/* Nav */
+.nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:20;margin:14px auto 0;width:max-content;max-width:calc(100% - 32px);border-radius:999px;display:flex;align-items:center;gap:2px;padding:6px 6px 6px 16px}
+.nav .brand{display:grid;place-items:center;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;font-weight:900;font-size:1.15rem;line-height:1;margin-right:8px;padding-inline:2px}
+.sq{width:10px;height:10px;background:var(--fg);display:inline-block;border-radius:2px;flex:none}
+.nav a{color:var(--muted);font-size:.86rem;font-weight:500;padding:8px 12px;border-radius:999px;transition:background .25s,color .25s;white-space:nowrap}
+.nav a:hover{color:var(--fg);background:var(--hi-soft)}
+.nav a.cta{background:var(--accent);color:var(--on-accent);font-weight:600;margin-left:4px}
+@media (max-width:1080px){.nav a:not(.cta){display:none}}
+
+/* Hero */
+.hero{padding-block:80px 64px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
+.hero-copy{display:grid;gap:26px;justify-items:start}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:600;color:var(--muted);padding:6px 14px 6px 6px;border-radius:999px;max-width:100%}
+.kicker b{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:4px 10px;font-size:.72rem;flex:none}
+.hero h1{font-size:clamp(3rem,8vw,6.4rem);font-weight:800;letter-spacing:-.05em;line-height:.98}
+.hero h1 .line{display:block;overflow:hidden;padding-block:.02em .1em}
+.hero h1 .line span{display:inline-block}
+.hero h1 em{font-family:var(--f-serif);font-weight:400;font-style:italic;letter-spacing:-.015em;color:var(--accent-text);padding-right:.06em}
+.lead{color:var(--muted);font-size:1.1rem;line-height:1.62;max-width:60ch}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px}
+.pill{display:inline-flex;align-items:baseline;gap:7px;padding:10px 16px;border-radius:999px;font-size:.88rem;font-weight:600;line-height:1.2}
+.pill small{color:var(--muted);font-weight:500;font-size:.84rem}
+
+/* Lock screen */
+.lock{padding:30px 16px 16px;border-radius:44px;display:grid;gap:10px;width:100%;max-width:430px;justify-self:end}
+.lock-time{text-align:center;display:grid;gap:2px;margin-bottom:12px}
+.lock-time small{font-size:.92rem;color:var(--muted);font-weight:600}
+.lock-time b{font-size:4.4rem;font-weight:700;letter-spacing:-.04em;line-height:1}
+.notif{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:13px 14px;border-radius:24px;align-items:start}
+.appicon{width:40px;height:40px;border-radius:11px;overflow:hidden;display:block;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.appicon svg{width:100%;height:100%;display:block}
+.notif .top{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--muted);margin-bottom:2px}
+.notif .top b{color:var(--fg);font-weight:600}
+.notif p{font-size:.88rem;line-height:1.4}
+.notif p b{font-weight:600}
+
+/* Sections */
+section{padding-block:96px}
+.sec-head{display:grid;gap:16px;margin-bottom:44px;max-width:800px}
+.eyebrow{font-size:.82rem;font-weight:600;color:var(--accent-text);letter-spacing:0}
+h2{font-size:clamp(2.2rem,5.2vw,3.8rem);font-weight:800;letter-spacing:-.045em;line-height:1.02}
+h2 em,.answer em{font-family:var(--f-serif);font-weight:400;font-style:italic;letter-spacing:-.01em;color:var(--accent-text);padding-right:.05em}
+h3{font-size:1.35rem;letter-spacing:-.03em;line-height:1.15}
+
+/* Scope */
+.scope{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.scope > div{padding:26px;display:grid;gap:12px;align-content:start;border-radius:24px}
+.scope ul{padding-left:1.05em;display:grid;gap:8px;color:var(--muted);font-size:.93rem;line-height:1.5}
+.scope .tag{font-size:.76rem;font-weight:600;color:var(--accent-text)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px}
+.notes div{display:grid;gap:6px;align-content:start;font-size:.93rem;color:var(--muted);line-height:1.55}
+.notes b{color:var(--fg);letter-spacing:-.02em}
+
+/* Gantt */
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.86rem;color:var(--muted);margin-bottom:16px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:26px;height:10px;border-radius:99px;display:inline-block}
+.lg-s{background:var(--accent)} .lg-c{background:var(--accent-2)} .lg-o{border:2px dashed var(--accent)} .lg-t{background:var(--ok)}
+.gantt-wrap{overflow:hidden;border-radius:26px}
+.gantt{display:grid;grid-template-columns:220px repeat(8,minmax(0,1fr));min-width:0}
+.gantt > div{padding:11px 12px;border-bottom:1px solid var(--line);font-size:.85rem}
+.gantt .wk{font-size:.74rem;color:var(--muted);text-align:center;font-weight:600;border-left:1px solid var(--line)}
+.gantt .lbl{line-height:1.3}
+.gantt .lbl b{display:block;font-size:.92rem;letter-spacing:-.02em}
+.gantt .lbl small{color:var(--faint);font-size:.76rem}
+.gantt .bar-c{display:flex;align-items:center;padding:11px 5px;border-left:1px solid var(--line)}
+.gantt .gb{height:16px;border-radius:99px;background:var(--accent);width:100%;transform-origin:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.gantt .gb.comp{background:var(--accent-2)}
+.gantt .gb.opt{background:transparent;border:2px dashed var(--accent);box-shadow:none}
+.gantt .gb.test{background:var(--ok)}
+.gantt .end{grid-column:1/-1;border-bottom:0;color:var(--muted);font-size:.86rem;padding:14px 16px}
+.milestones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.ms{padding:20px 22px;border-radius:22px;display:grid;gap:6px}
+.ms small{font-size:.8rem;color:var(--muted);font-weight:500}
+.ms b{font-size:1.45rem;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.ms span{font-size:.88rem;color:var(--muted);line-height:1.45}
+
+/* Budget */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.plan{padding:30px;display:grid;gap:22px;align-content:start}
+.plan-rec{border:1.5px solid var(--accent);box-shadow:inset 0 1px 0 var(--hi),0 0 0 6px var(--accent-soft),var(--shadow)}
+.plan-top{display:grid;gap:8px}
+.plan-name{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.plan-name span{font-size:1rem;font-weight:700;letter-spacing:-.02em}
+.rec{font-size:.72rem;font-weight:700;background:var(--accent);color:var(--on-accent);border-radius:999px;padding:4px 10px}
+.price{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
+.price b{font-size:3.5rem;line-height:1;font-weight:800;letter-spacing:-.055em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price s{font-size:1.15rem;color:var(--faint);font-weight:600}
+.plan-top small{color:var(--muted);font-size:.88rem;line-height:1.4}
+.save{font-size:.76rem;font-weight:700;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:4px 10px;width:max-content;max-width:100%}
+.plan ul{padding:0;list-style:none;display:grid;gap:10px;color:var(--muted);font-size:.94rem;line-height:1.45}
+.plan li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px}
+.plan li::before{content:"✓";color:var(--accent-text);font-weight:700}
+.plan ul b{color:var(--fg);font-weight:600}
+.pays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pays div{background:var(--hi-soft);border:1px solid var(--line);border-radius:16px;padding:12px 13px;display:grid;gap:5px;align-content:start}
+.pays b{font-size:1.35rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+.pays span{font-size:.76rem;color:var(--muted);line-height:1.4}
+.extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.extras > div{padding:22px;display:grid;gap:8px;align-content:start;border-radius:24px}
+.extras small{font-size:.8rem;font-weight:600;color:var(--accent-text)}
+.extras b{font-size:1.6rem;line-height:1.05;font-weight:800;letter-spacing:-.04em}
+.extras p{color:var(--muted);font-size:.9rem;line-height:1.5}
+.detail{margin-top:20px;border-radius:24px}
+.detail summary{cursor:pointer;padding:18px 22px;font-weight:600;font-size:.94rem;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.detail summary::-webkit-details-marker{display:none}
+.detail summary::after{content:"+";color:var(--accent-text);font-weight:700;font-size:1.1rem;line-height:1}
+.detail[open] summary::after{content:"–"}
+.detail[open] summary{border-bottom:1px solid var(--line)}
+.btable td,.btable th{padding:13px 18px}
+.btable td:first-child{white-space:normal;min-width:220px;line-height:1.35}
+.btable td:first-child b{display:block;font-weight:600}
+.btable td:first-child small{color:var(--faint);font-size:.78rem}
+.btable tr.sub td{font-weight:700;background:var(--hi-soft)}
+.btable tr.disc td{color:var(--ok);font-weight:600}
+.fine{font-size:.86rem;color:var(--faint);margin-top:18px;line-height:1.5}
+
+.deal{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.side-col{display:grid;gap:20px}
+.cols{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+.support{padding:26px;border-radius:28px;display:grid;gap:14px;align-content:start}
+.deal .support{grid-template-rows:auto auto auto auto auto 1fr}
+.deal .support > p:last-child{align-self:end}
+.support small{font-size:.82rem;font-weight:600;color:var(--accent-text)}
+.support p{font-size:.88rem;color:var(--muted);line-height:1.5}
+.support p.big{font-size:1.15rem;color:var(--fg);font-weight:600;letter-spacing:-.02em;line-height:1.35}
+.support ul{padding:0;list-style:none;display:grid;gap:9px;color:var(--muted);font-size:.92rem;line-height:1.45}
+.support li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px}
+.support li::before{content:"✓";color:var(--accent-text);font-weight:700}
+.price.sm b{font-size:2.8rem}
+.price.sm span{color:var(--muted);font-size:1rem;font-weight:500}
+.addons-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin:52px 0 18px}
+.addons-head h3{font-size:1.7rem;font-weight:800;letter-spacing:-.04em}
+.addons-head p{font-size:.88rem;color:var(--muted)}
+.addons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.addon{padding:22px;border-radius:24px;display:grid;gap:12px;align-content:start;grid-template-rows:auto auto 1fr}
+.addon b{font-size:1.05rem;letter-spacing:-.02em;display:block;margin-bottom:4px}
+.addon p{font-size:.88rem;color:var(--muted);line-height:1.5}
+.ap{font-size:1.5rem;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--accent-text)}
+.addon small{font-size:.78rem;color:var(--faint);align-self:end;line-height:1.4}
+
+/* Hitos */
+.hitos{list-style:none;padding:0;display:grid;gap:12px}
+.hito{display:grid;grid-template-columns:170px minmax(0,1fr) 150px;gap:24px;align-items:start;padding:22px 24px;border-radius:24px}
+.hito.hl{border-color:var(--accent);box-shadow:inset 0 1px 0 var(--hi),0 0 0 4px var(--accent-soft),var(--shadow)}
+.h-when{display:grid;gap:3px}
+.h-n{font-size:.76rem;font-weight:700;color:var(--accent-text);letter-spacing:.02em}
+.h-when b{font-size:1.15rem;letter-spacing:-.03em;line-height:1.2}
+.h-when small{font-size:.8rem;color:var(--muted)}
+.h-what{display:grid;gap:8px}
+.h-what h3{font-size:1.2rem}
+.h-what p{font-size:.92rem;color:var(--muted);line-height:1.55}
+.h-what .h-ok{font-size:.84rem}
+.h-what .h-ok b{color:var(--fg);font-weight:600}
+.h-pay{display:grid;gap:3px;text-align:right}
+.h-pay b{font-size:1.6rem;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.h-pay small{font-size:.8rem;color:var(--muted)}
+.h-pay.muted b{color:var(--faint)}
+.h-total{margin-top:16px;padding:20px 24px;border-radius:24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.h-total span{font-weight:600}
+.h-total b{font-size:2rem;font-weight:800;letter-spacing:-.05em;margin-left:auto;font-variant-numeric:tabular-nums}
+.h-total small{flex-basis:100%;text-align:right;color:var(--muted);font-size:.84rem}
+
+/* Pautas */
+.pautas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pautas > div{padding:22px;border-radius:24px;display:grid;gap:6px;align-content:start}
+.pautas small{font-size:.78rem;font-weight:600;color:var(--accent-text)}
+.pautas b{font-size:1.1rem;letter-spacing:-.025em;line-height:1.25}
+.pautas p{font-size:.9rem;color:var(--muted);line-height:1.55}
+
+.cancel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cancel > div{padding:22px;border-radius:24px;display:grid;gap:6px;grid-template-rows:auto auto 1fr auto}
+.cancel .art{margin-top:10px}
+.law-by{display:inline-block;margin-top:8px;color:var(--fg);font-weight:600}
+.law-note{margin-top:20px;font-size:.86rem;color:var(--muted);line-height:1.6;max-width:90ch}
+.cancel small{font-size:.78rem;font-weight:600;color:var(--accent-text)}
+.cancel b{font-size:1.1rem;letter-spacing:-.025em;line-height:1.25}
+.cancel p{font-size:.9rem;color:var(--muted);line-height:1.55}
+
+/* Marco legal */
+.law{margin-top:20px;padding:26px;border-radius:28px;display:grid;gap:20px}
+.law-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.law-head div{display:grid;gap:4px}
+.law-head small{font-size:.8rem;font-weight:600;color:var(--accent-text)}
+.law-head b{font-size:1.3rem;letter-spacing:-.03em;line-height:1.2}
+.law-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.law-grid > div{display:grid;grid-template-rows:auto auto 1fr;gap:6px;padding:16px 18px;border-radius:18px;background:var(--hi-soft);border:1px solid var(--line)}
+.art{justify-self:start;font-size:.72rem;font-weight:700;color:var(--accent-text);background:var(--accent-soft);border-radius:999px;padding:3px 10px;letter-spacing:.01em}
+.law-grid b{font-size:1rem;letter-spacing:-.02em}
+.law-grid p{font-size:.88rem;color:var(--muted);line-height:1.55}
+
+/* Llamada */
+.talk-sec{padding-block:0 24px}
+.talk{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:20px;align-items:center;padding:24px 26px;border-radius:28px}
+.talk-ic{color:var(--accent-text)}
+.talk-ic{width:56px;height:56px;border-radius:16px;background:var(--accent-soft);display:grid;place-items:center}
+.talk-ic svg{width:28px;height:28px}
+.talk-txt{display:grid;gap:4px}
+.talk-txt small{font-size:.8rem;font-weight:600;color:var(--accent-text)}
+.talk-txt b{font-size:1.3rem;letter-spacing:-.03em;line-height:1.2}
+.talk-txt p{font-size:.9rem;color:var(--muted);line-height:1.55;max-width:60ch}
+.talk-btn{display:inline-flex;justify-content:center;padding:14px 26px;white-space:nowrap;color:var(--on-accent)}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.hero-cta span{font-size:.88rem;color:var(--muted)}
+.cal-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;color:var(--on-accent)}
+.cal-btn svg{width:18px;height:18px;color:var(--on-accent)}
+.foot-cal{color:var(--accent-text);font-weight:600}
+
+/* Aceptación */
+.sign-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+.sign{padding:28px;border-radius:28px;display:grid;gap:18px;align-content:start}
+.hako-sign{grid-template-rows:auto auto auto 1fr}
+.hako-sign .sum-list{align-self:end}
+.sign-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.sign-head b{font-size:1.15rem;letter-spacing:-.025em}
+.f-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fld2{display:grid;gap:6px;font-size:.8rem;font-weight:500;color:var(--muted)}
+.fld2 input{font:500 .95rem var(--f-sans);color:var(--fg);background:var(--hi-soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;min-width:0;letter-spacing:-.01em}
+.fld2 input::placeholder{color:var(--faint)}
+.fld2 input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.pad-wrap{position:relative;display:grid;gap:6px}
+.pad-top{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;font-weight:500;color:var(--muted)}
+.linkbtn{all:unset;cursor:pointer;color:var(--accent-text);font-weight:600;font-size:.82rem;padding:4px 6px;border-radius:8px}
+.linkbtn:focus-visible{outline:2px solid var(--accent)}
+#s-pad{display:block;width:100%;height:170px;border-radius:18px;background:var(--hi-soft);border:1.5px dashed var(--edge);touch-action:none;cursor:crosshair}
+.pad-hint{position:absolute;left:0;right:0;top:calc(50% + 10px);text-align:center;font-size:.86rem;color:var(--faint);pointer-events:none}
+.check{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-size:.9rem;color:var(--muted);line-height:1.5;cursor:pointer}
+.check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent)}
+.err{font-size:.86rem;color:var(--bad);font-weight:500}
+.btn.big{border:0;font:600 1rem var(--f-sans);padding:16px;cursor:pointer;width:100%}
+.btn.big:disabled{opacity:.5;cursor:default}
+.done{display:grid;gap:8px;justify-items:start;padding:18px;border-radius:20px;background:var(--ok-bg)}
+.stamp{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;color:var(--ok);border:2px solid var(--ok);border-radius:8px;padding:4px 10px;transform:rotate(-2deg)}
+.done p{font-size:.92rem;line-height:1.5}
+.done p.small{font-size:.84rem;color:var(--muted)}
+.sig-hako{font-family:"Pinyon Script","Snell Roundhand","Apple Chancery",cursive;font-style:normal;font-weight:400;font-size:3.2rem;letter-spacing:0;line-height:1.1;height:170px;display:grid;place-items:center;border-radius:18px;background:var(--hi-soft);border:1.5px solid var(--line);color:var(--fg)}
+.sig-data{margin:0;display:grid;gap:10px}
+.sig-data div{display:flex;justify-content:space-between;gap:12px;font-size:.9rem}
+.sig-data dt{color:var(--muted)}
+.sig-data dd{margin:0;font-weight:600;text-align:right}
+.sum-list{display:grid;border-top:1px solid var(--line);padding-top:8px}
+.sum-list div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:.9rem;border-bottom:1px solid var(--line)}
+.sum-list div:last-child{border-bottom:0}
+.sum-list span{color:var(--muted)}
+.sum-list b{font-variant-numeric:tabular-nums}
+
+.split{display:grid;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.split div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;background:var(--hi-soft)}
+.split div + div{border-top:1px solid var(--line)}
+.split span{font-size:.9rem;font-weight:500;line-height:1.3}
+.split span small{display:block;font-size:.76rem;color:var(--muted);font-weight:400;margin-top:2px}
+.split b{font-size:1.05rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.methods{display:grid;gap:8px}
+.methods small{font-size:.8rem;font-weight:600;color:var(--accent-text)}
+.methods div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.methods span{text-align:center;font-size:.86rem;font-weight:600;padding:10px 6px;border-radius:12px;background:var(--hi-soft);border:1px solid var(--line)}
+.paybox{margin-top:20px;padding:26px;border-radius:28px;display:grid;gap:18px}
+.pb-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 24px;flex-wrap:wrap}
+.pb-head div{display:grid;gap:4px}
+.pb-head small{font-size:.8rem;font-weight:600;color:var(--accent-text)}
+.pb-head b{font-size:1.3rem;letter-spacing:-.03em;line-height:1.2}
+.pb-head p{font-size:.86rem;color:var(--muted);max-width:44ch;line-height:1.5}
+.pb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pm{display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;padding:18px;border-radius:20px;background:var(--hi-soft);border:1px solid var(--line)}
+.pm-ic{width:44px;height:44px;border-radius:13px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;margin-bottom:4px}
+.pm-ic svg{width:24px;height:24px}
+.pm b{font-size:1.05rem;letter-spacing:-.02em}
+.pm p{font-size:.88rem;color:var(--muted);line-height:1.55}
+.pm-tag{justify-self:start;font-size:.74rem;font-weight:700;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:4px 10px;margin-top:4px}
+.wa-btn{display:flex;justify-content:center;align-items:center;width:100%;margin-top:4px;background:#25d366;color:#06240f;box-shadow:none;text-decoration:none}
+.pay-note{font-size:.86rem;color:var(--muted);text-align:center}
+
+/* Needs */
+.needs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.needs > div{padding:22px;border-radius:24px;display:grid;gap:10px;align-content:start}
+.needs .ico{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;font-weight:800;font-size:.78rem}
+.needs b{font-size:1.05rem;letter-spacing:-.02em}
+.needs p{color:var(--muted);font-size:.9rem;line-height:1.5}
+
+footer{padding-block:30px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.86rem;color:var(--faint);border-top:1px solid var(--line)}
+
+/* Piezas propias de esta propuesta */
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;line-height:1.3}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.c-ok{color:var(--ok);background:var(--ok-bg)} .c-60{color:var(--w60);background:var(--w60-bg)} .c-30{color:var(--w30);background:var(--w30-bg)} .c-bad{color:var(--bad);background:var(--bad-bg)}
+.btn{display:inline-flex;justify-content:center;align-items:center;background:var(--accent);color:var(--on-accent);font-weight:600;border-radius:16px;padding:14px;text-align:center;font-size:.94rem;box-shadow:0 8px 20px rgba(14,127,153,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+.demo-note{font-size:.86rem;color:var(--faint);margin-top:16px;line-height:1.5}
+
+/* Segmented control */
+.seg{display:inline-flex;padding:4px;gap:2px;border-radius:999px;position:relative;max-width:100%}
+.seg button{position:relative;z-index:1;font:600 .92rem var(--f-sans);letter-spacing:-.01em;border:0;background:transparent;color:var(--muted);padding:10px 22px;border-radius:999px;cursor:pointer;transition:color .3s;white-space:nowrap}
+.seg button[aria-selected="true"]{color:var(--fg)}
+.seg .thumb{position:absolute;top:4px;bottom:4px;left:4px;width:0;border-radius:999px;background:var(--glass-1);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),0 6px 18px rgba(0,0,0,.18);transition:transform .45s cubic-bezier(.3,1.4,.5,1),width .45s cubic-bezier(.3,1.4,.5,1)}
+.seg.sm button{padding:8px 16px;font-size:.84rem}
+
+/* Hero: diagnóstico tipo widget */
+.diag{padding:24px;border-radius:36px;display:grid;gap:16px;width:100%;max-width:440px;justify-self:end}
+.diag-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.diag-head div{display:grid;gap:2px;min-width:0}
+.diag-head small{font-size:.78rem;color:var(--muted);font-weight:600}
+.diag-head b{font-size:1.15rem;letter-spacing:-.03em;line-height:1.2}
+.rings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ring{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;padding:14px;border-radius:22px;background:var(--hi-soft);border:1px solid var(--line);min-width:0}
+.ring svg{width:64px;height:64px;display:block;transform:rotate(-90deg)}
+.ring .tr{fill:none;stroke:var(--line);stroke-width:7}
+.ring .pr{fill:none;stroke-width:7;stroke-linecap:round}
+.ring .g{stroke:var(--ok)} .ring .y{stroke:var(--w30)} .ring .r{stroke:var(--bad)}
+.ring-in{position:relative;width:64px;height:64px}
+.ring-in b{position:absolute;inset:0;display:grid;place-items:center;font-size:1.1rem;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.ring-in b.sm{font-size:.86rem}
+.ring-t{display:grid;gap:2px;min-width:0}
+.ring-t b{font-size:.9rem;letter-spacing:-.02em;line-height:1.25}
+.ring-t small{font-size:.74rem;color:var(--faint);line-height:1.35}
+.diag-foot{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;border-radius:18px;background:var(--bad-bg);font-size:.84rem;line-height:1.45;color:var(--fg)}
+.diag-foot svg{width:22px;height:22px;color:var(--bad);margin-top:1px}
+
+/* Diagnóstico */
+.finds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.find{padding:22px;border-radius:24px;display:grid;gap:10px;grid-template-rows:auto auto 1fr auto;align-content:start}
+.find-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.f-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.f-ic svg{width:22px;height:22px}
+.f-ic.r{background:var(--bad-bg);color:var(--bad)} .f-ic.o{background:var(--w30-bg);color:var(--w30)} .f-ic.b{background:var(--accent-soft);color:var(--accent-text)}
+.find h3{font-size:1.08rem;line-height:1.25}
+.find p{font-size:.9rem;color:var(--muted);line-height:1.55}
+.find .fix{font-size:.84rem;color:var(--fg);border-top:1px solid var(--line);padding-top:12px;line-height:1.45}
+.find .fix b{color:var(--accent-text);font-weight:600}
+.metric{font-size:1.8rem;font-weight:800;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.honest{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:18px 20px;border-radius:22px;margin-top:20px}
+.honest .wn-ic{width:44px;height:44px;border-radius:13px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center}
+.honest .wn-ic svg{width:24px;height:24px}
+.honest b{display:block;font-size:1rem;letter-spacing:-.02em;margin-bottom:4px;line-height:1.3}
+.honest p{font-size:.9rem;color:var(--muted);line-height:1.55}
+
+/* WCK: panel de WordPress + vista previa */
+.wck-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px}
+.wck-bar p{font-size:.88rem;color:var(--muted)}
+.wck{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px;align-items:stretch}
+.wpwin{overflow:hidden;border-radius:26px;display:flex;flex-direction:column}
+.win-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.win-bar .dots{display:flex;gap:7px}.win-bar .dots span{width:11px;height:11px;border-radius:50%}
+.win-bar .dots span:nth-child(1){background:#ff5f57}.win-bar .dots span:nth-child(2){background:#febc2e}.win-bar .dots span:nth-child(3){background:#28c840}
+.win-bar .url{margin-inline:auto;font-size:.76rem;color:var(--muted);background:var(--hi-soft);padding:4px 16px;border-radius:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.wp-app{display:grid;grid-template-columns:150px minmax(0,1fr);flex:1}
+.wp-side{background:var(--wp);color:#c3c4c7;padding:12px 0;display:flex;flex-direction:column;gap:1px;font-size:.8rem}
+.wp-side span{padding:8px 14px;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wp-side span i{width:14px;height:14px;border-radius:3px;background:#646970;flex:none}
+.wp-side span.on{background:var(--wp-blue);color:#ffffff;font-weight:600}
+.wp-side span.on i{background:#ffffff}
+.wp-side span.sub{padding-left:36px;font-size:.76rem;color:#a7aaad}
+.wp-side span.sub.on{background:var(--wp-2);color:#ffffff}
+.wp-main{padding:20px;display:grid;gap:14px;align-content:start;min-width:0}
+.wp-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.wp-head h4{font-size:1.25rem;font-weight:700;letter-spacing:-.03em}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.lang button{font:600 .76rem var(--f-sans);border:0;background:transparent;color:var(--muted);padding:7px 11px;cursor:pointer;letter-spacing:.02em}
+.lang button + button{border-left:1px solid var(--line)}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.mbox{border:1px solid var(--line);border-radius:16px;background:var(--hi-soft);overflow:hidden}
+.mbox-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:.84rem;font-weight:600}
+.mbox-h small{font-weight:500;color:var(--faint);font-size:.74rem}
+.mbox-b{padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wf{display:grid;gap:6px;align-content:start;font-size:.76rem;color:var(--muted);font-weight:500;min-width:0}
+.wf.full{grid-column:1/-1}
+.wf input,.wf textarea{font:500 .9rem var(--f-sans);letter-spacing:-.01em;color:var(--fg);background:var(--glass-solid);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-width:0;outline:0;transition:border-color .2s,box-shadow .2s;resize:none}
+.wf textarea{height:66px;line-height:1.4}
+.wf input:focus,.wf textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.wf input[type=number]{font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.wf input::-webkit-outer-spin-button,.wf input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.checks{display:flex;flex-wrap:wrap;gap:6px}
+.checks label{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--fg);background:var(--glass-solid);border:1px solid var(--line);border-radius:999px;padding:6px 11px;cursor:pointer;white-space:nowrap}
+.checks input{accent-color:var(--accent);width:14px;height:14px;margin:0}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.thumbs span{aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--line);display:block}
+.thumbs span svg{width:100%;height:100%;display:block}
+.thumbs span.add{display:grid;place-items:center;font-size:1.3rem;color:var(--accent-text);background:var(--accent-soft);border-style:dashed;border-color:var(--accent)}
+.toggle{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.84rem;color:var(--fg);font-weight:500;cursor:pointer}
+.toggle small{display:block;color:var(--faint);font-size:.74rem;font-weight:400;margin-top:2px}
+.sw{position:relative;width:46px;height:28px;flex:none}
+.sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.sw i{position:absolute;inset:0;border-radius:999px;background:var(--line);transition:background .25s;pointer-events:none}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#ffffff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.sw input:checked + i{background:var(--ok)}
+.sw input:checked + i::after{transform:translateX(18px)}
+.sw input:focus-visible + i{outline:2px solid var(--accent);outline-offset:2px}
+.wp-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.76rem;color:var(--faint)}
+.wp-btn{font:600 .82rem var(--f-sans);background:var(--wp-blue);color:#ffffff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;white-space:nowrap}
+
+.prev{border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
+.prev-body{padding:18px;display:grid;gap:14px;align-content:start;flex:1}
+.prev-tag{font-size:.74rem;font-weight:600;color:var(--muted)}
+.unit{border-radius:22px;overflow:hidden;background:var(--glass-solid);border:1px solid var(--line);display:grid}
+.u-img{position:relative;aspect-ratio:16/10;overflow:hidden}
+.u-img svg{width:100%;height:100%;display:block}
+.u-promo{position:absolute;top:12px;left:12px;font-size:.74rem;font-weight:700;background:var(--accent-2);color:#1d1204;border-radius:999px;padding:5px 11px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.u-txt{padding:16px;display:grid;gap:10px}
+.u-txt h5{font-size:1.25rem;font-weight:800;letter-spacing:-.035em;line-height:1.15}
+.u-txt p{font-size:.86rem;color:var(--muted);line-height:1.5}
+.u-meta{display:flex;flex-wrap:wrap;gap:6px}
+.u-meta span{font-size:.74rem;font-weight:600;color:var(--fg);background:var(--hi-soft);border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.u-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.u-foot div{display:grid;gap:1px}
+.u-foot small{font-size:.72rem;color:var(--faint)}
+.u-foot b{font-size:1.2rem;font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.u-foot .btn{padding:10px 16px;font-size:.84rem;border-radius:12px;white-space:nowrap}
+.flash{animation:flash 1s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.types > div{padding:20px;border-radius:24px;display:grid;gap:8px;align-content:start}
+.types .ico{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center}
+.types .ico svg{width:22px;height:22px}
+.types b{font-size:1.02rem;letter-spacing:-.02em}
+.types p{font-size:.88rem;color:var(--muted);line-height:1.5}
+
+/* Hosting y dominio */
+.own{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.own > div{padding:22px;border-radius:24px;display:grid;gap:8px;align-content:start}
+.own small{font-size:.78rem;font-weight:600;color:var(--accent-text)}
+.own b{font-size:1.1rem;letter-spacing:-.025em;line-height:1.25}
+.own p{font-size:.9rem;color:var(--muted);line-height:1.55}
+
+/* Forma de pago */
+.paymode{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:12px 20px;margin-bottom:20px}
+.paymode p{font-size:.88rem;color:var(--muted);max-width:52ch}
+.gantt.w3{grid-template-columns:220px repeat(3,minmax(0,1fr))}
+.gantt.w5{grid-template-columns:220px repeat(5,minmax(0,1fr))}
+
+@media (max-width:1040px){
+  .finds{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .types{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wck{grid-template-columns:1fr}
+}
+@media (max-width:920px){
+  .hero,.plans{grid-template-columns:1fr}
+  .hero{padding-block:56px 40px;gap:40px}
+  .diag{justify-self:center}
+  .scope,.notes,.extras,.milestones,.deal,.sign-grid,.own{grid-template-columns:1fr}
+  .pautas,.cancel{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .talk{grid-template-columns:56px minmax(0,1fr)}
+  .talk-btn{grid-column:1/-1}
+  .hito{grid-template-columns:140px minmax(0,1fr)}
+  .h-pay{grid-column:2;text-align:left;display:flex;align-items:baseline;gap:10px}
+  .addons{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .needs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  section{padding-block:72px}
+}
+@media (max-width:760px){
+  .gantt.w3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .gantt.w5{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .gantt .wk:first-child,.gantt .lbl{grid-column:1/-1;border-left:0}
+  .gantt .lbl{padding-bottom:2px;border-bottom:0}
+  .gantt .wk{font-size:.7rem;padding:10px 2px}
+  .gantt .bar-c{padding:6px 3px 14px}
+  .gantt .wk:nth-child(2){border-left:0}
+  .wp-app{grid-template-columns:1fr}
+  .wp-side{flex-direction:row;overflow:hidden;padding:0}
+  .wp-side span{display:none}
+  .wp-side span.on,.wp-side span.sub{display:flex;padding:9px 12px}
+}
+@media (max-width:560px){
+  .wrap{padding-inline:16px}
+  .finds,.types,.needs,.addons,.pautas,.cancel,.f-row,.pb-grid{grid-template-columns:1fr}
+  .rings{grid-template-columns:1fr 1fr;gap:8px}
+  .ring{grid-template-columns:1fr;justify-items:center;text-align:center;padding:12px 8px}
+  .diag{padding:18px;border-radius:30px}
+  .mbox-b{grid-template-columns:1fr}
+  .wp-main{padding:14px}
+  .thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .paybox{padding:20px}
+  .talk{grid-template-columns:1fr;padding:22px}
+  .hito{grid-template-columns:1fr;gap:12px;padding:20px}
+  .h-pay{grid-column:auto}
+  .sign{padding:20px}
+  .sig-hako{font-size:2.7rem}
+  .cols{grid-template-columns:1fr}
+  .btable td,.btable th{padding:11px 10px}
+  .btable td:first-child{min-width:0}
+  section{padding-block:60px}
+  .sec-head{margin-bottom:32px;gap:12px}
+  .pays{grid-template-columns:1fr}
+  .plan{padding:22px}
+  .price b{font-size:2.9rem}
+  .lead{font-size:1.02rem}
+  .hero-meta{display:grid;grid-template-columns:1fr;width:100%}
+  .hero-meta .pill{font-size:.84rem;padding:11px 16px;justify-content:space-between}
+  .hero-cta{width:100%}
+  .cal-btn{width:100%;justify-content:center}
+  .hero-cta span{width:100%;text-align:center}
+  .nav{padding-left:14px}
+  .seg button{padding:10px 16px}
+  .u-foot{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+.pays.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:560px){.pays.c4{grid-template-columns:1fr 1fr}}
+.rec{white-space:nowrap;flex:none}
+
+/* Opciones */
+.optbar{margin-bottom:20px}
+.cmp{border-radius:28px;overflow:hidden}
+.cmp-row{display:grid;grid-template-columns:180px minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
+.cmp-row:last-child{border-bottom:0}
+.cmp-row > *{padding:15px 20px;margin:0;font-size:.92rem;line-height:1.45;min-width:0}
+.cmp-row > span{color:var(--muted);font-weight:600;font-size:.84rem}
+.cmp-row p{color:var(--muted);border-left:1px solid var(--line);transition:background .35s,color .35s}
+.cmp-h > b{font-size:1rem;letter-spacing:-.02em;border-left:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:8px;transition:background .35s}
+.cmp-h .rec{font-style:normal}
+.cmp-p b{font-size:1.4rem;font-weight:800;letter-spacing:-.04em;color:var(--fg)}
+body[data-opt="o1"] .cmp-row > :nth-child(2), body[data-opt="o2"] .cmp-row > :nth-child(3){background:var(--accent-soft);color:var(--fg)}
+
+/* Planes */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+.plans .plan{display:flex;flex-direction:column;gap:22px;transition:box-shadow .35s,border-color .35s}
+.plans .plan ul{flex:1;align-content:start}
+.plans .plan.sel{border:1.5px solid var(--accent);box-shadow:inset 0 1px 0 var(--hi),0 0 0 6px var(--accent-soft),var(--shadow)}
+.pick-chip{font-size:.72rem;font-weight:700;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:4px 10px;white-space:nowrap;visibility:hidden}
+.plan.sel .pick-chip{visibility:visible}
+.choose{border:0;font:600 .95rem var(--f-sans);cursor:pointer;width:100%}
+.plan.sel .choose{background:var(--hi-soft);color:var(--muted);box-shadow:none;border:1px solid var(--line);cursor:default}
+.support.wide{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start}
+.sup-l{display:grid;gap:12px;justify-items:start}
+.sel-opt{display:grid;gap:8px;font-size:.8rem;font-weight:500;color:var(--muted)}
+.sel-opt .seg{justify-self:start}
+.lead b{color:var(--fg);font-weight:600}
+@media (max-width:920px){
+  .plans,.support.wide{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .cmp-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .cmp-row > span{grid-column:1/-1;padding-bottom:0}
+  .cmp-row p,.cmp-h > b{border-left:0}
+  .cmp-row > :nth-child(3){border-left:1px solid var(--line)}
+  .cmp-h > span{display:none}
+}
+@media (max-width:560px){
+
+  .cmp-row > *{padding:12px 14px;font-size:.86rem}
+  .optbar .seg button{padding:10px 12px;font-size:.84rem}
+}
+
+/* Detalle de horas */
+.tbl-wrap{overflow:hidden}
+.btable{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.92rem}
+.btable col.c-h{width:96px}.btable col.c-u{width:120px}
+.btable th,.btable td{padding:14px 22px;text-align:right;vertical-align:middle;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+.btable th{font-size:.74rem;font-weight:600;color:var(--muted);letter-spacing:.02em;padding-block:12px}
+.btable .l{text-align:left;white-space:normal}
+.btable td.l b{display:block;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.btable td.l small{display:block;color:var(--faint);font-size:.8rem;line-height:1.4;margin-top:2px}
+.btable tbody tr:last-child td{border-bottom:0}
+.btable tr.sub td{font-weight:700;background:var(--hi-soft)}
+.btable tr.disc td{color:var(--ok);font-weight:600}
+.btable tr.fin td{font-weight:800;font-size:1.05rem;background:var(--accent-soft)}
+.btable tr.fin td:last-child{color:var(--accent-text)}
+@media (max-width:560px){
+  .btable{font-size:.86rem}
+  .btable col.c-h{width:58px}.btable col.c-u{width:72px}
+  .btable th,.btable td{padding:12px 14px}
+  .btable th:not(.l),.btable td:not(.l){padding-inline:10px 14px}
+}
+
+/* ===== Brenda Gamarra: piezas propias de esta propuesta ===== */
+.btn{box-shadow:0 8px 22px rgba(110,70,180,.30),inset 0 1px 0 rgba(255,255,255,.3)}
+.nav .brand{color:var(--fg)}
+.kicker b{color:var(--on-accent)}
+.hero h1{font-size:clamp(3rem,7.6vw,6.1rem)}
+.lead b{color:var(--fg);font-weight:600}
+.seg .thumb{bottom:auto;height:0;transition:transform .45s cubic-bezier(.3,1.4,.5,1),width .45s cubic-bezier(.3,1.4,.5,1),height .45s}
+
+/* --- Hero: las cuatro webs en abanico --- */
+.fan{position:relative;width:100%;max-width:470px;height:470px;justify-self:end}
+.mini{position:absolute;width:64%;aspect-ratio:4/3;border-radius:18px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;text-decoration:none;box-shadow:0 22px 50px rgba(0,0,0,.38),0 0 0 1px rgba(255,255,255,.08);transition:transform .6s cubic-bezier(.3,1.3,.5,1),box-shadow .4s}
+.mini:hover,.mini:focus-visible{transform:translateY(-10px) rotate(0deg) scale(1.03);z-index:9}
+.m-bg{left:0;top:0;transform:rotate(-5deg);z-index:2}
+.m-ogg{right:0;top:34px;transform:rotate(4deg);z-index:1}
+.m-ok{left:3%;top:238px;transform:rotate(3deg);z-index:4}
+.m-oki{right:1%;top:262px;transform:rotate(-4deg);z-index:3}
+.m-ogg .m-body,.m-oki .m-body{justify-items:end;text-align:right}
+.m-ogg .m-slabs{width:58%}
+.m-bar{display:flex;gap:5px;padding:9px 11px;background:rgba(127,127,127,.14)}
+.m-bar i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.35}
+.m-body{position:relative;padding:14px 16px 16px;display:grid;align-content:end;gap:8px;overflow:hidden;min-width:0}
+.m-body small{font-size:.58rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.m-bg{background:#eeebf2;color:#23131f}
+.m-bg b{font:400 2rem/0.92 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+.m-bg em{display:block;color:#c8385f;padding-left:.5em}
+.m-seal{position:absolute;top:12px;right:14px;width:48px;height:48px;border-radius:50%;border:1.5px dashed #c8385f;opacity:.8}
+.m-ogg{background:#13231a;color:#ecf1e2}
+.m-ogg b{font:700 1.05rem/1.05 "Bricolage Grotesque",var(--f-sans);letter-spacing:-.03em}
+.m-slabs{display:grid;gap:3px;order:-1}
+.m-slabs i{height:11px;border-radius:4px;background:#c9dd8e}
+.m-slabs i:nth-child(1){margin-inline:28%}.m-slabs i:nth-child(2){margin-inline:21%;background:#a9c470}.m-slabs i:nth-child(3){margin-inline:14%;background:#86a757}.m-slabs i:nth-child(4){margin-inline:7%;background:#5e7f3e}.m-slabs i:nth-child(5){background:#3e5e2c}
+.m-ok{background:#ffffff;color:#0b0b0f}
+.m-ok b{font:800 1.55rem/0.95 "Unbounded",var(--f-sans);letter-spacing:-.05em;max-width:9ch}
+.m-ok u{text-decoration:none;color:#2b3bff}
+.m-cur{position:absolute;right:18px;top:16px;width:24px;height:24px;color:#0b0b0f}
+.m-oki{color:#e8e6e0;background:linear-gradient(rgba(232,230,224,.08) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(232,230,224,.08) 1px,transparent 1px) 0 0/22px 22px,#1a1c1e}
+.m-oki small{font-family:"IBM Plex Mono",var(--f-mono);color:#f2b705;letter-spacing:.06em}
+.m-oki b{font:700 1.6rem/0.92 "Archivo Narrow",var(--f-sans);text-transform:uppercase;letter-spacing:0;max-width:11ch}
+
+/* --- Alcance --- */
+.reqs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.reqs.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.req{padding:22px;border-radius:24px;display:grid;gap:10px;grid-template-rows:auto auto 1fr auto;align-content:start}
+.req-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.req-n{font-size:.76rem;font-weight:700;color:var(--accent-text)}
+.req h3{font-size:1.3rem;line-height:1.2}
+.req p{font-size:.9rem;color:var(--muted);line-height:1.55}
+.req .how{font-size:.86rem;color:var(--fg);border-top:1px solid var(--line);padding-top:12px;line-height:1.5}
+.req .how b{color:var(--accent-text);font-weight:600}
+.reqs.two .req.wide{grid-column:span 2;grid-template-rows:auto;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start}
+.nf{display:grid;gap:6px;align-content:start}
+.nf b{font-size:.98rem;letter-spacing:-.02em}
+.nf p{font-size:.86rem;color:var(--muted);line-height:1.5}
+.sub-head{display:grid;gap:8px;margin:56px 0 18px;max-width:760px}
+.sub-head h3{font-size:1.7rem;font-weight:800;letter-spacing:-.04em}
+.sub-head p{font-size:.94rem;color:var(--muted);line-height:1.55}
+.clar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.clar > div{padding:22px;border-radius:24px;display:grid;gap:6px;align-content:start}
+.clar small{font-size:.78rem;font-weight:600;color:var(--accent-text)}
+.clar b{font-size:1.08rem;letter-spacing:-.025em;line-height:1.25}
+.clar p{font-size:.9rem;color:var(--muted);line-height:1.55}
+
+/* --- Vista previa --- */
+.pv-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.win{border-radius:26px;overflow:hidden;padding:0}
+.win-top{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:7px;flex:none}
+.dots i{width:12px;height:12px;border-radius:50%;background:#ff5f57}
+.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.url{flex:1;min-width:0;text-align:center;font-size:.8rem;color:var(--muted);background:var(--hi-soft);border-radius:9px;padding:6px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage{position:relative;height:660px;overflow:hidden;background:var(--glass-solid);isolation:isolate}
+.site{height:100%;overflow-y:auto;overscroll-behavior:contain;container-type:inline-size;background:var(--sx-bg);color:var(--sx-fg);font-family:"Inter",var(--f-sans);letter-spacing:-.01em;scrollbar-width:thin;transition:max-width .5s cubic-bezier(.3,1.1,.4,1)}
+.stage.mob .site{max-width:390px;margin-inline:auto;box-shadow:0 0 0 1px var(--line),0 20px 50px rgba(0,0,0,.3)}
+.demo-cap{font-size:.8rem;color:var(--faint);margin-top:12px}
+
+/* Piezas comunes de las maquetas */
+:where(.site) section{padding-block:0}
+.site h3,.site h4{margin:0;text-wrap:balance}
+.site button{font-family:inherit}
+.sx-nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 28px;background:var(--sx-bg);border-bottom:1px solid var(--sx-line)}
+.sx-links{display:flex;gap:22px;font-size:13px;opacity:.82}
+.sx-tools{display:flex;gap:10px;align-items:center}
+.sx-lang{all:unset;cursor:pointer;display:inline-flex;font-size:10.5px;font-weight:700;letter-spacing:.04em;border:1px solid currentColor;border-radius:999px;overflow:hidden}
+.sx-lang b,.sx-lang i{font-style:normal;font-weight:700;padding:4px 8px}
+.sx-lang[aria-pressed="false"] b,.sx-lang[aria-pressed="true"] i{background:var(--sx-fg);color:var(--sx-bg)}
+.sx-lang:focus-visible,.site button:focus-visible{outline:2px solid var(--sx-ac);outline-offset:2px}
+.sx-form{display:flex;gap:8px;min-width:0}
+.sx-form input{flex:1;min-width:0;font:500 14px "Inter",var(--f-sans);color:var(--sx-fg);background:transparent;border:1px solid var(--sx-line);border-radius:12px;padding:11px 14px}
+.sx-form input::placeholder{color:inherit;opacity:.5}
+.sx-form input:focus{outline:2px solid var(--sx-ac);outline-offset:1px}
+.sx-form button{all:unset;cursor:pointer;flex:none;background:var(--sx-ac);color:var(--sx-on);font-weight:700;font-size:13px;padding:11px 18px;border-radius:12px;text-align:center}
+.sx-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:22px 28px;font-size:12px;opacity:.7;border-top:1px solid var(--sx-line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;border:1px solid var(--sx-line);font-size:13px;font-weight:500;transition:background .2s,color .2s,border-color .2s}
+.chips button[aria-pressed="true"]{background:var(--sx-ac);color:var(--sx-on);border-color:transparent}
+.sx-toast{position:absolute;left:50%;bottom:22px;z-index:8;transform:translate(-50%,16px);opacity:0;pointer-events:none;padding:11px 16px;border-radius:14px;background:#111114;color:#ffffff;font:600 13px "Inter",var(--f-sans);box-shadow:0 12px 30px rgba(0,0,0,.35);transition:opacity .3s,transform .3s;max-width:calc(100% - 32px);text-align:center}
+.sx-toast.on{opacity:1;transform:translate(-50%,0)}
+@container (max-width:620px){
+  .sx-links{display:none}
+  .sx-tools{gap:8px}
+  .sx-nav{padding:13px 18px}
+  .sx-foot{padding:18px}
+  .sx-form{flex-direction:column}
+}
+
+/* Brenda Gamarra */
+.s-bg{--sx-bg:#eeebf2;--sx-fg:#23131f;--sx-ac:#c8385f;--sx-on:#ffffff;--sx-line:rgba(35,19,31,.14)}
+.bg-logo{font:400 22px/1 "Instrument Serif",Georgia,serif;white-space:nowrap}
+.bg-logo i{color:var(--sx-ac)}
+.bg-cta{all:unset;cursor:pointer;background:var(--sx-fg);color:var(--sx-bg);font-size:12px;font-weight:600;padding:8px 14px;border-radius:999px}
+.bg-hero{position:relative;padding:34px 28px 44px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);grid-template-areas:"over pic" "h pic" "lead pic" "btns pic";column-gap:26px;row-gap:18px;align-items:start}
+.bg-over{grid-area:over;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+.bg-h{grid-area:h;position:relative;z-index:2;display:grid;font:400 clamp(58px,11.5cqi,124px)/0.86 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;margin-right:-16cqi}
+.bg-h em{color:var(--sx-ac);padding-left:.55em}
+.bg-portrait{grid-area:pic;position:relative;min-height:400px;height:100%;border-radius:220px 220px 20px 20px;overflow:hidden;background:radial-gradient(90% 60% at 50% 30%,#d9c5df,transparent 70%),linear-gradient(170deg,#b796ba 0%,#7a4a6e 55%,#2e1729 100%);display:grid;place-items:center}
+.bg-portrait span{font:400 140px/1 "Instrument Serif",Georgia,serif;color:rgba(255,255,255,.2)}
+.bg-portrait small{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:11px;color:rgba(255,255,255,.75);letter-spacing:.04em}
+.bg-seal{position:absolute;z-index:3;width:116px;height:116px;top:24px;right:calc(38% - 40px);animation:seal 22s linear infinite}
+.bg-seal text{font:600 9.4px "Inter",var(--f-sans);letter-spacing:.2em;fill:var(--sx-fg)}
+.bg-seal circle{fill:var(--sx-ac)}
+@keyframes seal{to{transform:rotate(360deg)}}
+.bg-lead{grid-area:lead;max-width:38ch;font-size:15px;line-height:1.55;opacity:.8}
+.bg-btns{grid-area:btns;display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.bg-btn{all:unset;cursor:pointer;background:var(--sx-ac);color:#ffffff;padding:13px 22px;border-radius:999px;font-weight:600;font-size:14px}
+.bg-link{font-size:14px;font-weight:600;border-bottom:1px solid currentColor;padding-bottom:2px}
+.bg-marq{overflow:hidden;border-block:1px solid var(--sx-line);padding:14px 0;white-space:nowrap}
+.bg-marq div{display:inline-flex;animation:marq 26s linear infinite}
+.bg-marq span{font:italic 400 30px/1 "Instrument Serif",Georgia,serif;padding-inline:22px;display:inline-flex;align-items:center;gap:44px}
+.bg-marq span::after{content:"✳";font:normal 16px var(--f-sans);color:var(--sx-ac)}
+@keyframes marq{to{transform:translateX(-50%)}}
+.bg-ment{padding:42px 28px}
+.bg-k{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.7;margin-bottom:16px}
+.bg-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.bg-card{position:relative;background:#ffffff;color:var(--sx-fg);border-radius:20px;padding:24px;display:grid;gap:10px;grid-template-rows:auto auto 1fr auto;align-content:start;transition:box-shadow .4s}
+.bg-card.dk{background:var(--sx-fg);color:var(--sx-bg)}
+.bg-dur{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.bg-card h4{font:400 32px/1 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+.bg-card p{font-size:14px;line-height:1.5;opacity:.75}
+.bg-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px;flex-wrap:wrap}
+.bg-row b{font:400 30px/1 "Instrument Serif",Georgia,serif;font-variant-numeric:tabular-nums}
+.bg-row button{all:unset;cursor:pointer;background:var(--sx-ac);color:#ffffff;font-size:12.5px;font-weight:600;padding:10px 15px;border-radius:999px}
+.bg-stamp{position:absolute;top:-11px;right:18px;background:var(--sx-ac);color:#ffffff;font-size:11px;font-weight:700;padding:5px 11px;border-radius:999px;transform:rotate(4deg);transition:opacity .3s,transform .3s}
+.bg-stamp.off{opacity:0;transform:rotate(4deg) scale(.7)}
+.bg-news{margin:0 28px 40px;padding:34px;border-radius:24px;background:#e1dbea;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.bg-news h4{font:400 36px/1 "Instrument Serif",Georgia,serif}
+.bg-news em{color:var(--sx-ac)}
+.bg-news .sx-form input{background:#ffffff;border-color:transparent}
+@container (max-width:620px){
+  .bg-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"over" "h" "pic" "lead" "btns";padding:24px 18px 34px}
+  .bg-h{margin-right:0;font-size:68px}
+  .bg-portrait{min-height:240px;border-radius:160px 160px 18px 18px}
+  .bg-seal{width:92px;height:92px;top:auto;bottom:calc(100% - 300px);right:14px}
+  .bg-ment{padding:32px 18px}
+  .bg-cards{grid-template-columns:minmax(0,1fr)}
+  .bg-news{margin:0 18px 30px;padding:24px;grid-template-columns:minmax(0,1fr)}
+  .bg-news h4{font-size:30px}
+}
+
+/* One Green Grape */
+.s-ogg{--sx-bg:#13231a;--sx-fg:#ecf1e2;--sx-ac:#c9dd8e;--sx-on:#13231a;--sx-line:rgba(236,241,226,.15);font-family:"Bricolage Grotesque","Inter",var(--f-sans)}
+.s-ogg .sx-form input,.s-ogg .sx-form button{font-family:inherit}
+.ogg-logo{display:flex;gap:8px;align-items:center;font-weight:700;font-size:17px;letter-spacing:-.03em;white-space:nowrap}
+.ogg-logo svg{width:26px;height:26px;color:var(--sx-ac);fill:var(--sx-ac)}
+.ogg-cta{all:unset;cursor:pointer;border:1px solid var(--sx-ac);color:var(--sx-ac);padding:7px 14px;border-radius:10px;font-size:12px;font-weight:700}
+.ogg-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:34px;padding:42px 28px 48px;align-items:center}
+.ogg-copy{display:grid;gap:18px;justify-items:start}
+.ogg-k{font-size:12.5px;opacity:.7}
+.ogg-h{font-size:clamp(34px,5.8cqi,60px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.ogg-h em{font-style:normal;color:var(--sx-ac)}
+.ogg-lead{font-size:15px;line-height:1.55;opacity:.78;max-width:44ch}
+.ogg-btn{all:unset;cursor:pointer;background:var(--sx-ac);color:var(--sx-on);font-weight:700;font-size:14px;padding:12px 18px;border-radius:12px;transition:opacity .25s}
+.ogg-btn:disabled{opacity:.35;cursor:default}
+.ogg-stack{display:grid;gap:0;isolation:isolate}
+.ogg-stack span{display:block;text-align:center;padding:13px 10px;border-radius:12px;font-weight:600;font-size:13.5px;margin-top:-5px;box-shadow:0 10px 22px rgba(0,0,0,.28);position:relative;transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+.ogg-stack span:hover{transform:translateX(8px)}
+.ogg-stack span:nth-child(1){margin-inline:22%;background:#c9dd8e;color:#13231a;z-index:6;margin-top:0}
+.ogg-stack span:nth-child(2){margin-inline:17.5%;background:#adc774;color:#13231a;z-index:5}
+.ogg-stack span:nth-child(3){margin-inline:13%;background:#8aaa5a;color:#13231a;z-index:4}
+.ogg-stack span:nth-child(4){margin-inline:8.5%;background:#5f8040;color:#ecf1e2;z-index:3}
+.ogg-stack span:nth-child(5){margin-inline:4%;background:#41622e;color:#ecf1e2;z-index:2}
+.ogg-stack span:nth-child(6){background:#2b4521;color:#ecf1e2;z-index:1}
+.ogg-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--sx-line);border-block:1px solid var(--sx-line)}
+.ogg-steps div{background:var(--sx-bg);padding:24px 28px;display:grid;gap:6px;align-content:start}
+.ogg-steps small{font:600 12px "IBM Plex Mono",var(--f-mono);color:var(--sx-ac)}
+.ogg-steps b{font-size:19px;letter-spacing:-.03em}
+.ogg-steps p{font-size:13.5px;opacity:.72;line-height:1.5}
+.ogg-disc{margin:40px 28px;padding:24px;border-radius:20px;background:#1b3124;display:grid;gap:20px}
+.ogg-dh{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.ogg-dh b{font-size:19px;letter-spacing:-.03em}
+.ogg-prog{width:150px;height:6px;border-radius:9px;background:var(--sx-line);overflow:hidden;flex:none}
+.ogg-prog i{display:block;height:100%;width:0;background:var(--sx-ac);border-radius:9px;transition:width .5s cubic-bezier(.3,1.2,.5,1)}
+.ogg-q{border:0;padding:0;margin:0;min-width:0}
+.ogg-q legend{padding:0;font-size:14px;font-weight:600;margin-bottom:10px}
+.ogg-res{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px;border-top:1px solid var(--sx-line)}
+.ogg-res p{font-size:13.5px;line-height:1.45;opacity:.85;max-width:44ch}
+.ogg-res p b{color:var(--sx-ac)}
+.ogg-news{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;padding:0 28px 40px}
+.ogg-news b{font-size:20px;letter-spacing:-.03em;line-height:1.2}
+@container (max-width:620px){
+  .ogg-hero{grid-template-columns:minmax(0,1fr);padding:28px 18px 36px;gap:28px}
+  .ogg-steps{grid-template-columns:minmax(0,1fr)}
+  .ogg-steps div{padding:20px 18px}
+  .ogg-disc{margin:30px 18px;padding:18px}
+  .ogg-dh{flex-direction:column;align-items:flex-start}
+  .ogg-res{flex-direction:column;align-items:stretch}
+  .ogg-res .ogg-btn{text-align:center}
+  .ogg-news{grid-template-columns:minmax(0,1fr);padding:0 18px 30px}
+}
+
+/* OneKlick */
+.s-ok{--sx-bg:#ffffff;--sx-fg:#0b0b0f;--sx-ac:#2b3bff;--sx-on:#ffffff;--sx-line:rgba(11,11,15,.12)}
+.ok-logo{display:flex;align-items:center;font:500 18px/1 "Unbounded",var(--f-sans);letter-spacing:-.04em;white-space:nowrap}
+.ok-logo b{font-weight:800;color:var(--sx-ac)}
+.ok-logo svg{width:15px;height:15px;color:var(--sx-fg);margin-left:1px;transform:translateY(7px)}
+.ok-cta{all:unset;cursor:pointer;background:var(--sx-fg);color:#ffffff;padding:8px 16px;border-radius:999px;font-size:12px;font-weight:600}
+.ok-hero{padding:30px 28px 44px;display:grid;grid-template-columns:minmax(0,1fr) 250px;grid-template-areas:"k k" "h card" "lead card";gap:14px 28px;align-items:end}
+.ok-k{grid-area:k;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(11,11,15,.55)}
+.ok-h{grid-area:h;display:grid;font:800 clamp(48px,9.6cqi,108px)/0.9 "Unbounded",var(--f-sans);letter-spacing:-.06em}
+.ok-h u{text-decoration:none;color:var(--sx-ac);background:linear-gradient(var(--sx-ac),var(--sx-ac)) 0 100%/100% .07em no-repeat;padding-bottom:.04em}
+.ok-card{grid-area:card;align-self:center;position:relative;border-radius:22px;background:#eef0ff;padding:18px 18px 16px;display:grid;gap:12px;transform:rotate(3deg);box-shadow:0 24px 44px rgba(43,59,255,.18)}
+.ok-card small{font-size:11px;font-weight:700;color:rgba(11,11,15,.55);letter-spacing:.04em}
+.ok-bars{display:flex;align-items:flex-end;gap:7px;height:130px}
+.ok-bars i{flex:1;background:var(--sx-ac);border-radius:7px 7px 3px 3px;opacity:.35}
+.ok-bars i:nth-child(n+5){opacity:.6}.ok-bars i:last-child{opacity:1}
+.ok-click{position:absolute;right:22px;top:36px;width:30px;height:30px;color:var(--sx-fg);animation:clk 2.6s ease-in-out infinite}
+.ok-click svg{width:100%;height:100%}
+.ok-click::after{content:"";position:absolute;left:2px;top:0;width:12px;height:12px;border-radius:50%;border:2px solid var(--sx-ac);opacity:0;animation:ring 2.6s ease-out infinite}
+@keyframes clk{0%,100%{transform:translate(0,0)}40%{transform:translate(-18px,22px)}55%{transform:translate(-18px,22px) scale(.88)}65%{transform:translate(-18px,22px)}}
+@keyframes ring{0%,50%{opacity:0;transform:translate(-18px,22px) scale(.4)}56%{opacity:1}80%{opacity:0;transform:translate(-18px,22px) scale(2.4)}100%{opacity:0}}
+.ok-lead{grid-area:lead;max-width:46ch;font-size:15px;line-height:1.55;color:rgba(11,11,15,.68)}
+.ok-svc{padding:6px 28px 40px}
+.ok-svc .ok-k{margin-bottom:14px}
+.ok-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--sx-line)}
+.ok-grid div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 18px;border-bottom:1px solid var(--sx-line);transition:background .3s,color .3s;cursor:default}
+.ok-grid div:nth-child(odd){border-right:1px solid var(--sx-line)}
+.ok-grid div:hover{background:var(--sx-ac);color:#ffffff}
+.ok-grid b{font:700 16px/1.2 "Unbounded",var(--f-sans);letter-spacing:-.04em}
+.ok-grid span{font-size:20px}
+.ok-form{margin:0 28px 40px;padding:28px;border-radius:24px;background:#0b0b0f;color:#ffffff;display:grid;gap:16px;--sx-line:rgba(255,255,255,.22);--sx-fg:#ffffff}
+.ok-form h4{font:700 24px/1.1 "Unbounded",var(--f-sans);letter-spacing:-.05em}
+.ok-form .sx-form input{color:#ffffff}
+@container (max-width:620px){
+  .ok-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"k" "h" "lead" "card";padding:24px 18px 34px}
+  .ok-h{font-size:58px}
+  .ok-card{transform:none;max-width:280px}
+  .ok-svc{padding:4px 18px 32px}
+  .ok-grid{grid-template-columns:minmax(0,1fr)}
+  .ok-grid div:nth-child(odd){border-right:0}
+  .ok-form{margin:0 18px 30px;padding:22px}
+}
+
+/* OneKlick Industrial */
+.s-oki{--sx-bg:#1a1c1e;--sx-fg:#e8e6e0;--sx-ac:#f2b705;--sx-on:#1a1c1e;--sx-line:rgba(232,230,224,.15)}
+.oki-logo{font:700 19px/1 "Archivo Narrow",var(--f-sans);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+.oki-logo i{font-style:normal;color:var(--sx-ac)}
+.oki-cta{all:unset;cursor:pointer;background:var(--sx-ac);color:var(--sx-on);font:600 11px "IBM Plex Mono",var(--f-mono);letter-spacing:.04em;padding:9px 12px;text-transform:uppercase}
+.oki-hero{position:relative;padding:40px 28px 46px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"ref ref" "h h" "lead spec";gap:18px 34px;align-items:end;background-image:linear-gradient(rgba(232,230,224,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(232,230,224,.07) 1px,transparent 1px);background-size:36px 36px;background-position:-1px -1px}
+.oki-ref{grid-area:ref;font:600 11px "IBM Plex Mono",var(--f-mono);color:var(--sx-ac);letter-spacing:.06em}
+.oki-h{grid-area:h;font:700 clamp(46px,9cqi,100px)/0.9 "Archivo Narrow",var(--f-sans);text-transform:uppercase;letter-spacing:-.01em;max-width:14ch}
+.oki-h em{font-style:normal;color:var(--sx-ac)}
+.oki-lead{grid-area:lead;font-size:15px;line-height:1.55;opacity:.8;max-width:46ch}
+.oki-spec{grid-area:spec;list-style:none;margin:0;padding:0;border-top:1px solid var(--sx-fg);background:var(--sx-bg)}
+.oki-spec li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--sx-line);font-size:13px}
+.oki-spec span{font:500 10.5px "IBM Plex Mono",var(--f-mono);text-transform:uppercase;letter-spacing:.06em;opacity:.6}
+.oki-ben{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--sx-line)}
+.oki-ben div{padding:26px 24px;display:grid;gap:10px;align-content:start}
+.oki-ben div + div{border-left:1px solid var(--sx-line)}
+.oki-tag{font:600 10.5px "IBM Plex Mono",var(--f-mono);color:var(--sx-ac);letter-spacing:.06em}
+.oki-ben b{font:700 23px/1.02 "Archivo Narrow",var(--f-sans);text-transform:uppercase}
+.oki-ben p{font-size:13.5px;line-height:1.5;opacity:.72}
+.oki-form{margin:40px 28px;padding:26px;border:1px solid var(--sx-ac);display:grid;gap:16px}
+.oki-form h4{font:700 28px/1 "Archivo Narrow",var(--f-sans);text-transform:uppercase}
+.s-oki .chips button,.s-oki .sx-form input,.s-oki .sx-form button{border-radius:0}
+.s-oki .sx-form button{font-family:"IBM Plex Mono",var(--f-mono);text-transform:uppercase;letter-spacing:.04em}
+@container (max-width:620px){
+  .oki-cta{display:none}
+  .oki-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"ref" "h" "lead" "spec";padding:28px 18px 34px}
+  .oki-h{font-size:54px}
+  .oki-ben{grid-template-columns:minmax(0,1fr)}
+  .oki-ben div{padding:22px 18px}
+  .oki-ben div + div{border-left:0;border-top:1px solid var(--sx-line)}
+  .oki-form{margin:30px 18px;padding:20px}
+}
+
+/* TidyCal + Stripe simulado */
+.tc-dim{position:absolute;inset:0;z-index:6;background:rgba(10,8,14,.42);opacity:0;pointer-events:none;transition:opacity .35s}
+.tc{position:absolute;z-index:7;left:50%;top:50%;width:min(360px,calc(100% - 32px));transform:translate(-50%,-44%) scale(.97);opacity:0;pointer-events:none;background:#ffffff;color:#16161a;border-radius:22px;padding:18px;display:grid;gap:14px;box-shadow:0 30px 70px rgba(0,0,0,.4);font-family:"Inter",var(--f-sans);transition:opacity .35s,transform .5s cubic-bezier(.2,1,.3,1)}
+.stage.tc-on .tc-dim{opacity:1;pointer-events:auto}
+.stage.tc-on .tc{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.tc-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.tc-h div{display:grid;gap:2px}
+.tc-h small{font-size:11px;font-weight:700;color:#6b6b76;letter-spacing:.04em}
+.tc-h b{font-size:17px;letter-spacing:-.02em;line-height:1.25}
+.tc-x{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#f1f1f4;color:#55555e;font-size:14px;flex:none}
+.tc-s{display:grid;gap:12px}
+.tc-l{font-size:12px;color:#6b6b76;font-weight:600}
+.tc-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.tc-days button,.tc-times button{all:unset;cursor:pointer;text-align:center;border-radius:12px;border:1.5px solid #e6e6ec;font-weight:700;font-size:15px;padding:8px 0;font-variant-numeric:tabular-nums}
+.tc-days small{display:block;font-size:10.5px;font-weight:600;color:#6b6b76}
+.tc-times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tc-times button{font-size:13px;padding:9px 0}
+.tc-days button[aria-pressed="true"],.tc-times button[aria-pressed="true"]{border-color:#16161a;background:#16161a;color:#ffffff}
+.tc-days button[aria-pressed="true"] small{color:rgba(255,255,255,.7)}
+.tc-go{all:unset;cursor:pointer;text-align:center;font-weight:700;font-size:14px;padding:13px;border-radius:13px;background:#16161a;color:#ffffff}
+.tc-go.stripe{background:#635bff}
+.tc-go.ghost{background:#f1f1f4;color:#16161a}
+.tc-go:focus-visible,.tc button:focus-visible{outline:2px solid #635bff;outline-offset:2px}
+.tc-sum{display:grid;border-radius:14px;background:#f6f6f8;padding:4px 14px}
+.tc-sum div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;font-size:13px;border-bottom:1px solid #e6e6ec;font-variant-numeric:tabular-nums}
+.tc-sum div:last-child{border-bottom:0;font-weight:800;font-size:14px}
+.tc-sum span{color:#6b6b76}
+.tc-card{display:flex;justify-content:space-between;font-size:13px;padding:12px 14px;border-radius:12px;border:1.5px solid #635bff}
+.tc-card span{color:#6b6b76}
+.tc-note{font-size:11.5px;color:#8a8a94;text-align:center;line-height:1.4}
+.tc-ok{justify-items:center;text-align:center;padding-top:6px}
+.tc-ok > b{font-size:18px;letter-spacing:-.02em}
+.tc-ok p{font-size:13px;color:#55555e;line-height:1.5}
+.tc-ok .tc-go{justify-self:stretch}
+.okmark{width:54px;height:54px;border-radius:50%;background:rgba(48,209,88,.16);color:#1f9d48;display:grid;place-items:center}
+.okmark svg{width:28px;height:28px}
+
+/* --- Edición: WCK + vista previa --- */
+.mbox-b.one{grid-template-columns:minmax(0,1fr)}
+.prev-site{background:var(--sx-bg);border-radius:20px;padding:26px 18px 18px;font-family:"Inter",var(--f-sans);display:grid;gap:14px}
+.prev-site .bg-card.dk{opacity:.92}
+.prev-site .bg-card{box-shadow:0 14px 30px rgba(35,19,31,.12)}
+.prev-note{font-size:.84rem;color:var(--muted);line-height:1.5}
+.own2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.own2 > div{padding:22px;border-radius:24px;display:grid;gap:8px;align-content:start}
+.own2 small{font-size:.78rem;font-weight:600;color:var(--accent-text)}
+.own2 b{font-size:1.1rem;letter-spacing:-.025em;line-height:1.25}
+.own2 p{font-size:.9rem;color:var(--muted);line-height:1.55}
+
+/* --- Tecnología --- */
+.stack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.stk{padding:22px;border-radius:24px;display:grid;gap:10px;grid-template-rows:auto auto 1fr;align-content:start}
+.stk .lg{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-text);font-weight:800;font-size:.82rem;letter-spacing:-.02em}
+.stk b{font-size:1.08rem;letter-spacing:-.02em}
+.stk p{font-size:.9rem;color:var(--muted);line-height:1.55}
+.deal2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.tech2{margin-top:20px}
+.facts{display:grid;gap:12px;padding:26px;border-radius:28px;align-content:start}
+.facts > small{font-size:.82rem;font-weight:600;color:var(--accent-text)}
+.facts dl{margin:0;display:grid}
+.facts dl div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.facts dl div:last-child{border-bottom:0}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;font-weight:700;text-align:right;white-space:nowrap}
+.facts dd.free{color:var(--ok)}
+.facts p{font-size:.86rem;color:var(--muted);line-height:1.55}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:12px;font-size:.92rem;color:var(--muted);line-height:1.5}
+.ticks li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px}
+.ticks li::before{content:"✓";color:var(--accent-text);font-weight:700}
+.ticks b{color:var(--fg);font-weight:600}
+
+/* --- Presupuesto --- */
+.optbar{display:flex;flex-wrap:wrap;gap:16px 28px;margin-bottom:20px}
+.plan li span{min-width:0}
+.det-open{overflow:hidden}
+.det-h{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.det-h b{font-size:1rem;letter-spacing:-.02em}
+.det-h span{font-size:.86rem;color:var(--muted)}
+.btable td.dash{color:var(--faint)}
+.btable tr.disc td.l,.btable tr.fee td.l{color:inherit}
+.btable tr.fee td{color:var(--muted)}
+
+/* --- Cronograma --- */
+.weeks{list-style:none;padding:0;display:grid;gap:12px}
+.wk2{display:grid;grid-template-columns:120px minmax(0,1fr) 200px;gap:24px;align-items:start;padding:22px 24px;border-radius:24px}
+.wk2.pay{border-color:var(--accent);box-shadow:inset 0 1px 0 var(--hi),0 0 0 4px var(--accent-soft),var(--shadow)}
+.wk-n{display:grid;gap:2px}
+.wk-n small{font-size:.74rem;font-weight:700;color:var(--accent-text);letter-spacing:.02em}
+.wk-n b{font-size:2rem;font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap}
+.wk-w{display:grid;gap:8px}
+.wk-w .ph{justify-self:start;font-size:.72rem;font-weight:700;color:var(--accent-text);background:var(--accent-soft);border-radius:999px;padding:3px 10px}
+.wk-w h3{font-size:1.18rem}
+.wk-w p{font-size:.92rem;color:var(--muted);line-height:1.55}
+.wk-w .fri{font-size:.84rem;color:var(--fg)}
+.wk-w .fri b{color:var(--accent-text);font-weight:600}
+.wk-h{display:grid;gap:6px;justify-items:end;text-align:right}
+.wk-h small{font-size:.8rem;color:var(--muted);line-height:1.4}
+.wk-h .payb{font-size:.76rem;font-weight:700;color:var(--on-accent);background:var(--accent);border-radius:999px;padding:4px 10px;white-space:nowrap}
+
+/* --- Pagos y entrega --- */
+.pm-tag.usd{color:var(--accent-text);background:var(--accent-soft)}
+.deal .support{grid-template-rows:none}
+.support .cols{display:grid}
+
+/* Aviso flotante */
+.toast{position:fixed;left:50%;bottom:28px;z-index:60;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 18px;border-radius:16px;font-size:.88rem;font-weight:600;display:flex;gap:10px;align-items:center;max-width:calc(100% - 32px);transition:opacity .3s,transform .3s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast svg{width:18px;height:18px;color:var(--ok);flex:none}
+
+/* ===== Responsive ===== */
+@media (max-width:1040px){
+  .clar,.own2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stack{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reqs.two .req.wide{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .clar > :last-child:nth-child(odd),.own2 > :last-child:nth-child(odd){grid-column:1/-1}
+}
+@media (max-width:920px){
+  .fan{justify-self:center;height:420px}
+  .deal2{grid-template-columns:minmax(0,1fr)}
+  .wk2{grid-template-columns:90px minmax(0,1fr)}
+  .wk-h{grid-column:2;justify-items:start;text-align:left;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+}
+@media (max-width:640px){
+  .pv-bar{display:grid;grid-template-columns:minmax(0,1fr)}
+  #pv-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:24px;width:100%}
+  #pv-seg button{padding:10px 8px;border-radius:20px}
+  #pv-seg .thumb{border-radius:20px}
+  .dev-seg{justify-self:start}
+  .optbar{display:grid;grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .fan{height:420px}
+  .m-ok{top:204px}.m-oki{top:226px}.m-ogg{top:22px}
+  .pays{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pays.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pays b{font-size:1.1rem}
+  .mini{width:68%;border-radius:14px}
+  .m-bg b{font-size:1.5rem}.m-ok b{font-size:1.2rem}.m-oki b{font-size:1.25rem}.m-ogg b{font-size:.9rem}
+  .m-body{padding:10px 12px 12px;gap:6px}
+  .reqs.two,.clar,.own2,.stack{grid-template-columns:minmax(0,1fr)}
+  .reqs.two .req.wide{grid-column:auto;grid-template-columns:minmax(0,1fr)}
+  .clar > :last-child:nth-child(odd),.own2 > :last-child:nth-child(odd){grid-column:auto}
+  .stage{height:600px}
+  .sub-head{margin-top:44px}
+  .sub-head h3{font-size:1.45rem}
+  .wk2{grid-template-columns:minmax(0,1fr);gap:12px;padding:20px}
+  .wk-h{grid-column:auto}
+  .wk-n{display:flex;align-items:baseline;gap:10px}
+  .wk-n b{font-size:1.5rem}
+  .facts{padding:22px}
+  .facts dl div{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion: reduce){
+  .bg-seal,.bg-marq div,.ok-click,.ok-click::after{animation:none}
+  .mini,.site,.tc{transition:none}
+}
+
+.extras .gift{border-color:var(--accent);box-shadow:inset 0 1px 0 var(--hi),0 0 0 4px var(--accent-soft),var(--shadow)}
+.extras .gift b{color:var(--accent-text)}
+.extras .pm-tag{justify-self:start;margin-top:2px}
+
+</style>
+<div class="field" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-paypal" viewBox="0 0 24 24"><path d="M7.5 20.5l2.6-16h6.1c2.9 0 4.6 1.6 4.1 4.3-.6 3.3-3 4.9-6.2 4.9h-2.4l-1.2 6.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 17.5l2.4-14" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".45"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8.5h8M12 8.5v8M8.5 12c2 .9 5 .9 7 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3.5 9.5L12 4.5l8.5 5M5.5 10v7.5M10 10v7.5M14 10v7.5M18.5 10v7.5M3.5 20h17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5 3l14 8.2-6.1 1.5L10 19z" fill="currentColor" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-grape" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><circle cx="15" cy="9" r="3.2"/><circle cx="12" cy="14" r="3.2"/><circle cx="7.6" cy="14.6" r="2.4" opacity=".7"/><circle cx="16.4" cy="14.6" r="2.4" opacity=".7"/><circle cx="12" cy="19.4" r="2.6"/><path d="M12 5.6V2.6M12 4c1.4-1.6 3.4-1.8 4.8-1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="page">
+  <nav class="nav glass" aria-label="Secciones">
+    <span class="brand" aria-label="Hako Studio">箱</span>
+    <a href="#alcance">Alcance</a>
+    <a href="#preview">Vista previa</a>
+    <a href="#edicion">Edición</a>
+    <a href="#tecnologia">Tecnología</a>
+    <a href="#presupuesto">Presupuesto</a>
+    <a href="#cronograma">Cronograma</a>
+    <a href="#condiciones">Condiciones</a>
+    <a href="#aceptacion" class="cta">Aceptar</a>
+  </nav>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-copy">
+        <span class="kicker glass soft h-in"><b>Propuesta</b>Brenda Gamarra · 10/11/2026</span>
+        <h1>
+          <span class="line"><span>Cuatro webs,</span></span>
+          <span class="line"><span><em>cuatro voces,</em></span></span>
+          <span class="line"><span>una base.</span></span>
+        </h1>
+        <p class="lead h-in">La propuesta para las webs de <b>Brenda Gamarra</b>, <b>One Green Grape</b>, <b>OneKlick</b> y la landing de <b>OneKlick Industrial</b>, hecha sobre su briefing. Diseño en Figma con la dirección de Fernando y desarrollo en WordPress con un tema propio para cada marca, dentro de su Hostinger. Sin suscripciones nuevas y con todo a su nombre.</p>
+        <div class="hero-meta h-in">
+          <span class="pill glass soft"><span data-k="weeks">8 semanas</span> <small>en total</small></span>
+          <span class="pill glass soft">ES + EN <small>inglés incluido</small></span>
+          <span class="pill glass soft">US$ 0 <small>en licencias</small></span>
+        </div>
+        <div class="hero-cta h-in"><a class="btn cal-btn" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Agendar una llamada</a><span>30 minutos por Google Meet para revisar la propuesta</span></div>
+      </div>
+
+      <div class="fan" aria-label="Las cuatro webs, en miniatura">
+        <a class="mini m-bg" href="#preview" data-go="bg" aria-label="Ver la web de Brenda Gamarra">
+          <span class="m-bar"><i></i><i></i><i></i></span>
+          <span class="m-body"><small>Marketing · Estrategia</small><b>Estrategia <em>con criterio.</em></b><span class="m-seal"></span></span>
+        </a>
+        <a class="mini m-ogg" href="#preview" data-go="ogg" aria-label="Ver la web de One Green Grape">
+          <span class="m-bar"><i></i><i></i><i></i></span>
+          <span class="m-body"><b>Arquitectura estratégica</b><span class="m-slabs"><i></i><i></i><i></i><i></i><i></i></span></span>
+        </a>
+        <a class="mini m-ok" href="#preview" data-go="ok" aria-label="Ver la web de OneKlick">
+          <span class="m-bar"><i></i><i></i><i></i></span>
+          <span class="m-body"><b>Crecer es un <u>sistema.</u></b><svg class="m-cur" aria-hidden="true"><use href="#i-cursor"/></svg></span>
+        </a>
+        <a class="mini m-oki" href="#preview" data-go="oki" aria-label="Ver la landing de OneKlick Industrial">
+          <span class="m-bar"><i></i><i></i><i></i></span>
+          <span class="m-body"><small>REF. OKI-01 · B2B</small><b>Marketing para la industria</b></span>
+        </a>
+      </div>
+    </header>
+
+    <section id="alcance">
+      <div class="sec-head rv">
+        <p class="eyebrow">Su briefing, punto por punto</p>
+        <h2>Lo que pidieron, <em>proyecto por proyecto</em></h2>
+        <p class="lead">Tres webs de cuatro páginas y una landing de una sola página. Cada marca con su propio diseño y su propio tema, sobre la misma base técnica para que el mantenimiento sea uno solo.</p>
+      </div>
+      <div class="reqs two">
+        <article class="req glass rv"><div class="req-top"><span class="req-n">Proyecto 1 · Marca personal</span><span class="chip c-ok">Incluido</span></div><h3>Brenda Gamarra</h3><p>Home, About Me, Servicios y Contacto. Presentación de las mentorías 1:1, newsletter y formulario de contacto.</p><p class="how"><b>Reservas y pagos:</b> TidyCal con Stripe. La sesión se reserva y se paga en el mismo paso, sin armar una tienda. Lista para sumar productos digitales más adelante.</p></article>
+        <article class="req glass rv"><div class="req-top"><span class="req-n">Proyecto 2 · Consultora</span><span class="chip c-ok">Incluido</span></div><h3>One Green Grape</h3><p>Home, About Us, Servicios y Contacto. Servicios de consultoría, newsletter y captación de leads.</p><p class="how"><b>Discovery:</b> un formulario por pasos que califica a cada contacto antes de abrir TidyCal, para que las reuniones lleguen con contexto.</p></article>
+        <article class="req glass rv"><div class="req-top"><span class="req-n">Proyecto 3 · Agencia</span><span class="chip c-ok">Incluido</span></div><h3>OneKlick</h3><p>Home, About Us, Servicios y Contacto. Portafolio de servicios, reuniones comerciales con TidyCal, newsletter y redes.</p><p class="how"><b>Contacto:</b> formulario con selector del servicio de interés. Lista para sumar casos de éxito y páginas de campaña.</p></article>
+        <article class="req glass rv"><div class="req-top"><span class="req-n">Proyecto 4 · Landing B2B</span><span class="chip c-ok">Incluido</span></div><h3>OneKlick Industrial</h3><p>Una sola página: servicio, propuesta de valor, beneficios para el sector industrial, llamadas a la acción y redes.</p><p class="how"><b>Captación:</b> formulario B2B con empresa y rubro, y newsletter opcional. Pensada para campañas y LinkedIn.</p></article>
+        <div class="req wide glass rv">
+          <div class="nf"><span class="req-n">En las cuatro</span><b>Responsive</b><p>Escritorio, tablet y celular, con navegación clara y carga rápida.</p></div>
+          <div class="nf"><span class="req-n">En las cuatro</span><b>Formularios con antispam</b><p>Contacto y captación, protegidos con Cloudflare Turnstile.</p></div>
+          <div class="nf"><span class="req-n">En las cuatro</span><b>Newsletter y redes</b><p>Conectadas a la plataforma de email marketing que elijan.</p></div>
+          <div class="nf"><span class="req-n">En las cuatro</span><b>SEO, SSL y seguridad</b><p>Configuración técnica básica, sitemap y aviso de cookies según el RGPD.</p></div>
+        </div>
+      </div>
+
+      <div class="sub-head rv"><h3>Diseño UX/UI con Fernando</h3><p>Aplica a la opción 1. Fernando marca la dirección gráfica y nosotros diseñamos dentro de ese marco, aportando ideas de composición, ritmo y movimiento.</p></div>
+      <div class="clar">
+        <div class="glass rv"><small>Etapa 1 · 2 rondas</small><b>Dirección visual por marca</b><p>Una propuesta por marca sobre el manual de Fernando: tipografía aplicada, retícula, tratamiento de imagen y estilo de animación.</p></div>
+        <div class="glass rv"><small>Etapa 2 · 2 rondas</small><b>Todas las páginas en Figma</b><p>Escritorio y celular, con estados de botones y formularios, y las animaciones indicadas. Se aprueban antes de programar.</p></div>
+        <div class="glass rv"><small>Incluido</small><b>Componentes por marca</b><p>Una librería de bloques en Figma (botones, tarjetas, secciones) que después existen igual en Elementor, para crear páginas nuevas sin perder coherencia.</p></div>
+      </div>
+    </section>
+
+    <section id="preview">
+      <div class="sec-head rv">
+        <p class="eyebrow">Vista previa</p>
+        <h2>Cómo podrían verse, <em>antes de Figma</em></h2>
+        <p class="lead">Cuatro direcciones de ejemplo con los textos del briefing, para mostrar el tipo de diseño que proponemos: composición editorial, tipografía protagonista y capas superpuestas. No son el diseño final, que sale de los manuales de Fernando. Se pueden usar: reservar una mentoría, completar el Discovery o cambiar a inglés.</p>
+      </div>
+      <div class="pv-bar rv">
+        <div class="seg glass soft" id="pv-seg" role="tablist" aria-label="Web"><span class="thumb"></span><button type="button" role="tab" aria-selected="true" data-v="bg">Brenda Gamarra</button><button type="button" role="tab" aria-selected="false" data-v="ogg">One Green Grape</button><button type="button" role="tab" aria-selected="false" data-v="ok">OneKlick</button><button type="button" role="tab" aria-selected="false" data-v="oki">Industrial</button></div>
+        <div class="seg sm glass soft dev-seg" id="dev-seg" role="tablist" aria-label="Dispositivo"><span class="thumb"></span><button type="button" role="tab" aria-selected="true" data-v="desk">Escritorio</button><button type="button" role="tab" aria-selected="false" data-v="mob">Celular</button></div>
+      </div>
+
+      <div class="win glass rv" id="pv-win">
+        <div class="win-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url" id="pv-url">brendagamarra.com</span></div>
+        <div class="stage" id="stage">
+
+          <!-- ===== Brenda Gamarra ===== -->
+          <div class="site s-bg" data-site="bg">
+            <header class="sx-nav">
+              <span class="bg-logo">Brenda <i>Gamarra</i></span>
+              <nav class="sx-links"><span data-en="About me">Sobre mí</span><span data-en="Mentoring">Mentorías</span><span data-en="Contact">Contacto</span></nav>
+              <div class="sx-tools"><button type="button" class="sx-lang" aria-pressed="false"><b>ES</b><i>EN</i></button><button type="button" class="bg-cta" data-book data-en="Book">Reservar</button></div>
+            </header>
+            <section class="bg-hero">
+              <p class="bg-over" data-en="Marketing · Digital strategy · Business">Marketing · Estrategia digital · Negocios</p>
+              <h3 class="bg-h"><span data-en="Strategy">Estrategia</span><em data-en="with judgement.">con criterio.</em></h3>
+              <div class="bg-portrait" aria-hidden="true"><span>BG</span><small>Foto de Brenda</small></div>
+              <svg class="bg-seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="seal-p" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><text><textPath href="#seal-p">MENTORÍAS 1:1 · ESTRATEGIA · NEGOCIOS ·</textPath></text><circle cx="60" cy="60" r="5"/></svg>
+              <p class="bg-lead" data-en="Strategic mentoring for entrepreneurs and businesses that want to put their marketing in order and grow with a clear plan.">Mentorías estratégicas para emprendedoras y negocios que quieren ordenar su marketing y crecer con un plan claro.</p>
+              <div class="bg-btns"><button type="button" class="bg-btn" data-book data-en="Book a session">Reservar una sesión</button><span class="bg-link" data-en="See mentoring →">Ver mentorías →</span></div>
+            </section>
+            <div class="bg-marq" aria-hidden="true"><div><span>Marketing</span><span>Estrategia digital</span><span>Negocios</span><span>Emprendimiento</span><span>Marketing</span><span>Estrategia digital</span><span>Negocios</span><span>Emprendimiento</span></div></div>
+            <section class="bg-ment">
+              <p class="bg-k" data-en="Mentoring">Mentorías</p>
+              <div class="bg-cards">
+                <article class="bg-card" id="bg-feat">
+                  <small class="bg-dur" id="bgc-m">60 min · online</small>
+                  <h4 id="bgc-t">Sesión estratégica 1:1</h4>
+                  <p id="bgc-d">Una hora para revisar el negocio y salir con tres prioridades claras.</p>
+                  <div class="bg-row"><b id="bgc-p">US$ 120</b><button type="button" data-book data-en="Book and pay">Reservar y pagar</button></div>
+                </article>
+                <article class="bg-card dk">
+                  <small class="bg-dur">4 sesiones · 1 mes</small>
+                  <h4 data-en="Monthly mentoring">Acompañamiento mensual</h4>
+                  <p data-en="Weekly follow-up to put the strategy into practice with someone beside you.">Seguimiento semanal para llevar la estrategia a la práctica, con alguien al lado.</p>
+                  <div class="bg-row"><b>US$ 420</b><button type="button" data-book data-en="Book and pay">Reservar y pagar</button></div>
+                </article>
+              </div>
+            </section>
+            <section class="bg-news">
+              <h4><span data-en="One idea a week,">Una idea por semana,</span> <em data-en="straight to your inbox.">directo al correo.</em></h4>
+              <form class="sx-form" data-ok="Suscripción confirmada"><input type="email" placeholder="Correo electrónico" aria-label="Correo electrónico"><button type="submit" data-en="Subscribe">Suscribirme</button></form>
+            </section>
+            <footer class="sx-foot"><span>© Brenda Gamarra</span><span>Instagram · LinkedIn · YouTube</span></footer>
+          </div>
+
+          <!-- ===== One Green Grape ===== -->
+          <div class="site s-ogg" data-site="ogg" hidden>
+            <header class="sx-nav">
+              <span class="ogg-logo"><svg aria-hidden="true"><use href="#i-grape"/></svg>one green grape</span>
+              <nav class="sx-links"><span data-en="About us">Nosotros</span><span data-en="Services">Servicios</span><span data-en="Contact">Contacto</span></nav>
+              <div class="sx-tools"><button type="button" class="sx-lang" aria-pressed="false"><b>ES</b><i>EN</i></button><button type="button" class="ogg-cta" data-jump="ogg-disc">Discovery</button></div>
+            </header>
+            <section class="ogg-hero">
+              <div class="ogg-copy">
+                <p class="ogg-k" data-en="Strategic and creative business consultancy">Consultora estratégica y creativa de negocios</p>
+                <h3 class="ogg-h"><span data-en="Strategic architecture for businesses that want to grow">Arquitectura estratégica para negocios que quieren crecer</span> <em data-en="in order.">con orden.</em></h3>
+                <p class="ogg-lead" data-en="Business model, positioning, value proposition, offer, pricing and sales strategy, worked as one system.">Modelo de negocio, posicionamiento, propuesta de valor, oferta, pricing y estrategia comercial, trabajados como un solo sistema.</p>
+                <button type="button" class="ogg-btn" data-jump="ogg-disc" data-en="Start the Discovery">Empezar el Discovery</button>
+              </div>
+              <div class="ogg-stack" aria-label="Las seis capas de la arquitectura estratégica">
+                <span data-en="Sales strategy">Estrategia comercial</span>
+                <span>Pricing</span>
+                <span data-en="Offer">Oferta</span>
+                <span data-en="Value proposition">Propuesta de valor</span>
+                <span data-en="Positioning">Posicionamiento</span>
+                <span data-en="Business model">Modelo de negocio</span>
+              </div>
+            </section>
+            <section class="ogg-steps">
+              <div><small>1</small><b data-en="Diagnosis">Diagnóstico</b><p data-en="Where the business stands today and what holds it back.">Dónde está hoy el negocio y qué lo frena.</p></div>
+              <div><small>2</small><b data-en="Architecture">Arquitectura</b><p data-en="The six layers designed to fit together.">Las seis capas, diseñadas para encajar entre sí.</p></div>
+              <div><small>3</small><b data-en="Implementation">Implementación</b><p data-en="A plan with owners, dates and measures.">Un plan con responsables, fechas y medidas.</p></div>
+            </section>
+            <section class="ogg-disc" id="ogg-disc">
+              <div class="ogg-dh"><b data-en="Discovery form">Formulario Discovery</b><span class="ogg-prog"><i id="ogg-bar"></i></span></div>
+              <fieldset class="ogg-q"><legend data-en="What stage is the business in?">¿En qué etapa está el negocio?</legend><div class="chips" data-q="etapa" data-one><button type="button">Idea</button><button type="button" data-en="First sales">Primeras ventas</button><button type="button" data-en="Growing">En crecimiento</button><button type="button" data-en="Established">Consolidado</button></div></fieldset>
+              <fieldset class="ogg-q"><legend data-en="What needs solving?">¿Qué hace falta resolver?</legend><div class="chips" data-q="tema"><button type="button" data-en="Business model">Modelo de negocio</button><button type="button" data-en="Positioning">Posicionamiento</button><button type="button" data-en="Offer and pricing">Oferta y pricing</button><button type="button" data-en="Sales strategy">Estrategia comercial</button></div></fieldset>
+              <fieldset class="ogg-q"><legend data-en="Annual revenue">Facturación anual</legend><div class="chips" data-q="fact" data-one><button type="button">&lt; 50.000 €</button><button type="button">50–250.000 €</button><button type="button">&gt; 250.000 €</button></div></fieldset>
+              <div class="ogg-res" id="ogg-res"><p id="ogg-res-t">Completen las dos primeras preguntas para ver qué servicio encaja.</p><button type="button" class="ogg-btn" id="ogg-book" disabled data-en="Book on TidyCal">Agendar en TidyCal</button></div>
+            </section>
+            <section class="ogg-news"><b data-en="Strategy notes, once a month.">Notas de estrategia, una vez por mes.</b><form class="sx-form" data-ok="Suscripción confirmada"><input type="email" placeholder="Correo electrónico" aria-label="Correo electrónico"><button type="submit" data-en="Subscribe">Suscribirme</button></form></section>
+            <footer class="sx-foot"><span>© One Green Grape</span><span>LinkedIn · Instagram</span></footer>
+          </div>
+
+          <!-- ===== OneKlick ===== -->
+          <div class="site s-ok" data-site="ok" hidden>
+            <header class="sx-nav">
+              <span class="ok-logo">one<b>klick</b><svg aria-hidden="true"><use href="#i-cursor"/></svg></span>
+              <nav class="sx-links"><span data-en="Services">Servicios</span><span data-en="About us">Nosotros</span><span data-en="Contact">Contacto</span></nav>
+              <div class="sx-tools"><button type="button" class="sx-lang" aria-pressed="false"><b>ES</b><i>EN</i></button><button type="button" class="ok-cta" data-jump="ok-form" data-en="Let's talk">Hablemos</button></div>
+            </header>
+            <section class="ok-hero">
+              <p class="ok-k" data-en="Boutique growth marketing agency">Agencia boutique de growth marketing</p>
+              <h3 class="ok-h"><span data-en="Growth">Crecer</span><span data-en="is a">es un</span><span><u data-en="system.">sistema.</u></span></h3>
+              <div class="ok-card" aria-hidden="true">
+                <small>Campaña · ejemplo</small>
+                <div class="ok-bars"><i style="height:30%"></i><i style="height:42%"></i><i style="height:38%"></i><i style="height:56%"></i><i style="height:64%"></i><i style="height:80%"></i><i style="height:94%"></i></div>
+                <span class="ok-click"><svg><use href="#i-cursor"/></svg></span>
+              </div>
+              <p class="ok-lead" data-en="Strategy, creativity and execution in one team: marketing, communication and growth campaigns with clear service systems.">Estrategia, creatividad y ejecución en un mismo equipo: marketing, comunicación y campañas de crecimiento con sistemas de servicio claros.</p>
+            </section>
+            <section class="ok-svc">
+              <p class="ok-k" data-en="Service systems">Sistemas de servicio</p>
+              <div class="ok-grid">
+                <div><b data-en="Growth strategy">Estrategia de crecimiento</b><span>→</span></div>
+                <div><b data-en="Creativity and content">Creatividad y contenido</b><span>→</span></div>
+                <div><b data-en="Campaigns and performance">Campañas y performance</b><span>→</span></div>
+                <div><b data-en="Brand communication">Comunicación de marca</b><span>→</span></div>
+              </div>
+            </section>
+            <section class="ok-form" id="ok-form">
+              <h4 data-en="Which service are you interested in?">¿Qué servicio interesa?</h4>
+              <div class="chips" data-q="svc"><button type="button" data-en="Strategy">Estrategia</button><button type="button" data-en="Content">Contenido</button><button type="button" data-en="Campaigns">Campañas</button><button type="button" data-en="Communication">Comunicación</button></div>
+              <form class="sx-form two" data-ok="Consulta enviada con el servicio elegido"><input type="text" placeholder="Nombre" aria-label="Nombre"><input type="email" placeholder="Correo electrónico" aria-label="Correo electrónico"><button type="submit" data-en="Send">Enviar</button></form>
+            </section>
+            <footer class="sx-foot"><span>© OneKlick</span><span>Instagram · LinkedIn · TikTok</span></footer>
+          </div>
+
+          <!-- ===== OneKlick Industrial ===== -->
+          <div class="site s-oki" data-site="oki" hidden>
+            <header class="sx-nav">
+              <span class="oki-logo">oneklick<i>/industrial</i></span>
+              <nav class="sx-links"><span data-en="Service">Servicio</span><span data-en="Benefits">Beneficios</span><span data-en="Contact">Contacto</span></nav>
+              <div class="sx-tools"><button type="button" class="sx-lang" aria-pressed="false"><b>ES</b><i>EN</i></button><button type="button" class="oki-cta" data-jump="oki-form" data-en="Request a diagnosis">Pedir diagnóstico</button></div>
+            </header>
+            <section class="oki-hero">
+              <span class="oki-ref">REF. OKI-01 · B2B</span>
+              <h3 class="oki-h"><span data-en="Marketing for the industry">Marketing para la industria</span> <em data-en="that manufactures.">que fabrica.</em></h3>
+              <p class="oki-lead" data-en="Digital communication and lead generation for manufacturers, workshops and distributors: catalogues, trade fairs, LinkedIn and campaigns that reach technical buyers.">Comunicación y captación digital para fabricantes, talleres y distribuidores: catálogos, ferias, LinkedIn y campañas que llegan a compradores técnicos.</p>
+              <ul class="oki-spec"><li><span>Canal</span><b>LinkedIn B2B</b></li><li><span>Pieza</span><b data-en="Technical catalogue">Catálogo técnico</b></li><li><span>Evento</span><b data-en="Trade fairs">Ferias del sector</b></li><li><span>Objetivo</span><b data-en="Qualified leads">Leads calificados</b></li></ul>
+            </section>
+            <section class="oki-ben">
+              <div><span class="oki-tag" data-en="LONG SALES">VENTAS LARGAS</span><b data-en="Content that supports the decision">Contenido que acompaña la decisión</b><p data-en="Case studies, specifications and comparisons for buyers who take months to decide.">Casos, fichas y comparativas para compradores que tardan meses en decidir.</p></div>
+              <div><span class="oki-tag" data-en="TECHNICAL BUYERS">COMPRADOR TÉCNICO</span><b data-en="Talking like engineering">Hablar como ingeniería</b><p data-en="Clear messages for purchasing, production and management at the same time.">Mensajes claros para compras, producción y dirección a la vez.</p></div>
+              <div><span class="oki-tag" data-en="MEASURABLE">MEDIBLE</span><b data-en="Every contact with its source">Cada contacto con su origen</b><p data-en="We know which fair, campaign or post brought each lead.">Se sabe qué feria, campaña o publicación trajo cada contacto.</p></div>
+            </section>
+            <section class="oki-form" id="oki-form">
+              <h4 data-en="Free diagnosis for your company">Diagnóstico sin cargo para su empresa</h4>
+              <div class="chips" data-q="sector" data-one><button type="button" data-en="Metalworking">Metalúrgica</button><button type="button" data-en="Plastics">Plásticos</button><button type="button" data-en="Food">Alimentos</button><button type="button" data-en="Machinery">Maquinaria</button></div>
+              <form class="sx-form two" data-ok="Pedido de diagnóstico enviado"><input type="text" placeholder="Empresa" aria-label="Empresa"><input type="email" placeholder="Correo de trabajo" aria-label="Correo de trabajo"><button type="submit" data-en="Request">Pedir</button></form>
+            </section>
+            <footer class="sx-foot"><span>© OneKlick Industrial</span><span>LinkedIn · YouTube</span></footer>
+          </div>
+
+          <!-- TidyCal + Stripe (simulado) -->
+          <div class="tc-dim" id="tc-dim"></div>
+          <div class="tc" id="tc" role="dialog" aria-modal="true" aria-labelledby="tc-t" aria-hidden="true">
+            <div class="tc-h"><div><small>TidyCal</small><b id="tc-t">Sesión estratégica 1:1</b></div><button type="button" class="tc-x" id="tc-x" aria-label="Cerrar">✕</button></div>
+            <div id="tc-1" class="tc-s">
+              <p class="tc-l">Noviembre 2026 · hora de Madrid</p>
+              <div class="tc-days" id="tc-days"><button type="button" aria-pressed="true"><small>Lun</small>16</button><button type="button" aria-pressed="false"><small>Mar</small>17</button><button type="button" aria-pressed="false"><small>Mié</small>18</button><button type="button" aria-pressed="false"><small>Jue</small>19</button><button type="button" aria-pressed="false"><small>Vie</small>20</button></div>
+              <div class="tc-times" id="tc-times"><button type="button" aria-pressed="false">10:00</button><button type="button" aria-pressed="true">12:30</button><button type="button" aria-pressed="false">16:00</button><button type="button" aria-pressed="false">18:30</button></div>
+              <button type="button" class="tc-go" id="tc-next">Continuar</button>
+            </div>
+            <div id="tc-2" class="tc-s" hidden>
+              <div class="tc-sum"><div><span>Sesión</span><b id="tc-n">Sesión estratégica 1:1</b></div><div><span>Fecha</span><b id="tc-when">Lun 16 · 12:30</b></div><div><span>Total</span><b id="tc-p">US$ 120</b></div></div>
+              <div class="tc-card"><span>Tarjeta</span><b>•••• 4242</b></div>
+              <button type="button" class="tc-go stripe" id="tc-pay">Pagar con Stripe</button>
+              <p class="tc-note">Pago simulado. En la web real lo procesa Stripe dentro de TidyCal.</p>
+            </div>
+            <div id="tc-3" class="tc-s tc-ok" hidden>
+              <span class="okmark"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+              <b>Reserva confirmada</b>
+              <p>Llega un correo con el enlace de Google Meet y la invitación al calendario.</p>
+              <button type="button" class="tc-go ghost" id="tc-done">Listo</button>
+            </div>
+          </div>
+          <div class="sx-toast" id="sx-toast" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+      <p class="demo-cap rv">Direcciones de ejemplo, sin fotos reales: los espacios de imagen se completan con las fotos de cada marca.</p>
+    </section>
+
+    <section id="edicion">
+      <div class="sec-head rv">
+        <p class="eyebrow">Edición sin programar</p>
+        <h2>Un tema propio, <em>y ustedes al mando</em></h2>
+        <p class="lead">Cada web lleva un tema de WordPress hecho a medida en PHP. El contenido ordenado (mentorías, servicios, casos, testimonios) se carga con campos de WCK, y las páginas se arman con Elementor. Prueben: cambien la mentoría del panel y miren la tarjeta de la derecha.</p>
+      </div>
+      <div class="wck">
+        <div class="wpwin glass rv">
+          <div class="win-bar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="url">brendagamarra.com/wp-admin</span></div>
+          <div class="wp-app">
+            <div class="wp-side" aria-hidden="true">
+              <span><i></i>Escritorio</span>
+              <span><i></i>Páginas</span>
+              <span class="on"><i></i>Mentorías</span>
+              <span class="sub on">Editar mentoría</span>
+              <span class="sub">Añadir nueva</span>
+              <span><i></i>Testimonios</span>
+              <span><i></i>Elementor</span>
+              <span><i></i>Apariencia</span>
+            </div>
+            <div class="wp-main">
+              <div class="wp-head"><h4>Editar mentoría</h4><div class="lang" role="group" aria-label="Idioma"><button type="button" aria-pressed="true" data-l="es">ES</button><button type="button" aria-pressed="false" data-l="en">EN</button></div></div>
+              <div class="mbox">
+                <div class="mbox-h">Datos de la mentoría <small>WCK · campos personalizados</small></div>
+                <div class="mbox-b">
+                  <label class="wf full">Título<input id="w-t" type="text" value="Sesión estratégica 1:1"></label>
+                  <label class="wf full">Descripción corta<textarea id="w-d">Una hora para revisar el negocio y salir con tres prioridades claras.</textarea></label>
+                  <label class="wf">Duración (min)<input id="w-m" type="number" inputmode="numeric" value="60"></label>
+                  <label class="wf">Precio (US$)<input id="w-p" type="number" inputmode="numeric" value="120"></label>
+                  <label class="wf full">Enlace de TidyCal<input id="w-l" type="text" value="tidycal.com/brendagamarra/sesion"></label>
+                </div>
+              </div>
+              <div class="mbox"><div class="mbox-b one">
+                <label class="toggle" for="w-feat"><span>Destacar en la home<small>Se muestra primera, con el sello</small></span><span class="sw"><input id="w-feat" type="checkbox" checked><i></i></span></label>
+              </div></div>
+              <div class="wp-foot"><span id="w-saved">Guardado hace un momento</span><button type="button" class="wp-btn" id="w-save">Actualizar</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="prev glass rv">
+          <div class="win-bar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="url">brendagamarra.com/mentorias</span></div>
+          <div class="prev-body">
+            <span class="prev-tag">Así se ve en la web</span>
+            <div class="s-bg prev-site">
+              <article class="bg-card" id="pv-card">
+                <span class="bg-stamp" id="pv-stamp">Destacada</span>
+                <small class="bg-dur" id="pv-m">60 min · online</small>
+                <h4 id="pv-t">Sesión estratégica 1:1</h4>
+                <p id="pv-d">Una hora para revisar el negocio y salir con tres prioridades claras.</p>
+                <div class="bg-row"><b id="pv-p">US$ 120</b><button type="button" tabindex="-1">Reservar y pagar</button></div>
+              </article>
+              <article class="bg-card dk">
+                <small class="bg-dur">4 sesiones · 1 mes</small>
+                <h4>Acompañamiento mensual</h4>
+                <p>Seguimiento semanal para llevar la estrategia a la práctica, con alguien al lado.</p>
+                <div class="bg-row"><b>US$ 420</b><button type="button" tabindex="-1">Reservar y pagar</button></div>
+              </article>
+            </div>
+            <p class="prev-note">La misma mentoría alimenta la home, la página de mentorías y la versión en inglés. Se edita en un solo lugar.</p>
+          </div>
+        </div>
+      </div>
+      <div class="own2">
+        <div class="glass rv"><small>Elementor</small><b>Páginas y secciones</b><p>Textos, fotos, botones, enlaces y páginas nuevas. Las secciones especiales del diseño vienen como widgets propios del tema, listos para arrastrar.</p></div>
+        <div class="glass rv"><small>WCK</small><b>Contenido con campos</b><p>Mentorías, servicios, casos de éxito y testimonios se cargan en formularios ordenados, sin tocar el diseño.</p></div>
+        <div class="glass rv"><small>Personalizar</small><b>Lo que se repite en toda la web</b><p>Logo, redes, datos de contacto y textos del pie, desde Apariencia, en el panel de WordPress.</p></div>
+      </div>
+    </section>
+
+    <section id="tecnologia">
+      <div class="sec-head rv">
+        <p class="eyebrow">Tecnología y costos</p>
+        <h2>Su terreno, <em>su casa</em></h2>
+        <p class="lead">Lo que contaron de Squarespace no se repite: todo es WordPress estándar, en su Hostinger, con herramientas gratuitas o que ya pagan. Cualquier desarrollador puede seguir el trabajo y cada web se puede mudar de hosting sin rehacerla.</p>
+      </div>
+      <div class="stack">
+        <div class="stk glass rv"><span class="lg">PHP</span><b>Un tema propio por marca</b><p>Hecho a medida, sin tema comprado ni licencias. El diseño, las animaciones y los widgets de Elementor viven en el tema, documentado y en un repositorio a su nombre.</p></div>
+        <div class="stk glass rv"><span class="lg">WCK</span><b>Campos personalizados</b><p>Tipos de contenido y campos con repetidores, en la versión gratuita. Los datos se guardan en la base de WordPress.</p></div>
+        <div class="stk glass rv"><span class="lg">E</span><b>Elementor gratuito</b><p>El editor visual para que armen y cambien páginas. No hace falta Elementor Pro: lo que trae Pro lo resuelve el tema.</p></div>
+        <div class="stk glass rv"><span class="lg">H</span><b>Hostinger Business</b><p>El plan que ya tienen admite varias webs. Las cuatro entran sin ampliarlo.</p></div>
+      </div>
+      <div class="deal2 tech2">
+        <div class="facts glass rv">
+          <small>Plugins y servicios · todo documentado con su costo</small>
+          <dl>
+            <div><dt>WordPress, tema propio y WCK</dt><dd class="free">Gratis</dd></div>
+            <div><dt>Elementor</dt><dd class="free">Gratis</dd></div>
+            <div><dt>Fluent Forms + Cloudflare Turnstile</dt><dd class="free">Gratis</dd></div>
+            <div><dt>Polylang · versión en inglés</dt><dd class="free">Gratis</dd></div>
+            <div><dt>Rank Math · SEO</dt><dd class="free">Gratis</dd></div>
+            <div><dt>Complianz · aviso de cookies RGPD</dt><dd class="free">Gratis</dd></div>
+            <div><dt>UpdraftPlus · copias a su Google Drive</dt><dd class="free">Gratis</dd></div>
+            <div><dt>Hostinger Business</dt><dd>Ya contratado</dd></div>
+            <div><dt>TidyCal, Stripe y email marketing</dt><dd>Sus planes</dd></div>
+          </dl>
+          <p>Stripe cobra su comisión por cada pago. El cobro de sesiones en TidyCal depende del plan que tengan. Ninguna pieza obliga a una suscripción nueva.</p>
+        </div>
+        <div class="facts glass rv">
+          <small>Lo que pidieron sobre independencia</small>
+          <ul class="ticks">
+            <li><span><b>Cuentas a su nombre.</b> Hosting, dominios, Stripe, TidyCal y email marketing se configuran en sus cuentas.</span></li>
+            <li><span><b>Titularidad completa.</b> Al pagar el total, diseños, temas, código y contenidos son de ustedes.</span></li>
+            <li><span><b>Editable sin programar.</b> Textos, fotos, botones, enlaces, secciones y páginas.</span></li>
+            <li><span><b>Otro desarrollador puede seguir.</b> WordPress estándar, sin plataforma propia ni licencias exclusivas.</span></li>
+            <li><span><b>Migrable.</b> Se mudan a cualquier hosting compatible con WordPress.</span></li>
+            <li><span><b>Sin dependencia.</b> El mantenimiento es opcional y se deja con 30 días de aviso.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="presupuesto">
+      <div class="sec-head rv">
+        <p class="eyebrow">Presupuesto</p>
+        <h2>Dos opciones, <em>precio fijo</em></h2>
+        <p class="lead">Las dos que pidieron, con la versión en inglés incluida en las dos sin costo adicional. Elijan la opción y la forma de pago: todos los montos de la página se actualizan solos.</p>
+      </div>
+      <div class="optbar rv">
+        <div class="sel-opt">Forma de pago<div class="seg sm glass soft" id="pay-seg" role="tablist" aria-label="Forma de pago"><span class="thumb"></span><button type="button" role="tab" aria-selected="true" data-v="hitos">Por hitos</button><button type="button" role="tab" aria-selected="false" data-v="cuotas">4 cuotas</button></div></div>
+      </div>
+      <div class="plans">
+        <div class="plan glass rv sel" data-plan="o1">
+          <div class="plan-top">
+            <div class="plan-name"><span>Opción 1 · Diseño + desarrollo</span><span class="pick-chip">Elegida</span></div>
+            <div class="price"><b>US$ <span data-k="o1-total">2.520</span></b></div>
+            <small data-k="o1-sub">Las cuatro webs · 8 semanas · la que prefieren</small>
+          </div>
+          <ul>
+            <li><span><b>Diseño UX/UI en Figma</b> con la dirección de Fernando, escritorio y celular</span></li>
+            <li><span>Dos rondas de revisión por etapa</span></li>
+            <li><span><b>Tema propio en PHP</b> para cada marca</span></li>
+            <li><span>Campos con WCK y edición con Elementor</span></li>
+            <li><span>TidyCal, Stripe, formularios y newsletter</span></li>
+            <li><span><b>Español e inglés incluidos</b>, sin costo adicional</span></li>
+            <li><span>Pruebas, publicación, documentación y capacitación</span></li>
+          </ul>
+          <div class="pays" data-k="o1-pays"></div>
+          <button type="button" class="btn choose" data-pick="o1">Elegida</button>
+        </div>
+        <div class="plan glass rv" data-plan="o2">
+          <div class="plan-top">
+            <div class="plan-name"><span>Opción 2 · Solo desarrollo</span><span class="pick-chip">Elegida</span></div>
+            <div class="price"><b>US$ <span data-k="o2-total">1.680</span></b></div>
+            <small data-k="o2-sub">Las cuatro webs · 6 semanas · con sus Figma finales</small>
+          </div>
+          <ul>
+            <li><span>Partimos de <b>sus diseños finales en Figma</b></span></li>
+            <li><span>Revisión inicial para ajustarlos a WordPress</span></li>
+            <li><span><b>Tema propio en PHP</b> para cada marca</span></li>
+            <li><span>Campos con WCK y edición con Elementor</span></li>
+            <li><span>TidyCal, Stripe, formularios y newsletter</span></li>
+            <li><span><b>Español e inglés incluidos</b>, sin costo adicional</span></li>
+            <li><span>Pruebas, publicación, documentación y capacitación</span></li>
+          </ul>
+          <div class="pays" data-k="o2-pays"></div>
+          <button type="button" class="btn choose" data-pick="o2">Elegir esta opción</button>
+        </div>
+      </div>
+
+      <div class="detail glass rv det-open">
+        <div class="det-h"><b>Precio de cada proyecto</b><span data-k="det-sub">Opción 1 · Español · por hitos</span></div>
+        <div class="tbl-wrap">
+          <table class="btable">
+            <colgroup><col><col class="c-u"><col class="c-u"><col class="c-u"></colgroup>
+            <thead><tr><th class="l">Proyecto</th><th>Diseño</th><th>Desarrollo</th><th>Total</th></tr></thead>
+            <tbody id="ptable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="extras">
+        <div class="glass rv gift"><small>Versión en inglés</small><b>Incluida</b><p>Las cuatro webs en español e inglés con Polylang, sin costo adicional. Ustedes aportan los textos traducidos; nosotros armamos y revisamos cada página.</p><span class="pm-tag">Sin costo adicional</span></div>
+        <div class="glass rv"><small>Página extra</small><b data-k="extra-page">US$ 60</b><p>Por cada página nueva con el diseño de su marca, fuera de las cuatro de cada web.</p></div>
+        <div class="glass rv"><small>Otros cambios</small><b>US$ 15 / hora</b><p>Lo que no está en la propuesta se cotiza antes y se hace solo con su visto bueno.</p></div>
+      </div>
+    </section>
+
+    <section id="cronograma">
+      <div class="sec-head rv">
+        <p class="eyebrow">Cronograma</p>
+        <h2><span data-k="weeks">8 semanas</span>, <em>de a dos webs</em></h2>
+        <p class="lead">Brenda Gamarra y One Green Grape primero, OneKlick y la landing después. El orden se puede cambiar. La semana 1 arranca el lunes siguiente al anticipo y cada viernes hay demo.</p>
+      </div>
+      <ol class="weeks" id="weeks"></ol>
+    </section>
+
+    <section id="pagos">
+      <div class="sec-head rv">
+        <p class="eyebrow">Pagos</p>
+        <h2 data-k="pay-title">Tres pagos, <em>en dólares</em></h2>
+        <p class="lead">El precio está en dólares para que no cambie con el tipo de cambio. Si prefieren pagar en euros, se pasa al cambio del día de cada pago.</p>
+      </div>
+      <ol class="hitos" id="hitos"></ol>
+      <div class="h-total glass rv"><span>Total · <span data-k="sum-opt">Opción 1</span></span><b>US$ <span data-k="pay-total">2.520</span></b><small data-k="pay-note">Por hitos · 40 / 30 / 30</small></div>
+      <div class="paybox glass rv">
+        <div class="pb-head"><div><small>Medios de pago</small><b>El que les quede más cómodo</b></div><p>Los datos de pago se envían por WhatsApp al firmar; no se publican en esta página.</p></div>
+        <div class="pb-grid">
+          <div class="pm"><span class="pm-ic"><svg aria-hidden="true"><use href="#i-paypal"/></svg></span><b>PayPal</b><p>Pago en dólares o euros desde su cuenta o tarjeta. La comisión de PayPal se suma al monto de cada pago.</p><span class="pm-tag usd">USD · EUR</span></div>
+          <div class="pm"><span class="pm-ic"><svg aria-hidden="true"><use href="#i-bank"/></svg></span><b>Transferencia en dólares</b><p>A la cuenta en dólares de Hako Studio en Lemon, desde un banco o una billetera.</p><span class="pm-tag usd">USD</span></div>
+          <div class="pm"><span class="pm-ic"><svg aria-hidden="true"><use href="#i-coin"/></svg></span><b>USDT</b><p>Transferencia a la billetera de Hako Studio. La red se confirma al enviar los datos.</p><span class="pm-tag">Sin comisión de nuestra parte</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="entrega">
+      <div class="sec-head rv">
+        <p class="eyebrow">Entrega y mantenimiento</p>
+        <h2>Lo que queda <em>en sus manos</em></h2>
+      </div>
+      <div class="deal">
+        <div class="support glass rv">
+          <small>Al publicar</small>
+          <p class="big">Todo lo necesario para que otro equipo pueda seguir mañana.</p>
+          <ul class="cols">
+            <li><span>Accesos de administrador de las cuatro webs</span></li>
+            <li><span>Código de los cuatro temas, en un repositorio a su nombre</span></li>
+            <li><span>Archivos de Figma y recursos gráficos</span></li>
+            <li><span>Documento de instalación: plugins, cuentas y costos</span></li>
+            <li><span>Copia completa de cada web y guía para restaurarla</span></li>
+            <li><span>Capacitación de 1 hora por Google Meet, grabada</span></li>
+            <li><span>Guía corta para editar con Elementor y WCK</span></li>
+            <li><span><b>30 días de garantía</b> para corregir errores de implementación</span></li>
+          </ul>
+        </div>
+        <div class="support glass rv">
+          <small>Mantenimiento opcional</small>
+          <div class="price sm"><b>US$ 80</b><span>por mes, las cuatro</span></div>
+          <p>O US$ 800 por año, con dos meses sin costo.</p>
+          <ul>
+            <li><span>Actualizaciones de WordPress y plugins, con copia previa</span></li>
+            <li><span>Copia semanal fuera del servidor</span></li>
+            <li><span>Revisión de seguridad y de formularios, reservas y pagos</span></li>
+            <li><span>Hasta 2 horas por mes de cambios pequeños</span></li>
+          </ul>
+          <p>Se paga del 1 al 10 de cada mes. Se deja con 30 días de aviso, sin plazo mínimo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="aclaraciones">
+      <div class="sec-head rv">
+        <p class="eyebrow">Aclaraciones</p>
+        <h2>Lo que el briefing <em>no define</em></h2>
+        <p class="lead">Estos puntos no están en el briefing. Los dejamos escritos para que el alcance quede claro desde el principio.</p>
+      </div>
+      <div class="clar">
+        <div class="glass rv"><small>Contenidos</small><b>Textos y fotos, de su parte</b><p>Los textos y las fotografías los aportan ustedes. Si hacen falta fotos de producto o de marca, Hako Studio también hace producción de imagen; se cotiza aparte.</p></div>
+        <div class="glass rv"><small>Inglés</small><b>La traducción no está incluida</b><p>Con la versión bilingüe armamos y revisamos las páginas en inglés con sus textos. Si quieren, cotizamos la traducción aparte.</p></div>
+        <div class="glass rv"><small>Textos legales</small><b>Los redacta su asesor</b><p>Aviso legal, privacidad y cookies según el RGPD. Nosotros armamos las páginas, el aviso de cookies y las casillas de consentimiento.</p></div>
+        <div class="glass rv"><small>Identidad</small><b>La desarrolla Fernando</b><p>Logos, paletas y manuales de las tres marcas no están incluidos. Trabajamos sobre lo que él defina.</p></div>
+        <div class="glass rv"><small>Funciones futuras</small><b>Se suman sin rehacer</b><p>Tienda, productos digitales, automatizaciones, casos de éxito o páginas de campaña se cotizan cuando las necesiten.</p></div>
+        <div class="glass rv"><small>Moneda</small><b>Dólares, o euros si prefieren</b><p>Si quieren la propuesta en euros, la pasamos al cambio del día y queda fija desde la firma.</p></div>
+      </div>
+    </section>
+
+    <section id="pautas">
+      <div class="sec-head rv">
+        <p class="eyebrow">Pautas de trabajo</p>
+        <h2>Cómo <em>trabajamos</em></h2>
+        <p class="lead">Las mismas reglas en todos los proyectos, para que siempre sepan en qué punto está el suyo.</p>
+      </div>
+      <div class="pautas">
+        <div class="glass rv"><small>Comunicación</small><b>Un grupo de WhatsApp</b><p>Con su equipo y Fernando. Respondemos dentro de las 24 h hábiles. Trabajamos desde Buenos Aires, 4 horas detrás de España.</p></div>
+        <div class="glass rv"><small>Avance</small><b>Demo todos los viernes</b><p>Un enlace al Figma o a la web de prueba para ver y probar lo hecho en la semana.</p></div>
+        <div class="glass rv"><small>Revisiones</small><b>Dos rondas por hito</b><p>Incluidas en el precio. Los pedidos se juntan en una lista y se resuelven juntos.</p></div>
+        <div class="glass rv"><small>Aprobaciones</small><b>3 días hábiles</b><p>Para aprobar cada hito. Sin comentarios en ese plazo, el hito se da por aprobado.</p></div>
+        <div class="glass rv"><small>Cambios</small><b>Se cotizan antes</b><p>Lo que no está en la propuesta se presupuesta aparte y se hace solo con su visto bueno.</p></div>
+        <div class="glass rv"><small>Fechas</small><b>Dependen de los materiales</b><p>Si los manuales, los textos o las respuestas llegan tarde, las fechas se corren lo mismo.</p></div>
+        <div class="glass rv"><small>Datos</small><b>Son de ustedes</b><p>Las webs, los formularios y los suscriptores están en sus cuentas desde el primer día.</p></div>
+        <div class="glass rv"><small>No incluye</small><b>Costos de terceros</b><p>Dominios, comisiones de Stripe y planes de TidyCal o de email marketing.</p></div>
+        <div class="glass rv"><small>Validez</small><b>Hasta el 10/12/2026</b><p>El precio se mantiene firmando hasta esa fecha.</p></div>
+      </div>
+    </section>
+
+    <section id="condiciones">
+      <div class="sec-head rv">
+        <p class="eyebrow">Cancelación</p>
+        <h2>Si hay que frenar, <em>reglas claras</em></h2>
+        <p class="lead">Cualquiera de las dos partes puede cancelar avisando por escrito, por correo o por el grupo de WhatsApp. Esto es lo que pasa en cada caso.</p>
+      </div>
+      <div class="cancel">
+        <div class="glass rv"><small>Anticipo</small><b>Es una seña</b><p>El primer pago (<span data-k="first">US$ 1.008</span>) se paga al firmar como seña y se toma a cuenta del precio. Si ustedes cancelan, la seña queda para Hako Studio.</p><span class="art">Arts. 1059 y 1060 CCyC · seña</span></div>
+        <div class="glass rv"><small>Antes del inicio</small><b>Se pierde la seña</b><p>Si cancelan después de firmar y antes de arrancar, no deben nada más, pero pierden la seña a favor de Hako Studio.</p><span class="art">Art. 1059 CCyC · quien entregó la seña la pierde</span></div>
+        <div class="glass rv"><small>Desde el inicio</small><b>Se paga lo hecho</b><p>Se cobran los hitos terminados y las horas del hito en curso, a US$ 15 la hora, descontando lo ya pagado. El anticipo nunca se devuelve.</p><span class="art">Art. 1261 CCyC · desistimiento del comitente</span></div>
+        <div class="glass rv"><small>Si cancela Hako Studio</small><b>Ustedes no pierden nada</b><p>Hako Studio devuelve el dinero de todo lo que no llegó a entregar, anticipo incluido. Y ustedes se quedan con todo lo hecho hasta ese día: diseños, código y contenidos.</p><span class="art">Art. 1080 CCyC · restitución</span></div>
+        <div class="glass rv"><small>Pagos atrasados</small><b>Se frena el trabajo</b><p>Si un pago se atrasa más de 7 días, o la cuota no se paga del 1 al 10 del mes, el trabajo se pausa hasta regularizarlo.</p><span class="art">Arts. 886 y 1031 CCyC · mora y suspensión</span></div>
+        <div class="glass rv"><small>Pausas</small><b>Hasta 30 días</b><p>El proyecto se puede pausar sin costo. Después de 30 días sin respuesta, las fechas se reprograman según la agenda.</p><span class="art">Arts. 961 y 1031 CCyC · buena fe</span></div>
+        <div class="glass rv"><small>Mantenimiento</small><b>Se deja con 30 días de aviso</b><p>Sin plazo mínimo. Las webs ya están en sus cuentas: se entregan los accesos y una copia actualizada.</p><span class="art">Arts. 1011 y 1077 CCyC · preaviso</span></div>
+        <div class="glass rv"><small>Propiedad</small><b>Al pagar el total</b><p>Con el saldo pagado, diseños, temas y código son de ustedes, con todos los derechos. Mientras tanto, quedan en manos de Hako Studio.</p><span class="art">Leyes 11.723 y 25.036 · software</span></div>
+        <div class="glass rv"><small>Datos y terceros</small><b>Los datos siempre se entregan</b><p>La información cargada nunca queda retenida. Lo pagado a servicios de terceros por meses ya usados no se devuelve.</p><span class="art">Ley 25.326 · datos personales</span></div>
+      </div>
+      <p class="law-note rv">Esta propuesta firmada es un contrato de obra regido por el Código Civil y Comercial de la Nación Argentina (arts. 1251 a 1261). El anticipo es una seña (arts. 1059 y 1060). Ante un incumplimiento, se intima por escrito con 15 días para cumplir (arts. 1087 a 1089). La firma de esta página es una firma electrónica (Ley 25.506). Jurisdicción: tribunales ordinarios de la Ciudad Autónoma de Buenos Aires.<br><span class="law-by">Asesoramiento legal: Estudio Renó.</span></p>
+    </section>
+
+    <section>
+      <div class="sec-head rv">
+        <p class="eyebrow">De su parte</p>
+        <h2>Lo que hace falta <em>para arrancar</em></h2>
+      </div>
+      <div class="needs">
+        <div class="glass rv"><span class="ico">Aa</span><b>Manuales de marca</b><p>Los de Fernando para las tres marcas, o la fecha en que van a estar.</p></div>
+        <div class="glass rv"><span class="ico">¶</span><b>Textos y fotos</b><p>De cada página. Si todavía no están, arrancamos con la estructura.</p></div>
+        <div class="glass rv"><span class="ico">H</span><b>Hostinger y dominios</b><p>Un usuario con acceso a su Hostinger y a los dominios de las cuatro webs.</p></div>
+        <div class="glass rv"><span class="ico">@</span><b>Cuentas de servicios</b><p>TidyCal, Stripe y la plataforma de email marketing, a nombre de sus empresas.</p></div>
+      </div>
+    </section>
+
+    <section id="hablemos" class="talk-sec">
+      <div class="talk glass rv">
+        <span class="talk-ic"><svg aria-hidden="true"><use href="#i-cal"/></svg></span>
+        <div class="talk-txt"><small>¿Dudas antes de firmar?</small><b>Hablemos 30 minutos por Google Meet</b><p>Elijan el día y la hora que les queden cómodos. Revisamos la propuesta juntos con Fernando, si quiere sumarse.</p></div>
+        <a class="btn talk-btn" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener">Elegir horario</a>
+      </div>
+    </section>
+
+    <section id="aceptacion">
+      <div class="sec-head rv">
+        <p class="eyebrow">Aceptación</p>
+        <h2>Firmen y <em>arrancamos</em></h2>
+        <p class="lead">Al firmar, aceptan el alcance, la opción y el precio elegidos, los pagos, las aclaraciones, las pautas de trabajo y las condiciones de cancelación de esta propuesta, incluido que el anticipo no se devuelve.</p>
+      </div>
+      <div class="sign-grid">
+        <form class="sign glass rv" id="sign-form" novalidate>
+          <div class="sign-head"><b>Por las empresas</b><span class="chip c-60" id="sign-state">Pendiente de firma</span></div>
+          <div class="f-row">
+            <label class="fld2" for="s-name">Nombre y apellido<input id="s-name" type="text" autocomplete="name" placeholder="Brenda Gamarra"></label>
+            <label class="fld2" for="s-role">Cargo<input id="s-role" type="text" placeholder="Directora"></label>
+          </div>
+          <div class="f-row">
+            <label class="fld2" for="s-doc">NIF o CIF<input id="s-doc" type="text" placeholder="Sin puntos ni guiones"></label>
+            <label class="fld2" for="s-date">Fecha<input id="s-date" type="text" inputmode="numeric" placeholder="dd/mm/aaaa"></label>
+          </div>
+          <div class="pad-wrap">
+            <div class="pad-top"><span>Firma</span><button type="button" class="linkbtn" id="s-clear">Borrar</button></div>
+            <canvas id="s-pad" aria-label="Espacio para firmar con el dedo o el mouse"></canvas>
+            <span class="pad-hint" id="s-hint">Firme acá con el dedo o el mouse</span>
+          </div>
+          <input type="text" id="s-hp" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <label class="check" for="s-ok"><input id="s-ok" type="checkbox"><span>Leí y acepto la propuesta: <b data-k="sum-opt">Opción 1</b>, <b data-k="sum-lang">en español e inglés</b>, <b data-k="sum-pay">por hitos</b>, con las aclaraciones, pautas y condiciones de cancelación.</span></label>
+          <p class="err" id="s-err" hidden></p>
+          <button type="submit" class="btn big" id="s-submit">Aceptar propuesta</button>
+          <div class="done" id="s-done" hidden>
+            <span class="stamp">Aceptado</span>
+            <p id="s-summary"></p>
+            <p class="small">Último paso: toquen el botón para enviarle la aceptación a Lucas por WhatsApp. El mensaje ya está escrito.</p>
+            <a class="btn wa-btn" id="s-wa" href="https://wa.me/5491152400334" target="_blank" rel="noopener">Avisar a Lucas por WhatsApp</a>
+          </div>
+        </form>
+        <div class="sign glass rv hako-sign">
+          <div class="sign-head"><b>Por Hako Studio</b><span class="chip c-ok">Firmado</span></div>
+          <div class="sig-hako">Lucas Benítez</div>
+          <dl class="sig-data">
+            <div><dt>Aclaración</dt><dd>Lucas Benítez</dd></div>
+            <div><dt>Cargo</dt><dd>Fundador, Hako Studio</dd></div>
+            <div><dt>Fecha</dt><dd>10/11/2026</dd></div>
+          </dl>
+          <div class="sum-list">
+            <div><span data-k="sum-opt">Opción 1</span><b>US$ <span data-k="pay-total">2.520</span></b></div>
+            <div><span>Primer pago al firmar</span><b data-k="first">US$ 1.008</b></div>
+            <div><span>Plazo</span><b data-k="weeks">8 semanas</b></div>
+            <div><span>Validez</span><b>Hasta el 10/12/2026</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Brenda Gamarra · One Green Grape · OneKlick · noviembre de 2026</span>
+      <a class="foot-cal" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener">Agendar una llamada · 30 min por Meet</a>
+      <span class="hako">Una propuesta de <a href="https://instagram.com/hako.std">箱.</a></span>
+    </footer>
+  </div>
+</div>
+
+<div class="toast glass" id="toast" role="status" aria-live="polite"><svg aria-hidden="true"><use href="#i-check"/></svg><span id="toast-t"></span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var G = window.gsap;
+  var anim = !!G && !reduce;
+  function $(id){ return document.getElementById(id); }
+  function $$(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function usd(n){ return 'US$ ' + Math.round(n).toLocaleString('es-AR'); }
+  function n0(n){ return Math.round(n).toLocaleString('es-AR'); }
+  function setK(k, v, html){ $$('[data-k="'+k+'"]').forEach(function(el){ if(html) el.innerHTML = v; else el.textContent = v; }); }
+
+  /* Aviso flotante */
+  var tt;
+  function toast(msg){ var t = $('toast'); $('toast-t').textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(function(){ t.classList.remove('on'); }, 2600); }
+  var st;
+  function sxToast(msg){ var t = $('sx-toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(st); st = setTimeout(function(){ t.classList.remove('on'); }, 2400); }
+
+  /* Segmentados con indicador */
+  function placeThumb(seg){
+    var b = seg.querySelector('[aria-selected="true"]'), t = seg.querySelector('.thumb'); if(!b || !t) return;
+    t.style.width = b.offsetWidth + 'px'; t.style.height = b.offsetHeight + 'px';
+    t.style.transform = 'translate(' + (b.offsetLeft - 4) + 'px,' + (b.offsetTop - 4) + 'px)';
+  }
+  function seg(id, onPick){
+    var s = $(id); if(!s) return;
+    $$('button', s).forEach(function(b){
+      b.addEventListener('click', function(){
+        $$('button', s).forEach(function(o){ o.setAttribute('aria-selected', o === b ? 'true' : 'false'); });
+        placeThumb(s); onPick(b.dataset.v);
+      });
+    });
+    placeThumb(s);
+    window.addEventListener('resize', function(){ placeThumb(s); });
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ placeThumb(s); });
+    return s;
+  }
+  function pickSeg(id, v){ var b = document.querySelector('#'+id+' button[data-v="'+v+'"]'); if(b) b.click(); }
+
+  /* ===== Vista previa ===== */
+  var URLS = {bg:'brendagamarra.com', ogg:'onegreengrape.com', ok:'oneklick.com', oki:'oneklick.com/industrial'};
+  var stage = $('stage');
+  function closeTc(){ stage.classList.remove('tc-on'); $('tc').setAttribute('aria-hidden','true'); }
+  seg('pv-seg', function(v){
+    closeTc();
+    $$('.site', stage).forEach(function(s){ s.hidden = s.dataset.site !== v; });
+    $('pv-url').textContent = URLS[v];
+    var cur = stage.querySelector('.site[data-site="'+v+'"]'); cur.scrollTop = 0;
+    if(anim) G.fromTo(cur, {opacity:0, y:14}, {opacity:1, y:0, duration:.5, ease:'power2.out'});
+  });
+  seg('dev-seg', function(v){ stage.classList.toggle('mob', v === 'mob'); });
+
+  /* Abanico del hero: abre esa web en la vista previa */
+  $$('.mini').forEach(function(a){ a.addEventListener('click', function(){ pickSeg('pv-seg', a.dataset.go); }); });
+
+  /* Inglés / español en cada maqueta */
+  $$('.site').forEach(function(site){
+    var btn = site.querySelector('.sx-lang'); if(!btn) return;
+    btn.addEventListener('click', function(){
+      var en = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', en ? 'true' : 'false');
+      $$('[data-en]', site).forEach(function(el){
+        if(el.dataset.es === undefined) el.dataset.es = el.textContent;
+        el.textContent = en ? el.dataset.en : el.dataset.es;
+      });
+      sxToast(en ? 'English version · Polylang' : 'Versión en español');
+    });
+  });
+
+  /* Saltos internos dentro de cada maqueta */
+  $$('[data-jump]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var site = b.closest('.site'), to = $(b.dataset.jump);
+      site.scrollTo({top: to.offsetTop - 70, behavior: reduce ? 'auto' : 'smooth'});
+    });
+  });
+
+  /* Chips */
+  $$('.site .chips').forEach(function(c){
+    var one = c.hasAttribute('data-one');
+    $$('button', c).forEach(function(b){
+      b.setAttribute('aria-pressed','false');
+      b.addEventListener('click', function(){
+        var on = b.getAttribute('aria-pressed') !== 'true';
+        if(one) $$('button', c).forEach(function(o){ o.setAttribute('aria-pressed','false'); });
+        b.setAttribute('aria-pressed', on || one ? 'true' : 'false');
+        c.dispatchEvent(new Event('change'));
+      });
+    });
+  });
+
+  /* Formularios de las maquetas */
+  $$('.sx-form').forEach(function(f){
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      var empty = $$('input', f).some(function(i){ return !i.value.trim(); });
+      if(empty){ sxToast('Completen los campos para probar el envío'); return; }
+      sxToast(f.dataset.ok + ' · ejemplo'); f.reset();
+    });
+  });
+
+  /* One Green Grape: Discovery que califica */
+  (function(){
+    var qs = $$('.ogg-disc .chips'); if(!qs.length) return;
+    var res = $('ogg-res-t'), book = $('ogg-book'), bar = $('ogg-bar');
+    var MAP = {'Modelo de negocio':'Arquitectura completa','Posicionamiento':'Posicionamiento y propuesta de valor','Oferta y pricing':'Oferta y pricing','Estrategia comercial':'Estrategia comercial'};
+    function picked(q){ return $$('button[aria-pressed="true"]', q).map(function(b){ return b.dataset.es || b.textContent; }); }
+    function upd(){
+      var a = picked(qs[0]), b = picked(qs[1]), c = picked(qs[2]);
+      var done = (a.length ? 1 : 0) + (b.length ? 1 : 0) + (c.length ? 1 : 0);
+      bar.style.width = (done/3*100) + '%';
+      if(a.length && b.length){
+        var svc = b.length > 2 ? 'Arquitectura completa' : MAP[b[0]];
+        res.innerHTML = 'Encaja con <b></b>. La reunión llega al equipo con estas respuestas.';
+        res.querySelector('b').textContent = svc;
+        book.disabled = false;
+      } else {
+        res.textContent = 'Completen las dos primeras preguntas para ver qué servicio encaja.';
+        book.disabled = true;
+      }
+    }
+    qs.forEach(function(q){ q.addEventListener('change', upd); });
+    book.addEventListener('click', function(){ if(!book.disabled) sxToast('Se abre TidyCal con las respuestas del Discovery'); });
+  })();
+
+  /* Brenda: reserva con TidyCal y pago con Stripe (simulado) */
+  (function(){
+    var tc = $('tc'); if(!tc) return;
+    var item = {t:'Sesión estratégica 1:1', p:120};
+    function step(n){
+      ['tc-1','tc-2','tc-3'].forEach(function(id, i){ $(id).hidden = i !== n; });
+      if(anim) G.fromTo($(['tc-1','tc-2','tc-3'][n]), {x:18, opacity:0}, {x:0, opacity:1, duration:.4, ease:'power2.out'});
+    }
+    function pressGroup(id){ $$('#'+id+' button').forEach(function(b){ b.addEventListener('click', function(){ $$('#'+id+' button').forEach(function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); }); }); }); }
+    pressGroup('tc-days'); pressGroup('tc-times');
+    $$('.s-bg [data-book]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var card = b.closest('.bg-card');
+        if(card && card.classList.contains('dk')) item = {t:card.querySelector('h4').textContent, p:420};
+        else item = {t:$('bgc-t').textContent, p:parseInt($('bgc-p').textContent.replace(/[^0-9]/g,''),10) || 120};
+        $('tc-t').textContent = item.t; $('tc-n').textContent = item.t; $('tc-p').textContent = usd(item.p);
+        step(0); stage.classList.add('tc-on'); tc.setAttribute('aria-hidden','false');
+      });
+    });
+    $('tc-next').addEventListener('click', function(){
+      var d = document.querySelector('#tc-days [aria-pressed="true"]'), h = document.querySelector('#tc-times [aria-pressed="true"]');
+      $('tc-when').textContent = d.querySelector('small').textContent + ' ' + d.lastChild.textContent + ' · ' + h.textContent;
+      $('tc-pay').textContent = 'Pagar ' + usd(item.p) + ' con Stripe';
+      step(1);
+    });
+    $('tc-pay').addEventListener('click', function(){
+      var b = this; b.textContent = 'Procesando con Stripe…';
+      setTimeout(function(){ step(2); if(anim) G.fromTo('#tc-3 .okmark', {scale:.4, opacity:0}, {scale:1, opacity:1, duration:.6, ease:'back.out(2)'}); }, 1100);
+    });
+    $('tc-x').addEventListener('click', closeTc);
+    $('tc-dim').addEventListener('click', closeTc);
+    $('tc-done').addEventListener('click', closeTc);
+  })();
+
+  /* ===== Edición con WCK: el panel cambia la tarjeta ===== */
+  (function(){
+    var t = $('w-t'); if(!t) return;
+    var EN = {t:'1:1 strategy session', d:'One hour to review the business and leave with three clear priorities.'};
+    var ES = {t:t.value, d:$('w-d').value};
+    var lang = 'es';
+    function render(){
+      var m = parseInt($('w-m').value, 10) || 60, p = parseInt($('w-p').value, 10) || 0;
+      $('pv-t').textContent = t.value || 'Sin título';
+      $('pv-d').textContent = $('w-d').value;
+      $('pv-m').textContent = m + ' min · online';
+      $('pv-p').textContent = usd(p);
+      $('pv-stamp').classList.toggle('off', !$('w-feat').checked);
+      if(lang === 'es'){
+        /* La mentoría de la maqueta de arriba usa los mismos datos */
+        $('bgc-t').textContent = $('pv-t').textContent; $('bgc-d').textContent = $('pv-d').textContent;
+        $('bgc-m').textContent = $('pv-m').textContent; $('bgc-p').textContent = $('pv-p').textContent;
+      }
+      $('w-saved').textContent = 'Cambios sin guardar';
+    }
+    ['w-t','w-d','w-m','w-p','w-l'].forEach(function(id){ $(id).addEventListener('input', render); });
+    $('w-feat').addEventListener('change', render);
+    $('w-save').addEventListener('click', function(){
+      $('w-saved').textContent = 'Guardado hace un momento';
+      var c = $('pv-card');
+      if(anim) G.fromTo(c, {boxShadow:'0 0 0 3px #c8385f'}, {boxShadow:'0 14px 30px rgba(35,19,31,.12)', duration:1});
+      toast('Mentoría actualizada en la home y en Mentorías');
+    });
+    $$('.lang button').forEach(function(b){
+      b.addEventListener('click', function(){
+        $$('.lang button').forEach(function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        if(lang === 'es'){ ES = {t:t.value, d:$('w-d').value}; } else { EN = {t:t.value, d:$('w-d').value}; }
+        lang = b.dataset.l;
+        var src = lang === 'en' ? EN : ES;
+        t.value = src.t; $('w-d').value = src.d;
+        render(); $('w-saved').textContent = lang === 'en' ? 'Editando la versión en inglés' : 'Editando la versión en español';
+      });
+    });
+  })();
+
+  /* ===== Presupuesto ===== */
+  var P = [
+    {name:'Brenda Gamarra', sub:'4 páginas · TidyCal y Stripe', d:280, dev:540},
+    {name:'One Green Grape', sub:'4 páginas · Discovery', d:260, dev:490},
+    {name:'OneKlick', sub:'4 páginas · selector de servicio', d:260, dev:490},
+    {name:'OneKlick Industrial', sub:'Landing de una página', d:120, dev:280}
+  ];
+  var BIL = 0, DISC = {o1:200, o2:120}, FEE = 1.04;
+  var S = {opt:'o1', lang:'bi', pay:'hitos'};
+  function calc(opt, lang, pay){
+    var d = 0, dev = 0;
+    P.forEach(function(p){ if(opt === 'o1') d += p.d; dev += p.dev; });
+    var bil = lang === 'bi' ? BIL : 0;
+    var base = d + dev + bil - DISC[opt];
+    var cuota = Math.round(base*FEE/4/5)*5;
+    var total = pay === 'cuotas' ? cuota*4 : base;
+    var a = Math.round(base*.4), b = Math.round(base*.3), c = base - a - b;
+    return {d:d, dev:dev, bil:bil, base:base, cuota:cuota, total:total, fee:total-base, hitos:[a,b,c], weeks:(opt === 'o1' ? 7 : 5) + (lang === 'bi' ? 1 : 0)};
+  }
+  function render(){
+    var r = calc(S.opt, S.lang, S.pay);
+    var optName = S.opt === 'o1' ? 'Opción 1 · Diseño + desarrollo' : 'Opción 2 · Solo desarrollo';
+    var langName = S.lang === 'bi' ? 'español e inglés' : 'en español';
+    var payName = S.pay === 'cuotas' ? '4 cuotas de ' + usd(r.cuota) : 'por hitos';
+    ['o1','o2'].forEach(function(o){
+      var x = calc(o, S.lang, S.pay);
+      setK(o+'-total', n0(x.total));
+      setK(o+'-sub', 'Las cuatro webs · ' + x.weeks + ' semanas · ' + (o === 'o1' ? 'la que prefieren' : 'con sus Figma finales'));
+      var pays = S.pay === 'cuotas'
+        ? [1,2,3,4].map(function(i){ return '<div><b>'+usd(x.cuota)+'</b><span>Cuota '+i+'<br>'+(i === 1 ? 'al firmar' : 'mes '+i)+'</span></div>'; }).join('')
+        : '<div><b>40 %</b><span>'+usd(x.hitos[0])+'<br>al firmar</span></div><div><b>30 %</b><span>'+usd(x.hitos[1])+'<br>'+(o === 'o1' ? 'diseños aprobados' : 'dos webs en prueba')+'</span></div><div><b>30 %</b><span>'+usd(x.hitos[2])+'<br>publicación</span></div>';
+      $$('[data-k="'+o+'-pays"]').forEach(function(el){ el.innerHTML = pays; el.classList.toggle('c4', S.pay === 'cuotas'); });
+    });
+    $$('.plan').forEach(function(p){
+      var on = p.dataset.plan === S.opt; p.classList.toggle('sel', on);
+      var b = p.querySelector('.choose'); b.textContent = on ? 'Elegida' : 'Elegir esta opción';
+    });
+    /* Tabla por proyecto */
+    var rows = P.map(function(p){
+      var d = S.opt === 'o1' ? p.d : 0;
+      return '<tr><td class="l"><b>'+p.name+'</b><small>'+p.sub+'</small></td><td class="'+(d ? '' : 'dash')+'">'+(d ? usd(d) : '—')+'</td><td>'+usd(p.dev)+'</td><td>'+usd(d+p.dev)+'</td></tr>';
+    }).join('');
+    rows += '<tr class="disc"><td class="l"><b>Versión en inglés</b><small>Polylang · las cuatro webs</small></td><td></td><td></td><td>Sin costo</td></tr>';
+    rows += '<tr class="sub"><td class="l">Subtotal</td><td>'+(r.d ? usd(r.d) : '—')+'</td><td>'+usd(r.dev+r.bil)+'</td><td>'+usd(r.d+r.dev+r.bil)+'</td></tr>';
+    rows += '<tr class="disc"><td class="l">Precio por contratar las cuatro</td><td></td><td></td><td>− '+usd(DISC[S.opt])+'</td></tr>';
+    if(S.pay === 'cuotas') rows += '<tr class="fee"><td class="l">Recargo por pagar en 4 cuotas</td><td></td><td></td><td>+ '+usd(r.fee)+'</td></tr>';
+    rows += '<tr class="sub fin"><td class="l">Total</td><td></td><td></td><td>'+usd(r.total)+'</td></tr>';
+    $('ptable').innerHTML = rows;
+    setK('det-sub', (S.opt === 'o1' ? 'Opción 1' : 'Opción 2') + ' · ' + (S.lang === 'bi' ? 'Español + inglés' : 'Español') + ' · ' + (S.pay === 'cuotas' ? '4 cuotas' : 'por hitos'));
+    setK('extra-page', S.opt === 'o1' ? 'US$ 60' : 'US$ 35');
+
+    /* Cronograma */
+    var W = S.opt === 'o1' ? [
+      ['1','Kick-off','Objetivos y dirección visual','Revisión de los manuales de Fernando, estructura de contenidos de las cuatro webs y una dirección visual por marca.','ustedes eligen la dirección de cada marca.',''],
+      ['2–3','Diseño en Figma','Las cuatro webs, en escritorio y celular','Brenda Gamarra y One Green Grape en la semana 2; OneKlick y la landing en la semana 3, con Fernando en las revisiones.','diseños aprobados, listos para programar.','Pago 2'],
+      ['4–6','Desarrollo','Temas en PHP, WCK y Elementor','Un tema por marca en su Hostinger, campos con WCK, widgets propios para Elementor, formularios, TidyCal, Stripe y newsletter.','cada semana, una web nueva en el sitio de prueba.',''],
+      ['7','Entrega','Pruebas, publicación y capacitación','Pruebas en celular, formularios, reservas y pagos; publicación con sus dominios, documentación y capacitación grabada.','las cuatro webs online y en sus manos.','Pago 3']
+    ] : [
+      ['1','Kick-off','Revisión de sus Figma','Revisamos los diseños y marcamos lo que conviene ajustar para WordPress y Elementor antes de programar.','lista de ajustes acordada.',''],
+      ['2–3','Desarrollo','Brenda Gamarra y One Green Grape','Temas en PHP, WCK, widgets de Elementor, TidyCal, Stripe, formularios y newsletter.','las dos primeras webs en el sitio de prueba.','Pago 2'],
+      ['4','Desarrollo','OneKlick y la landing Industrial','Mismo proceso, sobre la base técnica ya armada para las dos primeras.','las cuatro webs en prueba.',''],
+      ['5','Entrega','Pruebas, publicación y capacitación','Pruebas en celular, formularios, reservas y pagos; publicación con sus dominios, documentación y capacitación grabada.','las cuatro webs online y en sus manos.','Pago 3']
+    ];
+    if(S.lang === 'bi'){
+      var last = W.pop(), n = parseInt(last[0], 10);
+      W.push([String(n),'Inglés','Versión en inglés','Armado y revisión de las páginas en inglés con sus textos, con Polylang y el selector de idioma.','las cuatro webs en los dos idiomas.','']);
+      last = last.slice(); last[0] = String(n+1); W.push(last);
+    }
+    var cuotaOn = S.pay === 'cuotas';
+    $('weeks').innerHTML = W.map(function(w){
+      var payTag = !cuotaOn && w[5] ? '<span class="payb">'+w[5]+' · '+usd(w[5] === 'Pago 2' ? r.hitos[1] : r.hitos[2])+'</span>' : '';
+      return '<li class="wk2 glass'+(payTag ? ' pay' : '')+'"><div class="wk-n"><small>Semana</small><b>'+w[0]+'</b></div><div class="wk-w"><span class="ph">'+w[1]+'</span><h3>'+w[2]+'</h3><p>'+w[3]+'</p><p class="fri"><b>Al cierre:</b> '+w[4]+'</p></div><div class="wk-h">'+payTag+'</div></li>';
+    }).join('');
+    setK('weeks', r.weeks + ' semanas');
+
+    /* Pagos */
+    var H = cuotaOn
+      ? [1,2,3,4].map(function(i){ return ['Cuota '+i, i === 1 ? 'Al firmar' : 'Mes '+i, i === 1 ? 'Reserva la agenda' : 'Del 1 al 10 del mes', i === 1 ? 'Anticipo' : 'Cuota mensual', i === 1 ? 'Confirma el proyecto. La semana 1 arranca el lunes siguiente.' : 'Sigue el trabajo según el cronograma, sin importar en qué semana caiga.', r.cuota, '25 %']; })
+      : [
+        ['Pago 1','Al firmar','Reserva la agenda','Anticipo','Confirma el proyecto. La semana 1 arranca el lunes siguiente.', r.hitos[0], '40 %'],
+        ['Pago 2', S.opt === 'o1' ? 'Fin de semana 3' : 'Fin de semana 3', 'Contra entrega', S.opt === 'o1' ? 'Diseños aprobados' : 'Dos webs en prueba', S.opt === 'o1' ? 'Las cuatro webs diseñadas en Figma y aprobadas por ustedes.' : 'Brenda Gamarra y One Green Grape funcionando en el sitio de prueba.', r.hitos[1], '30 %'],
+        ['Pago 3','Semana '+r.weeks,'Contra entrega','Publicación','Las cuatro webs online, documentación entregada y equipo capacitado.', r.hitos[2], '30 %']
+      ];
+    $('hitos').innerHTML = H.map(function(h, i){
+      return '<li class="hito glass'+(i === 0 ? ' hl' : '')+'"><div class="h-when"><span class="h-n">'+h[0]+'</span><b>'+h[1]+'</b><small>'+h[2]+'</small></div><div class="h-what"><h3>'+h[3]+'</h3><p>'+h[4]+'</p></div><div class="h-pay"><b>'+usd(h[5])+'</b><small>'+h[6]+'</small></div></li>';
+    }).join('');
+    setK('pay-title', cuotaOn ? 'Cuatro cuotas, <em>en dólares</em>' : 'Tres pagos, <em>en dólares</em>', true);
+    setK('pay-total', n0(r.total));
+    setK('pay-note', cuotaOn ? '4 cuotas de ' + usd(r.cuota) + ' · incluye 4 % de recargo' : 'Por hitos · 40 / 30 / 30');
+    setK('first', usd(cuotaOn ? r.cuota : r.hitos[0]));
+    setK('sum-opt', S.opt === 'o1' ? 'Opción 1' : 'Opción 2');
+    setK('sum-lang', langName);
+    setK('sum-pay', payName);
+    S.r = r; S.optName = optName; S.langName = langName; S.payName = payName;
+  }
+  $$('.choose').forEach(function(b){ b.addEventListener('click', function(){ S.opt = b.dataset.pick; render(); }); });
+  $$('.plan').forEach(function(p){ p.addEventListener('click', function(e){ if(e.target.closest('a')) return; if(S.opt !== p.dataset.plan){ S.opt = p.dataset.plan; render(); } }); });
+  seg('pay-seg', function(v){ S.pay = v; render(); });
+  render();
+
+  /* ===== Firma ===== */
+  (function(){
+    var form = $('sign-form'); if(!form) return;
+    var pad = $('s-pad'), ctx = pad.getContext('2d'), hint = $('s-hint');
+    var drawing = false, drawn = false, strokes = [], curS = null;
+    var dateIn = $('s-date');
+    try{ var d = new Date(); dateIn.value = String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear(); }catch(e){}
+    function ink(){ return getComputedStyle(document.documentElement).getPropertyValue('--fg').trim() || '#000'; }
+    function size(){ var r = pad.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; pad.width = Math.max(1, Math.round(r.width*dpr)); pad.height = Math.max(1, Math.round(r.height*dpr)); ctx.setTransform(dpr,0,0,dpr,0,0); redraw(); }
+    function redraw(){ ctx.clearRect(0,0,pad.width,pad.height); ctx.strokeStyle = ink(); ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; strokes.forEach(function(s){ ctx.beginPath(); s.forEach(function(p,i){ i ? ctx.lineTo(p[0],p[1]) : ctx.moveTo(p[0],p[1]); }); ctx.stroke(); }); }
+    function pos(e){ var r = pad.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; }
+    pad.addEventListener('pointerdown',function(e){ if(form.dataset.locked) return; drawing = true; curS = [pos(e)]; strokes.push(curS); pad.setPointerCapture(e.pointerId); hint.hidden = true; });
+    pad.addEventListener('pointermove',function(e){ if(!drawing) return; curS.push(pos(e)); drawn = true; redraw(); });
+    ['pointerup','pointercancel','pointerleave'].forEach(function(ev){ pad.addEventListener(ev,function(){ drawing = false; }); });
+    $('s-clear').addEventListener('click',function(){ if(form.dataset.locked) return; strokes = []; drawn = false; hint.hidden = false; redraw(); });
+    window.addEventListener('resize', size);
+    if(window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw);
+    size();
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      if($('s-hp').value) return;
+      var name = $('s-name').value.trim(), ok = $('s-ok').checked, err = $('s-err');
+      var miss = [];
+      if(!name) miss.push('el nombre y apellido');
+      if(!drawn) miss.push('la firma');
+      if(!ok) miss.push('marcar la aceptación');
+      if(miss.length){ err.textContent = 'Falta completar ' + miss.join(', ') + '.'; err.hidden = false; return; }
+      err.hidden = true;
+      var role = $('s-role').value.trim(), doc = $('s-doc').value.trim(), fecha = dateIn.value || '';
+      var now = new Date(), hora = String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+      $('s-summary').textContent = name + (role ? ' ('+role+')' : '') + (doc ? ' · NIF/CIF ' + doc : '') + ' aceptó la ' + S.optName + ', ' + S.langName + ', ' + S.payName + ', por ' + usd(S.r.total) + ', el ' + fecha + ' a las ' + hora + '.';
+      form.dataset.locked = '1';
+      form.querySelectorAll('input').forEach(function(i){ i.disabled = true; });
+      $$('.choose, #pay-seg button').forEach(function(b){ b.disabled = true; });
+      $('s-submit').hidden = true;
+      var stt = $('sign-state'); stt.textContent = 'Firmado'; stt.className = 'chip c-ok';
+      var done = $('s-done'); done.hidden = false;
+      if(anim) G.fromTo(done,{y:12,opacity:0,scale:.98},{y:0,opacity:1,scale:1,duration:.6,ease:'back.out(1.6)'});
+      var txt = 'Hola Lucas, acepto la propuesta de las cuatro webs (Brenda Gamarra, One Green Grape, OneKlick y OneKlick Industrial).\n'
+        + S.optName + ', ' + S.langName + '.\n'
+        + 'Pago: ' + S.payName + '. Total: ' + usd(S.r.total) + '.\n'
+        + 'Nombre: ' + name + (role ? ' · ' + role : '') + '\n'
+        + (doc ? 'NIF/CIF: ' + doc + '\n' : '')
+        + 'Firmado el ' + fecha + ' a las ' + hora + '.\n'
+        + 'Quedo atenta a los datos para el primer pago de ' + usd(S.pay === 'cuotas' ? S.r.cuota : S.r.hitos[0]) + '.';
+      $('s-wa').href = 'https://wa.me/5491152400334?text=' + encodeURIComponent(txt);
+    });
+  })();
+
+  if(!anim) return;
+  if(window.ScrollTrigger) G.registerPlugin(ScrollTrigger);
+  G.to('.b1',{x:'8vw',y:'6vh',duration:18,ease:'sine.inOut',yoyo:true,repeat:-1});
+  G.to('.b2',{x:'-10vw',y:'-8vh',duration:22,ease:'sine.inOut',yoyo:true,repeat:-1});
+  G.to('.b3',{x:'6vw',y:'-6vh',duration:20,ease:'sine.inOut',yoyo:true,repeat:-1});
+  G.to('.b4',{x:'-5vw',y:'5vh',scale:1.2,duration:14,ease:'sine.inOut',yoyo:true,repeat:-1});
+  var tl = G.timeline({defaults:{ease:'power4.out'}});
+  tl.from('.nav',{y:-30,opacity:0,duration:.9})
+    .from('.hero h1 .line > span',{yPercent:110,duration:1.1,stagger:.1},'-=.6')
+    .from('.h-in',{y:20,opacity:0,duration:.8,stagger:.08},'-=.85')
+    .from('.mini',{y:60,opacity:0,rotate:0,duration:1.1,stagger:.1,clearProps:'transform,opacity'},'-=1');
+  if(!window.ScrollTrigger) return;
+  var fold = window.innerHeight*0.92;
+  $$('.rv').forEach(function(el){ if(el.getBoundingClientRect().top > fold) G.set(el,{y:34,opacity:0}); });
+  ScrollTrigger.batch('.rv',{ start:'top 92%', once:true, onEnter:function(b){ G.to(b,{y:0,opacity:1,duration:.9,stagger:.07,ease:'power3.out',overwrite:true,clearProps:'transform'}); } });
+})();
+</script>
+</body>
+</html>
