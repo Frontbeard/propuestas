@@ -59,6 +59,9 @@ head = f"""<!doctype html>
 <link rel="stylesheet" href="{fonts}">
 <link rel="stylesheet" href="{kanji}">
 <style>body{{margin:0}}img{{max-width:100%}}[hidden]{{display:none!important}}</style>
+<!-- Vercel Web Analytics: visitas sin cookies -->
+<script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments);}};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <style>

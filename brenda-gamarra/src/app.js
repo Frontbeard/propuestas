@@ -3,6 +3,9 @@
   var G = window.gsap;
   var anim = !!G && !reduce;
   function $(id){ return document.getElementById(id); }
+  /* Eventos para Vercel Analytics (si no está, no hace nada) */
+  var seen = {};
+  function track(name, data, once){ if(once){ if(seen[name+JSON.stringify(data||{})]) return; seen[name+JSON.stringify(data||{})] = 1; } try{ if(window.va) window.va('event', {name:name, data:data}); }catch(e){} }
   function $$(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function usd(n){ return 'US$ ' + Math.round(n).toLocaleString('es-AR'); }
   function n0(n){ return Math.round(n).toLocaleString('es-AR'); }
@@ -50,7 +53,7 @@
   var stage = $('stage');
   function closeTc(){ stage.classList.remove('tc-on'); $('tc').setAttribute('aria-hidden','true'); }
   seg('pv-seg', function(v){
-    closeTc();
+    closeTc(); track('Vista previa', {web:v}, true);
     $$('.site', stage).forEach(function(s){ s.hidden = s.dataset.site !== v; });
     $('pv-url').textContent = URLS[v];
     var cur = stage.querySelector('.site[data-site="'+v+'"]'); cur.scrollTop = 0;
@@ -60,6 +63,14 @@
 
   /* Abanico del hero: abre esa web en la vista previa */
   $$('.mini').forEach(function(a){ a.addEventListener('click', function(){ pickSeg('pv-seg', a.dataset.go); }); });
+
+  /* Clics que interesa medir */
+  $$('a[href*="calendly.com"]').forEach(function(a){ a.addEventListener('click', function(){ track('Abrió Calendly'); }); });
+  var wa = $('s-wa'); if(wa) wa.addEventListener('click', function(){ track('Envió WhatsApp'); });
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ track('Llegó a', {seccion:e.target.id}, true); io.unobserve(e.target); } }); }, {threshold:.35});
+    ['preview','presupuesto','condiciones','aceptacion'].forEach(function(id){ var el = $(id); if(el) io.observe(el); });
+  }
 
   /* Inglés / español en cada maqueta */
   $$('.site').forEach(function(site){
@@ -301,7 +312,7 @@
     setK('sum-pay', payName);
     S.r = r; S.optName = optName; S.langName = langName; S.payName = payName;
   }
-  $$('.choose').forEach(function(b){ b.addEventListener('click', function(){ S.opt = b.dataset.pick; render(); }); });
+  $$('.choose').forEach(function(b){ b.addEventListener('click', function(){ S.opt = b.dataset.pick; render(); track('Eligió opción', {opcion:S.opt}); }); });
   $$('.plan').forEach(function(p){ p.addEventListener('click', function(e){ if(e.target.closest('a')) return; if(S.opt !== p.dataset.plan){ S.opt = p.dataset.plan; render(); } }); });
   seg('pay-seg', function(v){ S.pay = v; render(); });
   render();
@@ -352,6 +363,7 @@
         + 'Firmado el ' + fecha + ' a las ' + hora + '.\n'
         + 'Quedo atenta a los datos para el primer pago de ' + usd(S.pay === 'cuotas' ? S.r.cuota : S.r.hitos[0]) + '.';
       $('s-wa').href = 'https://wa.me/5491152400334?text=' + encodeURIComponent(txt);
+      track('Firmó', {opcion:S.opt, pago:S.pay, total:S.r.total});
     });
   })();
 
