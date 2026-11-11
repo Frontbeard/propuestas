@@ -245,7 +245,7 @@
     /* Tabla por proyecto */
     var rows = P.map(function(p){
       var d = S.opt === 'o1' ? p.d : 0;
-      return '<tr><td class="l"><b>'+p.name+'</b><small>'+p.sub+'</small></td><td class="'+(d ? '' : 'dash')+'">'+(d ? usd(d) : '—')+'</td><td>'+usd(p.dev)+'</td><td>'+usd(d+p.dev)+'</td></tr>';
+      return '<tr><td class="l"><b>'+p.name+'</b><small>'+p.sub+'</small><small class="m-only">'+(d ? 'Diseño '+n0(d)+' · ' : '')+'Desarrollo '+n0(p.dev)+'</small></td><td class="'+(d ? '' : 'dash')+'">'+(d ? usd(d) : '—')+'</td><td>'+usd(p.dev)+'</td><td>'+usd(d+p.dev)+'</td></tr>';
     }).join('');
     rows += '<tr class="disc"><td class="l"><b>Versión en inglés</b><small>Polylang · las cuatro webs</small></td><td></td><td></td><td>Sin costo</td></tr>';
     rows += '<tr class="sub"><td class="l">Subtotal</td><td>'+(r.d ? usd(r.d) : '—')+'</td><td>'+usd(r.dev+r.bil)+'</td><td>'+usd(r.d+r.dev+r.bil)+'</td></tr>';

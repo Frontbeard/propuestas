@@ -115,7 +115,7 @@
 .bg-portrait{grid-area:pic;position:relative;min-height:400px;height:100%;border-radius:220px 220px 20px 20px;overflow:hidden;background:radial-gradient(90% 60% at 50% 30%,#d9c5df,transparent 70%),linear-gradient(170deg,#b796ba 0%,#7a4a6e 55%,#2e1729 100%);display:grid;place-items:center}
 .bg-portrait span{font:400 140px/1 "Instrument Serif",Georgia,serif;color:rgba(255,255,255,.2)}
 .bg-portrait small{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:11px;color:rgba(255,255,255,.75);letter-spacing:.04em}
-.bg-seal{position:absolute;z-index:3;width:116px;height:116px;top:24px;right:calc(38% - 40px);animation:seal 22s linear infinite}
+.bg-seal{position:absolute;grid-area:pic;z-index:3;width:116px;height:116px;top:26px;left:-58px;animation:seal 22s linear infinite}
 .bg-seal text{font:600 9.4px "Inter",var(--f-sans);letter-spacing:.2em;fill:var(--sx-fg)}
 .bg-seal circle{fill:var(--sx-ac)}
 @keyframes seal{to{transform:rotate(360deg)}}
@@ -147,9 +147,11 @@
 .bg-news .sx-form input{background:#ffffff;border-color:transparent}
 @container (max-width:620px){
   .bg-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"over" "h" "pic" "lead" "btns";padding:24px 18px 34px}
-  .bg-h{margin-right:0;font-size:68px}
+  .bg-h{margin-right:0;font-size:min(68px,18.5cqi)}
+  .bg-h em{padding-left:.3em}
+  .bg-portrait{margin-top:14px}
   .bg-portrait{min-height:240px;border-radius:160px 160px 18px 18px}
-  .bg-seal{width:92px;height:92px;top:auto;bottom:calc(100% - 300px);right:14px}
+  .bg-seal{width:84px;height:84px;top:6px;left:auto;right:-8px}
   .bg-ment{padding:32px 18px}
   .bg-cards{grid-template-columns:minmax(0,1fr)}
   .bg-news{margin:0 18px 30px;padding:24px;grid-template-columns:minmax(0,1fr)}
@@ -486,3 +488,31 @@
 .el-sub{font-size:13.5px;line-height:1.5;opacity:.7;max-width:46ch}
 @media (max-width:920px){.anim-demo{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.el-stage{padding:44px 22px 30px;min-height:300px}}
+
+/* ===== Ajustes de celular ===== */
+.el-panel,.el-canvas{min-width:0}
+.el-canvas{grid-template-columns:minmax(0,1fr)}
+.facts dl div{flex-wrap:nowrap;align-items:baseline}
+.facts dt{flex:1;min-width:0}
+.facts dd{flex:none}
+.btable .m-only{display:none}
+@container (max-width:400px){
+  .ogg-cta{display:none}
+}
+@media (max-width:640px){
+  .dev-seg{display:none}
+  .stage.mob .site{max-width:none;box-shadow:none}
+}
+@media (max-width:560px){
+  .facts dl div{flex-wrap:nowrap}
+  .el-stage{min-height:0;padding:46px 20px 26px}
+  .el-tag{left:-8px}
+  .mbox-h{flex-direction:column;align-items:flex-start;gap:2px}
+  .btable{table-layout:auto}
+  .btable col.c-u{width:auto}
+  .btable th:nth-child(2),.btable th:nth-child(3),.btable td:nth-child(2),.btable td:nth-child(3){display:none}
+  .btable .m-only{display:block}
+  .btable td.l small.m-only{color:var(--muted)}
+  .btable td:last-child,.btable th:last-child{padding-right:18px}
+  .btable td.l{padding-left:18px}
+}
