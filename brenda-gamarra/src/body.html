@@ -101,7 +101,7 @@
         <div class="seg sm glass soft dev-seg" id="dev-seg" role="tablist" aria-label="Dispositivo"><span class="thumb"></span><button type="button" role="tab" aria-selected="true" data-v="desk">Escritorio</button><button type="button" role="tab" aria-selected="false" data-v="mob">Celular</button></div>
       </div>
 
-      <div class="win glass rv" id="pv-win">
+      <div class="win glass" id="pv-win">
         <div class="win-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url" id="pv-url">brendagamarra.com</span></div>
         <div class="stage" id="stage">
 
@@ -340,6 +340,28 @@
         <div class="glass rv"><small>WCK</small><b>Contenido con campos</b><p>Mentorías, servicios, casos de éxito y testimonios se cargan en formularios ordenados, sin tocar el diseño.</p></div>
         <div class="glass rv"><small>Personalizar</small><b>Lo que se repite en toda la web</b><p>Logo, redes, datos de contacto y textos del pie, desde Apariencia, en el panel de WordPress.</p></div>
       </div>
+    
+      <div class="sub-head rv"><h3>Animaciones que se eligen en Elementor</h3><p>Las animaciones se hacen con GSAP, la misma librería que usan los sitios premiados, alojada dentro del tema. Cada bloque trae su opción de animación en Elementor, así que pueden cambiarla o apagarla sin tocar código. Prueben acá: elijan una animación y miren el titular.</p></div>
+      <div class="anim-demo">
+        <div class="el-panel glass rv">
+          <div class="el-top"><span class="el-logo" aria-hidden="true">E</span><span>Editar <b>Titular editorial</b></span></div>
+          <div class="el-tabs" aria-hidden="true"><span class="on">Contenido</span><span>Estilo</span><span>Avanzado</span></div>
+          <div class="el-body">
+            <label class="el-f" for="el-text">Texto<input id="el-text" type="text" value="Estrategia con criterio."></label>
+            <div class="el-f"><span id="el-anim-l">Animación de entrada</span><div class="el-opts" id="el-opts" role="group" aria-labelledby="el-anim-l"><button type="button" aria-pressed="true" data-a="words">Revelar palabras</button><button type="button" aria-pressed="false" data-a="chars">Letra por letra</button><button type="button" aria-pressed="false" data-a="rise">Desde abajo</button><button type="button" aria-pressed="false" data-a="none">Sin animación</button></div></div>
+            <label class="el-f" for="el-dur"><span class="el-rl">Duración<b id="el-dur-v">0,9 s</b></span><input id="el-dur" type="range" min="4" max="20" value="9"></label>
+            <label class="el-f" for="el-del"><span class="el-rl">Retraso<b id="el-del-v">0 s</b></span><input id="el-del" type="range" min="0" max="10" value="0"></label>
+            <button type="button" class="btn el-play" id="el-play">Reproducir</button>
+          </div>
+        </div>
+        <div class="el-canvas glass rv">
+          <div class="win-bar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="url">brendagamarra.com · vista previa de Elementor</span></div>
+          <div class="el-stage s-bg">
+            <div class="el-sel"><span class="el-tag">Titular editorial</span><h4 class="el-h" id="el-h">Estrategia con criterio.</h4></div>
+            <p class="el-sub">Con movimiento reducido activado en el celular o la computadora, la web muestra todo quieto. La animación nunca tapa contenido.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="tecnologia">
@@ -360,7 +382,8 @@
           <dl>
             <div><dt>WordPress, tema propio y WCK</dt><dd class="free">Gratis</dd></div>
             <div><dt>Elementor</dt><dd class="free">Gratis</dd></div>
-            <div><dt>Fluent Forms + Cloudflare Turnstile</dt><dd class="free">Gratis</dd></div>
+            <div><dt>Forminator + Cloudflare Turnstile · formularios por pasos</dt><dd class="free">Gratis</dd></div>
+            <div><dt>GSAP · animaciones, alojado en el tema</dt><dd class="free">Gratis</dd></div>
             <div><dt>Polylang · versión en inglés</dt><dd class="free">Gratis</dd></div>
             <div><dt>Rank Math · SEO</dt><dd class="free">Gratis</dd></div>
             <div><dt>Complianz · aviso de cookies RGPD</dt><dd class="free">Gratis</dd></div>
@@ -456,7 +479,7 @@
         <h2><span data-k="weeks">6 semanas</span>, <em>de a dos webs</em></h2>
         <p class="lead" data-k="cron-lead">Las cuatro webs online antes de fin de año, como pidieron.</p>
       </div>
-      <ol class="weeks" id="weeks"></ol>
+      <div class="weeks-wrap"><div class="wk-track" aria-hidden="true"><i class="wk-fill"></i></div><ol class="weeks" id="weeks"></ol></div>
     </section>
 
     <section id="pagos">
@@ -520,7 +543,7 @@
       </div>
       <div class="clar">
         <div class="glass rv"><small>Contenidos</small><b>Textos, fotos y traducciones, de su parte</b><p>Como confirmaron, los aportan ustedes en español e inglés. Si hacen falta fotos de producto o de marca, Hako Studio también hace producción de imagen; se cotiza aparte.</p></div>
-        <div class="glass rv"><small>Productos digitales</small><b>La web de Brenda puede crecer a tienda</b><p>Talleres, mentorías grupales o ebooks se suman dentro del mismo WordPress con WooCommerce, que es gratuito, sin cambiar de tema ni rehacer la web. Se cotiza cuando lo necesiten.</p></div>
+        <div class="glass rv"><small>Productos digitales</small><b>La web de Brenda puede crecer a tienda</b><p>Talleres, mentorías grupales o ebooks se suman dentro del mismo WordPress con WooCommerce, que es gratuito, sin cambiar de tema ni rehacer la web. Si la tienda tiene que estar en los dos idiomas, Polylang necesita su complemento para WooCommerce, que es pago (desde 139 € por año). Se cotiza cuando lo necesiten.</p></div>
         <div class="glass rv"><small>Textos legales</small><b>Los redacta su asesor</b><p>Aviso legal, privacidad y cookies según el RGPD. Nosotros armamos las páginas, el aviso de cookies y las casillas de consentimiento.</p></div>
         <div class="glass rv"><small>Identidad</small><b>Sobre sus manuales</b><p>Los manuales de las tres marcas ya están terminados. Logos y piezas de marca nuevas no están incluidos.</p></div>
         <div class="glass rv"><small>Funciones futuras</small><b>Se suman sin rehacer</b><p>Automatizaciones, casos de éxito, páginas de campaña o integraciones nuevas se cotizan cuando las necesiten.</p></div>
