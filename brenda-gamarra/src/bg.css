@@ -442,3 +442,5 @@
 .extras .gift{border-color:var(--accent);box-shadow:inset 0 1px 0 var(--hi),0 0 0 4px var(--accent-soft),var(--shadow)}
 .extras .gift b{color:var(--accent-text)}
 .extras .pm-tag{justify-self:start;margin-top:2px}
+.wk-n .dt{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:4px}
+@media (max-width:560px){.wk-n .dt{margin:0 0 0 auto}}

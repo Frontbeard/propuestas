@@ -212,7 +212,7 @@
     var cuota = Math.round(base*FEE/4/5)*5;
     var total = pay === 'cuotas' ? cuota*4 : base;
     var a = Math.round(base*.4), b = Math.round(base*.3), c = base - a - b;
-    return {d:d, dev:dev, bil:bil, base:base, cuota:cuota, total:total, fee:total-base, hitos:[a,b,c], weeks:(opt === 'o1' ? 7 : 5) + (lang === 'bi' ? 1 : 0)};
+    return {d:d, dev:dev, bil:bil, base:base, cuota:cuota, total:total, fee:total-base, hitos:[a,b,c], weeks:(opt === 'o1' ? 6 : 5)};
   }
   function render(){
     var r = calc(S.opt, S.lang, S.pay);
@@ -248,25 +248,26 @@
 
     /* Cronograma */
     var W = S.opt === 'o1' ? [
-      ['1','Kick-off','Objetivos y dirección visual','Revisión de los manuales de Fernando, estructura de contenidos de las cuatro webs y una dirección visual por marca.','ustedes eligen la dirección de cada marca.',''],
-      ['2–3','Diseño en Figma','Las cuatro webs, en escritorio y celular','Brenda Gamarra y One Green Grape en la semana 2; OneKlick y la landing en la semana 3, con Fernando en las revisiones.','diseños aprobados, listos para programar.','Pago 2'],
-      ['4–6','Desarrollo','Temas en PHP, WCK y Elementor','Un tema por marca en su Hostinger, campos con WCK, widgets propios para Elementor, formularios, TidyCal, Stripe y newsletter.','cada semana, una web nueva en el sitio de prueba.',''],
-      ['7','Entrega','Pruebas, publicación y capacitación','Pruebas en celular, formularios, reservas y pagos; publicación con sus dominios, documentación y capacitación grabada.','las cuatro webs online y en sus manos.','Pago 3']
+      ['1','23–27/11','Kick-off','Dirección visual de las cuatro marcas','Revisión de los manuales y las webs de referencia con Fernando, estructura de contenidos y una dirección visual por marca.','ustedes eligen la dirección de cada marca.',''],
+      ['2','30/11–4/12','Diseño','Brenda Gamarra y One Green Grape en Figma','Todas las páginas en escritorio y celular, con Fernando en las revisiones.','diseños de las dos primeras webs aprobados.',''],
+      ['3','7–11/12','Diseño y desarrollo','OneKlick y la landing en Figma, y arranca el código','Mientras se diseñan las dos últimas, se programan los temas de Brenda Gamarra y One Green Grape con WCK y Elementor.','las cuatro webs diseñadas y aprobadas.','Pago 2'],
+      ['4','14–18/12','Primera publicación','Brenda Gamarra y One Green Grape, online','Versión en inglés, TidyCal, Stripe, formularios y newsletter; pruebas en celular y publicación con sus dominios.','dos webs online, en español e inglés.',''],
+      ['5','21–24/12','Desarrollo','OneKlick y OneKlick Industrial','Temas, selector de servicio, formulario B2B y versión en inglés, sobre la base ya probada.','las dos últimas webs en el sitio de prueba.',''],
+      ['6','28–30/12','Entrega','Publicación final y capacitación','Pruebas, publicación de OneKlick y la landing, documentación y capacitación grabada.','las cuatro webs online antes de fin de año.','Pago 3']
     ] : [
-      ['1','Kick-off','Revisión de sus Figma','Revisamos los diseños y marcamos lo que conviene ajustar para WordPress y Elementor antes de programar.','lista de ajustes acordada.',''],
-      ['2–3','Desarrollo','Brenda Gamarra y One Green Grape','Temas en PHP, WCK, widgets de Elementor, TidyCal, Stripe, formularios y newsletter.','las dos primeras webs en el sitio de prueba.','Pago 2'],
-      ['4','Desarrollo','OneKlick y la landing Industrial','Mismo proceso, sobre la base técnica ya armada para las dos primeras.','las cuatro webs en prueba.',''],
-      ['5','Entrega','Pruebas, publicación y capacitación','Pruebas en celular, formularios, reservas y pagos; publicación con sus dominios, documentación y capacitación grabada.','las cuatro webs online y en sus manos.','Pago 3']
+      ['1','23–27/11','Kick-off','Revisión de sus Figma y base técnica','Revisamos los diseños, marcamos ajustes para WordPress y armamos la base común de los cuatro temas.','lista de ajustes acordada.',''],
+      ['2','30/11–4/12','Desarrollo','Brenda Gamarra y One Green Grape','Temas en PHP, WCK, Elementor, TidyCal, Stripe, formularios y newsletter.','las dos primeras webs en el sitio de prueba.','Pago 2'],
+      ['3','7–11/12','Primera publicación','Inglés, pruebas y publicación','Versión en inglés y pruebas en celular de las dos primeras; publicación con sus dominios.','dos webs online, en español e inglés.',''],
+      ['4','14–18/12','Desarrollo','OneKlick y OneKlick Industrial','Mismo proceso, con la versión en inglés incluida.','las dos últimas webs en el sitio de prueba.',''],
+      ['5','21–23/12','Entrega','Publicación final y capacitación','Pruebas, publicación, documentación y capacitación grabada.','las cuatro webs online antes de Navidad.','Pago 3']
     ];
-    if(S.lang === 'bi'){
-      var last = W.pop(), n = parseInt(last[0], 10);
-      W.push([String(n),'Inglés','Versión en inglés','Armado y revisión de las páginas en inglés con sus textos, con Polylang y el selector de idioma.','las cuatro webs en los dos idiomas.','']);
-      last = last.slice(); last[0] = String(n+1); W.push(last);
-    }
+    setK('cron-lead', S.opt === 'o1'
+      ? 'Las cuatro webs online antes de fin de año, como pidieron: Brenda Gamarra y One Green Grape el 18/12, OneKlick y la landing el 30/12. Para llegar, hay que firmar antes del viernes 20/11; la semana 1 arranca el lunes 23/11 y cada viernes hay demo.'
+      : 'Las cuatro webs online antes de fin de año, como pidieron: Brenda Gamarra y One Green Grape el 11/12, OneKlick y la landing el 23/12. Para llegar, hay que firmar antes del viernes 20/11; la semana 1 arranca el lunes 23/11 y cada viernes hay demo.');
     var cuotaOn = S.pay === 'cuotas';
     $('weeks').innerHTML = W.map(function(w){
-      var payTag = !cuotaOn && w[5] ? '<span class="payb">'+w[5]+' · '+usd(w[5] === 'Pago 2' ? r.hitos[1] : r.hitos[2])+'</span>' : '';
-      return '<li class="wk2 glass'+(payTag ? ' pay' : '')+'"><div class="wk-n"><small>Semana</small><b>'+w[0]+'</b></div><div class="wk-w"><span class="ph">'+w[1]+'</span><h3>'+w[2]+'</h3><p>'+w[3]+'</p><p class="fri"><b>Al cierre:</b> '+w[4]+'</p></div><div class="wk-h">'+payTag+'</div></li>';
+      var payTag = !cuotaOn && w[6] ? '<span class="payb">'+w[6]+' · '+usd(w[6] === 'Pago 2' ? r.hitos[1] : r.hitos[2])+'</span>' : '';
+      return '<li class="wk2 glass'+(payTag ? ' pay' : '')+'"><div class="wk-n"><small>Semana</small><b>'+w[0]+'</b><span class="dt">'+w[1]+'</span></div><div class="wk-w"><span class="ph">'+w[2]+'</span><h3>'+w[3]+'</h3><p>'+w[4]+'</p><p class="fri"><b>Al cierre:</b> '+w[5]+'</p></div><div class="wk-h">'+payTag+'</div></li>';
     }).join('');
     setK('weeks', r.weeks + ' semanas');
 
@@ -274,9 +275,9 @@
     var H = cuotaOn
       ? [1,2,3,4].map(function(i){ return ['Cuota '+i, i === 1 ? 'Al firmar' : 'Mes '+i, i === 1 ? 'Reserva la agenda' : 'Del 1 al 10 del mes', i === 1 ? 'Anticipo' : 'Cuota mensual', i === 1 ? 'Confirma el proyecto. La semana 1 arranca el lunes siguiente.' : 'Sigue el trabajo según el cronograma, sin importar en qué semana caiga.', r.cuota, '25 %']; })
       : [
-        ['Pago 1','Al firmar','Reserva la agenda','Anticipo','Confirma el proyecto. La semana 1 arranca el lunes siguiente.', r.hitos[0], '40 %'],
-        ['Pago 2', S.opt === 'o1' ? 'Fin de semana 3' : 'Fin de semana 3', 'Contra entrega', S.opt === 'o1' ? 'Diseños aprobados' : 'Dos webs en prueba', S.opt === 'o1' ? 'Las cuatro webs diseñadas en Figma y aprobadas por ustedes.' : 'Brenda Gamarra y One Green Grape funcionando en el sitio de prueba.', r.hitos[1], '30 %'],
-        ['Pago 3','Semana '+r.weeks,'Contra entrega','Publicación','Las cuatro webs online, documentación entregada y equipo capacitado.', r.hitos[2], '30 %']
+        ['Pago 1','Al firmar','Antes del 20/11','Anticipo','Confirma el proyecto. La semana 1 arranca el lunes 23/11.', r.hitos[0], '40 %'],
+        ['Pago 2', S.opt === 'o1' ? 'Viernes 11/12' : 'Viernes 4/12', 'Contra entrega', S.opt === 'o1' ? 'Diseños aprobados' : 'Dos webs en prueba', S.opt === 'o1' ? 'Las cuatro webs diseñadas en Figma y aprobadas por ustedes.' : 'Brenda Gamarra y One Green Grape funcionando en el sitio de prueba.', r.hitos[1], '30 %'],
+        ['Pago 3', S.opt === 'o1' ? 'Miércoles 30/12' : 'Miércoles 23/12','Contra entrega','Publicación','Las cuatro webs online, documentación entregada y equipo capacitado.', r.hitos[2], '30 %']
       ];
     $('hitos').innerHTML = H.map(function(h, i){
       return '<li class="hito glass'+(i === 0 ? ' hl' : '')+'"><div class="h-when"><span class="h-n">'+h[0]+'</span><b>'+h[1]+'</b><small>'+h[2]+'</small></div><div class="h-what"><h3>'+h[3]+'</h3><p>'+h[4]+'</p></div><div class="h-pay"><b>'+usd(h[5])+'</b><small>'+h[6]+'</small></div></li>';
