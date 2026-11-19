@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<title>H&amp;E FlipMarket · Presupuesto por fases · Hako Studio</title>
+<style>
+@page{size:A4;margin:0}
+:root{
+  --ink:#0D0D0D; --carbon:#1A1A1A; --paper:#F5F2EE; --paper2:#ECE7E0; --line:#DDD6CC;
+  --muted:#5E574E; --faint:#8C8478; --accent:#8A6222; --accent2:#B0532B; --accent-soft:#EFE3CC;
+  --sakura:#F2B8C6; --ok:#2F7A55; --ok-soft:#DDEDE3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:"Inter",-apple-system,Helvetica,Arial,sans-serif;color:var(--ink);font-size:9.6pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-feature-settings:"tnum" 1,"cv11" 1}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:var(--paper);padding:20mm 18mm 22mm;page-break-after:always;display:flex;flex-direction:column}
+.page:last-child{page-break-after:auto}
+.page > *{flex-shrink:0}
+.kanji{font-family:"Noto Sans CJK JP","Noto Sans CJK HK","Noto Sans CJK SC",sans-serif;font-weight:900}
+
+/* Encabezado y pie de página interiores */
+.top{display:flex;justify-content:space-between;align-items:center;padding-bottom:6mm;margin-bottom:8mm;border-bottom:1px solid var(--line)}
+.top .mark{display:flex;align-items:center;gap:3mm}
+.top .tile{width:9mm;height:9mm;border-radius:2.4mm;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:12pt}
+.top .mark span{font-size:8pt;font-weight:700;letter-spacing:.14em}
+.top .mark small{font-size:8pt;color:var(--faint);font-weight:500;letter-spacing:.02em}
+.top .doc{font-size:8pt;color:var(--faint)}
+.foot{position:absolute;left:18mm;right:18mm;bottom:10mm;display:flex;justify-content:space-between;font-size:7.5pt;color:var(--faint);border-top:1px solid var(--line);padding-top:3mm}
+.foot b{color:var(--ink);font-weight:600}
+
+/* Títulos */
+.eyebrow{font-size:8pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:2.5mm}
+h2{font-size:22pt;line-height:1.08;letter-spacing:-.035em;font-weight:800;margin-bottom:4mm}
+h2 em{font-style:normal;color:var(--accent)}
+h3{font-size:12pt;letter-spacing:-.02em;font-weight:700;margin-bottom:2mm}
+.lead{font-size:10.2pt;color:var(--muted);line-height:1.5;max-width:172mm;margin-bottom:6mm}
+p{color:var(--muted)}
+.sec{margin-bottom:7mm}
+
+/* Tarjetas */
+.card{background:#fff;border:1px solid var(--line);border-radius:4mm;padding:5mm}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.chip{display:inline-block;font-size:7.4pt;font-weight:700;padding:.8mm 2.4mm;border-radius:99px;background:var(--accent-soft);color:var(--accent);letter-spacing:.02em}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}
+.chip.dark{background:var(--ink);color:var(--paper)}
+.chip.opt{background:var(--paper2);color:var(--muted)}
+
+/* Portada */
+.cover{background:var(--ink);color:var(--paper);padding:22mm 20mm}
+.cover .glow{position:absolute;inset:0;background:radial-gradient(60% 45% at 85% 12%,rgba(201,154,75,.38),transparent 70%),radial-gradient(55% 40% at 8% 92%,rgba(176,83,43,.30),transparent 70%)}
+.cover > *{position:relative}
+.cover .c-top{display:flex;justify-content:space-between;align-items:center}
+.cover .c-tile{width:16mm;height:16mm;border-radius:4.5mm;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;font-size:22pt;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.cover .c-brand{text-align:right;font-size:8.5pt;letter-spacing:.16em;font-weight:700}
+.cover .c-brand small{display:block;font-size:8pt;letter-spacing:.04em;color:rgba(245,242,238,.55);font-weight:500;margin-top:1mm}
+.cover .c-mid{margin-top:auto}
+.cover .c-kicker{display:inline-flex;gap:2.5mm;align-items:center;font-size:8.5pt;font-weight:600;padding:1.6mm 3.6mm 1.6mm 1.6mm;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);margin-bottom:8mm}
+.cover .c-kicker b{background:#C99A4B;color:#1a1308;border-radius:99px;padding:.8mm 2.6mm;font-size:7.8pt}
+.cover h1{font-size:44pt;line-height:.98;letter-spacing:-.05em;font-weight:800;margin-bottom:7mm}
+.cover h1 em{font-style:normal;color:#E6C487}
+.cover .c-lead{font-size:11pt;color:rgba(245,242,238,.72);max-width:140mm;line-height:1.55}
+.cover .c-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:3mm;margin-top:12mm}
+.cover .c-facts div{border-radius:3.5mm;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);padding:4mm;display:grid;gap:1mm;align-content:start}
+.cover .c-facts small{font-size:7.4pt;color:rgba(245,242,238,.55);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.cover .c-facts b{font-size:14pt;letter-spacing:-.02em;white-space:nowrap}
+.cover .c-facts span{font-size:7.8pt;color:rgba(245,242,238,.6)}
+.cover .c-foot{display:flex;justify-content:space-between;margin-top:12mm;padding-top:5mm;border-top:1px solid rgba(255,255,255,.14);font-size:8pt;color:rgba(245,242,238,.6)}
+.cover .c-foot b{color:var(--paper);font-weight:600}
+
+/* Resumen de fases */
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-bottom:6mm}
+.ph{background:#fff;border:1px solid var(--line);border-radius:4.5mm;padding:5mm;display:grid;grid-template-rows:auto auto auto 1fr auto;gap:2mm;justify-items:start}
+.ph > p,.ph .meta{justify-self:stretch}
+.ph.opt{background:transparent;border-style:dashed}
+.ph .n{font-size:8pt;font-weight:700;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.ph h3{margin:0;font-size:12.5pt}
+.ph p{font-size:8.6pt;line-height:1.45}
+.ph .meta{display:grid;gap:.6mm;border-top:1px solid var(--line);padding-top:3mm;margin-top:1mm}
+.ph .meta span{font-size:8.4pt;color:var(--muted)}
+.ph .meta b{font-size:14pt;letter-spacing:-.03em;white-space:nowrap}
+.ph .meta b small{font-size:8pt;font-weight:600;color:var(--muted);letter-spacing:0}
+
+/* Precio destacado */
+.deal{background:var(--ink);color:var(--paper);border-radius:5mm;padding:6mm 7mm;display:grid;grid-template-columns:1.25fr 1fr;gap:6mm;align-items:center;position:relative;overflow:hidden}
+.deal::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 100% 0%,rgba(201,154,75,.35),transparent 70%)}
+.deal > *{position:relative}
+.deal small{font-size:7.6pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#E6C487}
+.deal h3{font-size:14pt;color:var(--paper);margin:1.5mm 0 1.5mm}
+.deal p{color:rgba(245,242,238,.7);font-size:8.8pt}
+.deal .num{text-align:right;display:grid;gap:1mm;justify-items:end}
+.deal .was{font-size:10pt;color:rgba(245,242,238,.5);text-decoration:line-through}
+.deal .now{font-size:30pt;font-weight:800;letter-spacing:-.045em;line-height:1}
+.deal .cop{font-size:8.6pt;color:rgba(245,242,238,.7)}
+.deal .save{font-size:7.8pt;font-weight:700;background:#C99A4B;color:#1a1308;border-radius:99px;padding:.8mm 2.8mm;margin-top:1mm}
+
+/* Lista de puntos clave */
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:4mm}
+.keys div{display:grid;gap:1.2mm;align-content:start;padding:4.5mm;border-radius:4mm;background:var(--paper2)}
+.keys b{font-size:9.6pt;letter-spacing:-.01em}
+.keys p{font-size:8.4pt;line-height:1.45}
+
+/* Tabla de horas */
+table{width:100%;border-collapse:collapse}
+.tbl{background:#fff;border:1px solid var(--line);border-radius:4mm;overflow:hidden}
+.tbl th{font-size:7.6pt;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:2.4mm 4mm;background:var(--paper2)}
+.tbl td{padding:1.85mm 4mm;border-top:1px solid var(--line);vertical-align:top;font-size:8.8pt}
+.tbl td b{display:block;font-weight:600;color:var(--ink);font-size:9pt}
+.tbl td small{display:block;color:var(--muted);font-size:7.7pt;line-height:1.35;margin-top:.3mm}
+.tbl .r{text-align:right;white-space:nowrap;width:22mm;font-weight:600}
+.tbl .w{width:22mm;white-space:nowrap;color:var(--muted)}
+.tbl tr.tot td{background:var(--paper2);font-weight:800;font-size:9.6pt}
+.tbl tr.hl td b::after{content:"Su calculadora";margin-left:2mm;font-size:6.8pt;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:.3mm 2mm;vertical-align:1px}
+
+.ph-head{display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;margin-bottom:5mm}
+.ph-head .ph-price{text-align:right;display:grid;gap:1mm;justify-items:end;flex:none}
+.ph-head .ph-price b{font-size:22pt;font-weight:800;letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.ph-head .ph-price span{font-size:8.4pt;color:var(--muted)}
+
+/* Calculadora */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-bottom:6mm}
+.calc .card{display:grid;gap:2mm;align-content:start;justify-items:start}
+.calc .card ul{justify-self:stretch}
+.calc ul{list-style:none;display:grid;gap:1.4mm}
+.calc li{font-size:8.6pt;color:var(--muted);padding-left:4mm;position:relative;line-height:1.45}
+.calc li::before{content:"";position:absolute;left:0;top:1.9mm;width:1.6mm;height:1.6mm;border-radius:50%;background:var(--accent)}
+.fix{display:grid;grid-template-columns:auto 1fr;gap:4mm;align-items:center;background:var(--ok-soft);border-radius:4mm;padding:4mm 5mm;margin-bottom:7mm}
+.fix .ic{width:8mm;height:8mm;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-weight:800;font-size:10pt}
+.fix p{color:#24543c;font-size:8.6pt}
+.fix b{color:#163a28}
+
+/* Cronograma */
+.gantt{background:#fff;border:1px solid var(--line);border-radius:4mm;padding:5mm}
+.g-scale,.g-row{display:grid;grid-template-columns:38mm repeat(25,1fr);align-items:center}
+.g-scale span{font-size:6.6pt;color:var(--faint);text-align:center}
+.g-scale span:first-child{text-align:left;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.g-row{margin-top:3mm;height:9mm}
+.g-row > b{font-size:8.4pt}
+.g-row > b small{display:block;font-weight:500;color:var(--muted);font-size:7.4pt}
+.bar{height:7mm;border-radius:2mm;display:flex;align-items:center;padding:0 2.5mm;font-size:7.4pt;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
+.bar.p1{background:var(--ink)}
+.bar.p2{background:var(--accent)}
+.bar.p3{background:repeating-linear-gradient(135deg,var(--paper2) 0 2mm,#fff 2mm 4mm);color:var(--muted);border:1px dashed var(--faint)}
+.g-note{font-size:7.8pt;color:var(--faint);margin-top:4mm}
+
+/* Opciones de pago */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-bottom:5mm}
+.plan{background:#fff;border:1px solid var(--line);border-radius:4.5mm;padding:5mm;display:grid;gap:2.5mm;align-content:start;grid-template-rows:auto auto auto auto 1fr}
+.plan.rec{border:1.5px solid var(--accent);box-shadow:0 0 0 1.2mm var(--accent-soft)}
+.plan .p-top{display:grid;gap:1.6mm;justify-items:start}
+.plan .p-top b{font-size:10pt}
+.plan .total{font-size:19pt;font-weight:800;letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.plan .total small{white-space:normal}
+.plan .total small{display:block;font-size:7.8pt;color:var(--muted);font-weight:500;letter-spacing:0;margin-top:1.5mm}
+.plan .q{border-radius:3mm;background:var(--paper2);padding:3mm;display:grid;gap:.6mm}
+.plan .q b{font-size:10.5pt;letter-spacing:-.02em;white-space:nowrap}
+.plan .q span{font-size:7.8pt;color:var(--muted)}
+.plan ol{list-style:none;display:grid;gap:1.2mm;align-content:start}
+.plan li{display:flex;justify-content:space-between;gap:2mm;font-size:8pt;color:var(--muted);border-bottom:1px dashed var(--line);padding-bottom:1.2mm}
+.plan li:last-child{border-bottom:0}
+.plan li b{color:var(--ink);font-weight:600;white-space:nowrap}
+
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.methods div{display:grid;gap:1mm;padding:4mm;border-radius:4mm;background:var(--paper2);align-content:start}
+.methods b{font-size:9.6pt}
+.methods p{font-size:8.2pt;line-height:1.45}
+
+/* Cuentas y costos */
+.own{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-bottom:6mm}
+.own div{background:#fff;border:1px solid var(--line);border-radius:4mm;padding:4mm;display:grid;gap:1mm;align-content:start}
+.own .lg{width:9mm;height:9mm;border-radius:2.6mm;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:8pt;margin-bottom:1mm}
+.own b{font-size:9.4pt}
+.own p{font-size:8pt;line-height:1.4}
+.own em{font-style:normal;font-size:8pt;font-weight:700;color:var(--ink);margin-top:1mm}
+
+.list2{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.list2 div{display:grid;gap:.8mm;padding:3.6mm 4mm;border-radius:3.5mm;background:#fff;border:1px solid var(--line);align-content:start}
+.list2 small{font-size:7.2pt;font-weight:700;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.list2 b{font-size:9.2pt}
+.list2 p{font-size:8pt;line-height:1.42}
+
+.cancel{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.cancel div{padding:3.4mm 4mm;border-radius:3.5mm;background:#fff;border:1px solid var(--line);display:grid;gap:.6mm;align-content:start}
+.cancel b{font-size:9pt}
+.cancel p{font-size:7.9pt;line-height:1.42}
+.cancel i{font-style:normal;font-size:6.8pt;color:var(--faint)}
+.law{font-size:7.4pt;color:var(--faint);margin-top:3mm;line-height:1.45}
+
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:auto}
+.sign > div{background:#fff;border:1px solid var(--line);border-radius:4mm;padding:5mm;display:grid;gap:3mm;align-content:start}
+.sign .who{display:flex;justify-content:space-between;align-items:center}
+.sign .who b{font-size:9.6pt}
+.sign .line{border-bottom:1px solid var(--ink);height:13mm;display:flex;align-items:flex-end;padding-bottom:1mm}
+.sign .line.sig{font-family:"Snell Roundhand","Apple Chancery","URW Chancery L","Z003",cursive;font-size:20pt;font-style:italic;color:var(--ink)}
+.sign dl{display:grid;gap:1.2mm}
+.sign dl div{display:flex;justify-content:space-between;font-size:8pt;border-bottom:1px dashed var(--line);padding-bottom:1.2mm}
+.sign dt{color:var(--faint)}
+.sign dd{font-weight:600}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:6mm;background:var(--paper2);border-radius:4mm;padding:4mm 5mm;margin-bottom:5mm}
+.cta b{font-size:9.6pt}
+.cta p{font-size:8.2pt}
+.cta a{font-size:8.4pt;font-weight:700;color:var(--paper);background:var(--ink);border-radius:99px;padding:2mm 4mm;text-decoration:none;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<!-- 1 · Portada -->
+<section class="page cover">
+  <div class="glow"></div>
+  <div class="c-top">
+    <span class="c-tile kanji">箱</span>
+    <span class="c-brand">HAKO STUDIO<small>Digital Studio · Buenos Aires</small></span>
+  </div>
+  <div class="c-mid">
+    <span class="c-kicker"><b>Presupuesto</b>H&amp;E FlipMarket · 19/11/2026</span>
+    <h1>Su plataforma<br><em>de inversión</em><br>inmobiliaria,<br>por fases.</h1>
+    <p class="c-lead">Propuesta ajustada al resumen de criterios y funcionalidades de H&amp;E FlipMarket: una base comercial para salir a vender, inteligencia financiera sobre su calculadora v4.2 y, cuando el negocio lo justifique, automatización con IA.</p>
+    <div class="c-facts">
+      <div><small>Fase 1</small><b>US$ 2.600</b><span>10 semanas</span></div>
+      <div><small>Fase 2</small><b>US$ 1.200</b><span>5 semanas</span></div>
+      <div><small>Fases 1 + 2</small><b>US$ 3.500</b><span>4 cuotas de US$ 875</span></div>
+      <div><small>Fase 3 · opcional</small><b>US$ 1.800–2.500</b><span>8 a 10 semanas · estimado</span></div>
+    </div>
+  </div>
+  <div class="c-foot"><span>Preparado para <b>Alejandro García Luque</b> · H&amp;E FlipMarket, Bogotá</span><span>Válido hasta el <b>05/12/2026</b></span></div>
+</section>
+
+<!-- 2 · Resumen -->
+<section class="page">
+  <div class="top"><div class="mark"><span class="tile kanji">箱</span><span>HAKO STUDIO</span><small>Presupuesto por fases</small></div><span class="doc">H&amp;E FlipMarket · Noviembre 2026</span></div>
+  <p class="eyebrow">Resumen</p>
+  <h2>Tres fases, <em>una plataforma</em></h2>
+  <p class="lead">Seguimos la secuencia que propuso H&amp;E: lanzar antes, validar la demanda con usuarios reales y no pagar de una vez por funcionalidades que todavía no se probaron. Cada fase tiene su alcance, su plazo y su precio; la Fase 3 es opcional y se confirma al terminar la Fase 2.</p>
+
+  <div class="phases">
+    <div class="ph"><span class="n">Fase 1</span><h3>Base comercial</h3><span class="chip dark">Precio fijo</span><p>Marketplace completo con publicación, curaduría, compra de contactos con ePayco, WhatsApp, directorio de proveedores, contenido educativo y su calculadora v4.2 integrada, en versión pública y completa paga con informe en PDF.</p><div class="meta"><span>10 semanas · 276 h</span><b>US$ 2.600</b></div></div>
+    <div class="ph"><span class="n">Fase 2</span><h3>Inteligencia financiera</h3><span class="chip dark">Precio fijo</span><p>Lo que la calculadora todavía no cubre: renta pasiva, canon estimado, tasa efectiva anual de renta, crédito con cuotas, estudios de valor por m² e historial de análisis.</p><div class="meta"><span>5 semanas · 100 h</span><b>US$ 1.200</b></div></div>
+    <div class="ph opt"><span class="n">Fase 3 · opcional</span><h3>Automatización e IA</h3><span class="chip opt">Estimado</span><p>Clasificación automática flipping o renta, validación de fotos con IA y estimaciones automáticas. Depende de los datos reales que junten las Fases 1 y 2.</p><div class="meta"><span>8–10 semanas</span><b>US$ 1.800–2.500</b></div></div>
+  </div>
+
+  <div class="deal">
+    <div><small>Precio especial · Fases 1 y 2 juntas</small><h3>Contratando las dos fases juntas, ahorran US$ 300</h3><p>Un solo acuerdo por 15 semanas de trabajo, con la base comercial y la inteligencia financiera listas para operar. Se paga en 4 cuotas mensuales.</p></div>
+    <div class="num"><span class="was">US$ 3.800</span><span class="now">US$ 3.500</span><span class="cop">≈ COP 11.640.000 · 4 cuotas de US$ 875</span><span class="save">Ahorro de US$ 300</span></div>
+  </div>
+
+  <div class="keys">
+    <div><b>Cuentas a nombre de la empresa</b><p>Base de datos, hosting, dominio y ePayco se crean a nombre de H&amp;E desde el primer día. El código es suyo.</p></div>
+    <div><b>Autoadministrable</b><p>Precios, textos, partners y los parámetros de la calculadora se cambian desde el panel, sin programador.</p></div>
+    <div><b>Demo todos los viernes</b><p>Un enlace de prueba para ver y probar lo hecho en la semana, con dos rondas de revisión por fase.</p></div>
+  </div>
+  <div class="foot"><span>Hako Studio · <b>Grandes ideas. Soluciones reales.</b></span><span>2</span></div>
+</section>
+
+<!-- 3 · Fase 1 -->
+<section class="page">
+  <div class="top"><div class="mark"><span class="tile kanji">箱</span><span>HAKO STUDIO</span><small>Presupuesto por fases</small></div><span class="doc">H&amp;E FlipMarket · Noviembre 2026</span></div>
+  <div class="ph-head">
+    <div><p class="eyebrow">Fase 1 · 10 semanas</p><h2>Base <em>comercial</em></h2><p class="lead" style="margin-bottom:0">Todo lo necesario para salir a vender: los siete módulos del primer documento, más las funcionalidades nuevas del resumen y su calculadora v4.2 dentro de la plataforma.</p></div>
+    <div class="ph-price"><b>US$ 2.600</b><span>≈ COP 8.650.000 · 276 h</span></div>
+  </div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Bloque</th><th class="w">Semanas</th><th class="r">Horas</th></tr></thead>
+      <tbody>
+        <tr><td><b>Diseño UI/UX</b><small>Todas las pantallas, mobile-first, aprobadas antes de programar</small></td><td class="w">1–2</td><td class="r">28</td></tr>
+        <tr><td><b>Base de datos, roles y accesos</b><small>Comprador, vendedor, partner y administrador, con permisos por rol</small></td><td class="w">2</td><td class="r">16</td></tr>
+        <tr><td><b>Catálogo, buscador y ficha</b><small>Selector Flipping / Renta, tarjetas, ficha del inmueble y filtros avanzados</small></td><td class="w">3</td><td class="r">22</td></tr>
+        <tr><td><b>Publicación con pago previo y curaduría</b><small>Paquetes de 1, 2 o 3 inmuebles, formulario post-pago, fotos con compresión y estado pendiente</small></td><td class="w">3–4</td><td class="r">24</td></tr>
+        <tr class="hl"><td><b>Calculadora pública y completa</b><small>Versión pública gratis con pocos datos y veredicto; versión completa paga con ARV, ROI, escalas, precio máximo y crédito</small></td><td class="w">4–5</td><td class="r">36</td></tr>
+        <tr><td><b>Informe PDF del análisis</b><small>Con los datos del inmueble, el resumen ejecutivo y la marca de FlipMarket</small></td><td class="w">5</td><td class="r">12</td></tr>
+        <tr><td><b>Integración ePayco</b><small>Contactos, paquetes, partners y calculadora; tarjeta, PSE, Nequi y Daviplata con confirmación automática</small></td><td class="w">6</td><td class="r">32</td></tr>
+        <tr><td><b>WhatsApp después de la compra</b><small>Botón que abre el chat directo con el vendedor, con un mensaje ya escrito</small></td><td class="w">6</td><td class="r">4</td></tr>
+        <tr><td><b>Directorio de proveedores y partners</b><small>Maestros, contratistas, ferreterías y proveedores, con banners rotativos y vigencias</small></td><td class="w">7</td><td class="r">12</td></tr>
+        <tr><td><b>Asesorías y kits</b><small>Sección de asesoría tributaria, legal, arquitectónica y comercial, con formulario de solicitud</small></td><td class="w">7</td><td class="r">6</td></tr>
+        <tr><td><b>Contenido educativo</b><small>Secciones editables para textos, videos, infografías y casos de ejemplo</small></td><td class="w">7</td><td class="r">12</td></tr>
+        <tr><td><b>Panel de administración</b><small>Curaduría, usuarios, vigencias, transacciones, parámetros de la calculadora, precios y textos</small></td><td class="w">8–9</td><td class="r">44</td></tr>
+        <tr><td><b>Pruebas, entrega y capacitación</b><small>Pruebas en celular y computador, Habeas Data, puesta online, traspaso de cuentas y manual</small></td><td class="w">10</td><td class="r">28</td></tr>
+        <tr class="tot"><td>Total Fase 1</td><td class="w">10</td><td class="r">276 h</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="foot"><span>Hako Studio · <b>Grandes ideas. Soluciones reales.</b></span><span>3</span></div>
+</section>
+
+<!-- 4 · Calculadora + Fase 2 -->
+<section class="page">
+  <div class="top"><div class="mark"><span class="tile kanji">箱</span><span>HAKO STUDIO</span><small>Presupuesto por fases</small></div><span class="doc">H&amp;E FlipMarket · Noviembre 2026</span></div>
+  <p class="eyebrow">Fase 1 · El motor de la plataforma</p>
+  <h2>Su calculadora v4.2, <em>dentro de la plataforma</em></h2>
+  <p class="lead">Las fórmulas son las de H&amp;E: no se reinventa la lógica financiera, se lleva a la plataforma con dos niveles de acceso y con los parámetros administrables desde el panel.</p>
+  <div class="calc">
+    <div class="card"><span class="chip ok">Gratis · pública</span><h3>Calculadora básica</h3><ul><li>Pocos datos: barrio, área, precio y tipo de adecuación.</li><li>Resultado simple: ROI estimado y si cumple o no el objetivo.</li><li>Atrae inversionistas y los lleva a la versión completa.</li></ul></div>
+    <div class="card"><span class="chip">Paga · tras el pago</span><h3>Calculadora completa ROI / ARV</h3><ul><li>Ciclo completo: compra, adecuación, tenencia, crédito y venta.</li><li>Comparación por escalas básica, intermedia e integral.</li><li>Precio máximo de compra según el ROI objetivo.</li><li>Informe en PDF descargable.</li></ul></div>
+  </div>
+  <div class="fix"><span class="ic">✓</span><p><b>Corrección incluida.</b> En la v4.2, el precio máximo siempre resulta «No viable» por un error de programación (no de la fórmula). Queda corregido al integrarla.</p></div>
+  <p class="eyebrow">Desde el panel</p>
+  <h3>Parámetros administrables por H&amp;E</h3>
+  <div class="list2">
+    <div><small>Adecuación</small><b>Tarifas por m²</b><p>Básica, intermedia e integral, más el porcentaje de imprevistos.</p></div>
+    <div><small>Operación</small><b>Gastos y plazos</b><p>Adquisición, tenencia mensual, comisión, retención y gastos de cierre.</p></div>
+    <div><small>Objetivo</small><b>ROI mínimo</b><p>El umbral con el que la calculadora decide si un inmueble cumple o no.</p></div>
+    <div><small>Acceso</small><b>Precio de la versión completa</b><p>Lo que paga el inversionista por cada análisis, editable en cualquier momento.</p></div>
+  </div>
+  <div class="foot"><span>Hako Studio · <b>Grandes ideas. Soluciones reales.</b></span><span>4</span></div>
+</section>
+
+<!-- 5 · Fase 2 -->
+<section class="page">
+  <div class="top"><div class="mark"><span class="tile kanji">箱</span><span>HAKO STUDIO</span><small>Presupuesto por fases</small></div><span class="doc">H&amp;E FlipMarket · Noviembre 2026</span></div>
+
+  <div class="ph-head">
+    <div><p class="eyebrow">Fase 2 · 5 semanas</p><h2>Inteligencia <em>financiera</em></h2><p class="lead" style="margin-bottom:0">Suma a la calculadora todo lo que hoy no cubre: inversión de largo plazo, crédito con cuotas y estudios de mercado. Al terminar, la plataforma analiza tanto flipping como renta.</p></div>
+    <div class="ph-price"><b>US$ 1.200</b><span>≈ COP 3.990.000 · 100 h</span></div>
+  </div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Bloque</th><th class="w">Semanas</th><th class="r">Horas</th></tr></thead>
+      <tbody>
+        <tr><td><b>Renta pasiva y canon estimado</b><small>Rentabilidad de largo plazo y canon mensual después de la remodelación</small></td><td class="w">11–12</td><td class="r">22</td></tr>
+        <tr><td><b>Tasa efectiva anual de renta</b><small>Sobre el capital invertido y el canon estimado</small></td><td class="w">12</td><td class="r">6</td></tr>
+        <tr><td><b>Crédito con cuotas</b><small>Apalancamiento con tasas bancarias y cuotas amortizadas, no solo intereses</small></td><td class="w">13</td><td class="r">18</td></tr>
+        <tr><td><b>Estudios de mercado y valor por m²</b><small>Carga desde el panel, consulta por zona y acceso para usuarios</small></td><td class="w">13–14</td><td class="r">26</td></tr>
+        <tr><td><b>Historial de análisis por usuario</b><small>Cada inversionista ve sus análisis y descargas anteriores</small></td><td class="w">14</td><td class="r">10</td></tr>
+        <tr><td><b>Informe PDF ampliado y pruebas</b><small>Renta y crédito en el informe; validación de fórmulas con H&amp;E</small></td><td class="w">15</td><td class="r">18</td></tr>
+        <tr class="tot"><td>Total Fase 2</td><td class="w">5</td><td class="r">100 h</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="keys">
+    <div><b>Flipping y renta</b><p>Cada inmueble se puede analizar para reventa o para inversión de largo plazo.</p></div>
+    <div><b>Apalancamiento real</b><p>Crédito con cuotas amortizadas y tasas bancarias actualizables desde el panel.</p></div>
+    <div><b>Datos de mercado</b><p>Valor por m² y zonas de demanda cargados por H&amp;E y consultables por los usuarios.</p></div>
+  </div>
+  <div class="foot"><span>Hako Studio · <b>Grandes ideas. Soluciones reales.</b></span><span>5</span></div>
+</section>
+
+<!-- 5 · Fase 3 + cronograma -->
+<section class="page">
+  <div class="top"><div class="mark"><span class="tile kanji">箱</span><span>HAKO STUDIO</span><small>Presupuesto por fases</small></div><span class="doc">H&amp;E FlipMarket · Noviembre 2026</span></div>
+  <div class="ph-head">
+    <div><p class="eyebrow">Fase 3 · Opcional · Estimado</p><h2>Automatización <em>e IA</em></h2><p class="lead" style="margin-bottom:0">Se decide al terminar la Fase 2, con datos reales de uso. Así H&amp;E invierte en IA solo si el negocio lo justifica.</p></div>
+    <div class="ph-price"><b>US$ 1.800–2.500</b><span>≈ COP 6,0–8,3 millones · 8 a 10 semanas</span></div>
+  </div>
+  <div class="list2" style="margin-bottom:6mm">
+    <div><small>Clasificación</small><b>Flipping o renta, automática</b><p>Con las reglas que define H&amp;E: precio frente a valor comercial, costo de adecuación, canon, demanda y riesgo de zona.</p></div>
+    <div><small>Fotos</small><b>Validación con IA</b><p>Detecta resolución, iluminación y duplicados. La aprobación final sigue siendo del administrador.</p></div>
+    <div><small>Estimaciones</small><b>Rentabilidad y canon automáticos</b><p>Con las fórmulas de las Fases 1 y 2 y los datos de mercado cargados en el panel.</p></div>
+    <div><small>Viabilidad</small><b>Precio publicado frente a valor comercial</b><p>Alerta si un inmueble no es viable para el ROI objetivo antes de publicarlo.</p></div>
+  </div>
+  <p style="font-size:8.2pt;margin-bottom:8mm">El precio exacto se confirma por escrito antes de arrancar. Los servicios de IA tienen un costo mensual según el uso, a nombre de la empresa. La integración automática con fuentes externas de datos de mercado se evalúa en ese momento.</p>
+
+  <p class="eyebrow">Cronograma</p>
+  <h2>Semana a <em>semana</em></h2>
+  <div class="gantt">
+    <div class="g-scale"><span>Semana</span><span>1</span><span></span><span></span><span></span><span>5</span><span></span><span></span><span></span><span></span><span>10</span><span></span><span></span><span></span><span></span><span>15</span><span></span><span></span><span></span><span></span><span>20</span><span></span><span></span><span></span><span></span><span>25</span></div>
+    <div class="g-row"><b>Fase 1<small>Base comercial</small></b><div class="bar p1" style="grid-column:2 / span 10">10 semanas</div></div>
+    <div class="g-row"><b>Fase 2<small>Inteligencia financiera</small></b><div class="bar p2" style="grid-column:12 / span 5">5 semanas</div></div>
+    <div class="g-row"><b>Fase 3<small>Opcional</small></b><div class="bar p3" style="grid-column:17 / span 10">8 a 10 semanas · opcional</div></div>
+  </div>
+  <p class="g-note">La semana 1 arranca el lunes siguiente al primer pago. Demo todos los viernes. Entre fases puede haber una pausa de hasta 60 días sin perder el precio acordado.</p>
+  <div class="foot"><span>Hako Studio · <b>Grandes ideas. Soluciones reales.</b></span><span>6</span></div>
+</section>
+
+<!-- 6 · Inversión y cuotas -->
+<section class="page">
+  <div class="top"><div class="mark"><span class="tile kanji">箱</span><span>HAKO STUDIO</span><small>Presupuesto por fases</small></div><span class="doc">H&amp;E FlipMarket · Noviembre 2026</span></div>
+  <p class="eyebrow">Inversión</p>
+  <h2>Cuotas <em>mensuales</em>, a su medida</h2>
+  <p class="lead">Sabemos que la plataforma no es la única inversión del proyecto. Por eso todas las opciones se pagan en cuotas mensuales, de acuerdo con la duración de cada fase.</p>
+  <div class="plans">
+    <div class="plan"><div class="p-top"><span class="chip opt">10 semanas</span><b>Solo Fase 1</b></div><div class="total">US$ 2.600<small>≈ COP 8.650.000</small></div><div class="q"><b>3 cuotas de US$ 867</b><span>≈ COP 2.884.000 por mes</span></div><ol><li>Al firmar<b>US$ 867</b></li><li>Mes 2<b>US$ 867</b></li><li>Mes 3<b>US$ 866</b></li></ol></div>
+    <div class="plan rec"><div class="p-top"><span class="chip">Recomendado · 15 semanas</span><b>Fases 1 + 2</b></div><div class="total">US$ 3.500<small>≈ COP 11.640.000 · ahorro US$ 300</small></div><div class="q"><b>4 cuotas de US$ 875</b><span>≈ COP 2.911.000 por mes</span></div><ol><li>Al firmar<b>US$ 875</b></li><li>Mes 2<b>US$ 875</b></li><li>Mes 3<b>US$ 875</b></li><li>Mes 4<b>US$ 875</b></li></ol></div>
+    <div class="plan"><div class="p-top"><span class="chip opt">Con Fase 3 · ≈ 6 meses</span><b>Proyecto completo</b></div><div class="total">US$ 5.300<small>a US$ 6.000 según la Fase 3 · ≈ COP 17,6–20,0 millones</small></div><div class="q"><b>7 cuotas mensuales</b><span>4 de las Fases 1 y 2 + 3 de la Fase 3</span></div><ol><li>Meses 1 a 4<b>US$ 875</b></li><li>Meses 5 a 7<b>US$ 600–834</b></li></ol></div>
+  </div>
+  <div class="tbl" style="margin-bottom:5mm">
+    <table>
+      <thead><tr><th>Concepto</th><th class="r" style="width:30mm">Por separado</th><th class="r" style="width:30mm">Juntas</th></tr></thead>
+      <tbody>
+        <tr><td><b>Fase 1 · Base comercial</b></td><td class="r">US$ 2.600</td><td class="r" rowspan="2" style="vertical-align:middle">US$ 3.500</td></tr>
+        <tr><td><b>Fase 2 · Inteligencia financiera</b><small>Si se contrata después, se paga en 2 cuotas de US$ 600</small></td><td class="r">US$ 1.200</td></tr>
+        <tr class="tot"><td>Total</td><td class="r">US$ 3.800</td><td class="r">US$ 3.500</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="eyebrow">Medios de pago</p>
+  <div class="methods">
+    <div><b>PayPal</b><p>En dólares, desde su cuenta o tarjeta. La comisión de PayPal se suma a cada cuota.</p></div>
+    <div><b>Lemon · USDT</b><p>Transferencia en USDT a la billetera de Hako Studio. Sin comisión de nuestra parte.</p></div>
+    <div><b>Lemon · USD</b><p>Transferencia en dólares a la cuenta de Hako Studio.</p></div>
+  </div>
+  <p style="font-size:7.8pt;color:var(--faint);margin-top:4mm">Precios en dólares estadounidenses. La primera cuota se paga al firmar y las siguientes del 1 al 10 de cada mes. Equivalencias en pesos colombianos a la TRM del 19/11/2026 ($ 3.326,96), solo como referencia. Los datos de pago se envían por WhatsApp al firmar.</p>
+  <div class="foot"><span>Hako Studio · <b>Grandes ideas. Soluciones reales.</b></span><span>7</span></div>
+</section>
+
+<!-- 7 · Cuentas, costos y aclaraciones -->
+<section class="page">
+  <div class="top"><div class="mark"><span class="tile kanji">箱</span><span>HAKO STUDIO</span><small>Presupuesto por fases</small></div><span class="doc">H&amp;E FlipMarket · Noviembre 2026</span></div>
+  <p class="eyebrow">Propiedad</p>
+  <h2>Todo queda <em>a nombre de la empresa</em></h2>
+  <p class="lead">Las cuentas se crean a nombre de H&amp;E FlipMarket desde el primer día y los servicios se pagan directo a cada proveedor. El código fuente es de la empresa: cualquier desarrollador lo puede continuar.</p>
+  <div class="own">
+    <div><span class="lg">DB</span><b>Supabase</b><p>Base de datos, usuarios, fotos y permisos.</p><em>Gratis al inicio · Pro US$ 25/mes</em></div>
+    <div><span class="lg">▲</span><b>Vercel</b><p>Hosting con HTTPS y publicación sin cortes.</p><em>Pro desde US$ 20/mes</em></div>
+    <div><span class="lg">.co</span><b>Dominio</b><p>Comprado y renovado a nombre de la empresa.</p><em>Pago anual</em></div>
+    <div><span class="lg">eP</span><b>ePayco</b><p>Cuenta abierta por la empresa con sus documentos.</p><em>Comisión por venta</em></div>
+  </div>
+  <p style="font-size:7.8pt;color:var(--faint);margin:-2mm 0 7mm">Valores de referencia de cada proveedor en noviembre de 2026; pueden cambiar. En la Fase 3 se suma el costo de los servicios de IA según el uso.</p>
+
+  <p class="eyebrow">Aclaraciones</p>
+  <h2>Lo que <em>conviene dejar claro</em></h2>
+  <div class="list2">
+    <div><small>Fórmulas</small><b>Las valida H&amp;E</b><p>Las de la v4.2 se integran tal cual. Las de renta y crédito de la Fase 2 las entrega y valida H&amp;E.</p></div>
+    <div><small>Contenido</small><b>Lo produce H&amp;E</b><p>Textos, videos, infografías y estudios de mercado. Nosotros armamos las secciones para publicarlos.</p></div>
+    <div><small>Facturación</small><b>Factura electrónica DIAN</b><p>No incluida. El panel registra cada venta con su IVA y se exporta a Excel para su contador.</p></div>
+    <div><small>Textos legales</small><b>Los redacta su asesor</b><p>Política de datos y términos de uso. Nosotros armamos las pantallas y las casillas de autorización.</p></div>
+    <div><small>WhatsApp</small><b>Chat directo</b><p>Un botón abre el chat con el vendedor. La API de WhatsApp Business no está incluida.</p></div>
+    <div><small>Después de la entrega</small><b>Mantenimiento aparte</b><p>No está incluido. Si lo necesitan, se cotiza por separado al terminar.</p></div>
+  </div>
+  <div class="foot"><span>Hako Studio · <b>Grandes ideas. Soluciones reales.</b></span><span>8</span></div>
+</section>
+
+<!-- 8 · Condiciones y aceptación -->
+<section class="page">
+  <div class="top"><div class="mark"><span class="tile kanji">箱</span><span>HAKO STUDIO</span><small>Presupuesto por fases</small></div><span class="doc">H&amp;E FlipMarket · Noviembre 2026</span></div>
+  <p class="eyebrow">Condiciones</p>
+  <h2>Reglas claras, <em>para los dos</em></h2>
+  <div class="cancel">
+    <div><b>Comunicación y avance</b><p>Un grupo de WhatsApp, respuesta dentro de las 24 h hábiles y demo todos los viernes.</p><i>Pautas de trabajo</i></div>
+    <div><b>Revisiones y aprobaciones</b><p>Dos rondas por fase incluidas. 3 días hábiles para aprobar; sin comentarios, se da por aprobado.</p><i>Pautas de trabajo</i></div>
+    <div><b>Cambios</b><p>Lo que no está en esta propuesta se cotiza aparte y se hace solo con el visto bueno de la empresa.</p><i>Pautas de trabajo</i></div>
+    <div><b>Primera cuota</b><p>Confirma el proyecto, se toma a cuenta del precio y no se devuelve si la empresa cancela.</p><i>Arts. 1059 y 1060 CCyC · seña</i></div>
+    <div><b>Si la empresa cancela</b><p>Paga lo hecho hasta ese día, a US$ 9,50 la hora, descontando lo ya pagado.</p><i>Art. 1261 CCyC · desistimiento</i></div>
+    <div><b>Si cancela Hako Studio</b><p>Devuelve lo cobrado y no entregado, y la empresa se queda con todo lo hecho: código, diseños y datos.</p><i>Art. 1080 CCyC · restitución</i></div>
+    <div><b>Cuotas atrasadas</b><p>Si una cuota no se paga del 1 al 10 del mes, el trabajo se pausa hasta regularizarla.</p><i>Arts. 886 y 1031 CCyC · mora</i></div>
+    <div><b>Propiedad y datos</b><p>Con el total pagado, el código es de la empresa. Los datos y las cuentas nunca quedan retenidos.</p><i>Leyes 11.723 y 25.326</i></div>
+  </div>
+  <p class="law">Contrato de obra regido por el Código Civil y Comercial de la Nación Argentina (arts. 1251 a 1261). Firma electrónica válida (Ley 25.506). Jurisdicción: tribunales ordinarios de la Ciudad Autónoma de Buenos Aires. Validez de la propuesta: hasta el 05/12/2026.</p>
+
+  <div class="cta" style="margin-top:6mm"><div><b>Propuesta interactiva y vista previa navegable</b><p>propuestas.hakostudio.com.ar/flipmarket · ¿Dudas? Agende 30 minutos por Google Meet.</p></div><a href="https://calendly.com/lufbenitez/30min">Agendar llamada</a></div>
+
+  <div class="sign">
+    <div><div class="who"><b>Por H&amp;E FlipMarket</b><span class="chip opt">Opción elegida: ________</span></div><div class="line"></div><dl><div><dt>Aclaración</dt><dd>&nbsp;</dd></div><div><dt>Cédula o NIT</dt><dd>&nbsp;</dd></div><div><dt>Fecha</dt><dd>&nbsp;</dd></div></dl></div>
+    <div><div class="who"><b>Por Hako Studio</b><span class="chip ok">Firmado</span></div><div class="line sig">Lucas Benítez</div><dl><div><dt>Aclaración</dt><dd>Lucas Benítez</dd></div><div><dt>Cargo</dt><dd>Fundador, Hako Studio</dd></div><div><dt>Fecha</dt><dd>19/11/2026</dd></div></dl></div>
+  </div>
+  <div class="foot"><span>Hako Studio · <b>Grandes ideas. Soluciones reales.</b></span><span>9</span></div>
+</section>
+</body>
+</html>
