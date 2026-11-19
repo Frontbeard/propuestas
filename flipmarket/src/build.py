@@ -9,8 +9,8 @@ og = sys.argv[1] if len(sys.argv) > 1 else "og-v1"
 css = "\n".join((src / f).read_text() for f in ("tokens.css", "common.css", "style.css", "flip.css"))
 
 URL = "https://propuestas.hakostudio.com.ar/flipmarket/"
-title = "H&amp;E FlipMarket · Propuesta MVP"
-desc = "Propuesta de Hako Studio para el MVP de H&amp;E FlipMarket: marketplace inmobiliario con curaduría, pagos con ePayco y panel autoadministrable."
+title = "H&amp;E FlipMarket · Propuesta por fases"
+desc = "Propuesta de Hako Studio para H&amp;E FlipMarket, por fases: base comercial con su calculadora, inteligencia financiera y automatización con IA opcional."
 icon = ("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E"
         "%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%230b0a08%22/%3E"
         "%3Cpath%20d%3D%22M7%2015L16%208l9%207v10H7z%22%20fill%3D%22none%22%20stroke%3D%22%23e6c487%22%20stroke-width%3D%222.4%22%20stroke-linejoin%3D%22round%22/%3E"

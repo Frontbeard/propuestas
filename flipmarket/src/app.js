@@ -250,6 +250,7 @@
   /* ===== Firma ===== */
   (function(){
     var form = $('sign-form'); if(!form) return;
+    document.querySelectorAll('#s-plan button').forEach(function(b){ b.addEventListener('click', function(){ if(form.dataset.locked) return; document.querySelectorAll('#s-plan button').forEach(function(o){ o.setAttribute('aria-checked', o === b ? 'true' : 'false'); }); }); });
     var pad = $('s-pad'), ctx = pad.getContext('2d'), hint = $('s-hint');
     var drawing = false, drawn = false, strokes = [], curS = null;
     var dateIn = $('s-date');
@@ -277,18 +278,20 @@
       err.hidden = true;
       var role = $('s-role').value.trim(), doc = $('s-doc').value.trim(), fecha = dateIn.value || '';
       var now = new Date(), hora = String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
-      $('s-summary').textContent = name + (role ? ' ('+role+')' : '') + (doc ? ' · Cédula/NIT ' + doc : '') + ' aceptó la propuesta de US$ 2.200 el ' + fecha + ' a las ' + hora + '.';
+      var pl = document.querySelector('#s-plan [aria-checked="true"]');
+      var plT = pl ? pl.dataset.t : 'Fases 1 + 2', plTot = pl ? pl.dataset.tot : 'US$ 3.500', plQ = pl ? pl.dataset.q : 'US$ 875';
+      $('s-summary').textContent = name + (role ? ' ('+role+')' : '') + (doc ? ' · Cédula/NIT ' + doc : '') + ' aceptó la opción ' + plT + ' (' + plTot + ') el ' + fecha + ' a las ' + hora + '.';
       form.dataset.locked = '1';
-      form.querySelectorAll('input').forEach(function(i){ i.disabled = true; });
+      form.querySelectorAll('input, #s-plan button').forEach(function(i){ i.disabled = true; });
       $('s-submit').hidden = true;
       var st = $('sign-state'); st.textContent = 'Firmado'; st.className = 'chip c-ok';
       var done = $('s-done'); done.hidden = false;
       if(anim) G.fromTo(done,{y:12,opacity:0,scale:.98},{y:0,opacity:1,scale:1,duration:.6,ease:'back.out(1.6)'});
-      var txt = 'Hola Lucas, acepto la propuesta del MVP de H&E FlipMarket (US$ 2.200).\n'
+      var txt = 'Hola Lucas, acepto la propuesta de H&E FlipMarket: ' + plT + ' (' + plTot + ').\n'
         + 'Nombre: ' + name + (role ? ' · ' + role : '') + '\n'
         + (doc ? 'Cédula/NIT: ' + doc + '\n' : '')
         + 'Firmado el ' + fecha + ' a las ' + hora + '.\n'
-        + 'Quedo atento a los datos para pagar el anticipo de US$ 880.';
+        + 'Quedo atento a los datos para pagar la primera cuota de ' + plQ + '.';
       $('s-wa').href = 'https://wa.me/5491152400334?text=' + encodeURIComponent(txt);
     });
   })();

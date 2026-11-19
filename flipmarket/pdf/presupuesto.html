@@ -5,6 +5,7 @@
 <title>H&amp;E FlipMarket · Presupuesto por fases · Hako Studio</title>
 <style>
 @page{size:A4;margin:0}
+@font-face{font-family:"Pinyon Script";src:url("pinyon.woff2") format("woff2");font-weight:400}
 :root{
   --ink:#0D0D0D; --carbon:#1A1A1A; --paper:#F5F2EE; --paper2:#ECE7E0; --line:#DDD6CC;
   --muted:#5E574E; --faint:#8C8478; --accent:#8A6222; --accent2:#B0532B; --accent-soft:#EFE3CC;
@@ -12,7 +13,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#fff}
-body{font-family:"Inter",-apple-system,Helvetica,Arial,sans-serif;color:var(--ink);font-size:9.6pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-feature-settings:"tnum" 1,"cv11" 1}
+body{font-family:"Inter",sans-serif;color:var(--ink);font-size:9.6pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-feature-settings:"tnum" 1,"cv11" 1}
 .page{width:210mm;height:297mm;position:relative;overflow:hidden;background:var(--paper);padding:20mm 18mm 22mm;page-break-after:always;display:flex;flex-direction:column}
 .page:last-child{page-break-after:auto}
 .page > *{flex-shrink:0}
@@ -191,7 +192,7 @@ table{width:100%;border-collapse:collapse}
 .sign .who{display:flex;justify-content:space-between;align-items:center}
 .sign .who b{font-size:9.6pt}
 .sign .line{border-bottom:1px solid var(--ink);height:13mm;display:flex;align-items:flex-end;padding-bottom:1mm}
-.sign .line.sig{font-family:"Snell Roundhand","Apple Chancery","URW Chancery L","Z003",cursive;font-size:20pt;font-style:italic;color:var(--ink)}
+.sign .line.sig{font-family:"Pinyon Script",cursive;font-size:24pt;color:var(--ink);font-weight:400}
 .sign dl{display:grid;gap:1.2mm}
 .sign dl div{display:flex;justify-content:space-between;font-size:8pt;border-bottom:1px dashed var(--line);padding-bottom:1.2mm}
 .sign dt{color:var(--faint)}
