@@ -1,0 +1,1133 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catálogo web · Eventos NYC</title>
+<meta name="description" content="Propuesta de Hako Studio: catálogo web de mobiliario para eventos, con panel de administración y presupuestos en PDF para Eventos NYC.">
+<!-- Propuesta comercial: que no la indexe nadie. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c0b0a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Catálogo web de mobiliario · Eventos NYC">
+<meta property="og:description" content="Propuesta de Hako Studio: tu mobiliario en vidriera, con panel propio y presupuestos en PDF.">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Hako Studio">
+<meta property="og:url" content="https://propuestas.hakostudio.com.ar/eventos-nyc/">
+<meta property="og:image" content="https://propuestas.hakostudio.com.ar/eventos-nyc/og-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Propuesta de Hako Studio: catálogo web para Eventos NYC">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Catálogo web de mobiliario · Eventos NYC">
+<meta name="twitter:description" content="Propuesta de Hako Studio: tu mobiliario en vidriera, con panel propio y presupuestos en PDF.">
+<meta name="twitter:image" content="https://propuestas.hakostudio.com.ar/eventos-nyc/og-v1.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%230c0b0a%22/%3E%3Ctext%20x%3D%2216%22%20y%3D%2222.5%22%20font-size%3D%2218%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f4efe7%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22900%22%3E%E7%AE%B1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@500&family=Mrs+Saint+Delafield&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&text=%E7%AE%B1&display=swap">
+<script>
+  try {
+    var t = localStorage.getItem("propuesta-tema");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+<style>
+/* Vidrio líquido sobre luz cálida de salón: negro, marfil y champagne. Títulos estilo iOS y el serif itálico de Hako para los acentos. */
+:root{
+  --bg:#0c0b0a;
+  --blob-1:#b08d57; --blob-2:#4a3a26; --blob-3:#d9c3a0; --blob-4:#f1dcb8;
+  --fg:#f7f3ec; --muted:rgba(247,240,228,.66); --faint:rgba(247,240,228,.44); --line:rgba(255,255,255,.10);
+  --glass-1:rgba(255,255,255,.11); --glass-2:rgba(255,255,255,.035);
+  --edge:rgba(255,255,255,.16); --hi:rgba(255,255,255,.30); --hi-soft:rgba(255,255,255,.07);
+  --shadow:0 24px 60px rgba(0,0,0,.45);
+  --accent:#c9a46a; --accent-text:#dcbd8a; --on-accent:#14110c; --accent-soft:rgba(201,164,106,.18);
+  --ok:#30d158; --ok-bg:rgba(48,209,88,.16);
+  --f-sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+  --f-serif:"DM Serif Display",Georgia,serif;
+  --f-mono:"IBM Plex Mono","SF Mono",ui-monospace,Menlo,monospace;
+  --f-firma:"Mrs Saint Delafield","Snell Roundhand",cursive;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
+  --bg:#f4efe7;
+  --blob-1:#e7cfa6; --blob-2:#f3e3c9; --blob-3:#dccbb2; --blob-4:#fff0d6;
+  --fg:#16130f; --muted:rgba(30,24,16,.66); --faint:rgba(30,24,16,.46); --line:rgba(50,35,15,.10);
+  --glass-1:rgba(255,255,255,.72); --glass-2:rgba(255,255,255,.42);
+  --edge:rgba(255,255,255,.85); --hi:rgba(255,255,255,.95); --hi-soft:rgba(255,255,255,.5);
+  --shadow:0 24px 60px rgba(80,55,20,.16);
+  --accent:#16130f; --accent-text:#8a6a36; --on-accent:#f7f3ec; --accent-soft:rgba(176,141,87,.16);
+  --ok:#1f9d48; --ok-bg:rgba(52,199,89,.16);
+  color-scheme:light; } }
+:root[data-theme="light"]{
+  --bg:#f4efe7;
+  --blob-1:#e7cfa6; --blob-2:#f3e3c9; --blob-3:#dccbb2; --blob-4:#fff0d6;
+  --fg:#16130f; --muted:rgba(30,24,16,.66); --faint:rgba(30,24,16,.46); --line:rgba(50,35,15,.10);
+  --glass-1:rgba(255,255,255,.72); --glass-2:rgba(255,255,255,.42);
+  --edge:rgba(255,255,255,.85); --hi:rgba(255,255,255,.95); --hi-soft:rgba(255,255,255,.5);
+  --shadow:0 24px 60px rgba(80,55,20,.16);
+  --accent:#16130f; --accent-text:#8a6a36; --on-accent:#f7f3ec; --accent-soft:rgba(176,141,87,.16);
+  --ok:#1f9d48; --ok-bg:rgba(52,199,89,.16);
+  color-scheme:light;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;overflow-x:hidden}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+ul,ol{margin:0}
+a{color:var(--accent-text);text-decoration:none}
+:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+
+/* Campo de luz */
+.field{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.b1{width:60vw;height:60vw;max-width:720px;max-height:720px;background:var(--blob-1);top:-16%;left:-14%}
+.b2{width:54vw;height:54vw;max-width:640px;max-height:640px;background:var(--blob-2);top:32%;right:-16%}
+.b3{width:44vw;height:44vw;max-width:520px;max-height:520px;background:var(--blob-3);bottom:-14%;left:16%;opacity:.3}
+.b4{width:26vw;height:26vw;max-width:300px;max-height:300px;background:var(--blob-4);top:12%;right:20%;opacity:.24}
+
+.page{position:relative;z-index:1}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:20px}
+
+/* Vidrio líquido */
+.glass{position:relative;background:linear-gradient(145deg,var(--glass-1),var(--glass-2));-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);border:1px solid var(--edge);border-radius:28px;box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--hi-soft),var(--shadow);isolation:isolate}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 60% at 12% 0%,var(--hi-soft),transparent 55%);pointer-events:none;z-index:-1}
+.glass.soft{box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--hi-soft)}
+
+/* Navegación */
+.nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:20;margin:14px auto 0;width:max-content;max-width:calc(100% - 32px);border-radius:999px;display:flex;align-items:center;gap:2px;padding:6px 6px 6px 16px}
+.nav .brand{display:grid;place-items:center;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;font-weight:900;font-size:1.15rem;line-height:1;margin-right:8px;padding-inline:2px;color:var(--fg)}
+.nav a{color:var(--muted);font-size:.86rem;font-weight:500;padding:8px 12px;border-radius:999px;transition:background .25s,color .25s;white-space:nowrap}
+.nav a:hover{color:var(--fg);background:var(--hi-soft)}
+.nav a.cta{background:var(--accent);color:var(--on-accent);font-weight:600;margin-left:4px}
+.theme{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--muted);margin-left:2px}
+.theme:hover{background:var(--hi-soft);color:var(--fg)}
+.theme svg{width:17px;height:17px}
+@media (max-width:1080px){.nav a:not(.cta){display:none}}
+
+/* Portada */
+.hero{padding-block:80px 64px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
+.hero-copy{display:grid;gap:26px;justify-items:start}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:600;color:var(--muted);padding:6px 14px 6px 6px;border-radius:999px;max-width:100%}
+.kicker b{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:4px 10px;font-size:.72rem;flex:none}
+.hero h1{font-size:clamp(2.8rem,7.2vw,5.6rem);font-weight:800;letter-spacing:-.05em;line-height:.98}
+.hero h1 .line{display:block;overflow:hidden;padding-block:.02em .1em}
+.hero h1 .line span{display:inline-block}
+.hero h1 em,h2 em{font-family:var(--f-serif);font-weight:400;font-style:italic;letter-spacing:-.015em;color:var(--accent-text);padding-right:.06em}
+.lead{color:var(--muted);font-size:1.1rem;line-height:1.62;max-width:60ch}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px}
+.pill{display:inline-flex;align-items:baseline;gap:7px;padding:10px 16px;border-radius:999px;font-size:.88rem;font-weight:600;line-height:1.2}
+.pill small{color:var(--muted);font-weight:500;font-size:.84rem}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.hero-cta span{font-size:.88rem;color:var(--muted)}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:var(--on-accent);font-weight:600;border-radius:16px;padding:13px 20px;font-size:.94rem;box-shadow:0 8px 20px rgba(120,90,40,.3),inset 0 1px 0 rgba(255,255,255,.3);white-space:nowrap;text-align:center}
+.btn svg{width:18px;height:18px}
+.btn.ghost{background:var(--hi-soft);color:var(--fg);box-shadow:inset 0 1px 0 var(--hi);border:1px solid var(--edge)}
+.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+
+/* Pantalla bloqueada */
+.lock{padding:30px 16px 16px;border-radius:44px;display:grid;gap:10px;width:100%;max-width:430px;justify-self:end}
+.lock-time{text-align:center;display:grid;gap:2px;margin-bottom:12px}
+.lock-time small{font-size:.92rem;color:var(--muted);font-weight:600}
+.lock-time b{font-size:4.4rem;font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.notif{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:13px 14px;border-radius:24px;align-items:start}
+.appicon{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:#141210;color:#e9d9bd;font-family:var(--f-serif);font-size:.95rem;letter-spacing:.02em;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.notif .top{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--muted);margin-bottom:2px}
+.notif .top b{color:var(--fg);font-weight:600}
+.notif p{font-size:.88rem;line-height:1.4}
+.notif p b{font-weight:600}
+
+/* Secciones */
+section{padding-block:96px}
+.sec-head{display:grid;gap:16px;margin-bottom:44px;max-width:800px}
+.eyebrow{font-size:.82rem;font-weight:600;color:var(--accent-text)}
+h2{font-size:clamp(2.2rem,5.2vw,3.8rem);font-weight:800;letter-spacing:-.045em;line-height:1.02}
+h3{font-size:1.35rem;letter-spacing:-.03em;line-height:1.15}
+
+/* Tarjetas en grilla */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cards > div{padding:22px;border-radius:24px;display:grid;gap:10px;align-content:start}
+.cards .ico{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;font-weight:800;font-size:.78rem}
+.cards b{font-size:1.05rem;letter-spacing:-.02em;line-height:1.3}
+.cards p{color:var(--muted);font-size:.9rem;line-height:1.5}
+.cards .step{font-size:.76rem;font-weight:700;color:var(--accent-text)}
+
+/* Control segmentado */
+.seg{display:inline-flex;padding:4px;gap:2px;border-radius:999px;position:relative;max-width:100%}
+.seg button{position:relative;z-index:1;font:600 .92rem var(--f-sans);letter-spacing:-.01em;border:0;background:transparent;color:var(--muted);padding:10px 22px;border-radius:999px;cursor:pointer;transition:color .3s;white-space:nowrap}
+.seg button[aria-selected="true"]{color:var(--fg)}
+.seg .thumb{position:absolute;top:4px;bottom:4px;left:4px;width:0;border-radius:999px;background:var(--glass-1);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),0 6px 18px rgba(0,0,0,.18);transition:transform .45s cubic-bezier(.3,1.4,.5,1),width .45s cubic-bezier(.3,1.4,.5,1)}
+.demo-note{font-size:.86rem;color:var(--faint);margin-top:16px;line-height:1.5}
+
+/* Ventana de escritorio */
+.window{margin-top:26px;overflow:hidden;border-radius:26px}
+.win-bar{display:grid;grid-template-columns:60px minmax(0,1fr) 60px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--hi-soft),transparent)}
+.win-bar .nav-ic{justify-self:end;color:var(--muted);display:grid}
+.win-bar .nav-ic svg{width:15px;height:15px}
+.win-bar .dots{display:flex;gap:7px}
+.win-bar .dots span{width:11px;height:11px;border-radius:50%}
+.win-bar .dots span:nth-child(1){background:#ff5f57}.win-bar .dots span:nth-child(2){background:#febc2e}.win-bar .dots span:nth-child(3){background:#28c840}
+.win-bar .url{justify-self:center;display:inline-flex;align-items:center;gap:6px;width:min(100%,360px);justify-content:center;font-size:.78rem;color:var(--fg);background:var(--hi-soft);border:1px solid var(--line);padding:5px 16px;border-radius:9px;white-space:nowrap;overflow:hidden}
+.win-bar .url svg{width:11px;height:11px;color:var(--muted);flex:none}
+
+/* ── Maquetas: todo adentro se mide en cqw, así escalan enteras ── */
+.mock{
+  --n-ivory:#F3EEE6; --n-paper:#FBF8F3; --n-ink:#141210; --n-ink2:#45403A; --n-muted:#80786D;
+  --n-line:#E4DBCD; --n-gold:#A9864F; --n-goldsoft:#F0E6D3; --n-ok:#2F7A4A; --n-oksoft:#DCEBDF;
+  container-type:inline-size;background:var(--n-paper);color:var(--n-ink);font-family:"Inter",var(--f-sans);line-height:1.3;letter-spacing:-.01em
+}
+.n-logo{display:flex;flex-direction:column;line-height:1}
+.n-logo b{font-family:var(--f-serif);font-weight:400;font-size:2.6cqw;letter-spacing:.08em}
+.n-logo small{font-family:var(--f-mono);font-size:.85cqw;letter-spacing:.32em;text-transform:uppercase;color:var(--n-muted);margin-top:.4cqw}
+
+/* Ilustraciones de mobiliario */
+.ph{position:relative;background:radial-gradient(120% 90% at 50% 0%,#FFFDF9 0%,#EFE5D4 70%,#E4D5BC 100%);display:grid;place-items:center;overflow:hidden}
+.ph.dark{background:radial-gradient(120% 90% at 50% 0%,#3A332A 0%,#1E1A15 70%,#151210 100%)}
+.ph svg{width:58%;height:58%;color:var(--n-gold)}
+.ph.dark svg{color:#D9BE8C}
+.ph::after{content:"";position:absolute;left:12%;right:12%;bottom:13%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgba(60,40,10,.22),transparent);pointer-events:none}
+
+.t-head{display:flex;align-items:center;justify-content:space-between;height:7cqw;padding:0 4cqw;border-bottom:1px solid var(--n-line);background:var(--n-paper)}
+.t-nav{display:flex;gap:3cqw;font-size:1.3cqw;font-weight:600;color:var(--n-ink2)}
+.t-acc{display:flex;align-items:center;gap:1.6cqw}
+.t-buscar{width:16cqw;height:3.2cqw;border-radius:99px;border:1px solid var(--n-line);background:#fff;font-size:1.1cqw;color:var(--n-muted);display:flex;align-items:center;padding-left:1.4cqw}
+.t-lista{height:3.2cqw;padding:0 1.6cqw;border-radius:99px;background:var(--n-ink);color:var(--n-ivory);font-size:1.2cqw;font-weight:700;display:flex;align-items:center;gap:.8cqw;white-space:nowrap}
+.t-lista em{font-style:normal;background:var(--n-gold);color:#fff;border-radius:99px;min-width:2cqw;height:2cqw;display:grid;place-items:center;font-size:1.05cqw;padding:0 .5cqw}
+
+.t-hero{display:grid;grid-template-columns:1fr 1fr;gap:4cqw;align-items:center;padding:5cqw 4cqw 4.5cqw;background:var(--n-ivory)}
+.t-kick{font-family:var(--f-mono);font-size:1.1cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--n-gold);margin-bottom:1.4cqw}
+.t-h{font-family:var(--f-serif);font-weight:400;font-size:4.8cqw;line-height:1.02;letter-spacing:-.01em}
+.t-h span{font-style:italic;color:var(--n-gold)}
+.t-baj{font-size:1.55cqw;line-height:1.45;color:var(--n-ink2);margin:1.8cqw 0 2.6cqw;max-width:40cqw}
+.t-btns{display:flex;gap:1.2cqw}
+.t-btn{height:4cqw;padding:0 2.2cqw;border-radius:99px;font-size:1.3cqw;font-weight:700;display:flex;align-items:center;border:1.5px solid var(--n-ink)}
+.t-btn.on{background:var(--n-ink);color:var(--n-ivory)}
+.t-ilus{aspect-ratio:4/3;width:100%;border-radius:1.6cqw;overflow:hidden;position:relative;box-shadow:0 2cqw 4cqw -2cqw rgba(20,18,16,.45)}
+.t-ilus .ph{position:absolute;inset:0}
+.t-ilus .ph svg{width:46%;height:46%}
+.t-tag{position:absolute;left:1.6cqw;bottom:1.6cqw;background:rgba(251,248,243,.92);color:var(--n-ink);font-size:1.15cqw;font-weight:700;padding:.8cqw 1.4cqw;border-radius:99px;z-index:1}
+
+.t-benef{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--n-line);border-bottom:1px solid var(--n-line)}
+.t-benef div{padding:2cqw 2.4cqw;display:flex;align-items:center;gap:1.2cqw;font-size:1.25cqw;font-weight:700}
+.t-benef div + div{border-left:1px solid var(--n-line)}
+.t-benef i{width:3.2cqw;height:3.2cqw;border-radius:50%;background:var(--n-goldsoft);color:var(--n-gold);font-style:normal;font-family:var(--f-mono);font-size:1.15cqw;display:grid;place-items:center;flex:none}
+
+.t-prod{padding:4cqw}
+.t-prod-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2.4cqw}
+.t-prod-head b{font-family:var(--f-serif);font-weight:400;font-size:2.6cqw}
+.t-prod-head span{font-size:1.2cqw;font-weight:700;color:var(--n-gold)}
+.t-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw}
+.t-card{border:1px solid var(--n-line);border-radius:1.2cqw;overflow:hidden;background:#fff}
+.t-card .ph{aspect-ratio:1/1}
+.t-card .txt{padding:1.4cqw 1.6cqw 1.8cqw}
+.t-card small{display:block;font-family:var(--f-mono);font-size:.95cqw;letter-spacing:.1em;text-transform:uppercase;color:var(--n-muted)}
+.t-card b{display:block;font-size:1.5cqw;margin:.5cqw 0 .9cqw}
+.t-card .desde{font-size:1.15cqw;color:var(--n-ink2);display:flex;justify-content:space-between;align-items:center}
+.t-card .desde strong{color:var(--n-ink)}
+.t-card .mas{width:2.6cqw;height:2.6cqw;border-radius:50%;background:var(--n-ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.4cqw}
+
+/* Las dos vistas ocupan la misma celda: al cambiar de pestaña la ventana no salta */
+.views{display:grid}
+.views > .mock{grid-area:1/1}
+.views > .mock[hidden]{display:block!important;visibility:hidden}
+
+/* Panel */
+.panel{display:grid;grid-template-columns:19cqw 1fr;height:100%}
+.panel aside{background:var(--n-ink);color:var(--n-ivory);padding:3cqw 2.4cqw;display:flex;flex-direction:column;gap:.6cqw}
+.panel aside .n-logo{margin-bottom:2.6cqw}
+.panel aside .n-logo small{color:#A79C8C}
+.panel aside span{color:#CFC4B5;font-size:1.3cqw;font-weight:600;height:3.6cqw;padding:0 1.4cqw;border-radius:.8cqw;display:flex;align-items:center;justify-content:space-between}
+.panel aside span.on{background:rgba(243,238,230,.12);color:#fff}
+.panel aside em{font-style:normal;background:var(--n-gold);color:#fff;border-radius:99px;min-width:2.2cqw;height:2.2cqw;display:grid;place-items:center;font-size:1.05cqw;padding:0 .6cqw}
+.panel .area{padding:3cqw 3.4cqw}
+.area-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:2.4cqw}
+.area-head b{font-family:var(--f-serif);font-weight:400;font-size:2.6cqw}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw;margin-bottom:2.4cqw}
+.kpi{background:#fff;border:1px solid var(--n-line);border-radius:1cqw;padding:1.4cqw 1.6cqw}
+.kpi small{display:block;font-size:1.05cqw;color:var(--n-muted);font-weight:600}
+.kpi b{font-family:var(--f-serif);font-weight:400;font-size:2.8cqw;display:block;margin-top:.4cqw}
+.tabla{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--n-line);border-radius:1cqw;overflow:hidden;font-size:1.2cqw}
+.tabla th{text-align:left;font-family:var(--f-mono);font-size:.95cqw;letter-spacing:.1em;text-transform:uppercase;color:var(--n-muted);font-weight:500;padding:1.2cqw 1.6cqw;border-bottom:1px solid var(--n-line);background:var(--n-paper)}
+.tabla td{padding:1.2cqw 1.6cqw;border-bottom:1px solid var(--n-line);color:var(--n-ink2);vertical-align:middle}
+.tabla tr:last-child td{border-bottom:0}
+.tabla td b{color:var(--n-ink)}
+.tabla .mini{width:3.4cqw;height:3.4cqw;border-radius:.6cqw;display:inline-grid;vertical-align:middle;margin-right:1cqw}
+.tabla .mini svg{width:70%;height:70%}
+.tabla .mini::after{display:none}
+.estado{display:inline-flex;align-items:center;height:2.2cqw;padding:0 1cqw;border-radius:99px;font-size:1.02cqw;font-weight:700;white-space:nowrap}
+.estado.vis{background:var(--n-oksoft);color:#24603A}
+.estado.oc{background:#E7E2DA;color:#5B544C}
+.extra{display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw;margin-top:2.4cqw}
+.box{background:#fff;border:1px solid var(--n-line);border-radius:1cqw;padding:1.8cqw 2cqw}
+.box-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1.4cqw}
+.box-h b{font-size:1.4cqw}
+.box-h span{font-size:1.05cqw;font-weight:700;color:var(--n-gold)}
+.campo{display:grid;grid-template-columns:11cqw 1fr;gap:1.4cqw;align-items:center;font-size:1.15cqw;padding:.9cqw 0;border-top:1px solid var(--n-line);color:var(--n-muted)}
+.campo b{color:var(--n-ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pdf-row{display:grid;grid-template-columns:7cqw 1fr;gap:1.6cqw;align-items:center}
+.pdf-ic{width:7cqw;height:9cqw;border-radius:.6cqw;background:var(--n-ink);color:#E9D9BD;display:grid;place-items:center;font-family:var(--f-mono);font-size:1.1cqw;position:relative;overflow:hidden}
+.pdf-ic::before{content:"";position:absolute;left:1cqw;right:1cqw;top:1.4cqw;height:.3cqw;background:#A9864F}
+.pdf-row b{display:block;font-size:1.3cqw}
+.pdf-row small{display:block;font-size:1.05cqw;color:var(--n-muted);margin:.3cqw 0 1cqw}
+.pdf-row .acc{display:flex;gap:.8cqw}
+.pdf-row .acc span{height:2.8cqw;padding:0 1.4cqw;border-radius:99px;font-size:1.05cqw;font-weight:700;display:flex;align-items:center;border:1.5px solid var(--n-ink)}
+.pdf-row .acc span.si{background:var(--n-ink);color:#fff}
+
+/* Teléfonos */
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:26px 0 22px}
+.phone-col{display:grid;gap:16px;align-content:start;min-width:0;container-type:inline-size}
+.phone-col > p{font-size:.88rem;color:var(--muted);line-height:1.5}
+.phone-col > p b{color:var(--fg);display:block;font-size:1rem;letter-spacing:-.02em;margin-bottom:2px}
+.phone{aspect-ratio:9/19.5;border-radius:16cqw;padding:1.3cqw;display:flex;position:relative;
+  background:linear-gradient(135deg,#e9e4de 0%,#8d8781 14%,#4a4643 34%,#2c2a28 50%,#5a5551 70%,#a9a29b 88%,#e2dcd5 100%);
+  box-shadow:0 40px 70px -30px rgba(0,0,0,.75),0 14px 26px -10px rgba(0,0,0,.45),inset 0 0 0 .35cqw rgba(255,255,255,.35),inset 0 0 0 .7cqw rgba(0,0,0,.35)}
+.phone::before{content:"";position:absolute;left:-.9cqw;top:19%;width:1.1cqw;height:6cqw;border-radius:1cqw 0 0 1cqw;background:linear-gradient(90deg,#6d6863,#b3ada6);box-shadow:0 10cqw 0 0 #8a847e,0 21cqw 0 0 #8a847e}
+.phone::after{content:"";position:absolute;right:-.9cqw;top:27%;width:1.1cqw;height:17cqw;border-radius:0 1cqw 1cqw 0;background:linear-gradient(90deg,#b3ada6,#6d6863)}
+.phone .mock{flex:1;border-radius:14.6cqw;border:2.2cqw solid #050505;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.phone .mock::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(118deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.06) 26%,transparent 42%);pointer-events:none;z-index:5}
+
+.p-status{height:10cqw;display:flex;align-items:center;justify-content:space-between;padding:1.5cqw 8cqw 0;font-size:3.4cqw;font-weight:700;background:var(--n-paper);flex:none}
+.p-status .isla{width:26cqw;height:6.6cqw;border-radius:99px;background:#000}
+.p-status .bat{width:6.5cqw;height:3.2cqw;border:1.5px solid var(--n-ink);border-radius:1cqw;position:relative}
+.p-status .bat::after{content:"";position:absolute;inset:.5cqw;right:1.4cqw;background:var(--n-ink);border-radius:.3cqw}
+.p-top{display:flex;align-items:center;justify-content:space-between;padding:2cqw 5.5cqw 3.5cqw;background:var(--n-paper);border-bottom:1px solid var(--n-line);flex:none}
+.p-top .n-logo b{font-size:6cqw}
+.p-top .n-logo small{font-size:2cqw;margin-top:1cqw}
+.p-bolsa{height:8cqw;padding:0 3cqw;border-radius:99px;background:var(--n-ink);color:var(--n-ivory);font-size:3.2cqw;font-weight:700;display:flex;align-items:center;gap:1.6cqw}
+.p-bolsa em{font-style:normal;background:var(--n-gold);color:#fff;border-radius:99px;min-width:5cqw;height:5cqw;display:grid;place-items:center;font-size:3cqw;padding:0 1cqw}
+.p-body{padding:4.5cqw 5.5cqw;flex:1;display:flex;flex-direction:column;gap:3.6cqw;overflow:hidden;min-height:0;background:var(--n-paper)}
+.p-miga{font-family:var(--f-mono);font-size:2.6cqw;letter-spacing:.08em;text-transform:uppercase;color:var(--n-muted)}
+.p-h{font-family:var(--f-serif);font-weight:400;font-size:7cqw;line-height:1.02;color:var(--n-ink)}
+.p-h.xl{font-size:9cqw;line-height:1}
+.p-h span{font-style:italic;color:var(--n-gold)}
+.p-img{aspect-ratio:16/11;border-radius:4cqw;overflow:hidden;flex:none}
+.p-img.ph svg{width:44%;height:44%}
+.p-lbl{font-size:3.1cqw;font-weight:700;margin-bottom:1.8cqw;display:flex;justify-content:space-between}
+.p-lbl span{font-weight:500;color:var(--n-muted)}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw}
+.chip{height:8.4cqw;border-radius:2.4cqw;border:1.5px solid var(--n-line);background:#fff;font-size:3cqw;font-weight:600;display:grid;place-items:center;color:var(--n-ink2);transition:background .35s,color .35s,border-color .35s}
+.chip.on{border-color:var(--n-ink);background:var(--n-ink);color:var(--n-ivory)}
+.cant{display:grid;grid-template-columns:10cqw 1fr 10cqw;align-items:center;height:11cqw;border-radius:3cqw;border:1.5px solid var(--n-line);background:#fff;overflow:hidden}
+.cant span{display:grid;place-items:center;height:100%;font-size:4.4cqw;font-weight:500;color:var(--n-ink2)}
+.cant span + b{border-left:1.5px solid var(--n-line);border-right:1.5px solid var(--n-line)}
+.cant b{display:grid;place-items:center;height:100%;font-size:4.2cqw;font-variant-numeric:tabular-nums}
+.p-pie{margin-top:auto;border-top:1px solid var(--n-line);padding:3.6cqw 5.5cqw 6cqw;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:3cqw;flex:none}
+.p-pie .tot small{display:block;font-size:2.7cqw;color:var(--n-muted)}
+.p-pie .tot b{font-family:var(--f-serif);font-weight:400;font-size:5.6cqw}
+.p-cta{height:10.5cqw;padding:0 5cqw;border-radius:99px;background:var(--n-ink);color:#fff;font-size:3.4cqw;font-weight:700;display:flex;align-items:center;white-space:nowrap}
+.p-cta.wa{background:#1FA855}
+.p-search{height:10cqw;border-radius:99px;border:1.5px solid var(--n-line);background:#fff;display:flex;align-items:center;padding-left:4cqw;font-size:3.1cqw;color:var(--n-muted);flex:none}
+.p-search .caret{display:inline-block;width:.5cqw;height:4cqw;background:var(--n-gold);margin-left:.4cqw;vertical-align:middle}
+.p-grid{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
+.p-tile{border:1px solid var(--n-line);border-radius:3.4cqw;overflow:hidden;background:#fff}
+.p-tile .ph{aspect-ratio:1/1}
+.p-tile b{display:block;font-size:3.1cqw;padding:2.2cqw 2.6cqw 2.6cqw}
+.p-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--n-line);background:#fff;padding:3cqw 2cqw 6cqw;margin-top:auto;flex:none}
+.p-tabs span{text-align:center;font-size:2.6cqw;font-weight:600;color:var(--n-muted)}
+.p-tabs span.on{color:var(--n-gold)}
+.p-tabs i{display:block;width:5.4cqw;height:5.4cqw;margin:0 auto 1.2cqw;border-radius:1.6cqw;background:currentColor;opacity:.85}
+.item{display:grid;grid-template-columns:13cqw 1fr auto;gap:3cqw;align-items:center;padding-bottom:3.4cqw;border-bottom:1px solid var(--n-line)}
+.item .ph{width:13cqw;height:13cqw;border-radius:2.6cqw}
+.item .ph svg{width:72%;height:72%}
+.item .ph::after{display:none}
+.item b{display:block;font-size:3.3cqw}
+.item span{font-size:2.7cqw;color:var(--n-muted)}
+.item .pr{font-size:3.1cqw;font-weight:700}
+.dato{display:flex;align-items:center;justify-content:space-between;height:11cqw;padding:0 3.4cqw;border-radius:2.8cqw;border:1.5px solid var(--n-line);background:#fff;font-size:3.1cqw;font-weight:600}
+.dato span{font-weight:500;color:var(--n-muted);font-size:2.8cqw}
+/* Hoja del PDF */
+.hoja{background:#fff;border-radius:2.4cqw;box-shadow:0 2cqw 5cqw -2cqw rgba(20,18,16,.35);padding:5cqw 5cqw 4cqw;display:flex;flex-direction:column;gap:3cqw;flex:1;min-height:0;border:1px solid var(--n-line)}
+.hoja-top{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:3cqw;border-bottom:.5cqw solid var(--n-gold)}
+.hoja-top .n-logo b{font-size:5.4cqw}
+.hoja-top .n-logo small{font-size:1.8cqw;margin-top:.8cqw}
+.hoja-top .meta{text-align:right;font-size:2.3cqw;color:var(--n-muted);line-height:1.5}
+.hoja-top .meta b{display:block;color:var(--n-ink);font-size:2.6cqw}
+.hoja-para{font-size:2.5cqw;color:var(--n-ink2);line-height:1.5}
+.hoja-para b{color:var(--n-ink)}
+.hoja-tab{display:grid;gap:0}
+.hoja-tab div{display:grid;grid-template-columns:1fr 9cqw 14cqw;gap:2cqw;font-size:2.4cqw;padding:1.8cqw 0;border-bottom:1px solid var(--n-line);color:var(--n-ink2)}
+.hoja-tab div:first-child{font-family:var(--f-mono);font-size:1.9cqw;letter-spacing:.1em;text-transform:uppercase;color:var(--n-muted)}
+.hoja-tab div span:nth-child(n+2){text-align:right}
+.hoja-tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:auto;padding-top:2.4cqw}
+.hoja-tot small{font-size:2.4cqw;color:var(--n-muted)}
+.hoja-tot b{font-family:var(--f-serif);font-weight:400;font-size:6cqw}
+.p-acc{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;flex:none}
+.p-acc span{height:10cqw;border-radius:99px;border:1.5px solid var(--n-ink);display:grid;place-items:center;font-size:3.1cqw;font-weight:700}
+.p-acc span.on{background:#1FA855;border-color:#1FA855;color:#fff}
+
+/* Alcance */
+.scope{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.scope > div{padding:26px;display:grid;gap:12px;align-content:start;border-radius:24px}
+.scope ul{padding-left:1.05em;display:grid;gap:8px;color:var(--muted);font-size:.93rem;line-height:1.5}
+.scope .tag{font-size:.76rem;font-weight:600;color:var(--accent-text)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px}
+.notes div{display:grid;gap:6px;align-content:start;font-size:.93rem;color:var(--muted);line-height:1.55}
+.notes b{color:var(--fg);letter-spacing:-.02em}
+
+/* Gantt */
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:.84rem;color:var(--muted);margin-bottom:16px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:22px;height:8px;border-radius:99px;display:inline-block}
+.lg-a{background:var(--accent-text)}.lg-b{background:var(--ok)}.lg-c{background:repeating-linear-gradient(135deg,var(--faint) 0 3px,transparent 3px 6px);outline:1px dashed var(--faint);outline-offset:-1px}
+.gantt{display:grid;grid-template-columns:220px repeat(3,minmax(0,1fr));border-radius:24px;overflow:hidden}
+.gantt > div{padding:14px 10px;border-bottom:1px solid var(--line);font-size:.86rem}
+.gantt .wk{font-size:.74rem;font-weight:600;color:var(--muted);text-align:center;border-left:1px solid var(--line)}
+.gantt .wk:first-child{border-left:0;text-align:left;padding-left:20px}
+.gantt .wk.extra-wk{color:var(--faint)}
+.gantt .lbl{padding-left:20px;font-weight:600;display:flex;align-items:center}
+.gantt .bar-row{grid-column:2 / -1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 0;border-left:1px solid var(--line);position:relative}
+.gantt .gb{height:14px;border-radius:99px;background:var(--accent-text);margin:0 8px;transform-origin:left;align-self:center;box-shadow:0 4px 14px rgba(169,134,79,.35)}
+.gantt .gb.fin{background:var(--ok);box-shadow:0 4px 14px rgba(48,209,88,.3)}
+.gantt .gb.colchon{background:repeating-linear-gradient(135deg,var(--faint) 0 4px,transparent 4px 9px);border:1px dashed var(--faint);box-shadow:none}
+.gantt > div:nth-last-child(-n+2){border-bottom:0}
+
+/* Hitos */
+.hitos{list-style:none;padding:0;display:grid;gap:12px;margin-top:20px}
+.hito{display:grid;grid-template-columns:170px minmax(0,1fr) 170px;gap:24px;align-items:start;padding:22px 24px;border-radius:24px}
+.h-when{display:grid;gap:3px}
+.h-n{font-size:.76rem;font-weight:700;color:var(--accent-text);letter-spacing:.02em}
+.h-when b{font-size:1.15rem;letter-spacing:-.03em;line-height:1.2}
+.h-when small{font-size:.8rem;color:var(--muted)}
+.h-what{display:grid;gap:8px}
+.h-what h3{font-size:1.2rem}
+.h-what p{font-size:.92rem;color:var(--muted);line-height:1.55}
+.h-pay{display:grid;gap:3px;text-align:right}
+.h-pay b{font-size:1.6rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+.h-pay small{font-size:.8rem;color:var(--muted)}
+
+/* Inversión */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.plan{padding:28px;border-radius:28px;display:grid;gap:14px;align-content:start}
+.plan .tag{font-size:.78rem;font-weight:600;color:var(--accent-text)}
+.plan .price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-height:2.8rem}
+.plan .price b{font-size:2.6rem;font-weight:800;letter-spacing:-.05em;line-height:1}
+.plan .price small{color:var(--muted);font-size:.9rem}
+.plan .pnote{color:var(--muted);font-size:.95rem;line-height:1.55;min-height:3.1em}
+.plan ul{list-style:none;padding:16px 0 0;display:grid;gap:10px;border-top:1px solid var(--line)}
+.plan li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:.92rem;line-height:1.45}
+.plan li::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--ok-bg) no-repeat center/11px url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2012%2012%22%3E%3Cpath%20d%3D%22M2.5%206.3%205%208.6%209.6%203.6%22%20fill%3D%22none%22%20stroke%3D%22%2330d158%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E");margin-top:1px}
+.cuotas{display:grid;gap:10px;padding-top:16px;border-top:1px solid var(--line)}
+.cuota{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border-radius:18px}
+.cuota .n{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;font-weight:800;font-size:.9rem}
+.cuota b{display:block;font-size:.98rem;letter-spacing:-.02em}
+.cuota small{display:block;font-size:.84rem;color:var(--muted)}
+.cuota strong{font-size:1.2rem;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
+.mp{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--muted)}
+.mp i{width:34px;height:34px;border-radius:10px;background:#009EE3;display:grid;place-items:center;flex:none}
+.mp i svg{width:20px;height:20px}
+.mp b{color:var(--fg)}
+.pay-note{margin-top:16px;font-size:.88rem;color:var(--faint);line-height:1.55;max-width:80ch}
+
+/* Pautas y condiciones */
+.pautas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pautas > div{padding:22px;border-radius:24px;display:grid;gap:6px;align-content:start}
+.pautas small{font-size:.78rem;font-weight:600;color:var(--accent-text)}
+.pautas b{font-size:1.1rem;letter-spacing:-.025em;line-height:1.25}
+.pautas p{font-size:.9rem;color:var(--muted);line-height:1.55}
+.conds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.conds > div{padding:22px;border-radius:24px;display:flex;flex-direction:column;gap:6px}
+.conds small{font-size:.78rem;font-weight:600;color:var(--accent-text)}
+.conds b{font-size:1.05rem;letter-spacing:-.025em;line-height:1.25}
+.conds p{font-size:.88rem;color:var(--muted);line-height:1.55}
+.conds .ley{margin-top:auto;padding-top:12px;font-family:var(--f-mono);font-size:.72rem;color:var(--faint);letter-spacing:.01em}
+.legal{margin-top:20px;font-size:.86rem;color:var(--faint);line-height:1.6;max-width:90ch}
+
+/* Aceptación */
+.firma{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.firma > div{padding:28px;border-radius:28px;display:flex;flex-direction:column;gap:16px}
+.firma .tag{font-size:.78rem;font-weight:600;color:var(--accent-text)}
+.firma h3{font-size:1.3rem}
+.sello{height:96px;border-bottom:1px solid var(--edge);display:flex;align-items:flex-end;padding-bottom:4px;font-family:var(--f-firma);font-size:3.4rem;line-height:1;color:var(--fg);overflow:hidden;white-space:nowrap}
+.sello.vacio{color:var(--faint);font-family:var(--f-sans);font-size:.9rem;align-items:center;justify-content:center}
+.firma .quien{display:flex;justify-content:space-between;gap:12px;font-size:.86rem;color:var(--muted)}
+.firma .quien b{color:var(--fg)}
+.campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.campos label{display:grid;gap:6px;font-size:.8rem;font-weight:600;color:var(--muted)}
+.campos input{font:500 16px var(--f-sans);color:var(--fg);background:var(--hi-soft);border:1px solid var(--edge);border-radius:14px;padding:12px 14px;width:100%;min-width:0;outline:none}
+.campos input:focus{border-color:var(--accent-text)}
+.check{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-size:.88rem;color:var(--muted);line-height:1.5;cursor:pointer}
+.check input{width:20px;height:20px;margin:1px 0 0;accent-color:#a9864f}
+.firma .btn{margin-top:auto;width:100%}
+
+/* Llamada */
+.talk-sec{padding-block:0 24px}
+.talk{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:20px;align-items:center;padding:24px 26px;border-radius:28px}
+.talk-ic{width:56px;height:56px;border-radius:16px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center}
+.talk-ic svg{width:28px;height:28px}
+.talk-txt{display:grid;gap:4px}
+.talk-txt small{font-size:.8rem;font-weight:600;color:var(--accent-text)}
+.talk-txt b{font-size:1.3rem;letter-spacing:-.03em;line-height:1.2}
+.talk-txt p{font-size:.9rem;color:var(--muted);line-height:1.55;max-width:60ch}
+.talk-btns{display:grid;gap:8px}
+
+footer{padding-block:30px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.86rem;color:var(--faint);border-top:1px solid var(--line)}
+footer .hako{color:var(--fg);font-weight:600}
+footer .hako a{color:var(--fg);font-weight:800;font-family:"Noto Sans JP",sans-serif}
+.foot-cal{color:var(--accent-text);font-weight:600}
+
+@media (max-width:1100px){
+  .phones{grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:28px}
+  .conds{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:920px){
+  .hero{grid-template-columns:1fr;padding-block:56px 40px;gap:40px}
+  .lock{justify-self:center}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .scope,.notes,.plans,.firma{grid-template-columns:1fr}
+  .pautas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .talk{grid-template-columns:56px minmax(0,1fr)}
+  .talk-btns{grid-column:1/-1;grid-template-columns:1fr 1fr}
+  .hito{grid-template-columns:140px minmax(0,1fr)}
+  .h-pay{grid-column:2;text-align:left;display:flex;align-items:baseline;gap:10px}
+  .gantt{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .gantt .wk:first-child{display:none}
+  .gantt .wk:nth-child(2){border-left:0}
+  .gantt .lbl{grid-column:1/-1;border-bottom:0;padding:14px 16px 0}
+  .gantt .bar-row{grid-column:1/-1;border-left:0}
+  section{padding-block:72px}
+}
+@media (max-width:560px){
+  .wrap{padding-inline:16px}
+  .phones{grid-template-columns:minmax(0,300px)}
+  .cards,.pautas,.conds,.campos{grid-template-columns:1fr}
+  .talk{grid-template-columns:1fr;padding:22px}
+  .talk-btns{grid-template-columns:1fr}
+  .hito{grid-template-columns:1fr;gap:12px;padding:20px}
+  .h-pay{grid-column:auto}
+  section{padding-block:60px}
+  .sec-head{margin-bottom:32px;gap:12px}
+  .plan,.firma > div{padding:22px}
+  .cuota{grid-template-columns:36px minmax(0,1fr);row-gap:8px}
+  .cuota .n{width:36px;height:36px}
+  .cuota strong{grid-column:2}
+  .lock{padding:24px 12px 12px;border-radius:38px}
+  .lock-time b{font-size:3.6rem}
+  .lead{font-size:1.02rem}
+  .hero-meta{display:grid;grid-template-columns:1fr;width:100%}
+  .hero-meta .pill{font-size:.84rem;padding:11px 16px;justify-content:space-between}
+  .hero-cta{width:100%}
+  .hero-cta .btn{width:100%}
+  .hero-cta span{width:100%;text-align:center}
+  .seg{display:flex;width:100%}
+  .seg button{flex:1;padding:10px 8px;font-size:.84rem}
+  .nav{padding-left:14px}
+  .win-bar{grid-template-columns:44px minmax(0,1fr) 44px;padding:10px 12px}
+  .win-bar .dots{gap:5px}
+  .win-bar .dots span{width:9px;height:9px}
+  .win-bar .url{font-size:.7rem;padding:4px 10px}
+  .gantt .wk{font-size:.66rem;padding:10px 2px}
+  .gantt .gb{margin:0 3px}
+  .sello{font-size:2.8rem}
+}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+
+@media print{
+  .field,.nav{display:none}
+  .glass{-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+  section{padding-block:28px}
+  .hito,.plan,.pautas > div,.conds > div,.cards > div,.scope > div,.phone-col,.window,.gantt,.firma > div{break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<!-- Mobiliario en línea fina: se reutiliza en todas las maquetas -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="s-silla" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8h20M23 8l-2 26M41 8l2 26M27 8v24M32 8v24M37 8v24M19 34h26v4H19zM21 38l-3 20M43 38l3 20M25 38l-1 14M39 38l1 14M22 50h20"/></symbol>
+    <symbol id="s-mesa" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="24" rx="24" ry="7"/><path d="M8 24v4c0 3.9 10.7 7 24 7s24-3.1 24-7v-4M32 35v18M22 57h20M26 53h12"/></symbol>
+    <symbol id="s-living" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 30v-8a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v8M8 32a4 4 0 0 1 8 0v6h32v-6a4 4 0 0 1 8 0v14H8zM12 46v6M52 46v6M16 38h32"/></symbol>
+    <symbol id="s-barra" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h48v6H8zM12 28v28h40V28M20 34v16M32 34v16M44 34v16M18 22v-8l3-4M22 22v-6M42 22v-10M46 22v-7"/></symbol>
+    <symbol id="s-luces" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12c10 12 18 16 28 16s18-4 28-16M14 21v5M24 26v5M32 28v5M40 26v5M50 21v5"/><circle cx="14" cy="30" r="3.5"/><circle cx="24" cy="35" r="3.5"/><circle cx="32" cy="37" r="3.5"/><circle cx="40" cy="35" r="3.5"/><circle cx="50" cy="30" r="3.5"/><path d="M10 50h44M16 50v-6h32v6"/></symbol>
+    <symbol id="s-banqueta" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="16" rx="14" ry="4"/><path d="M20 18l-6 40M44 18l6 40M24 19l-2 30M40 19l2 30M18 40h28"/></symbol>
+  </defs>
+</svg>
+
+<div class="field" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
+
+<div class="page">
+  <nav class="nav glass" aria-label="Secciones">
+    <span class="brand" aria-label="Hako Studio">箱</span>
+    <a href="#preview">Vista previa</a>
+    <a href="#alcance">Alcance</a>
+    <a href="#plan">Plan</a>
+    <a href="#inversion">Inversión</a>
+    <a href="#pautas">Pautas</a>
+    <a href="#condiciones">Condiciones</a>
+    <a href="#aceptar" class="cta">Aceptar</a>
+    <button class="theme" id="theme" type="button" aria-label="Cambiar entre tema claro y oscuro"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 0 0 14z" fill="currentColor"/></svg></button>
+  </nav>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-copy">
+        <span class="kicker glass soft h-in"><b>Propuesta</b>Catálogo web para Eventos NYC · 01/12/2026</span>
+        <h1>
+          <span class="line"><span>Tu mobiliario,</span></span>
+          <span class="line"><span><em>en vidriera</em></span></span>
+          <span class="line"><span>todo el año.</span></span>
+        </h1>
+        <p class="lead h-in">Un catálogo web hecho a medida para Eventos NYC. El cliente recorre el mobiliario, arma su lista con cantidades y la fecha del evento, y te la manda por WhatsApp. Del otro lado, un panel propio para cambiar fotos, precios y textos, y armar presupuestos en PDF con tu marca.</p>
+        <div class="hero-meta h-in">
+          <span class="pill glass soft">$&nbsp;350.000 <small>precio cerrado</small></span>
+          <span class="pill glass soft">2 semanas <small>de trabajo</small></span>
+          <span class="pill glass soft">PDF <small>con tu marca</small></span>
+        </div>
+        <div class="hero-cta h-in"><a class="btn" href="#aceptar"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10.5 8 14.5 16 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Ver y aceptar</a><a class="btn ghost" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener">Agendar una llamada</a></div>
+      </div>
+      <div class="lock glass" aria-label="Avisos de ejemplo en el celular de Eventos NYC">
+        <div class="lock-time"><small>Sábado 13 de diciembre</small><b>10:24</b></div>
+        <div class="notif glass soft n-in"><span class="appicon">NYC</span><div><div class="top"><b>Pedido de presupuesto</b><span>ahora</span></div><p><b>120 sillas Tiffany</b> y 12 mesas redondas. Casamiento, 14/02.</p></div></div>
+        <div class="notif glass soft n-in"><span class="appicon">NYC</span><div><div class="top"><b>Presupuesto enviado</b><span>hace 25 min</span></div><p><b>Presupuesto N.º 0042</b> en PDF, listo para mandar al cliente.</p></div></div>
+        <div class="notif glass soft n-in"><span class="appicon">NYC</span><div><div class="top"><b>Lista armada</b><span>hace 1 h</span></div><p>Living blanco y barra para un cumple de 15, Villa Allende.</p></div></div>
+      </div>
+    </header>
+
+    <section id="hoy">
+      <div class="sec-head rv">
+        <p class="eyebrow">Hoy</p>
+        <h2>Cada evento empieza <em>con mil mensajes</em></h2>
+        <p class="lead">Eventos NYC ya tiene lo más importante: el mobiliario, los eventos armados y clientes que recomiendan. La idea es que mostrar y presupuestar no dependa de mandar fotos y precios a mano en cada chat.</p>
+      </div>
+      <div class="cards">
+        <div class="glass rv"><span class="ico">JPG</span><b>«¿Me pasás fotos?»</b><p>Las fotos del mobiliario se buscan y se reenvían una por una en cada consulta.</p></div>
+        <div class="glass rv"><span class="ico">$</span><b>Precios a mano</b><p>Cada lista se suma en el momento y cuesta mantenerla igual para todos.</p></div>
+        <div class="glass rv"><span class="ico">PDF</span><b>Presupuestos sueltos</b><p>Armar uno prolijo lleva tiempo, y cada uno sale con un formato distinto.</p></div>
+        <div class="glass rv"><span class="ico">↗</span><b>Sin un link propio</b><p>Instagram muestra lo lindo, pero no deja ver todo el catálogo ordenado.</p></div>
+      </div>
+    </section>
+
+    <section id="preview">
+      <div class="sec-head rv">
+        <p class="eyebrow">Cómo se vería</p>
+        <h2>El catálogo de Eventos NYC, <em>en la compu y en el celular</em></h2>
+        <p class="lead">Una primera idea para que lo imagines. Es una maqueta: el diseño final se hace con tu marca y tus fotos reales. Productos, precios y clientes son de ejemplo.</p>
+      </div>
+
+      <div class="seg glass soft rv" id="seg-main" role="tablist" aria-label="Vista previa">
+        <span class="thumb" aria-hidden="true"></span>
+        <button type="button" role="tab" id="tab-cat" aria-selected="true" aria-controls="vista-cat" data-url="eventosnyc.com.ar">El catálogo</button>
+        <button type="button" role="tab" id="tab-panel" aria-selected="false" aria-controls="vista-panel" data-url="eventosnyc.com.ar/panel">Tu panel</button>
+      </div>
+
+      <div class="window glass rv">
+        <div class="win-bar"><div class="dots"><span></span><span></span><span></span></div><div class="url"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="5.2" width="7" height="5" rx="1.2" fill="currentColor"/><path d="M4 5.2V4a2 2 0 0 1 4 0v1.2" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span id="win-url">eventosnyc.com.ar</span></div><div class="nav-ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.8 5.7 8 2.5l3.2 3.2M3 9.5v3.5h10V9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+
+        <div class="views">
+        <div class="mock" id="vista-cat" role="tabpanel" aria-labelledby="tab-cat">
+          <div class="t-head">
+            <div class="n-logo"><b>NYC</b><small>Eventos · Córdoba</small></div>
+            <div class="t-nav"><span>Mobiliario</span><span>Ambientaciones</span><span>Eventos</span><span>Contacto</span></div>
+            <div class="t-acc"><div class="t-buscar">Buscar sillas, livings…</div><div class="t-lista">Mi lista <em id="lista-n">2</em></div></div>
+          </div>
+          <div class="t-hero">
+            <div>
+              <p class="t-kick">Alquiler de mobiliario · Córdoba</p>
+              <p class="t-h">Todo para tu evento, <span>en un solo lugar.</span></p>
+              <p class="t-baj">Elegí el mobiliario, sumalo a tu lista con las cantidades y la fecha, y te mandamos el presupuesto por WhatsApp.</p>
+              <div class="t-btns"><div class="t-btn on">Ver mobiliario</div><div class="t-btn">Pedir presupuesto</div></div>
+            </div>
+            <div class="t-ilus"><div class="ph dark"><svg><use href="#s-luces"/></svg></div><span class="t-tag">Casamientos · 15 · Corporativos</span></div>
+          </div>
+          <div class="t-benef">
+            <div><i>◎</i>Todo el catálogo</div>
+            <div><i>+</i>Armás tu lista</div>
+            <div><i>→</i>Por WhatsApp</div>
+            <div><i>✓</i>Presupuesto en PDF</div>
+          </div>
+          <div class="t-prod">
+            <div class="t-prod-head"><b>Lo más pedido</b><span>Ver todo →</span></div>
+            <div class="t-grid">
+              <div class="t-card"><div class="ph"><svg><use href="#s-silla"/></svg></div><div class="txt"><small>Sillas</small><b>Silla Tiffany</b><div class="desde"><span>$ 0.000 <strong>c/u</strong></span><span class="mas">+</span></div></div></div>
+              <div class="t-card"><div class="ph"><svg><use href="#s-mesa"/></svg></div><div class="txt"><small>Mesas</small><b>Mesa redonda</b><div class="desde"><span>$ 0.000 <strong>c/u</strong></span><span class="mas">+</span></div></div></div>
+              <div class="t-card"><div class="ph"><svg><use href="#s-living"/></svg></div><div class="txt"><small>Livings</small><b>Living blanco</b><div class="desde"><span>$ 00.000 <strong>set</strong></span><span class="mas">+</span></div></div></div>
+              <div class="t-card"><div class="ph"><svg><use href="#s-barra"/></svg></div><div class="txt"><small>Barras</small><b>Barra iluminada</b><div class="desde"><span>$ 00.000 <strong>c/u</strong></span><span class="mas">+</span></div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mock" id="vista-panel" role="tabpanel" aria-labelledby="tab-panel" hidden>
+          <div class="panel">
+            <aside>
+              <div class="n-logo"><b>NYC</b><small>Panel</small></div>
+              <span class="on">Productos</span>
+              <span>Categorías</span>
+              <span>Presupuestos <em>3</em></span>
+              <span>Textos y fotos</span>
+              <span>Contacto</span>
+            </aside>
+            <div class="area">
+              <div class="area-head"><b>Productos</b><div class="t-lista">+ Producto nuevo</div></div>
+              <div class="kpis">
+                <div class="kpi"><small>Productos</small><b class="cnt" data-to="64">64</b></div>
+                <div class="kpi"><small>Categorías</small><b class="cnt" data-to="8">8</b></div>
+                <div class="kpi"><small>Listas este mes</small><b class="cnt" data-to="27">27</b></div>
+                <div class="kpi"><small>PDF enviados</small><b class="cnt" data-to="19">19</b></div>
+              </div>
+              <table class="tabla">
+                <thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Estado</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="mini ph"><svg><use href="#s-silla"/></svg></span><b>Silla Tiffany blanca</b></td><td>Sillas</td><td>$ 0.000</td><td><span class="estado vis">Visible</span></td></tr>
+                  <tr><td><span class="mini ph"><svg><use href="#s-mesa"/></svg></span><b>Mesa redonda 1,50 m</b></td><td>Mesas</td><td>$ 0.000</td><td><span class="estado vis">Visible</span></td></tr>
+                  <tr><td><span class="mini ph"><svg><use href="#s-living"/></svg></span><b>Living blanco 5 cuerpos</b></td><td>Livings</td><td>$ 00.000</td><td><span class="estado vis">Visible</span></td></tr>
+                  <tr><td><span class="mini ph"><svg><use href="#s-banqueta"/></svg></span><b>Banqueta alta</b></td><td>Barras</td><td>$ 0.000</td><td><span class="estado oc">Oculto</span></td></tr>
+                </tbody>
+              </table>
+              <div class="extra">
+                <div class="box">
+                  <div class="box-h"><b>Contacto y textos</b><span>Editar</span></div>
+                  <div class="campo"><span>WhatsApp</span><b>+54 351 000-0000</b></div>
+                  <div class="campo"><span>Instagram</span><b>@eventos.nyc.cba</b></div>
+                  <div class="campo"><span>Portada</span><b>Todo para tu evento…</b></div>
+                </div>
+                <div class="box">
+                  <div class="box-h"><b>Presupuesto en PDF</b><span>N.º 0042</span></div>
+                  <div class="pdf-row"><div class="pdf-ic">PDF</div><div><b>Casamiento · 14/02</b><small>120 sillas · 12 mesas · 1 living</small><div class="acc"><span class="si">Descargar</span><span>Enviar</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+      <p class="demo-note">Tocá «Tu panel» para ver lo que ves vos del otro lado.</p>
+
+      <div class="phones">
+        <div class="phone-col rv">
+          <div class="phone" role="img" aria-label="Inicio del catálogo en el celular">
+            <div class="mock">
+              <div class="p-status"><span>9:41</span><div class="isla"></div><div class="bat"></div></div>
+              <div class="p-top"><div class="n-logo"><b>NYC</b><small>Eventos</small></div><div class="p-bolsa">Lista <em>0</em></div></div>
+              <div class="p-body">
+                <p class="p-miga">Mobiliario · Córdoba</p>
+                <p class="p-h xl">Todo para tu <span>evento.</span></p>
+                <div class="p-search"><span id="busca">sillas tiffany</span><span class="caret"></span></div>
+                <div class="p-grid">
+                  <div class="p-tile"><div class="ph"><svg><use href="#s-silla"/></svg></div><b>Sillas</b></div>
+                  <div class="p-tile"><div class="ph"><svg><use href="#s-mesa"/></svg></div><b>Mesas</b></div>
+                  <div class="p-tile"><div class="ph"><svg><use href="#s-living"/></svg></div><b>Livings</b></div>
+                  <div class="p-tile"><div class="ph dark"><svg><use href="#s-luces"/></svg></div><b>Ambientación</b></div>
+                </div>
+              </div>
+              <div class="p-tabs"><span class="on"><i></i>Inicio</span><span><i></i>Catálogo</span><span><i></i>Lista</span><span><i></i>Contacto</span></div>
+            </div>
+          </div>
+          <p><b>Inicio</b>Todo por categoría y un buscador, pensado para quien llega desde Instagram.</p>
+        </div>
+
+        <div class="phone-col rv">
+          <div class="phone" role="img" aria-label="Ficha de un producto en el celular">
+            <div class="mock">
+              <div class="p-status"><span>9:41</span><div class="isla"></div><div class="bat"></div></div>
+              <div class="p-top"><div class="n-logo"><b>NYC</b><small>Eventos</small></div><div class="p-bolsa">Lista <em>1</em></div></div>
+              <div class="p-body">
+                <div><p class="p-miga">Sillas</p><p class="p-h">Silla Tiffany</p></div>
+                <div class="p-img ph"><svg><use href="#s-silla"/></svg></div>
+                <div><div class="p-lbl">Color</div><div class="chips" id="chips-color"><div class="chip on">Blanca</div><div class="chip">Dorada</div><div class="chip">Natural</div></div></div>
+                <div><div class="p-lbl">Cantidad <span>unidades</span></div><div class="cant"><span>−</span><b id="cant">120</b><span>+</span></div></div>
+              </div>
+              <div class="p-pie"><div class="tot"><small>Subtotal</small><b>$ 000.000</b></div><div class="p-cta">Sumar a la lista</div></div>
+            </div>
+          </div>
+          <p><b>Ficha</b>Fotos, variantes y cantidad. El subtotal se calcula solo con tus precios.</p>
+        </div>
+
+        <div class="phone-col rv">
+          <div class="phone" role="img" aria-label="Lista de presupuesto en el celular">
+            <div class="mock">
+              <div class="p-status"><span>9:41</span><div class="isla"></div><div class="bat"></div></div>
+              <div class="p-top"><div class="n-logo"><b>NYC</b><small>Eventos</small></div><div class="p-bolsa">Lista <em>3</em></div></div>
+              <div class="p-body">
+                <p class="p-h">Tu lista</p>
+                <div class="item"><div class="ph"><svg><use href="#s-silla"/></svg></div><div><b>Silla Tiffany</b><span>120 u. · Blanca</span></div><div class="pr">$ 000.000</div></div>
+                <div class="item"><div class="ph"><svg><use href="#s-mesa"/></svg></div><div><b>Mesa redonda</b><span>12 u. · 1,50 m</span></div><div class="pr">$ 00.000</div></div>
+                <div class="item"><div class="ph"><svg><use href="#s-living"/></svg></div><div><b>Living blanco</b><span>1 set</span></div><div class="pr">$ 00.000</div></div>
+                <div class="dato"><span>Fecha del evento</span>14/02/2027</div>
+                <div class="dato"><span>Lugar</span>Villa Allende</div>
+              </div>
+              <div class="p-pie"><div class="tot"><small>Estimado</small><b>$ 000.000</b></div><div class="p-cta wa">Enviar</div></div>
+            </div>
+          </div>
+          <p><b>Lista</b>El cliente arma su pedido con fecha y lugar, y te llega por WhatsApp ya ordenado.</p>
+        </div>
+
+        <div class="phone-col rv">
+          <div class="phone" role="img" aria-label="Presupuesto en PDF en el celular">
+            <div class="mock">
+              <div class="p-status"><span>9:41</span><div class="isla"></div><div class="bat"></div></div>
+              <div class="p-body" style="background:#EDE6DA">
+                <div class="hoja" id="hoja">
+                  <div class="hoja-top"><div class="n-logo"><b>NYC</b><small>Eventos · Córdoba</small></div><div class="meta"><b>Presupuesto</b>N.º 0042<br>14/02/2027</div></div>
+                  <p class="hoja-para">Para <b>Sofía y Martín</b><br>Casamiento · Villa Allende</p>
+                  <div class="hoja-tab">
+                    <div><span>Detalle</span><span>Cant.</span><span>Total</span></div>
+                    <div><span>Silla Tiffany</span><span>120</span><span>$ 000.000</span></div>
+                    <div><span>Mesa redonda</span><span>12</span><span>$ 00.000</span></div>
+                    <div><span>Living blanco</span><span>1</span><span>$ 00.000</span></div>
+                    <div><span>Flete y armado</span><span>1</span><span>$ 00.000</span></div>
+                  </div>
+                  <div class="hoja-tot"><small>Total</small><b>$ 000.000</b></div>
+                </div>
+                <div class="p-acc"><span>Descargar</span><span class="on">WhatsApp</span></div>
+              </div>
+            </div>
+          </div>
+          <p><b>Presupuesto</b>Desde el panel armás un PDF con tu marca y lo mandás en un toque.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="funciona">
+      <div class="sec-head rv">
+        <p class="eyebrow">Cómo funciona</p>
+        <h2>De la consulta al presupuesto, <em>en minutos</em></h2>
+        <p class="lead">Los precios, las fotos y los textos los cambiás vos desde el panel. Si sube un precio, se actualiza en un solo lugar y ya se ve en el catálogo y en los presupuestos.</p>
+      </div>
+      <div class="cards">
+        <div class="glass rv"><span class="step">Paso 1</span><b>Recorre el catálogo</b><p>Por categoría o con el buscador, con fotos reales de cada producto.</p></div>
+        <div class="glass rv"><span class="step">Paso 2</span><b>Arma su lista</b><p>Suma productos con cantidades, la fecha y el lugar del evento.</p></div>
+        <div class="glass rv"><span class="step">Paso 3</span><b>Te llega por WhatsApp</b><p>Con el detalle ordenado, sin ida y vuelta para saber qué necesita.</p></div>
+        <div class="glass rv"><span class="step">Paso 4</span><b>Mandás el PDF</b><p>Lo armás en el panel con flete y extras, y sale con tu marca.</p></div>
+      </div>
+    </section>
+
+    <section id="alcance">
+      <div class="sec-head rv">
+        <p class="eyebrow">Alcance</p>
+        <h2>Qué incluye <em>el proyecto</em></h2>
+        <p class="lead">Se diseña y se programa para Eventos NYC, con tu mobiliario y tu forma de trabajar. No es una plantilla con el logo cambiado.</p>
+      </div>
+      <div class="scope">
+        <div class="glass rv"><span class="tag">Para tus clientes</span><h3>El catálogo</h3>
+          <ul>
+            <li>Diseño con tu marca, pensado primero para el celular.</li>
+            <li>Catálogo por categorías con fotos, variantes y precios.</li>
+            <li>Buscador y páginas de Eventos realizados y Contacto.</li>
+            <li>Lista de presupuesto con cantidades, fecha y lugar del evento.</li>
+            <li>Envío de la lista por WhatsApp, ya ordenada.</li>
+          </ul>
+        </div>
+        <div class="glass rv"><span class="tag">Para vos</span><h3>El panel</h3>
+          <ul>
+            <li>Acceso con usuario y contraseña.</li>
+            <li>Productos: alta, fotos, precios, variantes y visibilidad.</li>
+            <li>Categorías y orden del catálogo.</li>
+            <li>Textos de portada, fotos y datos de contacto.</li>
+            <li>Todo editable sin depender de nadie.</li>
+          </ul>
+        </div>
+        <div class="glass rv"><span class="tag">Para cerrar</span><h3>Presupuestos en PDF</h3>
+          <ul>
+            <li>Generador de presupuestos con tu marca.</li>
+            <li>Carga desde el catálogo o a mano, con flete y extras.</li>
+            <li>Numeración automática y datos del evento.</li>
+            <li>Descarga y envío por WhatsApp.</li>
+            <li>Historial de presupuestos enviados.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="notes">
+        <div class="rv"><b>Sin reservas automáticas por fecha</b>El catálogo no bloquea stock por día. La disponibilidad la confirmás vos al responder. Se puede sumar después como otro proyecto.</div>
+        <div class="rv"><b>Sin cobros online</b>No hay carrito de pago: los pedidos se cierran por WhatsApp, como hoy.</div>
+        <div class="rv"><b>Fotos y textos de Eventos NYC</b>Se usan tus fotos y tu información. La producción de fotos nuevas no está incluida.</div>
+      </div>
+    </section>
+
+    <section id="plan">
+      <div class="sec-head rv">
+        <p class="eyebrow">Plan de trabajo</p>
+        <h2>Dos semanas, <em>con demo cada viernes</em></h2>
+        <p class="lead">Arrancamos con el primer pago. Si las fotos, los precios o los textos llegan tarde, el proyecto se estira a tres semanas como máximo.</p>
+      </div>
+      <div class="legend rv"><span><i class="lg-a"></i>Trabajo</span><span><i class="lg-b"></i>Entrega</span><span><i class="lg-c"></i>Si se atrasa el contenido</span></div>
+      <div class="gantt glass rv">
+        <div class="wk">Etapa</div><div class="wk">Semana 1</div><div class="wk">Semana 2</div><div class="wk extra-wk">Semana 3</div>
+        <div class="lbl">Contenido y diseño</div><div class="bar-row"><span class="gb" style="grid-column:1 / 2"></span></div>
+        <div class="lbl">Catálogo y lista</div><div class="bar-row"><span class="gb" style="grid-column:1 / 3"></span></div>
+        <div class="lbl">Panel y presupuestos PDF</div><div class="bar-row"><span class="gb" style="grid-column:2 / 3"></span></div>
+        <div class="lbl">Entrega y capacitación</div><div class="bar-row"><span class="gb fin" style="grid-column:2 / 3"></span><span class="gb colchon" style="grid-column:3 / 4"></span></div>
+      </div>
+      <ol class="hitos">
+        <li class="hito glass rv"><div class="h-when"><span class="h-n">Inicio</span><b>Al aceptar</b><small>Reserva de agenda</small></div><div class="h-what"><h3>Firma y primer pago</h3><p>Con la firma y la primera cuota se reserva la agenda. Ese mismo día armamos el grupo de WhatsApp y te paso la lista de lo que necesito.</p></div><div class="h-pay"><b>$&nbsp;175.000</b><small>Cuota 1 de 2</small></div></li>
+        <li class="hito glass rv"><div class="h-when"><span class="h-n">Hito 1</span><b>Semana 1</b><small>Diseño y catálogo</small></div><div class="h-what"><h3>Diseño y catálogo de prueba</h3><p>Diseño con tu marca y el catálogo navegable con tus productos, la lista y el envío por WhatsApp. El viernes lo ves y lo probás desde el celular.</p></div><div class="h-pay"><b>Demo</b><small>Catálogo de prueba</small></div></li>
+        <li class="hito glass rv"><div class="h-when"><span class="h-n">Hito 2</span><b>Semana 2</b><small>Entrega</small></div><div class="h-what"><h3>Panel, PDF y puesta online</h3><p>Panel de administración, generador de presupuestos en PDF, ajustes finales y el catálogo publicado. Cerramos con una capacitación grabada.</p></div><div class="h-pay"><b>$&nbsp;175.000</b><small>Cuota 2 · contra entrega</small></div></li>
+      </ol>
+    </section>
+
+    <section id="inversion">
+      <div class="sec-head rv">
+        <p class="eyebrow">Inversión</p>
+        <h2>Un precio cerrado, <em>sin sorpresas</em></h2>
+        <p class="lead">Todo lo que ves en esta propuesta, por un único precio en pesos. Se paga en dos cuotas iguales por Mercado Pago.</p>
+      </div>
+      <div class="plans">
+        <div class="plan glass rv">
+          <span class="tag">El proyecto completo</span>
+          <div class="price"><b>$&nbsp;350.000</b><small>precio cerrado</small></div>
+          <p class="pnote">Catálogo, panel y presupuestos en PDF, diseñados y programados para Eventos NYC.</p>
+          <ul>
+            <li>Diseño a medida con tu marca</li>
+            <li>Catálogo web con lista de presupuesto</li>
+            <li>Panel para editar productos, precios, textos y contacto</li>
+            <li>Generador de presupuestos en PDF</li>
+            <li>Puesta online y capacitación grabada</li>
+          </ul>
+        </div>
+        <div class="plan glass rv">
+          <span class="tag">Cómo se paga</span>
+          <div class="price"><b>2 × $&nbsp;175.000</b><small>en dos cuotas</small></div>
+          <p class="pnote">La primera para arrancar y la segunda contra la entrega del proyecto funcionando.</p>
+          <div class="cuotas">
+            <div class="cuota glass soft"><span class="n">1</span><div><b>Para empezar</b><small>Al aceptar la propuesta</small></div><strong>$&nbsp;175.000</strong></div>
+            <div class="cuota glass soft"><span class="n">2</span><div><b>En la entrega</b><small>Con el catálogo online</small></div><strong>$&nbsp;175.000</strong></div>
+          </div>
+          <div class="mp"><i><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 11c2.2-3.6 4.6-5.4 7.5-5.4S15.3 7.4 17.5 11"/><path d="M6.5 11.2 9 13l2.7-2.4 2 1.6"/></svg></i><span>Pago por <b>Mercado Pago</b>, con el link que te mando en cada cuota.</span></div>
+        </div>
+      </div>
+      <p class="pay-note rv">Precios en pesos argentinos. No incluyen el dominio propio ni la producción de fotos nuevas.</p>
+    </section>
+
+    <section id="pautas">
+      <div class="sec-head rv">
+        <p class="eyebrow">Pautas de trabajo</p>
+        <h2>Cómo <em>trabajamos</em></h2>
+      </div>
+      <div class="pautas">
+        <div class="glass rv"><small>Comunicación</small><b>Un grupo de WhatsApp</b><p>Con los referentes de Eventos NYC. Respondemos dentro de las 24 h hábiles.</p></div>
+        <div class="glass rv"><small>Avance</small><b>Demo todos los viernes</b><p>Un link al proyecto de prueba para ver y probar lo hecho en la semana.</p></div>
+        <div class="glass rv"><small>Revisiones</small><b>Dos rondas por hito</b><p>Incluidas en el precio. Los pedidos se juntan en una lista y se resuelven juntos.</p></div>
+        <div class="glass rv"><small>Aprobaciones</small><b>3 días hábiles por hito</b><p>Sin comentarios en ese plazo, el hito se da por aprobado.</p></div>
+        <div class="glass rv"><small>Cambios</small><b>Se cotizan antes</b><p>Lo que no está en la propuesta se presupuesta aparte y se hace solo con el visto bueno de Eventos NYC.</p></div>
+        <div class="glass rv"><small>Fechas</small><b>Dependen de los datos</b><p>Si las fotos, los precios o las respuestas llegan tarde, las fechas se corren lo mismo.</p></div>
+        <div class="glass rv"><small>Datos</small><b>Son de Eventos NYC</b><p>Se pueden exportar en cualquier momento, con acceso restringido y copia diaria.</p></div>
+        <div class="glass rv"><small>No incluye</small><b>Costos de terceros</b><p>Dominio propio y servicios externos que se quieran sumar más adelante.</p></div>
+        <div class="glass rv"><small>Validez</small><b>Hasta el 11 de diciembre</b><p>El precio se mantiene si se acepta hasta esa fecha. Después, revisamos alcance y fechas.</p></div>
+      </div>
+    </section>
+
+    <section id="necesita">
+      <div class="sec-head rv">
+        <p class="eyebrow">De parte de Eventos NYC</p>
+        <h2>Lo que hace falta <em>para arrancar</em></h2>
+      </div>
+      <div class="cards">
+        <div class="glass rv"><span class="ico">XLS</span><b>Lista de mobiliario</b><p>Productos con medidas, colores y cantidades disponibles. Un Excel o una lista sirve.</p></div>
+        <div class="glass rv"><span class="ico">$</span><b>Precios</b><p>Precio de alquiler de cada producto y cómo cobrás el flete y el armado.</p></div>
+        <div class="glass rv"><span class="ico">JPG</span><b>Fotos</b><p>De cada producto y de eventos armados. Las de Instagram sirven.</p></div>
+        <div class="glass rv"><span class="ico">@</span><b>Marca y contacto</b><p>Logo, WhatsApp, redes y el dominio, si ya tenés uno.</p></div>
+      </div>
+    </section>
+
+    <section id="condiciones">
+      <div class="sec-head rv">
+        <p class="eyebrow">Condiciones</p>
+        <h2>Si hay que frenar, <em>reglas claras</em></h2>
+        <p class="lead">Cualquiera de las dos partes puede cancelar avisando por escrito, por mail o por el grupo de WhatsApp.</p>
+      </div>
+      <div class="conds">
+        <div class="glass rv"><small>Anticipo</small><b>Es una seña</b><p>La primera cuota se paga al firmar como seña y se toma a cuenta del precio. Si Eventos NYC cancela, la seña queda para Hako Studio.</p><span class="ley">Arts. 1059 y 1060 CCyC · seña</span></div>
+        <div class="glass rv"><small>Antes del inicio</small><b>Se pierde la seña</b><p>Si Eventos NYC cancela después de firmar y antes de arrancar, no debe nada más, pero pierde la seña a favor de Hako Studio.</p><span class="ley">Art. 1059 CCyC · quien entregó la seña la pierde</span></div>
+        <div class="glass rv"><small>Desde el inicio</small><b>Se paga lo hecho</b><p>Hitos terminados más las horas del hito en curso a US$ 15 la hora, en pesos al dólar del día, descontando lo ya pagado. El anticipo nunca se devuelve.</p><span class="ley">Art. 1261 CCyC · desistimiento del comitente</span></div>
+        <div class="glass rv"><small>Si cancela Hako Studio</small><b>Eventos NYC no pierde nada</b><p>Hako Studio devuelve la plata de todo lo que no llegó a entregar, anticipo incluido. Y Eventos NYC se queda con todo lo hecho hasta ese día.</p><span class="ley">Art. 1080 CCyC · restitución</span></div>
+        <div class="glass rv"><small>Pagos atrasados</small><b>Se frena el trabajo</b><p>Si un pago se atrasa más de 7 días, el trabajo se pausa hasta regularizarlo.</p><span class="ley">Arts. 886 y 1031 CCyC · mora y suspensión</span></div>
+        <div class="glass rv"><small>Pausas</small><b>Hasta 30 días</b><p>Sin costo. Después de 30 días sin respuesta, las fechas se reprograman según la agenda.</p><span class="ley">Arts. 961 y 1031 CCyC · buena fe</span></div>
+        <div class="glass rv"><small>Propiedad</small><b>Al pagar el total</b><p>Con la segunda cuota pagada, el proyecto es de Eventos NYC. Mientras tanto, el código queda en manos de Hako Studio.</p><span class="ley">Leyes 11.723 y 25.036 · software</span></div>
+        <div class="glass rv"><small>Datos y terceros</small><b>Se entregan siempre</b><p>La información nunca queda retenida. Lo pagado a servicios de terceros por meses ya usados no se devuelve.</p><span class="ley">Ley 25.326 · datos personales</span></div>
+      </div>
+      <p class="legal rv">Esta propuesta, una vez aceptada, es un contrato de obra regido por el Código Civil y Comercial (arts. 1251 a 1261). El anticipo es una seña (arts. 1059 y 1060). Ante un incumplimiento se intima por escrito con 15 días (arts. 1087 a 1089). La aceptación electrónica es válida (Ley 25.506). Jurisdicción: tribunales ordinarios de la Ciudad de Buenos Aires. Asesoramiento legal: Estudio Renó.</p>
+    </section>
+
+    <section id="aceptar">
+      <div class="sec-head rv">
+        <p class="eyebrow">Aceptación</p>
+        <h2>¿Arrancamos? <em>Firmá acá</em></h2>
+        <p class="lead">Completá tus datos y aceptá. Se abre WhatsApp con la aceptación lista para mandar, y te paso el link de Mercado Pago de la primera cuota.</p>
+      </div>
+      <div class="firma">
+        <div class="glass rv">
+          <span class="tag">Por Hako Studio</span>
+          <h3>Propuesta emitida</h3>
+          <div class="sello">Lucas Benítez</div>
+          <div class="quien"><span><b>Lucas Benítez</b> · Fundador</span><span>01/12/2026</span></div>
+          <p class="pnote" style="color:var(--muted);font-size:.92rem;line-height:1.55">Catálogo web, panel y presupuestos en PDF para Eventos NYC por $&nbsp;350.000, en dos cuotas de $&nbsp;175.000 por Mercado Pago. Duración: 2 semanas, 3 si se atrasa el contenido.</p>
+        </div>
+        <div class="glass rv">
+          <span class="tag">Por Eventos NYC</span>
+          <h3>Aceptación</h3>
+          <div class="sello vacio" id="sello-cli">Tu firma aparece acá</div>
+          <div class="campos">
+            <label>Nombre y apellido<input id="f-nombre" type="text" autocomplete="name" placeholder="Natalia …"></label>
+            <label>DNI o CUIT<input id="f-doc" type="text" inputmode="numeric" placeholder="00.000.000"></label>
+          </div>
+          <label class="check"><input id="f-ok" type="checkbox"><span>Leí la propuesta, las pautas de trabajo y las condiciones, y las acepto.</span></label>
+          <a class="btn" id="f-enviar" href="#aceptar" aria-disabled="true"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a8 8 0 0 0-6.9 12l-1 3.8 3.9-1A8 8 0 1 0 10 2Zm0 1.5a6.5 6.5 0 1 1-3.3 12.1l-.3-.2-2.2.6.6-2.1-.2-.3A6.5 6.5 0 0 1 10 3.5Z"/></svg>Aceptar y enviar por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="hablemos" class="talk-sec">
+      <div class="talk glass rv">
+        <span class="talk-ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="15" height="14" rx="3.5"/><path d="m18 12 7-4v12l-7-4z" stroke-linejoin="round"/></svg></span>
+        <div class="talk-txt"><small>¿Alguna duda?</small><b>Hablemos 30 minutos por Google Meet</b><p>Repasamos el catálogo, tus productos y cómo armás los presupuestos, y ajustamos lo que haga falta.</p></div>
+        <div class="talk-btns">
+          <a class="btn" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener">Agendar una llamada</a>
+          <a class="btn ghost" href="https://wa.me/5491152400334?text=Hola%20Lucas%2C%20vi%20la%20propuesta%20del%20cat%C3%A1logo%20de%20Eventos%20NYC." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Catálogo web Eventos NYC · diciembre de 2026 · Una propuesta de Hako Studio</span>
+      <a class="foot-cal" href="https://calendly.com/lufbenitez/30min" target="_blank" rel="noopener">Agendar una llamada · 30 min por Meet</a>
+      <span class="hako">Desarrollado por <a href="https://instagram.com/hako.std">箱.</a></span>
+    </footer>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var raiz = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var G = window.gsap;
+  var anim = !!G && !reduce;
+
+  /* Tema claro / oscuro */
+  document.getElementById('theme').addEventListener('click', function(){
+    var oscuro = raiz.getAttribute('data-theme') === 'dark' ||
+      (!raiz.hasAttribute('data-theme') && !window.matchMedia('(prefers-color-scheme: light)').matches);
+    var sig = oscuro ? 'light' : 'dark';
+    raiz.setAttribute('data-theme', sig);
+    try { localStorage.setItem('propuesta-tema', sig); } catch (e) {}
+  });
+
+  /* Aceptación: firma en vivo y mensaje a WhatsApp */
+  var nombre = document.getElementById('f-nombre'), doc = document.getElementById('f-doc'),
+      ok = document.getElementById('f-ok'), enviar = document.getElementById('f-enviar'),
+      sello = document.getElementById('sello-cli');
+  function hoy(){ var d = new Date(); return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear(); }
+  function revisar(){
+    var n = nombre.value.trim();
+    if(n){ sello.textContent = n; sello.classList.remove('vacio'); }
+    else { sello.textContent = 'Tu firma aparece acá'; sello.classList.add('vacio'); }
+    var listo = n.length > 2 && doc.value.trim().length > 5 && ok.checked;
+    enviar.setAttribute('aria-disabled', listo ? 'false' : 'true');
+    if(listo){
+      var txt = 'Hola Lucas. Acepto la propuesta de Hako Studio para el catálogo web de Eventos NYC: $ 350.000 en dos cuotas de $ 175.000 por Mercado Pago (la primera al empezar y la segunda en la entrega), 2 semanas de trabajo (3 si se atrasa el contenido). Leí y acepto las pautas de trabajo y las condiciones.\n\nNombre: '+n+'\nDNI/CUIT: '+doc.value.trim()+'\nFecha: '+hoy();
+      enviar.href = 'https://wa.me/5491152400334?text='+encodeURIComponent(txt);
+      enviar.target = '_blank'; enviar.rel = 'noopener';
+    } else { enviar.href = '#aceptar'; enviar.removeAttribute('target'); }
+  }
+  [nombre, doc, ok].forEach(function(el){ el.addEventListener('input', revisar); el.addEventListener('change', revisar); });
+  enviar.addEventListener('click', function(e){ if(enviar.getAttribute('aria-disabled') === 'true'){ e.preventDefault(); (nombre.value.trim().length < 3 ? nombre : doc.value.trim().length < 6 ? doc : ok).focus(); } });
+  revisar();
+
+  function count(el){
+    if(!anim) return;
+    var to = parseFloat(el.dataset.to), o = {v:0};
+    G.to(o,{v:to,duration:1.1,ease:'power3.out',onUpdate:function(){ el.textContent = Math.round(o.v); }});
+  }
+
+  /* Control segmentado: catálogo / panel */
+  var seg = document.getElementById('seg-main');
+  var thumb = seg.querySelector('.thumb'), btns = seg.querySelectorAll('button');
+  var url = document.getElementById('win-url');
+  function place(b){ thumb.style.width = b.offsetWidth+'px'; thumb.style.transform = 'translateX('+(b.offsetLeft-4)+'px)'; }
+  function current(){ return seg.querySelector('[aria-selected="true"]'); }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(o){
+        var on = o === b;
+        o.setAttribute('aria-selected', on ? 'true' : 'false');
+        document.getElementById(o.getAttribute('aria-controls')).hidden = !on;
+      });
+      url.textContent = b.dataset.url;
+      place(b);
+      if(anim){
+        var p = document.getElementById(b.getAttribute('aria-controls'));
+        if(p.id === 'vista-panel'){
+          G.fromTo(p.querySelectorAll('.kpi, .tabla tr, .box'),{y:14,opacity:0},{y:0,opacity:1,duration:.5,stagger:.05,ease:'power2.out'});
+          p.querySelectorAll('.cnt').forEach(count);
+        } else {
+          G.fromTo(p.querySelectorAll('.t-hero > div, .t-card'),{y:18,opacity:0},{y:0,opacity:1,duration:.6,stagger:.06,ease:'power3.out'});
+        }
+      }
+    });
+  });
+  place(current());
+  window.addEventListener('resize', function(){ place(current()); });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ place(current()); if(window.ScrollTrigger) ScrollTrigger.refresh(); });
+  window.addEventListener('load', function(){ if(window.ScrollTrigger) ScrollTrigger.refresh(); });
+
+  if(!anim) return;
+  if(window.ScrollTrigger) G.registerPlugin(ScrollTrigger);
+
+  /* Luz ambiente */
+  G.to('.b1',{x:'8vw',y:'6vh',duration:18,ease:'sine.inOut',yoyo:true,repeat:-1});
+  G.to('.b2',{x:'-10vw',y:'-8vh',duration:22,ease:'sine.inOut',yoyo:true,repeat:-1});
+  G.to('.b3',{x:'6vw',y:'-6vh',duration:20,ease:'sine.inOut',yoyo:true,repeat:-1});
+  G.to('.b4',{x:'-5vw',y:'5vh',scale:1.2,duration:14,ease:'sine.inOut',yoyo:true,repeat:-1});
+
+  /* Entrada de la portada */
+  var tl = G.timeline({defaults:{ease:'power4.out'}});
+  tl.from('.nav',{y:-30,opacity:0,duration:.9})
+    .from('.hero h1 .line > span',{yPercent:110,duration:1.1,stagger:.1},'-=.6')
+    .from('.h-in',{y:20,opacity:0,duration:.8,stagger:.08},'-=.85')
+    .from('.lock',{y:40,opacity:0,scale:.96,duration:1.1},'-=1')
+    .from('.n-in',{y:-26,opacity:0,scale:.94,duration:.8,stagger:.14,ease:'back.out(1.6)'},'-=.6');
+
+  /* Maquetas vivas */
+  G.from('#vista-cat .t-card',{y:24,opacity:0,duration:.7,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:'#vista-cat .t-grid',start:'top 90%',once:true}});
+  G.to('.t-ilus circle',{opacity:.35,duration:.9,stagger:{each:.18,repeat:-1,yoyo:true},ease:'sine.inOut'});
+
+  // La lista que suma productos cada tanto.
+  var lista = document.getElementById('lista-n'), n = 2;
+  G.timeline({repeat:-1,repeatDelay:3.2,delay:4})
+    .to(lista,{scale:1.5,duration:.18,ease:'power2.out',onComplete:function(){ n = n >= 5 ? 1 : n+1; lista.textContent = n; }})
+    .to(lista,{scale:1,duration:.5,ease:'elastic.out(1,.4)'});
+
+  // Buscador que se escribe solo.
+  var busca = document.getElementById('busca'), palabras = ['sillas tiffany','living blanco','mesas redondas','barra iluminada'], k = 0;
+  function escribir(){
+    var w = palabras[k % palabras.length], o = {i:0}; k++;
+    G.timeline({onComplete:function(){ G.delayedCall(1.6, escribir); }})
+      .to(o,{i:w.length,duration:w.length*.07,ease:'none',onUpdate:function(){ busca.textContent = w.slice(0,Math.round(o.i)); }})
+      .to(o,{i:0,duration:.5,ease:'none',delay:1.2,onUpdate:function(){ busca.textContent = w.slice(0,Math.round(o.i)); }});
+  }
+  busca.textContent = '';
+  escribir();
+  G.to('.p-search .caret',{opacity:0,duration:.5,repeat:-1,yoyo:true,ease:'steps(1)'});
+
+  // Color que cambia solo y cantidad que sube.
+  var chips = document.querySelectorAll('#chips-color .chip'), ci = 0;
+  setInterval(function(){ chips[ci].classList.remove('on'); ci = (ci+1) % chips.length; chips[ci].classList.add('on'); }, 2600);
+  var cant = document.getElementById('cant'), cv = {v:80};
+  G.timeline({repeat:-1,repeatDelay:2.4})
+    .fromTo(cv,{v:80},{v:120,duration:1.6,ease:'power2.inOut',onUpdate:function(){ cant.textContent = Math.round(cv.v/10)*10; }});
+
+  // El PDF que se arma.
+  G.fromTo('#hoja .hoja-tab div',{opacity:0,x:-10},{opacity:1,x:0,duration:.45,stagger:.18,ease:'power2.out',repeat:-1,repeatDelay:3.6});
+
+  if(!window.ScrollTrigger) return;
+
+  /* Aparición al bajar */
+  var fold = window.innerHeight*0.92;
+  document.querySelectorAll('.rv').forEach(function(el){
+    if(el.getBoundingClientRect().top > fold) G.set(el,{y:34,opacity:0});
+  });
+  ScrollTrigger.batch('.rv',{
+    start:'top 92%', once:true,
+    onEnter:function(b){ G.to(b,{y:0,opacity:1,duration:.9,stagger:.07,ease:'power3.out',overwrite:true}); }
+  });
+  G.from('.gantt .gb',{scaleX:0,duration:.9,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.gantt',start:'top 82%',once:true}});
+})();
+</script>
+</body>
+</html>
