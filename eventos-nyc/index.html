@@ -401,13 +401,16 @@ h3{font-size:1.35rem;letter-spacing:-.03em;line-height:1.15}
 .h-pay small{font-size:.8rem;color:var(--muted)}
 
 /* Inversión */
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.plan .lista{font-size:1rem;color:var(--faint);text-decoration:line-through;font-weight:600;letter-spacing:-.02em}
+.badge{display:inline-flex;align-items:center;gap:6px;align-self:start;justify-self:start;font-size:.76rem;font-weight:700;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:5px 11px}
+.pill s{color:var(--faint);font-weight:500}
 .plan{padding:28px;border-radius:28px;display:grid;gap:14px;align-content:start}
 .plan .tag{font-size:.78rem;font-weight:600;color:var(--accent-text)}
 .plan .price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-height:2.8rem}
 .plan .price b{font-size:2.6rem;font-weight:800;letter-spacing:-.05em;line-height:1}
 .plan .price small{color:var(--muted);font-size:.9rem}
-.plan .pnote{color:var(--muted);font-size:.95rem;line-height:1.55;min-height:3.1em}
+.plan .pnote{color:var(--muted);font-size:.95rem;line-height:1.55;min-height:4.65em}
 .plan ul{list-style:none;padding:16px 0 0;display:grid;gap:10px;border-top:1px solid var(--line)}
 .plan li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:.92rem;line-height:1.45}
 .plan li::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--ok-bg) no-repeat center/11px url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2012%2012%22%3E%3Cpath%20d%3D%22M2.5%206.3%205%208.6%209.6%203.6%22%20fill%3D%22none%22%20stroke%3D%22%2330d158%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E");margin-top:1px}
@@ -429,7 +432,7 @@ h3{font-size:1.35rem;letter-spacing:-.03em;line-height:1.15}
 .pautas small{font-size:.78rem;font-weight:600;color:var(--accent-text)}
 .pautas b{font-size:1.1rem;letter-spacing:-.025em;line-height:1.25}
 .pautas p{font-size:.9rem;color:var(--muted);line-height:1.55}
-.conds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.conds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .conds > div{padding:22px;border-radius:24px;display:flex;flex-direction:column;gap:6px}
 .conds small{font-size:.78rem;font-weight:600;color:var(--accent-text)}
 .conds b{font-size:1.05rem;letter-spacing:-.025em;line-height:1.25}
@@ -479,6 +482,7 @@ footer .hako a{color:var(--fg);font-weight:800;font-family:"Noto Sans JP",sans-s
   .lock{justify-self:center}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .scope,.notes,.plans,.firma{grid-template-columns:1fr}
+  .plan .pnote{min-height:0}
   .pautas{grid-template-columns:repeat(2,minmax(0,1fr))}
   .talk{grid-template-columns:56px minmax(0,1fr)}
   .talk-btns{grid-column:1/-1;grid-template-columns:1fr 1fr}
@@ -575,7 +579,7 @@ footer .hako a{color:var(--fg);font-weight:800;font-family:"Noto Sans JP",sans-s
         </h1>
         <p class="lead h-in">Un catálogo web hecho a medida para Eventos NYC. El cliente recorre el mobiliario, arma su lista con cantidades y la fecha del evento, y te la manda por WhatsApp. Del otro lado, un panel propio para cambiar fotos, precios y textos, y armar presupuestos en PDF con tu marca.</p>
         <div class="hero-meta h-in">
-          <span class="pill glass soft">$&nbsp;350.000 <small>precio cerrado</small></span>
+          <span class="pill glass soft"><s>$&nbsp;420.000</s> $&nbsp;350.000 <small>por venir de Fan Wheels</small></span>
           <span class="pill glass soft">2 semanas <small>de trabajo</small></span>
           <span class="pill glass soft">PDF <small>con tu marca</small></span>
         </div>
@@ -864,13 +868,14 @@ footer .hako a{color:var(--fg);font-weight:800;font-family:"Noto Sans JP",sans-s
       <div class="sec-head rv">
         <p class="eyebrow">Inversión</p>
         <h2>Un precio cerrado, <em>sin sorpresas</em></h2>
-        <p class="lead">Todo lo que ves en esta propuesta, por un único precio en pesos. Se paga en dos cuotas iguales por Mercado Pago.</p>
+        <p class="lead">Todo lo que ves en esta propuesta, por un único precio en pesos y con un beneficio por llegar a través de Fan Wheels. Se paga en dos cuotas iguales por Mercado Pago.</p>
       </div>
       <div class="plans">
         <div class="plan glass rv">
           <span class="tag">El proyecto completo</span>
-          <div class="price"><b>$&nbsp;350.000</b><small>precio cerrado</small></div>
-          <p class="pnote">Catálogo, panel y presupuestos en PDF, diseñados y programados para Eventos NYC.</p>
+          <span class="badge">Beneficio por venir de Fan Wheels</span>
+          <div class="price"><span class="lista">$&nbsp;420.000</span><b>$&nbsp;350.000</b></div>
+          <p class="pnote">Precio cerrado. Catálogo, panel y presupuestos en PDF, diseñados y programados para Eventos NYC.</p>
           <ul>
             <li>Diseño a medida con tu marca</li>
             <li>Catálogo web con lista de presupuesto</li>
@@ -881,16 +886,29 @@ footer .hako a{color:var(--fg);font-weight:800;font-family:"Noto Sans JP",sans-s
         </div>
         <div class="plan glass rv">
           <span class="tag">Cómo se paga</span>
-          <div class="price"><b>2 × $&nbsp;175.000</b><small>en dos cuotas</small></div>
-          <p class="pnote">La primera para arrancar y la segunda contra la entrega del proyecto funcionando.</p>
+          <span class="badge">Por Mercado Pago</span>
+          <div class="price"><b>2 × $&nbsp;175.000</b></div>
+          <p class="pnote">Dos cuotas iguales: la primera para arrancar y la segunda contra la entrega del proyecto funcionando.</p>
           <div class="cuotas">
             <div class="cuota glass soft"><span class="n">1</span><div><b>Para empezar</b><small>Al aceptar la propuesta</small></div><strong>$&nbsp;175.000</strong></div>
             <div class="cuota glass soft"><span class="n">2</span><div><b>En la entrega</b><small>Con el catálogo online</small></div><strong>$&nbsp;175.000</strong></div>
           </div>
           <div class="mp"><i><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 11c2.2-3.6 4.6-5.4 7.5-5.4S15.3 7.4 17.5 11"/><path d="M6.5 11.2 9 13l2.7-2.4 2 1.6"/></svg></i><span>Pago por <b>Mercado Pago</b>, con el link que te mando en cada cuota.</span></div>
         </div>
+        <div class="plan glass rv">
+          <span class="tag">Mantenimiento</span>
+          <span class="badge">Arranca con la entrega</span>
+          <div class="price"><b>$&nbsp;30.000</b><small>por mes</small></div>
+          <p class="pnote">Se paga del 1 al 10 de cada mes, sin plazo mínimo. Se deja avisando con 30 días.</p>
+          <ul>
+            <li>Hosting, base de datos y fotos funcionando</li>
+            <li>Copias de seguridad diarias y actualizaciones</li>
+            <li>Soporte de lunes a viernes y arreglos sin costo extra</li>
+            <li>Ayuda con cambios del día a día en el panel</li>
+          </ul>
+        </div>
       </div>
-      <p class="pay-note rv">Precios en pesos argentinos. No incluyen el dominio propio ni la producción de fotos nuevas.</p>
+      <p class="pay-note rv">Precios en pesos argentinos. No incluyen el dominio propio ni la producción de fotos nuevas. El mantenimiento empieza a cobrarse el mes siguiente a la entrega.</p>
     </section>
 
     <section id="pautas">
@@ -906,7 +924,7 @@ footer .hako a{color:var(--fg);font-weight:800;font-family:"Noto Sans JP",sans-s
         <div class="glass rv"><small>Cambios</small><b>Se cotizan antes</b><p>Lo que no está en la propuesta se presupuesta aparte y se hace solo con el visto bueno de Eventos NYC.</p></div>
         <div class="glass rv"><small>Fechas</small><b>Dependen de los datos</b><p>Si las fotos, los precios o las respuestas llegan tarde, las fechas se corren lo mismo.</p></div>
         <div class="glass rv"><small>Datos</small><b>Son de Eventos NYC</b><p>Se pueden exportar en cualquier momento, con acceso restringido y copia diaria.</p></div>
-        <div class="glass rv"><small>No incluye</small><b>Costos de terceros</b><p>Dominio propio y servicios externos que se quieran sumar más adelante.</p></div>
+        <div class="glass rv"><small>No incluye</small><b>Costos de terceros</b><p>Dominio propio y servicios externos nuevos. Los servicios del proyecto van en el mantenimiento.</p></div>
         <div class="glass rv"><small>Validez</small><b>Hasta el 11 de diciembre</b><p>El precio se mantiene si se acepta hasta esa fecha. Después, revisamos alcance y fechas.</p></div>
       </div>
     </section>
@@ -932,11 +950,12 @@ footer .hako a{color:var(--fg);font-weight:800;font-family:"Noto Sans JP",sans-s
       </div>
       <div class="conds">
         <div class="glass rv"><small>Anticipo</small><b>Es una seña</b><p>La primera cuota se paga al firmar como seña y se toma a cuenta del precio. Si Eventos NYC cancela, la seña queda para Hako Studio.</p><span class="ley">Arts. 1059 y 1060 CCyC · seña</span></div>
-        <div class="glass rv"><small>Antes del inicio</small><b>Se pierde la seña</b><p>Si Eventos NYC cancela después de firmar y antes de arrancar, no debe nada más, pero pierde la seña a favor de Hako Studio.</p><span class="ley">Art. 1059 CCyC · quien entregó la seña la pierde</span></div>
+        <div class="glass rv"><small>Antes del inicio</small><b>Se pierde la seña</b><p>Si Eventos NYC cancela después de firmar y antes de arrancar, no debe nada más, pero pierde la seña a favor de Hako Studio.</p><span class="ley">Art. 1059 CCyC · pérdida de la seña</span></div>
         <div class="glass rv"><small>Desde el inicio</small><b>Se paga lo hecho</b><p>Hitos terminados más las horas del hito en curso a US$ 15 la hora, en pesos al dólar del día, descontando lo ya pagado. El anticipo nunca se devuelve.</p><span class="ley">Art. 1261 CCyC · desistimiento del comitente</span></div>
         <div class="glass rv"><small>Si cancela Hako Studio</small><b>Eventos NYC no pierde nada</b><p>Hako Studio devuelve la plata de todo lo que no llegó a entregar, anticipo incluido. Y Eventos NYC se queda con todo lo hecho hasta ese día.</p><span class="ley">Art. 1080 CCyC · restitución</span></div>
-        <div class="glass rv"><small>Pagos atrasados</small><b>Se frena el trabajo</b><p>Si un pago se atrasa más de 7 días, el trabajo se pausa hasta regularizarlo.</p><span class="ley">Arts. 886 y 1031 CCyC · mora y suspensión</span></div>
+        <div class="glass rv"><small>Pagos atrasados</small><b>Se frena el trabajo</b><p>Si una cuota se atrasa más de 7 días, o el mantenimiento no se paga del 1 al 10 del mes, el trabajo se pausa hasta regularizarlo.</p><span class="ley">Arts. 886 y 1031 CCyC · mora y suspensión</span></div>
         <div class="glass rv"><small>Pausas</small><b>Hasta 30 días</b><p>Sin costo. Después de 30 días sin respuesta, las fechas se reprograman según la agenda.</p><span class="ley">Arts. 961 y 1031 CCyC · buena fe</span></div>
+        <div class="glass rv"><small>Mantenimiento</small><b>Se deja con 30 días de aviso</b><p>Sin plazo mínimo. Se entrega toda la información en Excel y, si se quiere seguir usando, el proyecto pasa a una cuenta propia de Eventos NYC.</p><span class="ley">Arts. 1011 y 1077 CCyC · preaviso</span></div>
         <div class="glass rv"><small>Propiedad</small><b>Al pagar el total</b><p>Con la segunda cuota pagada, el proyecto es de Eventos NYC. Mientras tanto, el código queda en manos de Hako Studio.</p><span class="ley">Leyes 11.723 y 25.036 · software</span></div>
         <div class="glass rv"><small>Datos y terceros</small><b>Se entregan siempre</b><p>La información nunca queda retenida. Lo pagado a servicios de terceros por meses ya usados no se devuelve.</p><span class="ley">Ley 25.326 · datos personales</span></div>
       </div>
@@ -955,7 +974,7 @@ footer .hako a{color:var(--fg);font-weight:800;font-family:"Noto Sans JP",sans-s
           <h3>Propuesta emitida</h3>
           <div class="sello">Lucas Benítez</div>
           <div class="quien"><span><b>Lucas Benítez</b> · Fundador</span><span>01/12/2026</span></div>
-          <p class="pnote" style="color:var(--muted);font-size:.92rem;line-height:1.55">Catálogo web, panel y presupuestos en PDF para Eventos NYC por $&nbsp;350.000, en dos cuotas de $&nbsp;175.000 por Mercado Pago. Duración: 2 semanas, 3 si se atrasa el contenido.</p>
+          <p class="pnote" style="color:var(--muted);font-size:.92rem;line-height:1.55">Catálogo web, panel y presupuestos en PDF para Eventos NYC por $&nbsp;350.000 (precio de lista $&nbsp;420.000, con beneficio por venir de Fan Wheels), en dos cuotas de $&nbsp;175.000 por Mercado Pago. Mantenimiento de $&nbsp;30.000 por mes desde la entrega. Duración: 2 semanas, 3 si se atrasa el contenido.</p>
         </div>
         <div class="glass rv">
           <span class="tag">Por Eventos NYC</span>
@@ -1020,7 +1039,7 @@ footer .hako a{color:var(--fg);font-weight:800;font-family:"Noto Sans JP",sans-s
     var listo = n.length > 2 && doc.value.trim().length > 5 && ok.checked;
     enviar.setAttribute('aria-disabled', listo ? 'false' : 'true');
     if(listo){
-      var txt = 'Hola Lucas. Acepto la propuesta de Hako Studio para el catálogo web de Eventos NYC: $ 350.000 en dos cuotas de $ 175.000 por Mercado Pago (la primera al empezar y la segunda en la entrega), 2 semanas de trabajo (3 si se atrasa el contenido). Leí y acepto las pautas de trabajo y las condiciones.\n\nNombre: '+n+'\nDNI/CUIT: '+doc.value.trim()+'\nFecha: '+hoy();
+      var txt = 'Hola Lucas. Acepto la propuesta de Hako Studio para el catálogo web de Eventos NYC: $ 350.000 (precio de lista $ 420.000, con el beneficio por venir de Fan Wheels) en dos cuotas de $ 175.000 por Mercado Pago (la primera al empezar y la segunda en la entrega), mantenimiento de $ 30.000 por mes desde la entrega, 2 semanas de trabajo (3 si se atrasa el contenido). Leí y acepto las pautas de trabajo y las condiciones.\n\nNombre: '+n+'\nDNI/CUIT: '+doc.value.trim()+'\nFecha: '+hoy();
       enviar.href = 'https://wa.me/5491152400334?text='+encodeURIComponent(txt);
       enviar.target = '_blank'; enviar.rel = 'noopener';
     } else { enviar.href = '#aceptar'; enviar.removeAttribute('target'); }

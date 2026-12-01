@@ -10,7 +10,7 @@ Propuestas comerciales, una carpeta por cliente. Sitio estático, sin build.
 - `catalogo-quimico/` — Estimación de catálogo digital para una empresa química de Ciudad de México, octubre 2026. Republicada el 30/10 desde la rama `archivo/catalogo-quimico`.
 - `flipmarket/` — MVP de marketplace inmobiliario para H&E FlipMarket (Alejandro García Luque, Bogotá), noviembre 2026. US$ 2.200, 8 semanas, con vista previa navegable de comprador, vendedor y panel. `src/` es la fuente; `python3 flipmarket/src/build.py og-v1` arma `index.html`.
 - `brenda-gamarra/` — Cuatro webs para Brenda Gamarra, One Green Grape, OneKlick y OneKlick Industrial (España), noviembre 2026. Dos opciones (diseño + desarrollo o solo desarrollo), temas propios en PHP con WCK y Elementor, maquetas navegables de las cuatro webs. `python3 brenda-gamarra/src/build.py og-v1` arma `index.html`.
-- `eventos-nyc/` — Catálogo web de mobiliario con panel y presupuestos en PDF para Eventos NYC (Nati, Córdoba), diciembre 2026. $ 350.000 en 2 cuotas por Mercado Pago, 2 semanas (3 si se atrasa el contenido). HTML único.
+- `eventos-nyc/` — Catálogo web de mobiliario con panel y presupuestos en PDF para Eventos NYC (Nati, Córdoba), diciembre 2026. $ 350.000 (lista $ 420.000, beneficio Fan Wheels) en 2 cuotas por Mercado Pago, mantenimiento $ 30.000/mes, 2 semanas (3 si se atrasa el contenido). HTML único.
 
 Se sirve en propuestas.frontbeard.xyz y en propuestas.hakostudio.com.ar.
 
