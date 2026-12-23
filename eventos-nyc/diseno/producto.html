@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Eventos NYC · Copa vino Nadir</title>
+<link rel="icon" href="img/marca-oscuro.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="nyc.css">
+</head>
+<body class="pg-site">
+<div id="app"></div>
+<a class="demo-sw" href="panel.html">Ver panel administrativo →</a>
+<template id="dc-root">
+
+<div style="font-family: Onest, system-ui, sans-serif; background: #FBF8F3; color: #141210">
+<div style="padding: 18px 16px 0; position: relative; z-index: 3"><dc-import name="Header" active="catalogo" count="{{ 3 }}" hint-size="100%,56px"></dc-import></div>
+
+<section class="w" style="padding-top: 56px; padding-bottom: 96px">
+<nav aria-label="Ruta" class="in mut" style="font-size: 14px; margin-bottom: 24px"><a href="index.html">Inicio</a> / <a href="catalogo.html">Catálogo</a> / <span style="color: #141210">Copa vino Nadir</span></nav>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 14px">
+<div class="reveal" style="border-radius: 24px; overflow: hidden"><div data-picture-slot class="slot" style="aspect-ratio: 5 / 4">Foto principal · Copa vino Nadir</div></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<div class="in" style="animation-delay: .5s; border-radius: 14px; overflow: hidden; outline: 2px solid #141210; outline-offset: 2px"><div data-picture-slot class="slot" style="aspect-ratio: 1 / 1; font-size: 11px">Copa sola</div></div>
+<div class="in" style="animation-delay: .6s; border-radius: 14px; overflow: hidden"><div data-picture-slot class="slot" style="aspect-ratio: 1 / 1; font-size: 11px">Mesa puesta</div></div>
+<div class="in" style="animation-delay: .7s; border-radius: 14px; overflow: hidden"><div data-picture-slot class="slot" style="aspect-ratio: 1 / 1; font-size: 11px">Brindis</div></div>
+<div class="in" style="animation-delay: .8s; border-radius: 14px; overflow: hidden"><div data-picture-slot class="slot dk" style="aspect-ratio: 1 / 1; font-size: 11px">En un evento</div></div>
+</div>
+</div>
+<div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 22px; position: sticky; top: 24px">
+<p class="in eb" style="animation-delay: .3s">Vajilla y cristalería</p>
+<h1 class="in h1" style="font-size: 56px; animation-delay: .4s">Copa vino Nadir</h1>
+<p class="in" style="margin: 0; font-size: 26px; font-weight: 500; animation-delay: .5s">$ 450 <span class="mut" style="font-size: 16px; font-weight: 400">por unidad, por evento</span></p>
+<p class="in lead" style="font-size: 16px; animation-delay: .6s">Vidrio resistente, 250 ml de capacidad y 16 cm de altura. La copa clásica para servir vino en casamientos y cenas.</p>
+<div class="in" style="display: flex; flex-direction: column; gap: 10px; animation-delay: .7s"><b style="font-size: 14px; font-weight: 600">Cantidad rápida</b><div style="display: flex; flex-wrap: wrap; gap: 8px"><template data-sc="for" list="{{presets}}" as="c" hint-placeholder-count="4"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid {{c.bd}}; background: {{c.bg}}; color: {{c.fg}}; font: 500 14px Onest, sans-serif; cursor: pointer">{{c.label}}</button></template></div></div>
+<div class="in" style="display: flex; flex-direction: column; gap: 10px; animation-delay: .8s"><b style="font-size: 14px; font-weight: 600">Cantidad</b><div style="display: grid; grid-template-columns: 56px 120px 56px; height: 52px; border: 1.5px solid #E4DBCD; border-radius: 14px; background: #fff; overflow: hidden; width: max-content"><button type="button" onClick="{{menos}}" aria-label="Restar 10" style="border: 0; background: transparent; font-size: 22px; cursor: pointer">−</button><output style="display: grid; place-items: center; font-size: 18px; font-weight: 600; border-inline: 1.5px solid #E4DBCD">{{cant}}</output><button type="button" onClick="{{mas}}" aria-label="Sumar 10" style="border: 0; background: transparent; font-size: 22px; cursor: pointer">+</button></div><span class="mut" style="font-size: 13px">Hay 500 en stock. La disponibilidad para tu fecha se confirma con el presupuesto.</span><span style="font-size: 15px">Subtotal: <b style="font-weight: 600">{{subtotal}}</b></span></div>
+<div class="in" style="display: flex; flex-wrap: wrap; gap: 10px; animation-delay: .9s">
+<template data-sc="if" value="{{notAdded}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn bd" onClick="{{sumar}}" style="height: 56px; padding: 0 32px">Sumar al carrito</button></template>
+<template data-sc="if" value="{{added}}" hint-placeholder-val="{{ false }}"><a class="btn bd" href="carrito.html" style="height: 56px; padding: 0 32px; background: #24603A">✓ Agregado · Ver carrito</a></template>
+<a class="btn bo" href="contacto.html" style="height: 56px">Consultar</a></div>
+<div class="in" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px; animation-delay: 1s; font-size: 14px">
+<div class="box" style="padding: 14px 16px"><b style="font-weight: 600">Medidas</b><br><span class="mut">250 ml · 16 cm de alto</span></div><div class="box" style="padding: 14px 16px"><b style="font-weight: 600">Stock</b><br><span class="mut">500 unidades</span></div>
+<div class="box" style="padding: 14px 16px"><b style="font-weight: 600">Flete y armado</b><br><span class="mut">Según distancia, armado incluido</span></div><div class="box" style="padding: 14px 16px"><b style="font-weight: 600">Zona</b><br><span class="mut">Córdoba y alrededores</span></div>
+</div>
+</div>
+</div>
+</section>
+<section style="background: #F3EEE6"><div class="w sec"><h2 class="rv h2" style="margin-bottom: 32px">Combina <span class="gd">bien con</span></h2><div class="grid"><a class="rv lift card" href="producto.html" style="animation-delay: 0.00s; display: flex; flex-direction: column"><div class="zm"><div data-picture-slot class="slot " style="aspect-ratio: 1 / 1">Copa agua Nadir</div></div><div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1"><span class="eb" style="font-size: 11px; color: #6E665B">Vajilla y cristalería</span><b style="font-size: 17px; font-weight: 600">Copa agua Nadir</b><span class="mut" style="font-size: 13px; line-height: 1.45; flex: 1">Vidrio resistente, 300 ml, 17,5 cm de altura</span><div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px"><span style="font-size: 16px; font-weight: 600">$ 450 <span class="mut" style="font-size: 13px; font-weight: 400">c/u</span></span><span style="width: 36px; height: 36px; border-radius: 50%; background: #141210; color: #fff; display: grid; place-items: center; font-size: 18px" aria-hidden="true">+</span></div></div></a><a class="rv lift card" href="producto.html" style="animation-delay: 0.05s; display: flex; flex-direction: column"><div class="zm"><div data-picture-slot class="slot " style="aspect-ratio: 1 / 1">Copa champagne Nadir</div></div><div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1"><span class="eb" style="font-size: 11px; color: #6E665B">Vajilla y cristalería</span><b style="font-size: 17px; font-weight: 600">Copa champagne Nadir</b><span class="mut" style="font-size: 13px; line-height: 1.45; flex: 1">Perfecta para brindis, vidrio Nadir 210 ml, 19 cm de altura</span><div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px"><span style="font-size: 16px; font-weight: 600">$ 450 <span class="mut" style="font-size: 13px; font-weight: 400">c/u</span></span><span style="width: 36px; height: 36px; border-radius: 50%; background: #141210; color: #fff; display: grid; place-items: center; font-size: 18px" aria-hidden="true">+</span></div></div></a><a class="rv lift card" href="producto.html" style="animation-delay: 0.10s; display: flex; flex-direction: column"><div class="zm"><div data-picture-slot class="slot " style="aspect-ratio: 1 / 1">Plato playo porcelana blanca</div></div><div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1"><span class="eb" style="font-size: 11px; color: #6E665B">Vajilla y cristalería</span><b style="font-size: 17px; font-weight: 600">Plato playo porcelana blanca</b><span class="mut" style="font-size: 13px; line-height: 1.45; flex: 1">Porcelana resistente, 25 cm de diámetro y 2 cm de altura</span><div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px"><span style="font-size: 16px; font-weight: 600">$ 450 <span class="mut" style="font-size: 13px; font-weight: 400">c/u</span></span><span style="width: 36px; height: 36px; border-radius: 50%; background: #141210; color: #fff; display: grid; place-items: center; font-size: 18px" aria-hidden="true">+</span></div></div></a><a class="rv lift card" href="producto.html" style="animation-delay: 0.15s; display: flex; flex-direction: column"><div class="zm"><div data-picture-slot class="slot dk" style="aspect-ratio: 1 / 1">Tablón de madera</div></div><div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1"><span class="eb" style="font-size: 11px; color: #6E665B">Mesas y barras</span><b style="font-size: 17px; font-weight: 600">Tablón de madera</b><span class="mut" style="font-size: 13px; line-height: 1.45; flex: 1">Tablón con caballetes de madera, 2,05 m × 60 cm × 80 cm de altura</span><div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px"><span style="font-size: 16px; font-weight: 600">$ 10.000 <span class="mut" style="font-size: 13px; font-weight: 400">c/u</span></span><span style="width: 36px; height: 36px; border-radius: 50%; background: #141210; color: #fff; display: grid; place-items: center; font-size: 18px" aria-hidden="true">+</span></div></div></a></div></div></section>
+<dc-import name="Footer" hint-size="100%,620px"></dc-import>
+</div>
+</template>
+<script type="text/x-dc" data-for="$root">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { cant: 100, added: false }; }
+  renderVals() {
+    const s = this.state; const precio = 450, stock = 500;
+    const fmt = (n) => '$ ' + n.toLocaleString('es-AR');
+    return {
+      presets: [50, 100, 150, 200].map((n) => { const on = s.cant === n; return { label: n + ' copas', pressed: on ? 'true' : 'false', bd: on ? '#141210' : '#E4DBCD', bg: on ? '#141210' : '#fff', fg: on ? '#F3EEE6' : '#141210', pick: () => this.setState({ cant: n, added: false }) }; }),
+      cant: s.cant, subtotal: fmt(s.cant * precio), added: s.added, notAdded: !s.added,
+      menos: () => this.setState({ cant: Math.max(10, s.cant - 10), added: false }),
+      mas: () => this.setState({ cant: Math.min(stock, s.cant + 10), added: false }),
+      sumar: () => this.setState({ added: true })
+    };
+  }
+}
+</script>
+<template data-comp="Header">
+
+<header class="in" style="width: 100%; font-family: Onest, system-ui, sans-serif">
+<div style="max-width: 600px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 4px 4px 16px; border-radius: 999px; background: {{bg}}; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid {{bd}}; color: {{fg}}">
+<a href="index.html" aria-label="Eventos NYC, inicio" style="display: flex; align-items: center; gap: 8px; color: {{fg}}"><img src="{{logo}}" alt="" style="height: 20px; width: auto; display: block"><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em">NYC</span></a>
+<nav aria-label="Principal" style="display: flex; gap: 2px; font-size: 13px; font-weight: 500">
+<template data-sc="for" list="{{links}}" as="l" hint-placeholder-count="4">
+<a href="{{l.href}}" style="padding: 6px 10px; border-radius: 999px; color: {{fg}}; opacity: {{l.op}}; background: {{l.bg}}">{{l.label}}</a>
+</template>
+</nav>
+<a href="carrito.html" aria-label="Carrito, {{count}} productos" style="display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 4px 0 10px; border-radius: 999px; background: {{cbg}}; color: {{cfg}}; font-size: 12px; font-weight: 600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l-1 13H7z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg><span style="background: #A9864F; color: #fff; border-radius: 999px; min-width: 22px; height: 22px; display: grid; place-items: center; font-size: 11px">{{count}}</span></a>
+</div>
+</header>
+</template>
+<script type="text/x-dc" data-for="Header">
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.active ?? 'inicio';
+    const dark = this.props.dark ?? false;
+    const fg = dark ? '#F7F3EC' : '#141210';
+    const items = [['inicio','Inicio','index.html'],['catalogo','Catálogo','catalogo.html'],['nosotros','Nosotros','nosotros.html'],['contacto','Contacto','contacto.html']];
+    return {
+      fg, count: this.props.count ?? 3, logo: dark ? 'img/marca-claro.png' : 'img/marca-oscuro.png',
+      bg: dark ? 'rgba(255,255,255,0.08)' : 'rgba(251,248,243,0.55)',
+      bd: dark ? 'rgba(247,243,236,0.22)' : 'rgba(20,18,16,0.1)',
+      cbg: dark ? '#F7F3EC' : '#141210', cfg: dark ? '#141210' : '#F7F3EC',
+      links: items.map(([k, label, href]) => ({ label, href, op: k === a ? '1' : '0.72', bg: k === a ? (dark ? 'rgba(255,255,255,0.14)' : 'rgba(20,18,16,0.08)') : 'transparent' }))
+    };
+  }
+}
+</script>
+<template data-comp="Footer">
+
+<footer style="background: #141210; color: #C9BFB1; font-family: Onest, system-ui, sans-serif; overflow: hidden">
+<div class="w" style="padding-top: 80px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 360px">
+<img src="img/logo-claro.png" alt="NYC Eventos" style="width: 132px; height: auto; display: block">
+<p style="margin: 0; font-size: 15px; line-height: 1.6">Creamos momentos, diseñamos experiencias y hacemos realidad tus ideas. Córdoba y alrededores.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 64px; font-size: 15px">
+<div style="display: flex; flex-direction: column; gap: 10px"><b style="color: #F3EEE6; font-weight: 600">Sitio</b><a href="index.html">Inicio</a><a href="catalogo.html">Catálogo</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><b style="color: #F3EEE6; font-weight: 600">Contacto</b><a href="https://wa.me/5493513368436">WhatsApp 351 336-8436</a><a href="mailto:eventos.nyc.cba@gmail.com">eventos.nyc.cba@gmail.com</a><a href="https://instagram.com/eventos.nyc.cba">@eventos.nyc.cba</a><span>Córdoba y alrededores</span></div>
+</div>
+</div>
+<div aria-hidden="true" style="font-size: clamp(48px, 10vw, 150px); font-weight: 700; letter-spacing: 0.02em; line-height: 0.85; color: #2A241D; text-align: center; white-space: nowrap">NYC EVENTOS</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; border-top: 1px solid rgba(243,238,230,0.12); padding-top: 20px"><span>© 2027 Eventos NYC</span><span>Córdoba, Argentina</span></div>
+</div>
+</footer>
+</template>
+<script type="text/x-dc" data-for="Footer">
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+<template data-comp="AdminSide">
+
+<aside style="width: 248px; min-height: 100%; height: 100%; background: #141210; color: #C9BFB1; padding: 26px 16px; display: flex; flex-direction: column; gap: 22px; font-family: Onest, system-ui, sans-serif; box-sizing: border-box">
+<a href="panel.html" aria-label="Panel de Eventos NYC" style="display: flex; align-items: center; gap: 12px; padding: 0 12px; color: #F3EEE6"><img src="img/logo-claro.png" alt="" style="width: 64px; height: auto; display: block"><span style="font-size: 10px; letter-spacing: 0.3em; color: #A79C8C">PANEL</span></a>
+<template data-sc="for" list="{{groups}}" as="g" hint-placeholder-count="3">
+<nav aria-label="{{g.t}}" style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8C8275; padding: 0 12px 6px">{{g.t}}</span>
+<template data-sc="for" list="{{g.items}}" as="l" hint-placeholder-count="3"><a href="{{l.href}}" style="display: flex; align-items: center; justify-content: space-between; height: 42px; padding: 0 12px; border-radius: 10px; font-size: 14px; font-weight: 500; background: {{l.bg}}; color: {{l.fg}}">{{l.label}}<template data-sc="if" value="{{l.hasBadge}}" hint-placeholder-val="{{ false }}"><span style="background: {{l.bdg}}; color: #fff; border-radius: 999px; min-width: 22px; height: 22px; display: grid; place-items: center; font-size: 11px; font-weight: 700">{{l.badge}}</span></template></a></template>
+</nav>
+</template>
+<a href="index.html" style="margin-top: auto; display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(243,238,230,0.16); color: #F3EEE6; font-size: 14px">Ver el sitio ↗</a>
+</aside>
+</template>
+<script type="text/x-dc" data-for="AdminSide">
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.active ?? 'resumen';
+    const g = [
+      ['General', [['resumen', 'Resumen', 'panel.html', ''], ['calendario', 'Calendario', 'admin-calendario.html', '1'], ['pedidos', 'Pedidos', 'admin-pedidos.html', '3'], ['presupuestos', 'Presupuestos PDF', 'admin-presupuesto.html', ''], ['clientes', 'Clientes', 'admin-clientes.html', '']]],
+      ['Catálogo', [['productos', 'Productos', 'admin-productos.html', ''], ['categorias', 'Categorías', 'admin-categorias.html', '']]],
+      ['Sitio', [['contenido', 'Contenido del sitio', 'admin-contenido.html', ''], ['ajustes', 'Ajustes', 'admin-ajustes.html', '']]]
+    ];
+    return {
+      groups: g.map(([t, items]) => ({ t, items: items.map(([k, label, href, badge]) => ({ label, href, badge, hasBadge: !!badge, bg: k === a ? 'rgba(243,238,230,0.12)' : 'transparent', fg: k === a ? '#fff' : '#C9BFB1', bdg: k === 'calendario' ? '#B5361F' : '#A9864F' })) }))
+    };
+  }
+}
+</script>
+<script src="nyc.js"></script>
+</body>
+</html>

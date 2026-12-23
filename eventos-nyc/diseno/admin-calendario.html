@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel Eventos NYC · Calendario</title>
+<link rel="icon" href="img/marca-oscuro.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="nyc.css">
+</head>
+<body class="pg-admin">
+<div id="app"></div>
+
+<template id="dc-root">
+
+<div class="adm" style="font-family: Onest, system-ui, sans-serif; color: #141210">
+<dc-import name="AdminSide" active="calendario" hint-size="248px,100%"></dc-import>
+<main class="amain">
+<div class="ahead"><div style="display: flex; flex-direction: column; gap: 4px"><span class="mut" style="font-size: 13px">Panel · Eventos NYC</span><h1>Calendario de alquileres</h1></div><div style="display: flex; flex-wrap: wrap; gap: 10px"><a class="btn bo" href="admin-pedidos.html" style="height: 44px">Ver pedidos</a><a class="btn bd" href="admin-pedido.html" style="height: 44px">+ Reserva manual</a></div></div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 8px"><a class="ib" href="admin-calendario.html" aria-label="Mes anterior">‹</a><b style="font-size: 20px; font-weight: 600; min-width: 170px; text-align: center">Febrero 2027</b><a class="ib" href="admin-calendario.html" aria-label="Mes siguiente">›</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: #45403A"><span><i style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: #A9864F; margin-right: 6px"></i>Nuevo</span><span><i style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: #3C6FA8; margin-right: 6px"></i>Presupuestado</span><span><i style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: #2F7A4A; margin-right: 6px"></i>Confirmado</span><span><i style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: #8C8275; margin-right: 6px"></i>Entregado</span><span><i style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; border: 2px solid #B5361F; margin-right: 6px"></i>Conflicto de stock</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div class="box" style="flex: 999 1 620px; padding: 16px">
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px"><span style="font-size: 12px; font-weight: 600; color: #6E665B; text-transform: uppercase; letter-spacing: .06em; padding: 0 6px">Lun</span><span style="font-size: 12px; font-weight: 600; color: #6E665B; text-transform: uppercase; letter-spacing: .06em; padding: 0 6px">Mar</span><span style="font-size: 12px; font-weight: 600; color: #6E665B; text-transform: uppercase; letter-spacing: .06em; padding: 0 6px">Mié</span><span style="font-size: 12px; font-weight: 600; color: #6E665B; text-transform: uppercase; letter-spacing: .06em; padding: 0 6px">Jue</span><span style="font-size: 12px; font-weight: 600; color: #6E665B; text-transform: uppercase; letter-spacing: .06em; padding: 0 6px">Vie</span><span style="font-size: 12px; font-weight: 600; color: #6E665B; text-transform: uppercase; letter-spacing: .06em; padding: 0 6px">Sáb</span><span style="font-size: 12px; font-weight: 600; color: #6E665B; text-transform: uppercase; letter-spacing: .06em; padding: 0 6px">Dom</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+<template data-sc="for" list="{{cells}}" as="c" hint-placeholder-count="35"><button type="button" onClick="{{c.pick}}" aria-label="{{c.label}}" disabled="{{c.dis}}" style="min-height: 104px; border-radius: 10px; border: {{c.bd}}; background: {{c.bg}}; padding: 6px; display: flex; flex-direction: column; gap: 4px; align-items: stretch; text-align: left; font: 500 13px Onest, sans-serif; color: #141210; cursor: pointer; overflow: hidden"><span style="font-weight: 600">{{c.num}}</span><template data-sc="for" list="{{c.evs}}" as="e" hint-placeholder-count="1"><span style="display: block; border-radius: 5px; padding: 3px 6px; background: {{e.bg}}; color: #fff; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{e.label}}</span></template></button></template>
+</div>
+</div>
+<aside style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px">
+<div class="box" style="display: flex; flex-direction: column; gap: 14px">
+<div class="ahead"><h2 class="h3">{{sel}} de febrero</h2><template data-sc="if" value="{{selBad}}" hint-placeholder-val="{{ true }}"><span class="tag" style="background: #F8DCD5; color: #9E2E1A">Conflicto</span></template></div>
+<span class="mut" style="font-size: 13px">Stock reservado ese día (incluye armado y retiro).</span>
+<template data-sc="for" list="{{avail}}" as="a" hint-placeholder-count="5"><div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><b style="font-weight: 600">{{a.k}}</b><span style="color: {{a.txc}}; font-weight: 600">{{a.txt}}</span></div><div style="height: 8px; border-radius: 8px; background: #EFE8DC; overflow: hidden"><div style="height: 100%; width: {{a.pct}}; background: {{a.barc}}"></div></div><span class="mut" style="font-size: 12px">{{a.q}} reservadas de {{a.total}}</span></div></template>
+</div>
+<div class="box" style="display: flex; flex-direction: column; gap: 12px"><h2 class="h3" style="font-size: 18px">Reservas del día</h2>
+<template data-sc="if" value="{{noRes}}" hint-placeholder-val="{{ false }}"><span class="mut">Sin reservas. Todo el stock está libre.</span></template>
+<template data-sc="for" list="{{dayRes}}" as="r" hint-placeholder-count="2"><a href="admin-pedido.html" style="display: grid; grid-template-columns: 6px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid #E4DBCD"><i style="border-radius: 6px; background: {{r.bg}}"></i><span><b style="font-weight: 600">{{r.c}}</b> <span class="mut" style="font-size: 13px">· N.º {{r.n}} · {{r.st}}</span><br><span class="mut" style="font-size: 13px">{{r.resumen}}</span></span></a></template>
+<template data-sc="if" value="{{selBad}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px; background: #FCEDEA; font-size: 14px; color: #7A2414"><b style="font-weight: 600">Cómo resolverlo</b><span>Ofrecé mesas picnic en lugar de tablones, alquilá a un proveedor o rechazá uno de los pedidos.</span><a class="btn bd" href="admin-pedido.html" style="height: 40px; align-self: flex-start">Abrir pedido en conflicto</a></div></template>
+</div>
+</aside>
+</div>
+<p class="mut" style="margin: 0; font-size: 13px">Tocá un día para ver qué está reservado. Al confirmar un pedido, sus productos se bloquean en estas fechas. Datos de ejemplo.</p>
+</main>
+</div>
+</template>
+<script type="text/x-dc" data-for="$root">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sel: 14 }; }
+  renderVals() {
+    const stock = { 'Tablón de madera': 5, 'Mesa picnic': 5, 'Barra varillada': 2, 'Plato playo': 500, 'Copa vino Nadir': 500 };
+    const res = [
+      { n: '0043', c: 'Colegio San José', from: 5, to: 7, st: 'Entregado', items: { 'Tablón de madera': 4, 'Plato playo': 150 } },
+      { n: '0047', c: 'Sofía y Martín', from: 13, to: 15, st: 'Nuevo', items: { 'Tablón de madera': 3, 'Plato playo': 100, 'Copa vino Nadir': 100, 'Barra varillada': 1 } },
+      { n: '0046', c: 'Estudio Ríos', from: 14, to: 14, st: 'Presupuestado', items: { 'Tablón de madera': 3, 'Copa vino Nadir': 80 } },
+      { n: '0045', c: 'Valentina G.', from: 19, to: 21, st: 'Presupuestado', items: { 'Mesa picnic': 4, 'Plato playo': 40 } },
+      { n: '0044', c: 'Lucía y Tomás', from: 26, to: 28, st: 'Confirmado', items: { 'Tablón de madera': 5, 'Barra varillada': 2, 'Copa vino Nadir': 120 } }
+    ];
+    const col = { Entregado: '#8C8275', Nuevo: '#A9864F', Presupuestado: '#3C6FA8', Confirmado: '#2F7A4A' };
+    const use = (d) => { const u = {}; res.filter((r) => d >= r.from && d <= r.to).forEach((r) => Object.entries(r.items).forEach(([k, q]) => { u[k] = (u[k] || 0) + q; })); return u; };
+    const conflict = (d) => Object.entries(use(d)).some(([k, q]) => q > stock[k]);
+    const sel = this.state.sel;
+    const cells = [];
+    for (let i = 0; i < 35; i++) {
+      const d = i - 0; const inMonth = d >= 1 && d <= 28;
+      const evs = inMonth ? res.filter((r) => d >= r.from && d <= r.to).map((r) => ({ label: (d === r.from ? '' : '↳ ') + r.c, bg: col[r.st] })) : [];
+      const bad = inMonth && conflict(d);
+      cells.push({ num: inMonth ? d : '', evs, bad, pick: () => inMonth && this.setState({ sel: d }), bd: d === sel ? '2px solid #141210' : bad ? '2px solid #B5361F' : '1px solid #E4DBCD', bg: !inMonth ? 'transparent' : bad ? '#FCEDEA' : '#fff', dis: inMonth ? 'false' : 'true', label: inMonth ? d + ' de febrero' + (bad ? ', con conflicto' : '') : 'Sin día' });
+    }
+    const u = use(sel);
+    const avail = Object.keys(stock).map((k) => { const q = u[k] || 0; const free = stock[k] - q; return { k, q, total: stock[k], free, pct: Math.min(100, Math.round((q / stock[k]) * 100)) + '%', barc: free < 0 ? '#B5361F' : free < stock[k] * 0.2 ? '#C98A1A' : '#2F7A4A', txt: free < 0 ? 'Faltan ' + -free : free + ' libres', txc: free < 0 ? '#9E2E1A' : '#45403A' }; });
+    const dayRes = res.filter((r) => sel >= r.from && sel <= r.to).map((r) => ({ ...r, bg: col[r.st], resumen: Object.entries(r.items).map(([k, q]) => q + ' ' + k).join(' · ') }));
+    return { cells, sel, avail, dayRes, hasRes: dayRes.length > 0, noRes: dayRes.length === 0, selBad: conflict(sel) };
+  }
+}
+</script>
+<template data-comp="Header">
+
+<header class="in" style="width: 100%; font-family: Onest, system-ui, sans-serif">
+<div style="max-width: 600px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 4px 4px 16px; border-radius: 999px; background: {{bg}}; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid {{bd}}; color: {{fg}}">
+<a href="index.html" aria-label="Eventos NYC, inicio" style="display: flex; align-items: center; gap: 8px; color: {{fg}}"><img src="{{logo}}" alt="" style="height: 20px; width: auto; display: block"><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em">NYC</span></a>
+<nav aria-label="Principal" style="display: flex; gap: 2px; font-size: 13px; font-weight: 500">
+<template data-sc="for" list="{{links}}" as="l" hint-placeholder-count="4">
+<a href="{{l.href}}" style="padding: 6px 10px; border-radius: 999px; color: {{fg}}; opacity: {{l.op}}; background: {{l.bg}}">{{l.label}}</a>
+</template>
+</nav>
+<a href="carrito.html" aria-label="Carrito, {{count}} productos" style="display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 4px 0 10px; border-radius: 999px; background: {{cbg}}; color: {{cfg}}; font-size: 12px; font-weight: 600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l-1 13H7z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg><span style="background: #A9864F; color: #fff; border-radius: 999px; min-width: 22px; height: 22px; display: grid; place-items: center; font-size: 11px">{{count}}</span></a>
+</div>
+</header>
+</template>
+<script type="text/x-dc" data-for="Header">
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.active ?? 'inicio';
+    const dark = this.props.dark ?? false;
+    const fg = dark ? '#F7F3EC' : '#141210';
+    const items = [['inicio','Inicio','index.html'],['catalogo','Catálogo','catalogo.html'],['nosotros','Nosotros','nosotros.html'],['contacto','Contacto','contacto.html']];
+    return {
+      fg, count: this.props.count ?? 3, logo: dark ? 'img/marca-claro.png' : 'img/marca-oscuro.png',
+      bg: dark ? 'rgba(255,255,255,0.08)' : 'rgba(251,248,243,0.55)',
+      bd: dark ? 'rgba(247,243,236,0.22)' : 'rgba(20,18,16,0.1)',
+      cbg: dark ? '#F7F3EC' : '#141210', cfg: dark ? '#141210' : '#F7F3EC',
+      links: items.map(([k, label, href]) => ({ label, href, op: k === a ? '1' : '0.72', bg: k === a ? (dark ? 'rgba(255,255,255,0.14)' : 'rgba(20,18,16,0.08)') : 'transparent' }))
+    };
+  }
+}
+</script>
+<template data-comp="Footer">
+
+<footer style="background: #141210; color: #C9BFB1; font-family: Onest, system-ui, sans-serif; overflow: hidden">
+<div class="w" style="padding-top: 80px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 360px">
+<img src="img/logo-claro.png" alt="NYC Eventos" style="width: 132px; height: auto; display: block">
+<p style="margin: 0; font-size: 15px; line-height: 1.6">Creamos momentos, diseñamos experiencias y hacemos realidad tus ideas. Córdoba y alrededores.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 64px; font-size: 15px">
+<div style="display: flex; flex-direction: column; gap: 10px"><b style="color: #F3EEE6; font-weight: 600">Sitio</b><a href="index.html">Inicio</a><a href="catalogo.html">Catálogo</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><b style="color: #F3EEE6; font-weight: 600">Contacto</b><a href="https://wa.me/5493513368436">WhatsApp 351 336-8436</a><a href="mailto:eventos.nyc.cba@gmail.com">eventos.nyc.cba@gmail.com</a><a href="https://instagram.com/eventos.nyc.cba">@eventos.nyc.cba</a><span>Córdoba y alrededores</span></div>
+</div>
+</div>
+<div aria-hidden="true" style="font-size: clamp(48px, 10vw, 150px); font-weight: 700; letter-spacing: 0.02em; line-height: 0.85; color: #2A241D; text-align: center; white-space: nowrap">NYC EVENTOS</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; border-top: 1px solid rgba(243,238,230,0.12); padding-top: 20px"><span>© 2027 Eventos NYC</span><span>Córdoba, Argentina</span></div>
+</div>
+</footer>
+</template>
+<script type="text/x-dc" data-for="Footer">
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+<template data-comp="AdminSide">
+
+<aside style="width: 248px; min-height: 100%; height: 100%; background: #141210; color: #C9BFB1; padding: 26px 16px; display: flex; flex-direction: column; gap: 22px; font-family: Onest, system-ui, sans-serif; box-sizing: border-box">
+<a href="panel.html" aria-label="Panel de Eventos NYC" style="display: flex; align-items: center; gap: 12px; padding: 0 12px; color: #F3EEE6"><img src="img/logo-claro.png" alt="" style="width: 64px; height: auto; display: block"><span style="font-size: 10px; letter-spacing: 0.3em; color: #A79C8C">PANEL</span></a>
+<template data-sc="for" list="{{groups}}" as="g" hint-placeholder-count="3">
+<nav aria-label="{{g.t}}" style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8C8275; padding: 0 12px 6px">{{g.t}}</span>
+<template data-sc="for" list="{{g.items}}" as="l" hint-placeholder-count="3"><a href="{{l.href}}" style="display: flex; align-items: center; justify-content: space-between; height: 42px; padding: 0 12px; border-radius: 10px; font-size: 14px; font-weight: 500; background: {{l.bg}}; color: {{l.fg}}">{{l.label}}<template data-sc="if" value="{{l.hasBadge}}" hint-placeholder-val="{{ false }}"><span style="background: {{l.bdg}}; color: #fff; border-radius: 999px; min-width: 22px; height: 22px; display: grid; place-items: center; font-size: 11px; font-weight: 700">{{l.badge}}</span></template></a></template>
+</nav>
+</template>
+<a href="index.html" style="margin-top: auto; display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(243,238,230,0.16); color: #F3EEE6; font-size: 14px">Ver el sitio ↗</a>
+</aside>
+</template>
+<script type="text/x-dc" data-for="AdminSide">
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.active ?? 'resumen';
+    const g = [
+      ['General', [['resumen', 'Resumen', 'panel.html', ''], ['calendario', 'Calendario', 'admin-calendario.html', '1'], ['pedidos', 'Pedidos', 'admin-pedidos.html', '3'], ['presupuestos', 'Presupuestos PDF', 'admin-presupuesto.html', ''], ['clientes', 'Clientes', 'admin-clientes.html', '']]],
+      ['Catálogo', [['productos', 'Productos', 'admin-productos.html', ''], ['categorias', 'Categorías', 'admin-categorias.html', '']]],
+      ['Sitio', [['contenido', 'Contenido del sitio', 'admin-contenido.html', ''], ['ajustes', 'Ajustes', 'admin-ajustes.html', '']]]
+    ];
+    return {
+      groups: g.map(([t, items]) => ({ t, items: items.map(([k, label, href, badge]) => ({ label, href, badge, hasBadge: !!badge, bg: k === a ? 'rgba(243,238,230,0.12)' : 'transparent', fg: k === a ? '#fff' : '#C9BFB1', bdg: k === 'calendario' ? '#B5361F' : '#A9864F' })) }))
+    };
+  }
+}
+</script>
+<script src="nyc.js"></script>
+</body>
+</html>

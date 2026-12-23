@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel Eventos NYC · Pedido 0047</title>
+<link rel="icon" href="img/marca-oscuro.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="nyc.css">
+</head>
+<body class="pg-admin">
+<div id="app"></div>
+
+<template id="dc-root">
+
+<div class="adm" style="font-family: Onest, system-ui, sans-serif; color: #141210">
+<dc-import name="AdminSide" active="pedidos" hint-size="248px,100%"></dc-import>
+<main class="amain">
+<div class="ahead"><div style="display: flex; flex-direction: column; gap: 4px"><span class="mut" style="font-size: 13px">Panel · Eventos NYC</span><h1>Pedido N.º 0047</h1></div><div style="display: flex; flex-wrap: wrap; gap: 10px"><a class="btn bo" href="admin-pedidos.html" style="height: 44px">← Pedidos</a><a class="btn bw" href="https://wa.me/" style="height: 44px">Escribir al cliente</a></div></div>
+
+<div class="box" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><template data-sc="for" list="{{steps}}" as="s" hint-placeholder-count="5"><button type="button" onClick="{{s.go}}" style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 6px; border-radius: 999px; border: 1px solid {{s.bd}}; background: {{s.bg}}; color: {{s.fg}}; font: 500 14px Onest, sans-serif; cursor: pointer"><b style="width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,0.18); font-size: 12px">{{s.n}}</b>{{s.t}}</button></template><button type="button" class="btn bd" onClick="{{avanzar}}" style="height: 40px; margin-left: auto">{{siguiente}}</button></div>
+<a href="admin-calendario.html" style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; padding: 14px 18px; border-radius: 14px; background: #F8DCD5; color: #7A2414"><span><b style="font-weight: 600">Conflicto el 14/02:</b> el pedido N.º 0046 también usa tablones de madera ese día.</span><span style="font-weight: 600">Ver calendario →</span></a>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div style="flex: 999 1 560px; display: flex; flex-direction: column; gap: 16px">
+<div class="tblw"><table class="tbl"><thead><tr><th>Producto</th><th>Detalle</th><th>Cant.</th><th>Precio</th><th>Disponibilidad</th></tr></thead><tbody><tr><td><span class="th"></span><b style="font-weight: 600">Tablón de madera</b></td><td class="mut">2,05 m con caballetes</td><td>3</td><td>$ 30.000</td><td><span class="tag " style="background: #F8DCD5; color: #9E2E1A">Falta 1 ese día</span></td></tr><tr><td><span class="th"></span><b style="font-weight: 600">Plato playo porcelana blanca</b></td><td class="mut">25 cm</td><td>100</td><td>$ 45.000</td><td><span class="tag ok">400 libres</span></td></tr><tr><td><span class="th"></span><b style="font-weight: 600">Copa vino Nadir</b></td><td class="mut">250 ml</td><td>100</td><td>$ 45.000</td><td><span class="tag ok">320 libres</span></td></tr><tr><td><span class="th"></span><b style="font-weight: 600">Barra varillada</b></td><td class="mut">80 × 50 × 90 cm</td><td>1</td><td>$ 35.000</td><td><span class="tag ok">1 libre</span></td></tr><tr><td><b style="font-weight: 600">Flete y armado</b></td><td class="mut">Villa Allende</td><td>1</td><td>$ 25.000</td><td></td></tr></tbody></table></div>
+<div class="box" style="display: flex; flex-direction: column; gap: 10px"><h2 class="h3" style="font-size: 18px">Notas internas</h2><textarea class="inp" id="p-notas" placeholder="Ej.: el salón abre a las 10 h; entrar por la calle lateral."></textarea></div>
+</div>
+<aside style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 14px">
+<div class="box" style="display: flex; flex-direction: column; gap: 8px; font-size: 15px"><h2 class="h3" style="font-size: 18px">Cliente</h2><b style="font-weight: 600">Sofía y Martín</b><span class="mut">+54 351 [TELÉFONO]</span><span class="mut">sofia@[EMAIL]</span><a class="gd" href="admin-clientes.html" style="font-weight: 600">Ver ficha del cliente →</a></div>
+<div class="box" style="display: flex; flex-direction: column; gap: 8px; font-size: 15px"><h2 class="h3" style="font-size: 18px">Evento</h2><span>Casamiento · sábado 14/02/2027</span><span class="mut">Armado 13/02 · Retiro 15/02</span><span class="mut">Villa Allende, [DIRECCIÓN]</span><b style="font-size: 24px; font-weight: 600; margin-top: 6px">$ 180.000</b><span class="mut" style="font-size: 13px">Seña 50 %: $ 90.000</span></div>
+<div class="box" style="display: flex; gap: 14px; align-items: center"><div style="width: 64px; height: 84px; border-radius: 8px; background: #141210; color: #E3C795; display: grid; place-items: center; font-size: 12px; font-weight: 700; flex: none">PDF</div><div style="display: flex; flex-direction: column; gap: 8px"><b style="font-weight: 600">Presupuesto en PDF</b><div style="display: flex; flex-wrap: wrap; gap: 8px"><a class="btn bd" href="admin-presupuesto.html" style="height: 40px; padding: 0 16px">Armar PDF</a><a class="btn bo" href="presupuesto-pdf.html" style="height: 40px; padding: 0 16px">Ver PDF</a></div></div></div>
+</aside>
+</div>
+<p class="mut" style="margin: 0; font-size: 13px">Datos de ejemplo. Tocá un estado para cambiarlo.</p>
+</main>
+</div>
+</template>
+<script type="text/x-dc" data-for="$root">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { st: 1 }; }
+  renderVals() {
+    const steps = ['Nuevo', 'Presupuestado', 'Confirmado', 'Entregado', 'Retirado'];
+    const s = this.state.st;
+    return {
+      steps: steps.map((t, i) => ({ t, n: i + 1, bg: i <= s ? '#141210' : '#fff', fg: i <= s ? '#fff' : '#6E665B', bd: i <= s ? '#141210' : '#E4DBCD', go: () => this.setState({ st: i }) })),
+      estado: steps[s], avanzar: () => this.setState({ st: Math.min(4, s + 1) }), siguiente: s < 4 ? 'Pasar a ' + steps[s + 1] : 'Pedido cerrado'
+    };
+  }
+}
+</script>
+<template data-comp="Header">
+
+<header class="in" style="width: 100%; font-family: Onest, system-ui, sans-serif">
+<div style="max-width: 600px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 4px 4px 16px; border-radius: 999px; background: {{bg}}; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid {{bd}}; color: {{fg}}">
+<a href="index.html" aria-label="Eventos NYC, inicio" style="display: flex; align-items: center; gap: 8px; color: {{fg}}"><img src="{{logo}}" alt="" style="height: 20px; width: auto; display: block"><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em">NYC</span></a>
+<nav aria-label="Principal" style="display: flex; gap: 2px; font-size: 13px; font-weight: 500">
+<template data-sc="for" list="{{links}}" as="l" hint-placeholder-count="4">
+<a href="{{l.href}}" style="padding: 6px 10px; border-radius: 999px; color: {{fg}}; opacity: {{l.op}}; background: {{l.bg}}">{{l.label}}</a>
+</template>
+</nav>
+<a href="carrito.html" aria-label="Carrito, {{count}} productos" style="display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 4px 0 10px; border-radius: 999px; background: {{cbg}}; color: {{cfg}}; font-size: 12px; font-weight: 600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l-1 13H7z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg><span style="background: #A9864F; color: #fff; border-radius: 999px; min-width: 22px; height: 22px; display: grid; place-items: center; font-size: 11px">{{count}}</span></a>
+</div>
+</header>
+</template>
+<script type="text/x-dc" data-for="Header">
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.active ?? 'inicio';
+    const dark = this.props.dark ?? false;
+    const fg = dark ? '#F7F3EC' : '#141210';
+    const items = [['inicio','Inicio','index.html'],['catalogo','Catálogo','catalogo.html'],['nosotros','Nosotros','nosotros.html'],['contacto','Contacto','contacto.html']];
+    return {
+      fg, count: this.props.count ?? 3, logo: dark ? 'img/marca-claro.png' : 'img/marca-oscuro.png',
+      bg: dark ? 'rgba(255,255,255,0.08)' : 'rgba(251,248,243,0.55)',
+      bd: dark ? 'rgba(247,243,236,0.22)' : 'rgba(20,18,16,0.1)',
+      cbg: dark ? '#F7F3EC' : '#141210', cfg: dark ? '#141210' : '#F7F3EC',
+      links: items.map(([k, label, href]) => ({ label, href, op: k === a ? '1' : '0.72', bg: k === a ? (dark ? 'rgba(255,255,255,0.14)' : 'rgba(20,18,16,0.08)') : 'transparent' }))
+    };
+  }
+}
+</script>
+<template data-comp="Footer">
+
+<footer style="background: #141210; color: #C9BFB1; font-family: Onest, system-ui, sans-serif; overflow: hidden">
+<div class="w" style="padding-top: 80px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 360px">
+<img src="img/logo-claro.png" alt="NYC Eventos" style="width: 132px; height: auto; display: block">
+<p style="margin: 0; font-size: 15px; line-height: 1.6">Creamos momentos, diseñamos experiencias y hacemos realidad tus ideas. Córdoba y alrededores.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 64px; font-size: 15px">
+<div style="display: flex; flex-direction: column; gap: 10px"><b style="color: #F3EEE6; font-weight: 600">Sitio</b><a href="index.html">Inicio</a><a href="catalogo.html">Catálogo</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><b style="color: #F3EEE6; font-weight: 600">Contacto</b><a href="https://wa.me/5493513368436">WhatsApp 351 336-8436</a><a href="mailto:eventos.nyc.cba@gmail.com">eventos.nyc.cba@gmail.com</a><a href="https://instagram.com/eventos.nyc.cba">@eventos.nyc.cba</a><span>Córdoba y alrededores</span></div>
+</div>
+</div>
+<div aria-hidden="true" style="font-size: clamp(48px, 10vw, 150px); font-weight: 700; letter-spacing: 0.02em; line-height: 0.85; color: #2A241D; text-align: center; white-space: nowrap">NYC EVENTOS</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; border-top: 1px solid rgba(243,238,230,0.12); padding-top: 20px"><span>© 2027 Eventos NYC</span><span>Córdoba, Argentina</span></div>
+</div>
+</footer>
+</template>
+<script type="text/x-dc" data-for="Footer">
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+<template data-comp="AdminSide">
+
+<aside style="width: 248px; min-height: 100%; height: 100%; background: #141210; color: #C9BFB1; padding: 26px 16px; display: flex; flex-direction: column; gap: 22px; font-family: Onest, system-ui, sans-serif; box-sizing: border-box">
+<a href="panel.html" aria-label="Panel de Eventos NYC" style="display: flex; align-items: center; gap: 12px; padding: 0 12px; color: #F3EEE6"><img src="img/logo-claro.png" alt="" style="width: 64px; height: auto; display: block"><span style="font-size: 10px; letter-spacing: 0.3em; color: #A79C8C">PANEL</span></a>
+<template data-sc="for" list="{{groups}}" as="g" hint-placeholder-count="3">
+<nav aria-label="{{g.t}}" style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8C8275; padding: 0 12px 6px">{{g.t}}</span>
+<template data-sc="for" list="{{g.items}}" as="l" hint-placeholder-count="3"><a href="{{l.href}}" style="display: flex; align-items: center; justify-content: space-between; height: 42px; padding: 0 12px; border-radius: 10px; font-size: 14px; font-weight: 500; background: {{l.bg}}; color: {{l.fg}}">{{l.label}}<template data-sc="if" value="{{l.hasBadge}}" hint-placeholder-val="{{ false }}"><span style="background: {{l.bdg}}; color: #fff; border-radius: 999px; min-width: 22px; height: 22px; display: grid; place-items: center; font-size: 11px; font-weight: 700">{{l.badge}}</span></template></a></template>
+</nav>
+</template>
+<a href="index.html" style="margin-top: auto; display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(243,238,230,0.16); color: #F3EEE6; font-size: 14px">Ver el sitio ↗</a>
+</aside>
+</template>
+<script type="text/x-dc" data-for="AdminSide">
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.active ?? 'resumen';
+    const g = [
+      ['General', [['resumen', 'Resumen', 'panel.html', ''], ['calendario', 'Calendario', 'admin-calendario.html', '1'], ['pedidos', 'Pedidos', 'admin-pedidos.html', '3'], ['presupuestos', 'Presupuestos PDF', 'admin-presupuesto.html', ''], ['clientes', 'Clientes', 'admin-clientes.html', '']]],
+      ['Catálogo', [['productos', 'Productos', 'admin-productos.html', ''], ['categorias', 'Categorías', 'admin-categorias.html', '']]],
+      ['Sitio', [['contenido', 'Contenido del sitio', 'admin-contenido.html', ''], ['ajustes', 'Ajustes', 'admin-ajustes.html', '']]]
+    ];
+    return {
+      groups: g.map(([t, items]) => ({ t, items: items.map(([k, label, href, badge]) => ({ label, href, badge, hasBadge: !!badge, bg: k === a ? 'rgba(243,238,230,0.12)' : 'transparent', fg: k === a ? '#fff' : '#C9BFB1', bdg: k === 'calendario' ? '#B5361F' : '#A9864F' })) }))
+    };
+  }
+}
+</script>
+<script src="nyc.js"></script>
+</body>
+</html>

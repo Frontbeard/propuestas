@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Eventos NYC · Carrito</title>
+<link rel="icon" href="img/marca-oscuro.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="nyc.css">
+</head>
+<body class="pg-site">
+<div id="app"></div>
+<a class="demo-sw" href="panel.html">Ver panel administrativo →</a>
+<template id="dc-root">
+
+<div style="font-family: Onest, system-ui, sans-serif; background: #FBF8F3; color: #141210">
+<div style="padding: 18px 16px 0; position: relative; z-index: 3"><dc-import name="Header" active="none" count="{{ 3 }}" hint-size="100%,56px"></dc-import></div>
+<section class="w" style="padding-top: 88px; padding-bottom: 48px; display: flex; flex-direction: column; gap: 18px">
+<p class="in eb">Carrito</p><h1 class="in h1" style="font-size: clamp(44px, 5.6vw, 76px); animation-delay: .1s">Tu <span class="gd">pedido</span></h1><p class="in lead" style="animation-delay: .2s">Revisá las cantidades, completá los datos del evento y envialo por WhatsApp. Te respondemos con el presupuesto en PDF.</p></section>
+<section class="w" style="padding-bottom: 112px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 999 1 560px; display: flex; flex-direction: column; gap: 12px">
+<template data-sc="if" value="{{empty}}" hint-placeholder-val="{{ false }}"><div class="box" style="padding: 40px; text-align: center; display: flex; flex-direction: column; gap: 14px; align-items: center"><b style="font-size: 20px; font-weight: 600">Tu carrito está vacío</b><a class="btn bd" href="catalogo.html">Ir al catálogo</a></div></template>
+<template data-sc="for" list="{{items}}" as="it" hint-placeholder-count="5">
+<div class="in box" style="display: grid; grid-template-columns: 84px minmax(0, 1fr) auto auto; gap: 18px; align-items: center; padding: 14px">
+<div class="slot" style="width: 84px; height: 84px; border-radius: 12px; font-size: 10px; text-align: center; padding: 4px">{{it.n}}</div>
+<div style="display: flex; flex-direction: column; gap: 4px"><a href="producto.html" style="font-size: 16px; font-weight: 600">{{it.n}}</a><span class="mut" style="font-size: 13px">{{it.d}} · {{it.pu}} c/u</span><button type="button" onClick="{{it.quitar}}" style="align-self: flex-start; border: 0; background: none; padding: 4px 0; color: #8A6A36; font: 600 13px Onest, sans-serif; cursor: pointer">Quitar</button></div>
+<div style="display: grid; grid-template-columns: 44px 64px 44px; height: 44px; border: 1.5px solid #E4DBCD; border-radius: 12px; overflow: hidden; background: #fff"><button type="button" onClick="{{it.menos}}" aria-label="Restar" style="border: 0; background: none; font-size: 20px; cursor: pointer">−</button><output style="display: grid; place-items: center; font-weight: 600; border-inline: 1.5px solid #E4DBCD">{{it.q}}</output><button type="button" onClick="{{it.mas}}" aria-label="Sumar" style="border: 0; background: none; font-size: 20px; cursor: pointer">+</button></div>
+<b style="font-size: 16px; font-weight: 600; min-width: 96px; text-align: right">{{it.sub}}</b>
+</div>
+</template>
+<a href="catalogo.html" class="gd" style="font-weight: 600; margin-top: 8px">← Seguir agregando</a>
+</div>
+<aside class="in box" style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 14px; padding: 26px; position: sticky; top: 24px; animation-delay: .2s">
+<h2 class="h3">Datos del evento</h2>
+<label class="f">Fecha del evento<input class="inp" id="c-fecha" type="date" value="2027-02-14"></label>
+<label class="f">Lugar<input class="inp" id="c-lugar" type="text" placeholder="Salón o dirección"></label>
+<label class="f">Tipo de evento<select class="inp" id="c-tipo"><option>Casamiento</option><option>Cumpleaños</option><option>Evento corporativo</option><option>Evento temático</option><option>Otro</option></select></label>
+<label class="f">Tu nombre<input class="inp" id="c-nombre" type="text" placeholder="Nombre y apellido"></label>
+<div style="display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px solid #E4DBCD; font-size: 15px"><span class="mut">Productos</span><b style="font-weight: 600">{{total}}</b></div>
+<div style="display: flex; justify-content: space-between; font-size: 15px"><span class="mut">Flete (armado incluido)</span><span>Según distancia</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span class="mut">Seña para reservar (50 %)</span><b style="font-size: 22px; font-weight: 600">{{sena}}</b></div>
+<a class="btn bw" href="{{wa}}" style="height: 56px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"></path></svg>Enviar pedido por WhatsApp</a>
+<span class="mut" style="font-size: 13px; text-align: center">La disponibilidad se confirma con el presupuesto. Los peajes, si hay, se abonan aparte.</span>
+</aside>
+</section>
+<dc-import name="Footer" hint-size="100%,620px"></dc-import>
+</div>
+</template>
+<script type="text/x-dc" data-for="$root">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { items: [{ id: 1, n: 'Plato playo porcelana blanca', d: '25 cm', p: 450, q: 100 }, { id: 2, n: 'Copa vino Nadir', d: '250 ml', p: 450, q: 100 }, { id: 3, n: 'Copa agua Nadir', d: '300 ml', p: 450, q: 100 }, { id: 4, n: 'Tablón de madera', d: '2,05 m con caballetes', p: 10000, q: 5 }, { id: 5, n: 'Barra varillada', d: '80 × 50 × 90 cm', p: 35000, q: 1 }] }; }
+  renderVals() {
+    const items = this.state.items;
+    const fmt = (n) => '$ ' + n.toLocaleString('es-AR');
+    const set = (id, f) => this.setState({ items: items.map((x) => (x.id === id ? f(x) : x)).filter((x) => x.q > 0) });
+    const total = items.reduce((t, x) => t + x.p * x.q, 0);
+    const msg = 'Hola Eventos NYC! Quiero pedir presupuesto:%0A' + items.map((x) => '- ' + x.q + ' x ' + x.n).join('%0A') + '%0ATotal estimado: ' + fmt(total) + ' + flete';
+    return {
+      items: items.map((x) => ({ ...x, pu: fmt(x.p), sub: fmt(x.p * x.q), mas: () => set(x.id, (y) => ({ ...y, q: y.q + (y.p < 1000 ? 10 : 1) })), menos: () => set(x.id, (y) => ({ ...y, q: y.q - (y.p < 1000 ? 10 : 1) })), quitar: () => set(x.id, (y) => ({ ...y, q: 0 })) })),
+      count: items.length, empty: items.length === 0, total: fmt(total), sena: fmt(Math.round(total / 2)),
+      wa: 'https://wa.me/' + '5493513368436?text=' + msg
+    };
+  }
+}
+</script>
+<template data-comp="Header">
+
+<header class="in" style="width: 100%; font-family: Onest, system-ui, sans-serif">
+<div style="max-width: 600px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 4px 4px 16px; border-radius: 999px; background: {{bg}}; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid {{bd}}; color: {{fg}}">
+<a href="index.html" aria-label="Eventos NYC, inicio" style="display: flex; align-items: center; gap: 8px; color: {{fg}}"><img src="{{logo}}" alt="" style="height: 20px; width: auto; display: block"><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em">NYC</span></a>
+<nav aria-label="Principal" style="display: flex; gap: 2px; font-size: 13px; font-weight: 500">
+<template data-sc="for" list="{{links}}" as="l" hint-placeholder-count="4">
+<a href="{{l.href}}" style="padding: 6px 10px; border-radius: 999px; color: {{fg}}; opacity: {{l.op}}; background: {{l.bg}}">{{l.label}}</a>
+</template>
+</nav>
+<a href="carrito.html" aria-label="Carrito, {{count}} productos" style="display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 4px 0 10px; border-radius: 999px; background: {{cbg}}; color: {{cfg}}; font-size: 12px; font-weight: 600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l-1 13H7z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg><span style="background: #A9864F; color: #fff; border-radius: 999px; min-width: 22px; height: 22px; display: grid; place-items: center; font-size: 11px">{{count}}</span></a>
+</div>
+</header>
+</template>
+<script type="text/x-dc" data-for="Header">
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.active ?? 'inicio';
+    const dark = this.props.dark ?? false;
+    const fg = dark ? '#F7F3EC' : '#141210';
+    const items = [['inicio','Inicio','index.html'],['catalogo','Catálogo','catalogo.html'],['nosotros','Nosotros','nosotros.html'],['contacto','Contacto','contacto.html']];
+    return {
+      fg, count: this.props.count ?? 3, logo: dark ? 'img/marca-claro.png' : 'img/marca-oscuro.png',
+      bg: dark ? 'rgba(255,255,255,0.08)' : 'rgba(251,248,243,0.55)',
+      bd: dark ? 'rgba(247,243,236,0.22)' : 'rgba(20,18,16,0.1)',
+      cbg: dark ? '#F7F3EC' : '#141210', cfg: dark ? '#141210' : '#F7F3EC',
+      links: items.map(([k, label, href]) => ({ label, href, op: k === a ? '1' : '0.72', bg: k === a ? (dark ? 'rgba(255,255,255,0.14)' : 'rgba(20,18,16,0.08)') : 'transparent' }))
+    };
+  }
+}
+</script>
+<template data-comp="Footer">
+
+<footer style="background: #141210; color: #C9BFB1; font-family: Onest, system-ui, sans-serif; overflow: hidden">
+<div class="w" style="padding-top: 80px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 360px">
+<img src="img/logo-claro.png" alt="NYC Eventos" style="width: 132px; height: auto; display: block">
+<p style="margin: 0; font-size: 15px; line-height: 1.6">Creamos momentos, diseñamos experiencias y hacemos realidad tus ideas. Córdoba y alrededores.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 64px; font-size: 15px">
+<div style="display: flex; flex-direction: column; gap: 10px"><b style="color: #F3EEE6; font-weight: 600">Sitio</b><a href="index.html">Inicio</a><a href="catalogo.html">Catálogo</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><b style="color: #F3EEE6; font-weight: 600">Contacto</b><a href="https://wa.me/5493513368436">WhatsApp 351 336-8436</a><a href="mailto:eventos.nyc.cba@gmail.com">eventos.nyc.cba@gmail.com</a><a href="https://instagram.com/eventos.nyc.cba">@eventos.nyc.cba</a><span>Córdoba y alrededores</span></div>
+</div>
+</div>
+<div aria-hidden="true" style="font-size: clamp(48px, 10vw, 150px); font-weight: 700; letter-spacing: 0.02em; line-height: 0.85; color: #2A241D; text-align: center; white-space: nowrap">NYC EVENTOS</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; border-top: 1px solid rgba(243,238,230,0.12); padding-top: 20px"><span>© 2027 Eventos NYC</span><span>Córdoba, Argentina</span></div>
+</div>
+</footer>
+</template>
+<script type="text/x-dc" data-for="Footer">
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+<template data-comp="AdminSide">
+
+<aside style="width: 248px; min-height: 100%; height: 100%; background: #141210; color: #C9BFB1; padding: 26px 16px; display: flex; flex-direction: column; gap: 22px; font-family: Onest, system-ui, sans-serif; box-sizing: border-box">
+<a href="panel.html" aria-label="Panel de Eventos NYC" style="display: flex; align-items: center; gap: 12px; padding: 0 12px; color: #F3EEE6"><img src="img/logo-claro.png" alt="" style="width: 64px; height: auto; display: block"><span style="font-size: 10px; letter-spacing: 0.3em; color: #A79C8C">PANEL</span></a>
+<template data-sc="for" list="{{groups}}" as="g" hint-placeholder-count="3">
+<nav aria-label="{{g.t}}" style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8C8275; padding: 0 12px 6px">{{g.t}}</span>
+<template data-sc="for" list="{{g.items}}" as="l" hint-placeholder-count="3"><a href="{{l.href}}" style="display: flex; align-items: center; justify-content: space-between; height: 42px; padding: 0 12px; border-radius: 10px; font-size: 14px; font-weight: 500; background: {{l.bg}}; color: {{l.fg}}">{{l.label}}<template data-sc="if" value="{{l.hasBadge}}" hint-placeholder-val="{{ false }}"><span style="background: {{l.bdg}}; color: #fff; border-radius: 999px; min-width: 22px; height: 22px; display: grid; place-items: center; font-size: 11px; font-weight: 700">{{l.badge}}</span></template></a></template>
+</nav>
+</template>
+<a href="index.html" style="margin-top: auto; display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(243,238,230,0.16); color: #F3EEE6; font-size: 14px">Ver el sitio ↗</a>
+</aside>
+</template>
+<script type="text/x-dc" data-for="AdminSide">
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.active ?? 'resumen';
+    const g = [
+      ['General', [['resumen', 'Resumen', 'panel.html', ''], ['calendario', 'Calendario', 'admin-calendario.html', '1'], ['pedidos', 'Pedidos', 'admin-pedidos.html', '3'], ['presupuestos', 'Presupuestos PDF', 'admin-presupuesto.html', ''], ['clientes', 'Clientes', 'admin-clientes.html', '']]],
+      ['Catálogo', [['productos', 'Productos', 'admin-productos.html', ''], ['categorias', 'Categorías', 'admin-categorias.html', '']]],
+      ['Sitio', [['contenido', 'Contenido del sitio', 'admin-contenido.html', ''], ['ajustes', 'Ajustes', 'admin-ajustes.html', '']]]
+    ];
+    return {
+      groups: g.map(([t, items]) => ({ t, items: items.map(([k, label, href, badge]) => ({ label, href, badge, hasBadge: !!badge, bg: k === a ? 'rgba(243,238,230,0.12)' : 'transparent', fg: k === a ? '#fff' : '#C9BFB1', bdg: k === 'calendario' ? '#B5361F' : '#A9864F' })) }))
+    };
+  }
+}
+</script>
+<script src="nyc.js"></script>
+</body>
+</html>
